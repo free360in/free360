@@ -64,6 +64,48 @@ export async function onRequestPost({ request, env }) {
       }, 404);
     }
 
+    // Validate stored amounts
+    const totalPaise = Number(record.subtotal_paise);
+    const advancePaise = Number(record.advance_paise);
+    const balancePaise = Number(record.balance_paise);
+
+    if (
+      !Number.isSafeInteger(totalPaise) ||
+      !Number.isSafeInteger(advancePaise) ||
+      !Number.isSafeInteger(balancePaise) ||
+      totalPaise <= 0 ||
+      advancePaise < 0 ||
+      balancePaise < 0
+    ) {
+      return json({
+        error: "Invalid order amount."
+      }, 409);
+    }
+
+    const isFullPayment = record.payment_mode === "full";
+
+    if (
+      record.payment_mode !== "full" &&
+      record.payment_mode !== "advance"
+    ) {
+      return json({
+        error: "Invalid payment mode."
+      }, 409);
+    }
+
+    const expectedAmount = isFullPayment
+      ? totalPaise
+      : advancePaise;
+
+    if (
+      expectedAmount <= 0 ||
+      expectedAmount + balancePaise !== totalPaise
+    ) {
+      return json({
+        error: "Order payment amounts do not match."
+      }, 409);
+    }
+
     // Verify Razorpay signature
     const key = await crypto.subtle.importKey(
       "raw",
@@ -84,23 +126,30 @@ export async function onRequestPost({ request, env }) {
       )
     );
 
-    const expected = [...new Uint8Array(signed)]
+    const expectedSignature = [...new Uint8Array(signed)]
       .map(byte => byte.toString(16).padStart(2, "0"))
       .join("");
 
-    if (!constantTimeEqual(expected, razorpay_signature.toLowerCase())) {
+    if (
+      !constantTimeEqual(
+        expectedSignature,
+        razorpay_signature.toLowerCase()
+      )
+    ) {
       return json({
         error: "Payment signature verification failed."
       }, 400);
     }
 
-    // Fetch payment directly from Razorpay
+    // Verify payment directly with Razorpay
     const auth = btoa(
       `${env.RAZORPAY_KEY_ID}:${env.RAZORPAY_KEY_SECRET}`
     );
 
     const paymentRes = await fetch(
-      `https://api.razorpay.com/v1/payments/${encodeURIComponent(razorpay_payment_id)}`,
+      `https://api.razorpay.com/v1/payments/${encodeURIComponent(
+        razorpay_payment_id
+      )}`,
       {
         method: "GET",
         headers: {
@@ -109,19 +158,19 @@ export async function onRequestPost({ request, env }) {
       }
     );
 
-    const payment = await paymentRes.json();
-
     if (!paymentRes.ok) {
       return json({
         error: "Unable to verify payment with Razorpay."
       }, 502);
     }
 
-    // Verify payment details against database
+    const payment = await paymentRes.json();
+
+    // Verify actual captured payment
     if (
       payment.order_id !== razorpay_order_id ||
       payment.status !== "captured" ||
-      payment.amount !== record.advance_paise ||
+      payment.amount !== expectedAmount ||
       payment.currency !== "INR"
     ) {
       return json({
@@ -136,7 +185,9 @@ export async function onRequestPost({ request, env }) {
           success: true,
           orderId,
           paymentMode: record.payment_mode,
-          balancePaise: record.balance_paise,
+          totalPaise,
+          paidPaise: payment.amount,
+          balancePaise,
           message: "Payment is already verified."
         });
       }
@@ -146,7 +197,7 @@ export async function onRequestPost({ request, env }) {
       }, 409);
     }
 
-    // Only confirm an unpaid order
+    // Confirm only an unpaid order
     const result = await env.DB.prepare(`
       UPDATE orders
       SET
@@ -159,12 +210,18 @@ export async function onRequestPost({ request, env }) {
         AND payment_status = 'created'
         AND order_status = 'awaiting_payment'
         AND razorpay_payment_id IS NULL
+        AND subtotal_paise = ?
         AND advance_paise = ?
+        AND balance_paise = ?
+        AND payment_mode = ?
     `).bind(
       razorpay_payment_id,
       orderId,
       razorpay_order_id,
-      payment.amount
+      totalPaise,
+      advancePaise,
+      balancePaise,
+      record.payment_mode
     ).run();
 
     if (result.meta.changes !== 1) {
@@ -173,6 +230,8 @@ export async function onRequestPost({ request, env }) {
           payment_status,
           razorpay_payment_id,
           payment_mode,
+          subtotal_paise,
+          advance_paise,
           balance_paise
         FROM orders
         WHERE id = ?
@@ -182,11 +241,16 @@ export async function onRequestPost({ request, env }) {
         latest?.payment_status === "paid" &&
         latest?.razorpay_payment_id === razorpay_payment_id
       ) {
+        const latestTotal = Number(latest.subtotal_paise);
+        const latestBalance = Number(latest.balance_paise);
+
         return json({
           success: true,
           orderId,
           paymentMode: latest.payment_mode,
-          balancePaise: latest.balance_paise,
+          totalPaise: latestTotal,
+          paidPaise: payment.amount,
+          balancePaise: latestBalance,
           message: "Payment is already verified."
         });
       }
@@ -196,14 +260,14 @@ export async function onRequestPost({ request, env }) {
       }, 409);
     }
 
-    const isFullPayment = record.payment_mode === "full";
-
+    // Return verified payment summary
     return json({
       success: true,
       orderId,
       paymentMode: record.payment_mode,
-      subtotalPaise: record.subtotal_paise,
-      balancePaise: record.balance_paise,
+      totalPaise,
+      paidPaise: payment.amount,
+      balancePaise,
       message: isFullPayment
         ? "Full payment verified. Your order is confirmed."
         : "Advance payment verified. Remaining balance is payable on delivery."
