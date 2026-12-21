@@ -1,6 +1,707 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Contact FREE360</title><meta name="description" content="Contact FREE360 for product and order enquiries."><link rel="stylesheet" href="styles.css"></head><body><div class="announcement">🎁 FREE 360° MOBILE SKIN WITH EVERY ORDER</div><header class="header"><a class="logo" href="index.html">FREE<span>360</span><small>STYLE YOUR DEVICE</small></a><nav><a href="index.html">Home</a><a href="index.html#shop">Shop</a><a href="about.html">About</a><a class="active" href="contact.html">Contact</a></nav><div class="head-actions"><a class="icon-btn" href="index.html#shop">Shop now →</a></div></header><main><section class="inner-hero"><span class="eyebrow">WE'RE HERE TO HELP</span><h1>Let's <em>talk.</em></h1><p>Have a question about a product, phone compatibility or an order? Send us a message.</p></section><section class="contact-wrap"><div class="contact-panel"><span class="eyebrow">GET IN TOUCH</span><h2>We'd love to<br><em>hear from you.</em></h2><p>Add your official support email and business contact details here before publishing.</p><div class="contact-placeholder"><b>Customer Support</b><a href="mailto:support@free360.in">support@free360.in</a><small>Product questions, general help, returns and replacements.</small></div>
-<div class="contact-placeholder"><b>WhatsApp Business</b><a class="whatsapp-link" href="https://wa.me/918660531550?text=Hi%20FREE360%2C%20I%20have%20a%20query." target="_blank" rel="noopener noreferrer">Chat with us on WhatsApp →</a><small>For quick product and order enquiries.</small></div><div class="contact-placeholder"><b>Order Support</b><a href="mailto:orders@free360.in">orders@free360.in</a><small>Order status, delivery questions and order-related issues.</small></div></div><form class="contact-form" id="contactForm"><label>Your name<input required name="name" placeholder="Enter your name"></label><label>Email address<input required type="email" name="email" placeholder="you@example.com"></label><label>Subject<input required name="subject" placeholder="How can we help?"></label><label>Message<textarea required name="message" rows="5" placeholder="Write your message..."></textarea></label><button class="btn btn-dark" type="submit">Prepare email →</button><p class="form-note" id="formNote">This form opens your email app and addresses your message to support@free360.in. It does not store messages.</p></form></section></main><footer class="footer"><div class="footer-top">
-<div><a class="logo logo-light" href="index.html">FREE<span>360</span><small>STYLE YOUR DEVICE</small></a><p>Make every angle yours.</p></div>
-<div><b>Explore</b><a href="index.html#shop">Shop</a><a href="about.html">About Us</a><a href="contact.html">Contact</a></div>
-<div><b>Customer Support</b><a href="mailto:support@free360.in">support@free360.in</a><a href="mailto:orders@free360.in">orders@free360.in</a></div>
-</div><div class="footer-bottom">© 2026 FREE360. All rights reserved. <a href="about.html">About us</a></div><div class="footer-bottom"><a href="privacy-policy.html">Privacy Policy</a></div></footer><script>document.getElementById('contactForm').addEventListener('submit',e=>{e.preventDefault();const f=new FormData(e.target);const body=`Name: ${f.get('name')}%0D%0AEmail: ${f.get('email')}%0D%0A%0D%0A${f.get('message')}`;document.getElementById('formNote').textContent='Your email app will open with a message addressed to FREE360 Customer Support.';location.href=`mailto:support@free360.in?subject=${encodeURIComponent(f.get('subject'))}&body=${body}`;});</script></body></html>
+Bilkul! Neeche complete contact.html code hai. Isme CSS bhi included hai, isliye alag se styles.css par depend nahi karega.
+Kya karna hai:
+GitHub mein contact.html open karo.
+Purana poora code delete karo.
+Neeche diya gaya complete code paste karo.
+Commit changes karo.
+Cloudflare deployment complete hone ke baad website check karo.
+Complete contact.html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Contact FREE360 | Customer Support</title>
+
+<meta name="description" content="Contact FREE360 for product enquiries, order support, delivery questions and customer assistance.">
+
+<style>
+*{
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+}
+
+html{
+  scroll-behavior:smooth;
+}
+
+body{
+  font-family:Arial,Helvetica,sans-serif;
+  color:#172033;
+  background:#f8fafc;
+  line-height:1.6;
+}
+
+a{
+  text-decoration:none;
+  color:inherit;
+}
+
+.announcement{
+  background:#101827;
+  color:#fff;
+  text-align:center;
+  padding:10px 15px;
+  font-size:11px;
+  letter-spacing:1.5px;
+  font-weight:700;
+}
+
+.header{
+  background:#fff;
+  padding:18px 7%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:25px;
+  border-bottom:1px solid #e8edf2;
+  position:sticky;
+  top:0;
+  z-index:100;
+}
+
+.logo{
+  font-size:27px;
+  font-weight:900;
+  letter-spacing:-1.5px;
+  color:#111827;
+  line-height:1;
+}
+
+.logo span{
+  color:#0d9488;
+}
+
+.logo small{
+  display:block;
+  font-size:9px;
+  letter-spacing:3px;
+  margin-top:5px;
+  color:#64748b;
+}
+
+nav{
+  display:flex;
+  gap:27px;
+  align-items:center;
+}
+
+nav a{
+  font-size:13px;
+  font-weight:700;
+  color:#475569;
+  transition:.2s;
+}
+
+nav a:hover,
+nav a.active{
+  color:#0d9488;
+}
+
+.head-actions a{
+  display:inline-block;
+  background:#101827;
+  color:#fff;
+  padding:11px 20px;
+  border-radius:30px;
+  font-size:12px;
+  font-weight:700;
+}
+
+.inner-hero{
+  background:linear-gradient(135deg,#101827,#123b49);
+  color:#fff;
+  text-align:center;
+  padding:90px 20px 100px;
+}
+
+.eyebrow{
+  display:inline-block;
+  color:#14b8a6;
+  font-size:11px;
+  font-weight:800;
+  letter-spacing:3px;
+  margin-bottom:17px;
+}
+
+.inner-hero h1{
+  font-size:clamp(42px,7vw,72px);
+  line-height:1.1;
+  letter-spacing:-3px;
+}
+
+.inner-hero h1 em{
+  color:#2dd4bf;
+  font-style:normal;
+}
+
+.inner-hero p{
+  max-width:570px;
+  margin:20px auto 0;
+  color:#cbd5e1;
+  font-size:15px;
+}
+
+.contact-wrap{
+  max-width:1120px;
+  margin:-35px auto 90px;
+  padding:0 25px;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:25px;
+  position:relative;
+}
+
+.contact-panel,
+.contact-form{
+  background:#fff;
+  border-radius:20px;
+  padding:40px;
+  box-shadow:0 15px 45px rgba(15,23,42,.07);
+}
+
+.contact-panel h2{
+  font-size:37px;
+  line-height:1.2;
+  letter-spacing:-1.5px;
+  margin-bottom:15px;
+}
+
+.contact-panel h2 em{
+  color:#0d9488;
+  font-style:normal;
+}
+
+.panel-intro{
+  color:#64748b;
+  font-size:14px;
+  margin-bottom:30px;
+}
+
+.contact-item{
+  padding:19px;
+  border:1px solid #e8edf2;
+  border-radius:13px;
+  margin-top:15px;
+  transition:.2s;
+}
+
+.contact-item:hover{
+  border-color:#0d9488;
+  transform:translateY(-2px);
+}
+
+.contact-item b{
+  display:block;
+  font-size:13px;
+  color:#64748b;
+  margin-bottom:5px;
+}
+
+.contact-item a{
+  font-size:16px;
+  font-weight:800;
+  color:#0f766e;
+  overflow-wrap:anywhere;
+}
+
+.contact-item small{
+  display:block;
+  color:#94a3b8;
+  font-size:12px;
+  margin-top:6px;
+}
+
+.whatsapp-link{
+  display:inline-block;
+  background:#e8faf1;
+  color:#087443!important;
+  padding:9px 14px;
+  border-radius:8px;
+  margin-top:5px;
+}
+
+.contact-form h3{
+  font-size:26px;
+  letter-spacing:-.8px;
+  margin-bottom:7px;
+}
+
+.form-intro{
+  font-size:13px;
+  color:#94a3b8;
+  margin-bottom:25px;
+}
+
+.contact-form label{
+  display:block;
+  font-size:12px;
+  font-weight:800;
+  color:#334155;
+  margin-bottom:17px;
+}
+
+.contact-form input,
+.contact-form textarea{
+  width:100%;
+  margin-top:8px;
+  padding:14px;
+  border:1px solid #e2e8f0;
+  border-radius:9px;
+  outline:none;
+  font-family:inherit;
+  font-size:14px;
+  color:#172033;
+  background:#fbfdff;
+  transition:.2s;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus{
+  border-color:#0d9488;
+  box-shadow:0 0 0 3px rgba(13,148,136,.09);
+}
+
+.contact-form textarea{
+  resize:vertical;
+  min-height:130px;
+}
+
+.btn{
+  display:block;
+  width:100%;
+  border:0;
+  background:#101827;
+  color:#fff;
+  padding:16px;
+  border-radius:9px;
+  font-size:13px;
+  font-weight:800;
+  cursor:pointer;
+  transition:.2s;
+}
+
+.btn:hover{
+  background:#0d9488;
+}
+
+.form-note{
+  font-size:11px;
+  color:#94a3b8;
+  margin-top:13px;
+  line-height:1.6;
+}
+
+.footer{
+  background:#101827;
+  color:#fff;
+  padding:55px 7% 25px;
+}
+
+.footer-top{
+  max-width:1100px;
+  margin:auto;
+  display:grid;
+  grid-template-columns:2fr 1fr 1.5fr;
+  gap:40px;
+  padding-bottom:40px;
+}
+
+.logo-light{
+  color:#fff;
+  display:inline-block;
+}
+
+.footer-top p{
+  color:#94a3b8;
+  font-size:13px;
+  margin-top:15px;
+}
+
+.footer-top b{
+  display:block;
+  font-size:13px;
+  margin-bottom:15px;
+}
+
+.footer-top a:not(.logo){
+  display:block;
+  color:#94a3b8;
+  font-size:12px;
+  margin:9px 0;
+  overflow-wrap:anywhere;
+}
+
+.footer-top a:hover{
+  color:#2dd4bf;
+}
+
+.footer-bottom{
+  max-width:1100px;
+  margin:auto;
+  padding-top:18px;
+  border-top:1px solid #263244;
+  color:#94a3b8;
+  font-size:11px;
+  display:flex;
+  justify-content:space-between;
+  gap:15px;
+  flex-wrap:wrap;
+}
+
+.footer-bottom a:hover{
+  color:#2dd4bf;
+}
+
+@media(max-width:750px){
+
+  .header{
+    padding:16px 5%;
+    flex-wrap:wrap;
+  }
+
+  nav{
+    order:3;
+    width:100%;
+    justify-content:center;
+    gap:22px;
+    padding-top:8px;
+  }
+
+  nav a{
+    font-size:12px;
+  }
+
+  .head-actions a{
+    padding:9px 14px;
+    font-size:11px;
+  }
+
+  .inner-hero{
+    padding:75px 20px 85px;
+  }
+
+  .contact-wrap{
+    grid-template-columns:1fr;
+    margin-top:-25px;
+    padding:0 16px;
+    gap:18px;
+  }
+
+  .contact-panel,
+  .contact-form{
+    padding:27px 22px;
+  }
+
+  .contact-panel h2{
+    font-size:32px;
+  }
+
+  .footer-top{
+    grid-template-columns:1fr 1fr;
+    gap:30px;
+  }
+
+  .footer-top>div:first-child{
+    grid-column:1/-1;
+  }
+}
+
+@media(max-width:380px){
+  nav{
+    gap:14px;
+  }
+
+  nav a{
+    font-size:11px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="announcement">
+🎁 FREE 360° MOBILE SKIN WITH EVERY ORDER
+</div>
+
+<header class="header">
+
+  <a class="logo" href="index.html">
+    FREE<span>360</span>
+    <small>STYLE YOUR DEVICE</small>
+  </a>
+
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="index.html#shop">Shop</a>
+    <a href="about.html">About</a>
+    <a class="active" href="contact.html">Contact</a>
+  </nav>
+
+  <div class="head-actions">
+    <a href="index.html#shop">Shop now →</a>
+  </div>
+
+</header>
+
+<main>
+
+<section class="inner-hero">
+
+  <span class="eyebrow">WE'RE HERE TO HELP</span>
+
+  <h1>Let's <em>talk.</em></h1>
+
+  <p>
+    Have a question about a product, phone compatibility
+    or an order? We're here to help you.
+  </p>
+
+</section>
+
+<section class="contact-wrap">
+
+  <div class="contact-panel">
+
+    <span class="eyebrow">GET IN TOUCH</span>
+
+    <h2>
+      We'd love to<br>
+      <em>hear from you.</em>
+    </h2>
+
+    <p class="panel-intro">
+      Reach out to our team for product information,
+      order assistance and general enquiries.
+    </p>
+
+    <div class="contact-item">
+
+      <b>Customer Support</b>
+
+      <a href="mailto:support@free360.in">
+        support@free360.in
+      </a>
+
+      <small>
+        Product questions, general help, returns and replacements.
+      </small>
+
+    </div>
+
+    <div class="contact-item">
+
+      <b>WhatsApp Business</b>
+
+      <a
+        class="whatsapp-link"
+        href="https://wa.me/918660531550?text=Hi%20FREE360%2C%20I%20have%20a%20query."
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        Chat with us on WhatsApp →
+      </a>
+
+      <small>
+        For quick product and order enquiries.
+      </small>
+
+    </div>
+
+    <div class="contact-item">
+
+      <b>Order Support</b>
+
+      <a href="mailto:orders@free360.in">
+        orders@free360.in
+      </a>
+
+      <small>
+        Order status, delivery questions and order-related issues.
+      </small>
+
+    </div>
+
+  </div>
+
+  <form class="contact-form" id="contactForm">
+
+    <span class="eyebrow">SEND A MESSAGE</span>
+
+    <h3>How can we help?</h3>
+
+    <p class="form-intro">
+      Fill in the details below and prepare an email for our team.
+    </p>
+
+    <label>
+      Your Name
+
+      <input
+        required
+        type="text"
+        name="name"
+        maxlength="80"
+        placeholder="Enter your name"
+      >
+    </label>
+
+    <label>
+      Email Address
+
+      <input
+        required
+        type="email"
+        name="email"
+        maxlength="150"
+        placeholder="you@example.com"
+      >
+    </label>
+
+    <label>
+      Subject
+
+      <input
+        required
+        type="text"
+        name="subject"
+        maxlength="150"
+        placeholder="How can we help?"
+      >
+    </label>
+
+    <label>
+      Your Message
+
+      <textarea
+        required
+        name="message"
+        maxlength="3000"
+        placeholder="Write your message here..."
+      ></textarea>
+    </label>
+
+    <button class="btn" type="submit">
+      Prepare Email →
+    </button>
+
+    <p class="form-note" id="formNote">
+      This form opens your email app and addresses your message
+      to support@free360.in. Messages are not stored on this website.
+    </p>
+
+  </form>
+
+</section>
+
+</main>
+
+<footer class="footer">
+
+  <div class="footer-top">
+
+    <div>
+
+      <a class="logo logo-light" href="index.html">
+        FREE<span>360</span>
+        <small>STYLE YOUR DEVICE</small>
+      </a>
+
+      <p>Make every angle yours.</p>
+
+    </div>
+
+    <div>
+
+      <b>Explore</b>
+
+      <a href="index.html#shop">Shop</a>
+      <a href="about.html">About Us</a>
+      <a href="contact.html">Contact</a>
+
+    </div>
+
+    <div>
+
+      <b>Customer Support</b>
+
+      <a href="mailto:support@free360.in">
+        support@free360.in
+      </a>
+
+      <a href="mailto:orders@free360.in">
+        orders@free360.in
+      </a>
+
+      <a
+        href="https://wa.me/918660531550"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        WhatsApp Business
+      </a>
+
+    </div>
+
+  </div>
+
+  <div class="footer-bottom">
+
+    <span>© 2026 FREE360. All rights reserved.</span>
+
+    <a href="privacy-policy.html">Privacy Policy</a>
+
+  </div>
+
+</footer>
+
+<script>
+
+document.getElementById("contactForm").addEventListener("submit", function(e){
+
+  e.preventDefault();
+
+  const form = new FormData(this);
+
+  const name = form.get("name").trim();
+  const email = form.get("email").trim();
+  const subject = form.get("subject").trim();
+  const message = form.get("message").trim();
+
+  const body =
+`Name: ${name}
+Email: ${email}
+
+Message:
+${message}`;
+
+  const mailto =
+    "mailto:support@free360.in" +
+    "?subject=" + encodeURIComponent(subject) +
+    "&body=" + encodeURIComponent(body);
+
+  document.getElementById("formNote").textContent =
+    "Your email app will open with your message addressed to FREE360 Customer Support.";
+
+  window.location.href = mailto;
+
+});
+
+</script>
+
+</body>
+</html>
+Commit Details
+GitHub में:
+File: contact.html
+Commit message: Redesign contact page with responsive styling
+Deploy होने के बाद टेस्ट करना
+https://free360.in/contact.html खोलना।
+WhatsApp button पर क्लिक करके नंबर verify करना।
+Email links check करना।
+Contact form भरकर देखना कि email app खुलता है या नहीं।
+Mobile और desktop दोनों पर design check करना।
+ध्यान दें: Contact form अभी email app के जरिए काम करता है। Visitor के device में email app configured नहीं है, तो form सीधे message भेज नहीं पाएगा।
