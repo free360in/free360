@@ -4,12 +4,28 @@ const $ = (selector, root = document) => root.querySelector(selector);
 const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
 
 const CART_KEY = 'free360_cart';
+const MAX_QTY = 5;
 
-const money = value => `₹${Number(value || 0).toLocaleString('en-IN')}`;
+const money = value =>
+  `₹${Number(value || 0).toLocaleString('en-IN')}`;
+
+function escapeHTML(value) {
+  return String(value).replace(/[&<>"']/g, char => ({
+    '&': '&amp;',
+    '<': '&lt;',
+    '>': '&gt;',
+    '"': '&quot;',
+    "'": '&#39;'
+  }[char]));
+}
+
+// CART
 
 function readCart() {
   try {
-    const saved = JSON.parse(localStorage.getItem(CART_KEY) || '[]');
+    const saved = JSON.parse(
+      localStorage.getItem(CART_KEY) || '[]'
+    );
 
     if (!Array.isArray(saved)) return [];
 
@@ -24,7 +40,7 @@ function readCart() {
       .map(item => ({
         name: item.name,
         price: Math.max(0, Number(item.price)),
-        qty: Math.min(5, Number(item.qty))
+        qty: Math.min(MAX_QTY, Number(item.qty))
       }));
 
   } catch {
@@ -35,29 +51,28 @@ function readCart() {
 let cart = readCart();
 
 function cartSubtotal() {
-  return cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+  return cart.reduce(
+    (sum, item) => sum + item.price * item.qty,
+    0
+  );
 }
 
 function cartQuantity() {
-  return cart.reduce((sum, item) => sum + item.qty, 0);
+  return cart.reduce(
+    (sum, item) => sum + item.qty,
+    0
+  );
 }
 
 function saveCart() {
   try {
-    localStorage.setItem(CART_KEY, JSON.stringify(cart));
+    localStorage.setItem(
+      CART_KEY,
+      JSON.stringify(cart)
+    );
   } catch {
-    // Storage may be unavailable.
+    // Local storage unavailable.
   }
-}
-
-function escapeHTML(value) {
-  return String(value).replace(/[&<>"']/g, char => ({
-    '&': '&amp;',
-    '<': '&lt;',
-    '>': '&gt;',
-    '"': '&quot;',
-    "'": '&#39;'
-  }[char]));
 }
 
 function renderCart() {
@@ -65,9 +80,13 @@ function renderCart() {
   const total = $('#cartTotal');
   const items = $('#cartItems');
 
-  if (count) count.textContent = String(cartQuantity());
+  if (count) {
+    count.textContent = String(cartQuantity());
+  }
 
-  if (total) total.textContent = money(cartSubtotal());
+  if (total) {
+    total.textContent = money(cartSubtotal());
+  }
 
   if (items) {
     items.innerHTML = cart.length
@@ -75,10 +94,14 @@ function renderCart() {
         <div class="cart-row">
           <div>
             <b>${escapeHTML(item.name)}</b><br>
-            <small>${money(item.price)} × ${item.qty}</small>
+            <small>
+              ${money(item.price)} × ${item.qty}
+            </small>
           </div>
+
           <div>
             <b>${money(item.price * item.qty)}</b><br>
+
             <button
               type="button"
               data-remove="${index}"
@@ -105,9 +128,7 @@ function closeCart() {
 // CART CONTROLS
 
 $('#cartOpen')?.addEventListener('click', openCart);
-
 $('#cartClose')?.addEventListener('click', closeCart);
-
 $('#backdrop')?.addEventListener('click', closeCart);
 
 $('#menuBtn')?.addEventListener('click', () => {
@@ -116,7 +137,7 @@ $('#menuBtn')?.addEventListener('click', () => {
 
 $('#nav')?.addEventListener('click', event => {
   if (event.target.closest('a')) {
-    $('#nav').classList.remove('show');
+    $('#nav')?.classList.remove('show');
   }
 });
 
@@ -124,22 +145,26 @@ $('#nav')?.addEventListener('click', event => {
 
 $$('.add-btn').forEach(button => {
   button.addEventListener('click', () => {
-
     const name = button.dataset.name;
     const price = Number(button.dataset.price);
 
-    if (!name || !Number.isFinite(price) || price < 0) return;
+    if (
+      !name ||
+      !Number.isFinite(price) ||
+      price <= 0
+    ) return;
 
-    const existing = cart.find(item => item.name === name);
+    const existing = cart.find(
+      item => item.name === name
+    );
 
     if (existing) {
-      if (existing.qty >= 5) {
+      if (existing.qty >= MAX_QTY) {
         alert('Maximum 5 of this item can be added.');
         return;
       }
 
-      existing.qty += 1;
-
+      existing.qty++;
     } else {
       cart.push({
         name,
@@ -150,19 +175,17 @@ $$('.add-btn').forEach(button => {
 
     renderCart();
     openCart();
-
   });
 });
 
 // REMOVE PRODUCTS
 
 $('#cartItems')?.addEventListener('click', event => {
+  const button = event.target.closest('[data-remove]');
 
-  const removeButton = event.target.closest('[data-remove]');
+  if (!button) return;
 
-  if (!removeButton) return;
-
-  const index = Number(removeButton.dataset.remove);
+  const index = Number(button.dataset.remove);
 
   if (
     Number.isInteger(index) &&
@@ -173,17 +196,17 @@ $('#cartItems')?.addEventListener('click', event => {
   }
 
   renderCart();
-
 });
 
 // PRODUCT FILTERS
 
 $$('.filter').forEach(button => {
-
   button.addEventListener('click', () => {
-
     $$('.filter').forEach(item => {
-      item.classList.toggle('active', item === button);
+      item.classList.toggle(
+        'active',
+        item === button
+      );
     });
 
     $$('.product').forEach(product => {
@@ -191,9 +214,7 @@ $$('.filter').forEach(button => {
         button.dataset.filter !== 'all' &&
         product.dataset.category !== button.dataset.filter;
     });
-
   });
-
 });
 
 // CHECKOUT
@@ -204,66 +225,143 @@ const checkoutButton = $('#payNow');
 const checkoutMessage = $('#checkoutMessage');
 
 function setCheckoutMessage(message, type = 'info') {
-
   if (!checkoutMessage) return;
 
   checkoutMessage.textContent = message;
   checkoutMessage.dataset.state = type;
-
 }
 
 function setPayButtonBusy(busy, label) {
-
   if (!checkoutButton) return;
 
   checkoutButton.disabled = busy;
 
-  checkoutButton.textContent =
-    label || (
-      busy
-        ? 'Please wait…'
-        : 'Pay advance & place order →'
-    );
-
+  checkoutButton.textContent = label || (
+    busy
+      ? 'Please wait…'
+      : 'Continue to secure payment →'
+  );
 }
 
 // OPEN CHECKOUT
 
 $('#checkout')?.addEventListener('click', () => {
-
   if (!cart.length || cartSubtotal() <= 0) {
-    alert('Please add a mobile case to your bag before checkout.');
+    alert('Please add a mobile case before checkout.');
     return;
   }
 
-  if (checkoutModal) checkoutModal.hidden = false;
+  if (checkoutModal) {
+    checkoutModal.hidden = false;
+  }
 
   setCheckoutMessage(
-    'Your remaining product balance is payable at delivery (COD).'
+    'Choose your payment option. Payment will be enabled after secure backend integration.'
   );
-
 });
 
 // CLOSE CHECKOUT
 
 $('#checkoutClose')?.addEventListener('click', () => {
-
-  if (checkoutModal) checkoutModal.hidden = true;
-
+  if (checkoutModal) {
+    checkoutModal.hidden = true;
+  }
 });
 
 checkoutModal?.addEventListener('click', event => {
-
   if (event.target === checkoutModal) {
     checkoutModal.hidden = true;
   }
-
 });
 
-// CHECKOUT FORM SUBMISSION
+// EMAIL SUGGESTIONS
 
-checkoutForm?.addEventListener('submit', async event => {
+const emailInput = $('input[name="email"]');
+const emailSuggestions = $('#emailSuggestions');
 
+emailInput?.addEventListener('input', () => {
+  if (!emailSuggestions) return;
+
+  const value = emailInput.value.trim();
+
+  const atIndex = value.indexOf('@');
+
+  if (atIndex < 0) {
+    emailSuggestions.innerHTML = `
+      <option value="${escapeHTML(value + '@gmail.com')}">
+      <option value="${escapeHTML(value + '@outlook.com')}">
+      <option value="${escapeHTML(value + '@yahoo.com')}">
+    `;
+  }
+});
+
+// INDIAN STATES AND CITIES
+
+const stateCities = {
+  'Andhra Pradesh': ['Visakhapatnam', 'Vijayawada', 'Guntur', 'Tirupati'],
+  'Arunachal Pradesh': ['Itanagar', 'Naharlagun'],
+  'Assam': ['Guwahati', 'Dibrugarh', 'Silchar'],
+  'Bihar': ['Patna', 'Gaya', 'Muzaffarpur'],
+  'Chhattisgarh': ['Raipur', 'Bhilai', 'Bilaspur'],
+  'Goa': ['Panaji', 'Margao', 'Vasco da Gama'],
+  'Gujarat': ['Ahmedabad', 'Surat', 'Vadodara', 'Rajkot'],
+  'Haryana': ['Gurugram', 'Faridabad', 'Panipat'],
+  'Himachal Pradesh': ['Shimla', 'Dharamshala', 'Manali'],
+  'Jharkhand': ['Ranchi', 'Jamshedpur', 'Dhanbad'],
+  'Karnataka': ['Bengaluru', 'Bangalore', 'Mysuru', 'Mangaluru', 'Hubballi'],
+  'Kerala': ['Kochi', 'Thiruvananthapuram', 'Kozhikode'],
+  'Madhya Pradesh': ['Bhopal', 'Indore', 'Jabalpur', 'Gwalior'],
+  'Maharashtra': ['Mumbai', 'Pune', 'Nagpur', 'Nashik'],
+  'Manipur': ['Imphal'],
+  'Meghalaya': ['Shillong'],
+  'Mizoram': ['Aizawl'],
+  'Nagaland': ['Kohima', 'Dimapur'],
+  'Odisha': ['Bhubaneswar', 'Cuttack', 'Rourkela'],
+  'Punjab': ['Ludhiana', 'Amritsar', 'Jalandhar'],
+  'Rajasthan': ['Jaipur', 'Jodhpur', 'Udaipur', 'Kota'],
+  'Sikkim': ['Gangtok'],
+  'Tamil Nadu': ['Chennai', 'Coimbatore', 'Madurai', 'Salem'],
+  'Telangana': ['Hyderabad', 'Warangal', 'Karimnagar'],
+  'Tripura': ['Agartala'],
+  'Uttar Pradesh': ['Lucknow', 'Kanpur', 'Noida', 'Agra', 'Varanasi'],
+  'Uttarakhand': ['Dehradun', 'Haridwar', 'Rishikesh'],
+  'West Bengal': ['Kolkata', 'Howrah', 'Durgapur'],
+  'Delhi': ['New Delhi', 'Delhi'],
+  'Jammu and Kashmir': ['Srinagar', 'Jammu'],
+  'Ladakh': ['Leh', 'Kargil'],
+  'Puducherry': ['Puducherry'],
+  'Chandigarh': ['Chandigarh'],
+  'Andaman and Nicobar Islands': ['Port Blair'],
+  'Dadra and Nagar Haveli and Daman and Diu': ['Daman', 'Silvassa'],
+  'Lakshadweep': ['Kavaratti']
+};
+
+const stateInput = $('input[name="state"]');
+const cityInput = $('input[name="city"]');
+const citySuggestions = $('#citySuggestions');
+
+function updateCitySuggestions() {
+  if (!citySuggestions || !stateInput) return;
+
+  const selectedState = Object.keys(stateCities).find(
+    state => state.toLowerCase() === stateInput.value.trim().toLowerCase()
+  );
+
+  const cities = selectedState
+    ? stateCities[selectedState]
+    : [];
+
+  citySuggestions.innerHTML = cities
+    .map(city => `<option value="${escapeHTML(city)}">`)
+    .join('');
+}
+
+stateInput?.addEventListener('input', updateCitySuggestions);
+stateInput?.addEventListener('change', updateCitySuggestions);
+
+// CHECKOUT PAYMENT SAFETY
+
+checkoutForm?.addEventListener('submit', event => {
   event.preventDefault();
 
   if (!cart.length) {
@@ -274,10 +372,78 @@ checkoutForm?.addEventListener('submit', async event => {
     return;
   }
 
-  if (!window.Razorpay) {
+  if (!checkoutForm.reportValidity()) {
+    return;
+  }
+
+  const data = new FormData(checkoutForm);
+
+  const phone = String(data.get('phone') || '');
+  const pincode = String(data.get('pincode') || '');
+
+  if (!/^[0-9]{10}$/.test(phone)) {
     setCheckoutMessage(
-      'Secure payment could not load. Check your internet connection and refresh the page.',
+      'Please enter a valid 10-digit mobile number.',
       'error'
     );
     return;
   }
+
+  if (!/^[0-9]{6}$/.test(pincode)) {
+    setCheckoutMessage(
+      'Please enter a valid 6-digit PIN code.',
+      'error'
+    );
+    return;
+  }
+
+  setCheckoutMessage(
+    'Your details are valid. Secure payment is temporarily unavailable while the payment backend is being updated.',
+    'error'
+  );
+});
+
+// FREE SKIN CLAIM
+
+const claimForm = $('#claimForm');
+const claimStatus = $('#claimStatus');
+
+claimForm?.addEventListener('submit', async event => {
+  event.preventDefault();
+
+  if (claimStatus) {
+    claimStatus.textContent =
+      'Skin claim service is temporarily unavailable. Please try again later.';
+    claimStatus.dataset.state = 'error';
+  }
+});
+
+// DEVICE FINDER
+
+const deviceFinder = $('#deviceFinder');
+const phoneBrand = $('#phoneBrand');
+const phoneModel = $('#phoneModel');
+const deviceMessage = $('#deviceMessage');
+
+deviceFinder?.addEventListener('submit', event => {
+  event.preventDefault();
+
+  if (!phoneBrand?.value || !phoneModel?.value) {
+    if (deviceMessage) {
+      deviceMessage.textContent =
+        'Please select your phone brand and model.';
+    }
+    return;
+  }
+
+  if (deviceMessage) {
+    deviceMessage.textContent =
+      'Please confirm your selected phone model before ordering.';
+  }
+});
+
+// INITIAL RENDER
+
+renderCart();
+
+updateCitySuggestions();
