@@ -226,28 +226,43 @@ img {
   line-height: 1.6;
 }
 
-.hero .eyebrow {
+/* Hero promotional text */
+
+.hero .eyebrow,
+.hero .hero-eyebrow {
   color: #8ce9dc;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: .15em;
+  line-height: 1.7;
 }
 
-.hero h1 {
+/* Hero heading */
+
+.hero h1,
+.hero .hero-title {
   margin: 20px 0;
-  font-size: clamp(43px,6vw,72px);
-  line-height: 1.08;
-  letter-spacing: -3px;
+  font-size: clamp(40px,5.4vw,64px);
+  line-height: 1.1;
+  letter-spacing: -2.5px;
   font-weight: 800;
 }
 
-.hero h1 em {
+.hero h1 em,
+.hero .hero-title em {
   color: #79e2d5;
   font-style: normal;
 }
 
-.hero-copy > p {
-  max-width: 430px;
+/* Hero supporting description */
+
+.hero-copy > p,
+.hero .hero-description {
+  max-width: 470px;
   color: rgba(255,255,255,.78);
   font-size: 14px;
-  line-height: 1.9;
+  line-height: 1.85;
+  font-weight: 500;
 }
 
 .btn {
@@ -483,18 +498,36 @@ img {
   display: block;
   width: 100%;
   min-height: 48px;
-  padding: 12px;
+  padding: 12px 14px;
   margin-top: 8px;
   border: 1px solid var(--line);
   border-radius: 9px;
   outline: none;
   background: white;
   color: var(--ink);
+  font-size: 13px;
+  transition: border-color .2s, box-shadow .2s;
+}
+
+.device-form input::placeholder {
+  color: #9aa5aa;
+  opacity: 1;
 }
 
 .device-form input:focus,
 .device-form select:focus {
   border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(15,157,154,.09);
+}
+
+/* Disabled model field */
+
+.device-form input:disabled,
+.device-form select:disabled {
+  background: #f1f4f4;
+  color: #9aa5aa;
+  cursor: not-allowed;
+  opacity: .8;
 }
 
 .device-form button {
@@ -504,6 +537,14 @@ img {
 #deviceMessage {
   font-size: 12px;
   color: var(--accent-strong);
+  line-height: 1.7;
+}
+
+/* Search input dropdown indicators */
+
+.device-form input[list] {
+  padding-right: 38px;
+  cursor: text;
 }
 
 /* =========================================
@@ -1521,8 +1562,21 @@ img {
     gap: 10px;
   }
 
-  .hero h1 {
-    font-size: 49px;
+  .hero h1,
+  .hero .hero-title {
+    font-size: 45px;
+    letter-spacing: -2px;
+  }
+
+  .hero .eyebrow,
+  .hero .hero-eyebrow {
+    font-size: 12px;
+  }
+
+  .hero-copy > p,
+  .hero .hero-description {
+    font-size: 13px;
+    line-height: 1.8;
   }
 
   .hero-art {
@@ -1538,6 +1592,10 @@ img {
   .device-finder {
     grid-template-columns: 1fr;
     padding: 55px 7%;
+  }
+
+  .device-form {
+    padding: 23px;
   }
 
   .brand-strip > div {
@@ -1594,9 +1652,22 @@ img {
     padding-top: 50px;
   }
 
-  .hero h1 {
-    font-size: 43px;
-    letter-spacing: -2px;
+  .hero h1,
+  .hero .hero-title {
+    font-size: 39px;
+    letter-spacing: -1.8px;
+  }
+
+  .hero .eyebrow,
+  .hero .hero-eyebrow {
+    font-size: 11px;
+    letter-spacing: .12em;
+  }
+
+  .hero-copy > p,
+  .hero .hero-description {
+    font-size: 13px;
+    line-height: 1.8;
   }
 
   .hero-art {
@@ -1626,6 +1697,16 @@ img {
     bottom: 10px;
     font-size: 13px;
     padding: 12px;
+  }
+
+  .device-form {
+    padding: 20px 16px;
+  }
+
+  .device-form input,
+  .device-form select {
+    min-height: 48px;
+    font-size: 13px;
   }
 
   .product-grid {
