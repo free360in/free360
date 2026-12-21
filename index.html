@@ -149,17 +149,19 @@ Continue Shopping
 
 <div class="hero-copy">
 
-<span class="eyebrow">A LITTLE EXTRA. AT NO EXTRA COST.</span>
+<span class="eyebrow hero-eyebrow">
+A LITTLE EXTRA. AT NO EXTRA COST.
+</span>
 
-<h1>
+<h1 class="hero-title">
 Your phone.<br>
 <em>Your style.</em><br>
 360° protected.
 </h1>
 
-<p>
-Find a case that feels like you.
-Every order comes with a FREE 360° mobile skin.
+<p class="hero-description">
+Double the care, sleeker perfection—<br>
+Every case brings a free 360° skin for scratch protection.
 </p>
 
 <a class="btn btn-light" href="#shop">
@@ -221,33 +223,77 @@ FREE<br>
 
 </section>
 
+<!-- PHONE FINDER -->
+
 <section class="device-finder" id="find-device">
 
 <div>
 <span class="eyebrow">SHOP THE RIGHT FIT</span>
+
 <h2>Find a case for <em>your phone.</em></h2>
-<p>Choose your brand and model before exploring compatible designs.</p>
+
+<p>
+Choose your phone brand and model to explore compatible designs.
+</p>
 </div>
 
 <form id="deviceFinder" class="device-form">
 
-<label>
+<label for="phoneBrand">
 Phone brand
-<select id="phoneBrand" required>
-<option value="">Select brand</option>
-<option>Apple</option>
-<option>Samsung</option>
-<option>OnePlus</option>
-<option>Vivo</option>
-<option>Oppo</option>
-<option>Google</option>
-<option>Other</option>
-</select>
+
+<input
+id="phoneBrand"
+name="phoneBrand"
+type="text"
+list="phoneBrandOptions"
+placeholder="Search or select brand"
+autocomplete="off"
+required
+>
+
+<datalist id="phoneBrandOptions">
+
+<option value="Apple">
+<option value="Samsung">
+<option value="OnePlus">
+<option value="Vivo">
+<option value="Oppo">
+<option value="Google">
+<option value="Motorola">
+<option value="Realme">
+<option value="HMD">
+<option value="Infinix">
+<option value="Boltt">
+<option value="Tecno">
+<option value="AI+">
+<option value="Poco">
+<option value="Nothing">
+<option value="Lava">
+<option value="Mivi">
+
+</datalist>
+
 </label>
 
-<label>
+<label for="phoneModel">
 Phone model
-<input id="phoneModel" required maxlength="80" placeholder="e.g. iPhone 15 Pro">
+
+<input
+id="phoneModel"
+name="phoneModel"
+type="text"
+list="phoneModelOptions"
+placeholder="Select brand first"
+autocomplete="off"
+maxlength="80"
+required
+disabled
+>
+
+<datalist id="phoneModelOptions">
+</datalist>
+
 </label>
 
 <button class="btn btn-dark" type="submit">
@@ -259,6 +305,8 @@ Find my case →
 </form>
 </section>
 
+<!-- BRAND STRIP -->
+
 <section class="brand-strip">
 
 <span>SHOP BY BRAND</span>
@@ -269,9 +317,15 @@ Find my case →
 <b>ONEPLUS</b>
 <b>VIVO</b>
 <b>OPPO</b>
+<b>MOTOROLA</b>
+<b>REALME</b>
+<b>POCO</b>
+<b>NOTHING</b>
 </div>
 
 </section>
+
+<!-- SHOP SECTION -->
 
 <section class="section" id="shop">
 
@@ -383,6 +437,8 @@ Final availability and compatibility should be confirmed before purchase.
 
 </section>
 
+<!-- PROMOTION -->
+
 <section class="promo">
 
 <div class="promo-symbol">360<span>°</span></div>
@@ -399,6 +455,8 @@ Get a complimentary 360° skin with every case order.
 <a class="btn btn-dark" href="#shop">Shop cases →</a>
 
 </section>
+
+<!-- REVIEWS -->
 
 <section class="reviews section">
 
@@ -442,6 +500,8 @@ Replace them with genuine reviews only after receiving customer permission.
 
 </section>
 
+<!-- FAQ -->
+
 <section class="section faq">
 
 <div>
@@ -462,8 +522,8 @@ subject to device compatibility and availability.
 <details>
 <summary>How do I choose my phone model?</summary>
 <p>
-Check the product details and confirm your exact phone model before placing an order.
-The current demo catalogue does not yet collect model selections.
+Select your phone brand first. Then search for or select your exact phone model
+from the available model suggestions.
 </p>
 </details>
 
@@ -479,6 +539,8 @@ backend and payment gateway setup and testing are complete.
 </section>
 
 </main>
+
+<!-- FOOTER -->
 
 <footer class="footer">
 
@@ -521,6 +583,8 @@ FREE 360° SKIN<br>
 </div>
 
 </footer>
+
+<!-- CART -->
 
 <div class="cart-backdrop" id="backdrop"></div>
 
@@ -736,7 +800,7 @@ Continue to secure payment →
 </div>
 
 <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
-<script src="script.js?v=20261221-3"></script>
+<script src="script.js?v=20261222-1"></script>
 
 </body>
 </html>
