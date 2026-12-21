@@ -3,7 +3,7 @@ compatibility_date = "2026-12-21"
 pages_build_output_dir = "."
 
 [vars]
-RAZORPAY_KEY_ID = "YOUR_RAZORPAY_TEST_PUBLIC_KEY"
+RAZORPAY_KEY_ID = "rzp_test_UEfkZsj4LmqHRH"
 
 [[d1_databases]]
 binding = "DB"
