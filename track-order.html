@@ -21,6 +21,9 @@ body {
   font-family: Arial, sans-serif;
   background: #f5f8fa;
   color: #073B4C;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
 }
 
 header {
@@ -37,6 +40,7 @@ header {
 }
 
 .container {
+  width: calc(100% - 32px);
   max-width: 480px;
   margin: 55px auto;
   padding: 30px 22px;
@@ -55,6 +59,7 @@ h1 {
   text-align: center;
   color: #777;
   font-size: 14px;
+  line-height: 1.6;
   margin-bottom: 30px;
 }
 
@@ -62,6 +67,7 @@ label {
   display: block;
   font-weight: bold;
   margin: 18px 0 8px;
+  font-size: 14px;
 }
 
 input {
@@ -84,6 +90,11 @@ button {
   font-size: 16px;
   font-weight: bold;
   cursor: pointer;
+  transition: opacity 0.2s;
+}
+
+button:hover {
+  opacity: 0.9;
 }
 
 button:disabled {
@@ -93,10 +104,11 @@ button:disabled {
 
 #result {
   margin-top: 25px;
-  padding: 15px;
+  padding: 16px;
   border-radius: 10px;
   display: none;
-  line-height: 1.8;
+  line-height: 1.9;
+  font-size: 14px;
   overflow-wrap: anywhere;
 }
 
@@ -110,11 +122,38 @@ button:disabled {
   color: #176b37;
 }
 
+.result-title {
+  font-size: 18px;
+  font-weight: 800;
+  margin-bottom: 10px;
+}
+
+.result-row {
+  padding: 5px 0;
+  border-bottom: 1px solid rgba(0,0,0,0.07);
+}
+
+.result-row:last-child {
+  border-bottom: none;
+}
+
 footer {
   text-align: center;
   padding: 25px;
+  margin-top: auto;
   color: #777;
   font-size: 13px;
+}
+
+@media(max-width: 480px) {
+  .container {
+    margin: 30px auto;
+    padding: 25px 18px;
+  }
+
+  h1 {
+    font-size: 24px;
+  }
 }
 </style>
 </head>
@@ -130,26 +169,30 @@ footer {
   <h1>Track Your Order</h1>
 
   <p class="subtitle">
-    Enter your order details to check your delivery status.
+    Enter your order details to check your order and payment status.
   </p>
 
   <form id="trackForm">
 
     <label for="orderId">Order ID</label>
+
     <input
       type="text"
       id="orderId"
       placeholder="Enter your Order ID"
+      maxlength="80"
       required
     >
 
     <label for="mobile">Registered Mobile Number</label>
+
     <input
       type="tel"
       id="mobile"
-      placeholder="Enter your mobile number"
+      placeholder="Enter your 10-digit mobile number"
       maxlength="10"
       pattern="[0-9]{10}"
+      inputmode="numeric"
       required
     >
 
@@ -173,55 +216,153 @@ const result = document.getElementById("result");
 const button = document.getElementById("trackBtn");
 
 form.addEventListener("submit", async function(e) {
+
   e.preventDefault();
 
-  const orderId = document.getElementById("orderId").value.trim();
-  const mobile = document.getElementById("mobile").value.trim();
+  const orderId = document
+    .getElementById("orderId")
+    .value
+    .trim();
+
+  const phone = document
+    .getElementById("mobile")
+    .value
+    .replace(/\D/g, "");
+
+  if (!orderId) {
+    showError("Please enter your Order ID.");
+    return;
+  }
+
+  if (!/^[6-9]\d{9}$/.test(phone)) {
+    showError("Please enter a valid 10-digit mobile number.");
+    return;
+  }
 
   result.style.display = "block";
   result.className = "";
   result.textContent = "Checking your order...";
 
   button.disabled = true;
+  button.textContent = "Please wait...";
 
   try {
+
     const response = await fetch("/api/orders/track", {
       method: "POST",
+
       headers: {
         "Content-Type": "application/json"
       },
+
       body: JSON.stringify({
         orderId: orderId,
-        mobile: mobile
+        phone: phone
       })
     });
 
     const data = await response.json();
 
     if (!response.ok) {
-      throw new Error(data.error || "Order not found.");
+      throw new Error(
+        data.error || "Unable to find your order."
+      );
+    }
+
+    if (!data.success || !data.order) {
+      throw new Error("Invalid server response.");
+    }
+
+    const order = data.order;
+
+    const total = Number(order.totalPaise);
+    const paid = Number(order.paidPaise);
+    const balance = Number(order.balancePaise);
+
+    if (
+      !Number.isSafeInteger(total) ||
+      !Number.isSafeInteger(paid) ||
+      !Number.isSafeInteger(balance) ||
+      total < 0 ||
+      paid < 0 ||
+      balance < 0
+    ) {
+      throw new Error("Invalid order amount information.");
     }
 
     result.className = "success";
 
     result.innerHTML = `
-      <strong>Order Details</strong><br>
-      Order ID: ${escapeHTML(data.orderId || orderId)}<br>
-      Order Status: ${escapeHTML(data.orderStatus || "Processing")}<br>
-      Payment Status: ${escapeHTML(data.paymentStatus || "Pending")}<br>
-      Amount Paid: ₹${Number(data.amountPaid || 0)}<br>
-      Remaining Amount: ₹${Number(data.remainingAmount || 0)}
+      <div class="result-title">
+        Order Details
+      </div>
+
+      <div class="result-row">
+        <strong>Order ID:</strong>
+        ${escapeHTML(order.orderId)}
+      </div>
+
+      <div class="result-row">
+        <strong>Order Status:</strong>
+        ${escapeHTML(order.orderStatus || "Processing")}
+      </div>
+
+      <div class="result-row">
+        <strong>Payment Status:</strong>
+        ${escapeHTML(order.paymentStatus || "Pending")}
+      </div>
+
+      <div class="result-row">
+        <strong>Payment Mode:</strong>
+        ${escapeHTML(order.paymentMode || "N/A")}
+      </div>
+
+      <div class="result-row">
+        <strong>Total Amount:</strong>
+        ₹${(total / 100).toFixed(2)}
+      </div>
+
+      <div class="result-row">
+        <strong>Amount Paid:</strong>
+        ₹${(paid / 100).toFixed(2)}
+      </div>
+
+      <div class="result-row">
+        <strong>Remaining Amount:</strong>
+        ₹${(balance / 100).toFixed(2)}
+      </div>
+
+      <div class="result-row">
+        <strong>Order Date:</strong>
+        ${escapeHTML(order.createdAt || "N/A")}
+      </div>
     `;
 
   } catch (error) {
-    result.className = "error";
-    result.textContent = error.message || "Unable to track your order.";
+
+    showError(
+      error.message || "Unable to track your order right now."
+    );
+
   } finally {
+
     button.disabled = false;
+    button.textContent = "Track My Order";
+
   }
+
 });
 
+function showError(message) {
+
+  result.style.display = "block";
+  result.className = "error";
+  result.textContent = message;
+
+}
+
 function escapeHTML(value) {
+
   return String(value).replace(/[&<>"']/g, char => ({
     "&": "&amp;",
     "<": "&lt;",
@@ -229,6 +370,7 @@ function escapeHTML(value) {
     '"': "&quot;",
     "'": "&#039;"
   })[char]);
+
 }
 </script>
 
