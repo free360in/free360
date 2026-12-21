@@ -77,13 +77,9 @@ function renderCart() {
   const total = $('#cartTotal');
   const items = $('#cartItems');
 
-  if (count) {
-    count.textContent = String(cartQuantity());
-  }
+  if (count) count.textContent = String(cartQuantity());
 
-  if (total) {
-    total.textContent = money(cartSubtotal());
-  }
+  if (total) total.textContent = money(cartSubtotal());
 
   if (items) {
     items.innerHTML = cart.length
@@ -114,14 +110,18 @@ function renderCart() {
 
 function openCart() {
   document.body.classList.add('cart-open');
+  $('#cartDrawer')?.classList.add('open');
+  $('#backdrop')?.classList.add('active');
 }
 
 function closeCart() {
   document.body.classList.remove('cart-open');
+  $('#cartDrawer')?.classList.remove('open');
+  $('#backdrop')?.classList.remove('active');
 }
 
 // =====================================
-// CART CONTROLS
+// NAVIGATION
 // =====================================
 
 $('#cartOpen')?.addEventListener('click', openCart);
@@ -129,12 +129,12 @@ $('#cartClose')?.addEventListener('click', closeCart);
 $('#backdrop')?.addEventListener('click', closeCart);
 
 $('#menuBtn')?.addEventListener('click', () => {
-  $('#nav')?.classList.toggle('show');
+  $('#nav')?.classList.toggle('active');
 });
 
 $('#nav')?.addEventListener('click', event => {
   if (event.target.closest('a')) {
-    $('#nav')?.classList.remove('show');
+    $('#nav')?.classList.remove('active');
   }
 });
 
@@ -225,7 +225,6 @@ const thankYouBalance = $('#thankYouBalance');
 const thankYouMessage = $('#thankYouMessage');
 
 function showThankYouPage(order) {
-
   if (!thankYouPage || !mainContent) {
     throw new Error('Thank You Page HTML is missing.');
   }
@@ -262,7 +261,7 @@ function showThankYouPage(order) {
     thankYouPaymentMode.textContent =
       order.paymentMode === 'full'
         ? 'Full Payment'
-        : 'Advance + COD';
+        : '₹30 Advance + COD';
   }
 
   if (thankYouTotal) {
@@ -280,7 +279,7 @@ function showThankYouPage(order) {
   if (thankYouMessage) {
     thankYouMessage.textContent =
       balancePaise > 0
-        ? 'Your advance payment has been verified. Remaining balance is payable at delivery, subject to COD confirmation.'
+        ? 'Your ₹30 advance payment has been verified. Remaining balance is payable at delivery, subject to COD confirmation.'
         : 'Your full payment has been verified successfully. Thank you for shopping with FREE360.';
   }
 
@@ -330,8 +329,6 @@ function setPayButtonBusy(busy, label) {
   );
 }
 
-// OPEN CHECKOUT
-
 $('#checkout')?.addEventListener('click', () => {
   if (!cart.length || cartSubtotal() <= 0) {
     alert('Please add a mobile case before checkout.');
@@ -346,8 +343,6 @@ $('#checkout')?.addEventListener('click', () => {
     'Enter your delivery details and select a payment option.'
   );
 });
-
-// CLOSE CHECKOUT
 
 $('#checkoutClose')?.addEventListener('click', () => {
   if (!paymentInProgress && checkoutModal) {
@@ -375,9 +370,8 @@ emailInput?.addEventListener('input', () => {
   if (!emailSuggestions) return;
 
   const value = emailInput.value.trim();
-  const atIndex = value.indexOf('@');
 
-  if (atIndex < 0) {
+  if (!value.includes('@')) {
     emailSuggestions.innerHTML = `
       <option value="${escapeHTML(value + '@gmail.com')}">
       <option value="${escapeHTML(value + '@outlook.com')}">
@@ -430,7 +424,6 @@ const stateCities = {
 };
 
 const stateInput = $('input[name="state"]');
-const cityInput = $('input[name="city"]');
 const citySuggestions = $('#citySuggestions');
 
 function updateCitySuggestions() {
@@ -562,7 +555,6 @@ async function startPayment(customer, selectedOption) {
   }
 
   return new Promise((resolve, reject) => {
-
     let completed = false;
 
     const options = {
@@ -588,10 +580,8 @@ async function startPayment(customer, selectedOption) {
         color: '#073B4C'
       },
 
-      handler: async function (paymentResponse) {
-
+      handler: async function(paymentResponse) {
         try {
-
           setCheckoutMessage(
             'Payment received. Verifying securely…'
           );
@@ -618,12 +608,6 @@ async function startPayment(customer, selectedOption) {
             );
           }
 
-          /*
-           * IMPORTANT:
-           * These amounts must be returned by the
-           * server after successful verification.
-           */
-
           const verifiedOrder = {
             success: true,
             orderId: verification.orderId || order.orderId,
@@ -634,23 +618,20 @@ async function startPayment(customer, selectedOption) {
           };
 
           completed = true;
-
           resolve(verifiedOrder);
 
         } catch {
-
           completed = true;
 
           reject(new Error(
-            'Payment verification could not be completed. Please contact support@free360.in with your order reference: ' +
+            'Payment verification could not be completed. Please contact support@free360.in. Order reference: ' +
             order.orderId
           ));
         }
       },
 
       modal: {
-        ondismiss: function () {
-
+        ondismiss: function() {
           if (!completed) {
             completed = true;
 
@@ -663,11 +644,9 @@ async function startPayment(customer, selectedOption) {
     };
 
     try {
-
       const razorpay = new window.Razorpay(options);
 
-      razorpay.on('payment.failed', function () {
-
+      razorpay.on('payment.failed', function() {
         if (!completed) {
           completed = true;
 
@@ -680,7 +659,6 @@ async function startPayment(customer, selectedOption) {
       razorpay.open();
 
     } catch {
-
       reject(new Error(
         'Unable to open secure payment checkout.'
       ));
@@ -693,7 +671,6 @@ async function startPayment(customer, selectedOption) {
 // =====================================
 
 checkoutForm?.addEventListener('submit', async event => {
-
   event.preventDefault();
 
   if (paymentInProgress) return;
@@ -773,16 +750,10 @@ checkoutForm?.addEventListener('submit', async event => {
   setPayButtonBusy(true, 'Connecting securely…');
 
   try {
-
     const result = await startPayment(
       customer,
       selectedOption
     );
-
-    /*
-     * Do not clear the cart until the verified
-     * order details have been validated.
-     */
 
     showThankYouPage(result);
 
@@ -799,7 +770,6 @@ checkoutForm?.addEventListener('submit', async event => {
     document.title = 'Order Confirmed | FREE360';
 
   } catch (error) {
-
     setCheckoutMessage(
       error.message ||
       'Something went wrong. Please contact support@free360.in.',
@@ -809,7 +779,6 @@ checkoutForm?.addEventListener('submit', async event => {
     setPayButtonBusy(false);
 
   } finally {
-
     paymentInProgress = false;
   }
 });
@@ -822,7 +791,6 @@ const claimForm = $('#claimForm');
 const claimStatus = $('#claimStatus');
 
 claimForm?.addEventListener('submit', event => {
-
   event.preventDefault();
 
   if (claimStatus) {
@@ -843,11 +811,9 @@ const phoneModel = $('#phoneModel');
 const deviceMessage = $('#deviceMessage');
 
 deviceFinder?.addEventListener('submit', event => {
-
   event.preventDefault();
 
   if (!phoneBrand?.value || !phoneModel?.value) {
-
     if (deviceMessage) {
       deviceMessage.textContent =
         'Please select your phone brand and model.';
