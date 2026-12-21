@@ -1,1 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
+<title>Track Your Order | FREE360</title>
+
+<meta name="description" content="Track your FREE360 mobile case order and check delivery status.">
+
+<meta name="theme-color" content="#073B4C">
+
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #f5f8fa;
+  color: #073B4C;
+}
+
+header {
+  background: #073B4C;
+  color: white;
+  padding: 20px;
+  text-align: center;
+}
+
+.logo {
+  font-size: 27px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.container {
+  max-width: 480px;
+  margin: 55px auto;
+  padding: 30px 22px;
+  background: white;
+  border-radius: 16px;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.07);
+}
+
+h1 {
+  text-align: center;
+  font-size: 27px;
+  margin-bottom: 10px;
+}
+
+.subtitle {
+  text-align: center;
+  color: #777;
+  font-size: 14px;
+  margin-bottom: 30px;
+}
+
+label {
+  display: block;
+  font-weight: bold;
+  margin: 18px 0 8px;
+}
+
+input {
+  width: 100%;
+  padding: 14px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  font-size: 15px;
+  outline-color: #073B4C;
+}
+
+button {
+  width: 100%;
+  padding: 15px;
+  margin-top: 25px;
+  border: none;
+  border-radius: 8px;
+  background: #073B4C;
+  color: white;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+#result {
+  margin-top: 25px;
+  padding: 15px;
+  border-radius: 10px;
+  display: none;
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+}
+
+.error {
+  background: #fff0f0;
+  color: #b42318;
+}
+
+.success {
+  background: #eaf8ef;
+  color: #176b37;
+}
+
+footer {
+  text-align: center;
+  padding: 25px;
+  color: #777;
+  font-size: 13px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">FREE360</div>
+</header>
+
+<main class="container">
+
+  <h1>Track Your Order</h1>
+
+  <p class="subtitle">
+    Enter your order details to check your delivery status.
+  </p>
+
+  <form id="trackForm">
+
+    <label for="orderId">Order ID</label>
+    <input
+      type="text"
+      id="orderId"
+      placeholder="Enter your Order ID"
+      required
+    >
+
+    <label for="mobile">Registered Mobile Number</label>
+    <input
+      type="tel"
+      id="mobile"
+      placeholder="Enter your mobile number"
+      maxlength="10"
+      pattern="[0-9]{10}"
+      required
+    >
+
+    <button type="submit" id="trackBtn">
+      Track My Order
+    </button>
+
+  </form>
+
+  <div id="result" aria-live="polite"></div>
+
+</main>
+
+<footer>
+  © 2026 FREE360. All Rights Reserved.
+</footer>
+
+<script>
+const form = document.getElementById("trackForm");
+const result = document.getElementById("result");
+const button = document.getElementById("trackBtn");
+
+form.addEventListener("submit", async function(e) {
+  e.preventDefault();
+
+  const orderId = document.getElementById("orderId").value.trim();
+  const mobile = document.getElementById("mobile").value.trim();
+
+  result.style.display = "block";
+  result.className = "";
+  result.textContent = "Checking your order...";
+
+  button.disabled = true;
+
+  try {
+    const response = await fetch("/api/orders/track", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        orderId: orderId,
+        mobile: mobile
+      })
+    });
+
+    const data = await response.json();
+
+    if (!response.ok) {
+      throw new Error(data.error || "Order not found.");
+    }
+
+    result.className = "success";
+
+    result.innerHTML = `
+      <strong>Order Details</strong><br>
+      Order ID: ${escapeHTML(data.orderId || orderId)}<br>
+      Order Status: ${escapeHTML(data.orderStatus || "Processing")}<br>
+      Payment Status: ${escapeHTML(data.paymentStatus || "Pending")}<br>
+      Amount Paid: ₹${Number(data.amountPaid || 0)}<br>
+      Remaining Amount: ₹${Number(data.remainingAmount || 0)}
+    `;
+
+  } catch (error) {
+    result.className = "error";
+    result.textContent = error.message || "Unable to track your order.";
+  } finally {
+    button.disabled = false;
+  }
+});
+
+function escapeHTML(value) {
+  return String(value).replace(/[&<>"']/g, char => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#039;"
+  })[char]);
+}
+</script>
+
+</body>
+</html>
