@@ -95,7 +95,7 @@ export async function onRequestPost({ request, env }) {
       }
     });
 
-  } catch (error) 
+  } catch (error) {
     return json({
       error: "Unable to track your order right now."
     }, 500);
