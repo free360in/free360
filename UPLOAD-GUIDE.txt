@@ -1,0 +1,32 @@
+FREE360 WEBSITE PACKAGE — UPLOAD GUIDE
+=====================================
+
+WHAT TO UPLOAD
+1. Extract this ZIP on your computer.
+2. The website's main page is index.html.
+3. Keep the folders and files together exactly as extracted:
+   - index.html, styles.css, script.js
+   - about.html, contact.html, privacy-policy.html
+   - functions/ (backend endpoints)
+   - migrations/ (D1 database schema)
+   - wrangler.toml
+4. Do not rename index.html or move individual files out of their folders.
+
+IMPORTANT CLOUDFLARE NOTE
+A simple Cloudflare Pages drag-and-drop/static upload publishes the website's static files, but does not by itself configure the D1 binding, apply the database migration, add Razorpay secrets, or guarantee that Pages Functions are deployed. The backend folder is included for the later Functions deployment step. Do not assume checkout or claim submissions are live just because the homepage is visible.
+
+BEFORE REAL ORDERS OR PAYMENTS
+- Product names, prices, phone compatibility, shipping, refund/return terms and advance amount are sample settings and must be reviewed and finalized.
+- Razorpay credentials are not included. Never put the secret key in HTML/JavaScript, this ZIP, Git, or chat.
+- The D1 migration must be reviewed and applied once; do not run it repeatedly without checking migration status.
+- Test the full checkout using Razorpay TEST credentials before any live use.
+- Add webhook handling, idempotency/reconciliation, refunds/cancellations, secure order administration and customer-data controls before production launch.
+- Since the user is under 18, a parent/guardian must supervise and lawfully own/complete any business, payment-provider, KYC and bank-account setup. Do not enter false identity or age information.
+
+DOMAIN
+After the Pages deployment is successful, connect free360.in to that Pages project and confirm both the apex and www hostnames resolve correctly. Only then submit the website to a payment provider for review.
+
+CONTACT DETAILS IN THIS BUILD
+support@free360.in
+orders@free360.in
+WhatsApp Business: +91 86605 31550

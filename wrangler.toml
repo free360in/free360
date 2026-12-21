@@ -1,0 +1,9 @@
+name = "free360-site"
+compatibility_date = "2026-12-21"
+pages_build_output_dir = "."
+
+[[d1_databases]]
+binding = "DB"
+database_name = "free360-orders"
+database_id = "6a6ab3c1-1fd3-459e-9812-93a4eb7e058f"
+migrations_dir = "migrations"

@@ -1,0 +1,49 @@
+FREE360 FULL-STACK STARTER (Cloudflare Pages + Pages Functions + D1 + Razorpay)
+
+WHAT THIS PACKAGE ADDS
+- Checkout form for customer name, email, mobile, full delivery address, city, state and PIN.
+- ₹30 or ₹50 compulsory online advance selection; remaining product balance is COD.
+- Server-side product price allowlist (browser prices are not trusted).
+- Razorpay order creation on the server.
+- HMAC signature verification plus server-side payment status check.
+- D1 database tables for orders and order items.
+
+IMPORTANT
+This is an integration starter, NOT a live/production-ready store yet.
+Live payments will NOT work until the Cloudflare D1 database and Razorpay account are configured.
+Use a parent/guardian's supervision for business/payment account setup and verification.
+Never put RAZORPAY_KEY_SECRET in browser JavaScript or commit it to Git.
+
+SETUP OVERVIEW
+1. Create a Cloudflare D1 database named: free360-orders
+2. Copy its database_id into wrangler.toml (replace the placeholder).
+3. Apply the schema:
+   npx wrangler d1 migrations apply free360-orders --remote
+4. In Cloudflare Pages project free360-site, configure D1 binding:
+   Variable name: DB
+   Database: free360-orders
+5. Add Pages environment variables/secrets:
+   RAZORPAY_KEY_ID = Razorpay test/live Key ID
+   RAZORPAY_KEY_SECRET = Razorpay test/live Key Secret (secret)
+   Configure these for Production and Preview as appropriate.
+6. First test with Razorpay TEST keys and test payments. Do not accept real customer orders until end-to-end testing is complete.
+7. Deploy through Wrangler or Git integration so the /functions folder is built as Pages Functions. A simple drag-and-drop static upload does not compile Pages Functions.
+8. After successful testing, switch to live keys only after the account is approved and settlement/bank details are verified.
+
+RAZORPAY DASHBOARD
+Create/verify the Razorpay merchant account, enable the required payment methods, and obtain API keys from its dashboard. Account eligibility, KYC, fees, refunds and settlement terms are controlled by the provider. Do not share secret keys in chat.
+
+CURRENT LIMITATIONS / TODO BEFORE PUBLIC LAUNCH
+- Product catalog in functions/api/payment/create-order.js must be kept in sync with the real catalogue.
+- Add product model/variant selection and shipping charge/tax rules if applicable.
+- Add admin authentication and secure order dashboard; do not expose order records publicly.
+- Add cancellation, refund, shipping, delivery, terms and customer support policies.
+- Add verified payment webhooks and idempotency/reconciliation before production.
+- Set final advance amount rules and show the final payable breakdown clearly.
+- The current endpoint confirms only successful captured payments; failed/abandoned checkouts remain awaiting_payment and should be cleaned up operationally.
+- Customer data in D1 is sensitive; restrict access and follow applicable privacy/data-retention requirements.
+
+SECURITY
+- Do not send customer PII or payment secrets to public client code.
+- Never ask customers for UPI PIN, OTP, card PIN or banking passwords.
+- Test mode first; never use real payments for development testing.
