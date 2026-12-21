@@ -810,23 +810,648 @@ const phoneBrand = $('#phoneBrand');
 const phoneModel = $('#phoneModel');
 const deviceMessage = $('#deviceMessage');
 
+// -------------------------------------
+// SUPPORTED BRANDS
+// -------------------------------------
+
+const phoneBrands = [
+  'Apple',
+  'Samsung',
+  'OnePlus',
+  'Vivo',
+  'Oppo',
+  'Google',
+  'Motorola',
+  'Realme',
+  'HMD',
+  'Infinix',
+  'Boltt',
+  'Tecno',
+  'AI+',
+  'Poco',
+  'Nothing',
+  'Lava',
+  'Mivi'
+];
+
+// -------------------------------------
+// PHONE MODELS DATABASE
+// -------------------------------------
+
+const phoneModelsByBrand = {
+
+  Apple: [
+    'iPhone 17 Pro Max',
+    'iPhone 17 Pro',
+    'iPhone 17',
+    'iPhone 17 Air',
+    'iPhone 16 Pro Max',
+    'iPhone 16 Pro',
+    'iPhone 16 Plus',
+    'iPhone 16',
+    'iPhone 16e',
+    'iPhone 15 Pro Max',
+    'iPhone 15 Pro',
+    'iPhone 15 Plus',
+    'iPhone 15',
+    'iPhone 14 Pro Max',
+    'iPhone 14 Pro',
+    'iPhone 14 Plus',
+    'iPhone 14',
+    'iPhone 13 Pro Max',
+    'iPhone 13 Pro',
+    'iPhone 13',
+    'iPhone 13 mini',
+    'iPhone 12 Pro Max',
+    'iPhone 12 Pro',
+    'iPhone 12',
+    'iPhone 12 mini',
+    'iPhone 11 Pro Max',
+    'iPhone 11 Pro',
+    'iPhone 11',
+    'iPhone SE (2022)',
+    'iPhone SE (2020)'
+  ],
+
+  Samsung: [
+    'Galaxy S25 Ultra',
+    'Galaxy S25+',
+    'Galaxy S25',
+    'Galaxy S24 Ultra',
+    'Galaxy S24+',
+    'Galaxy S24',
+    'Galaxy S23 Ultra',
+    'Galaxy S23+',
+    'Galaxy S23',
+    'Galaxy S22 Ultra',
+    'Galaxy S22+',
+    'Galaxy S22',
+    'Galaxy S21 Ultra',
+    'Galaxy S21+',
+    'Galaxy S21',
+    'Galaxy S20 Ultra',
+    'Galaxy S20+',
+    'Galaxy S20',
+    'Galaxy A56',
+    'Galaxy A55',
+    'Galaxy A54',
+    'Galaxy A53',
+    'Galaxy A52',
+    'Galaxy A36',
+    'Galaxy A35',
+    'Galaxy A34',
+    'Galaxy A33',
+    'Galaxy A26',
+    'Galaxy A25',
+    'Galaxy A24',
+    'Galaxy A23',
+    'Galaxy A16',
+    'Galaxy A15',
+    'Galaxy A14',
+    'Galaxy A06',
+    'Galaxy A05',
+    'Galaxy M56',
+    'Galaxy M55',
+    'Galaxy M54',
+    'Galaxy M35',
+    'Galaxy M34',
+    'Galaxy M15',
+    'Galaxy F55',
+    'Galaxy F54',
+    'Galaxy F34',
+    'Galaxy F15'
+  ],
+
+  OnePlus: [
+    'OnePlus 13',
+    'OnePlus 13R',
+    'OnePlus 13s',
+    'OnePlus 12',
+    'OnePlus 12R',
+    'OnePlus 11',
+    'OnePlus 11R',
+    'OnePlus 10 Pro',
+    'OnePlus 10T',
+    'OnePlus 10R',
+    'OnePlus 9 Pro',
+    'OnePlus 9',
+    'OnePlus 9R',
+    'OnePlus 9RT',
+    'OnePlus 8 Pro',
+    'OnePlus 8T',
+    'OnePlus 8',
+    'OnePlus Nord 5',
+    'OnePlus Nord 4',
+    'OnePlus Nord 3',
+    'OnePlus Nord 2T',
+    'OnePlus Nord CE5',
+    'OnePlus Nord CE4',
+    'OnePlus Nord CE4 Lite',
+    'OnePlus Nord CE3',
+    'OnePlus Nord CE 3 Lite',
+    'OnePlus Nord CE 2 Lite',
+    'OnePlus Nord CE 2'
+  ],
+
+  Vivo: [
+    'Vivo X200 Pro',
+    'Vivo X200',
+    'Vivo X100 Pro',
+    'Vivo X100',
+    'Vivo X90 Pro',
+    'Vivo X90',
+    'Vivo V50',
+    'Vivo V40 Pro',
+    'Vivo V40',
+    'Vivo V30 Pro',
+    'Vivo V30',
+    'Vivo V29 Pro',
+    'Vivo V29',
+    'Vivo V27 Pro',
+    'Vivo V27',
+    'Vivo V25 Pro',
+    'Vivo V25',
+    'Vivo T4',
+    'Vivo T3 Ultra',
+    'Vivo T3 Pro',
+    'Vivo T3',
+    'Vivo T2 Pro',
+    'Vivo T2',
+    'Vivo Y400',
+    'Vivo Y300',
+    'Vivo Y200',
+    'Vivo Y100',
+    'Vivo Y56',
+    'Vivo Y36',
+    'Vivo Y28',
+    'Vivo Y27',
+    'Vivo Y22',
+    'Vivo Y21'
+  ],
+
+  Oppo: [
+    'Oppo Find X8 Pro',
+    'Oppo Find X8',
+    'Oppo Find X7 Ultra',
+    'Oppo Find X7',
+    'Oppo Reno 14 Pro',
+    'Oppo Reno 14',
+    'Oppo Reno 13 Pro',
+    'Oppo Reno 13',
+    'Oppo Reno 12 Pro',
+    'Oppo Reno 12',
+    'Oppo Reno 11 Pro',
+    'Oppo Reno 11',
+    'Oppo Reno 10 Pro+',
+    'Oppo Reno 10 Pro',
+    'Oppo Reno 10',
+    'Oppo Reno 8 Pro',
+    'Oppo Reno 8',
+    'Oppo F29 Pro',
+    'Oppo F27 Pro+',
+    'Oppo F27',
+    'Oppo F25 Pro',
+    'Oppo F23',
+    'Oppo A5 Pro',
+    'Oppo A3 Pro',
+    'Oppo A3',
+    'Oppo A78',
+    'Oppo A58',
+    'Oppo A38',
+    'Oppo A18'
+  ],
+
+  Google: [
+    'Pixel 10 Pro XL',
+    'Pixel 10 Pro',
+    'Pixel 10',
+    'Pixel 9 Pro XL',
+    'Pixel 9 Pro',
+    'Pixel 9',
+    'Pixel 9a',
+    'Pixel 8 Pro',
+    'Pixel 8',
+    'Pixel 8a',
+    'Pixel 7 Pro',
+    'Pixel 7',
+    'Pixel 7a',
+    'Pixel 6 Pro',
+    'Pixel 6',
+    'Pixel 6a',
+    'Pixel 5',
+    'Pixel 5a',
+    'Pixel 4a'
+  ],
+
+  Motorola: [
+    'Motorola Edge 60 Pro',
+    'Motorola Edge 60 Fusion',
+    'Motorola Edge 60',
+    'Motorola Edge 50 Ultra',
+    'Motorola Edge 50 Pro',
+    'Motorola Edge 50 Fusion',
+    'Motorola Edge 50',
+    'Motorola Edge 40 Pro',
+    'Motorola Edge 40',
+    'Motorola Edge 30 Ultra',
+    'Motorola Edge 30',
+    'Motorola Razr 60 Ultra',
+    'Motorola Razr 60',
+    'Motorola Razr 50 Ultra',
+    'Motorola Razr 50',
+    'Moto G86',
+    'Moto G85',
+    'Moto G75',
+    'Moto G64',
+    'Moto G55',
+    'Moto G54',
+    'Moto G45',
+    'Moto G34',
+    'Moto G84',
+    'Moto G73',
+    'Moto G72',
+    'Moto G62',
+    'Moto G52',
+    'Moto G42',
+    'Moto G32'
+  ],
+
+  Realme: [
+    'Realme GT 7 Pro',
+    'Realme GT 7',
+    'Realme GT 6',
+    'Realme GT 6T',
+    'Realme GT 5 Pro',
+    'Realme GT 2 Pro',
+    'Realme 14 Pro+',
+    'Realme 14 Pro',
+    'Realme 14',
+    'Realme 13 Pro+',
+    'Realme 13 Pro',
+    'Realme 13+',
+    'Realme 13',
+    'Realme 12 Pro+',
+    'Realme 12 Pro',
+    'Realme 12+',
+    'Realme 12',
+    'Realme 11 Pro+',
+    'Realme 11 Pro',
+    'Realme 11',
+    'Realme P3 Pro',
+    'Realme P3',
+    'Realme P2 Pro',
+    'Realme Narzo 70 Pro',
+    'Realme Narzo 70',
+    'Realme Narzo 60 Pro',
+    'Realme Narzo 60',
+    'Realme C75',
+    'Realme C67',
+    'Realme C65',
+    'Realme C55',
+    'Realme C53'
+  ],
+
+  HMD: [
+    'HMD Skyline',
+    'HMD Fusion',
+    'HMD Pulse Pro',
+    'HMD Pulse+',
+    'HMD Pulse'
+  ],
+
+  Infinix: [
+    'Infinix GT 30 Pro',
+    'Infinix GT 20 Pro',
+    'Infinix GT 10 Pro',
+    'Infinix Note 50 Pro+',
+    'Infinix Note 50 Pro',
+    'Infinix Note 50',
+    'Infinix Note 40 Pro+',
+    'Infinix Note 40 Pro',
+    'Infinix Note 40',
+    'Infinix Note 30 Pro',
+    'Infinix Note 30',
+    'Infinix Zero 40',
+    'Infinix Zero 30',
+    'Infinix Hot 60 Pro+',
+    'Infinix Hot 60 Pro',
+    'Infinix Hot 50 Pro+',
+    'Infinix Hot 50 Pro',
+    'Infinix Hot 50',
+    'Infinix Hot 40 Pro',
+    'Infinix Hot 40',
+    'Infinix Smart 9',
+    'Infinix Smart 8'
+  ],
+
+  Boltt: [],
+
+  Tecno: [
+    'Tecno Phantom V Fold2',
+    'Tecno Phantom V Flip2',
+    'Tecno Phantom V Fold',
+    'Tecno Phantom V Flip',
+    'Tecno Camon 40 Pro',
+    'Tecno Camon 40',
+    'Tecno Camon 30 Pro',
+    'Tecno Camon 30',
+    'Tecno Camon 20 Pro',
+    'Tecno Camon 20',
+    'Tecno Pova 7 Pro',
+    'Tecno Pova 7',
+    'Tecno Pova 6 Pro',
+    'Tecno Pova 6',
+    'Tecno Pova 5 Pro',
+    'Tecno Pova 5',
+    'Tecno Spark 30 Pro',
+    'Tecno Spark 30',
+    'Tecno Spark 20 Pro',
+    'Tecno Spark 20',
+    'Tecno Spark 10 Pro',
+    'Tecno Spark 10'
+  ],
+
+  'AI+': [],
+
+  Poco: [
+    'Poco F7 Ultra',
+    'Poco F7 Pro',
+    'Poco F7',
+    'Poco F6',
+    'Poco F6 Pro',
+    'Poco F5',
+    'Poco F5 Pro',
+    'Poco F4',
+    'Poco X7 Pro',
+    'Poco X7',
+    'Poco X6 Pro',
+    'Poco X6',
+    'Poco X5 Pro',
+    'Poco X5',
+    'Poco X4 Pro',
+    'Poco M7 Pro',
+    'Poco M7',
+    'Poco M6 Pro',
+    'Poco M6',
+    'Poco M5',
+    'Poco C75',
+    'Poco C65',
+    'Poco C55'
+  ],
+
+  Nothing: [
+    'Nothing Phone (3)',
+    'Nothing Phone (3a) Pro',
+    'Nothing Phone (3a)',
+    'Nothing Phone (2a) Plus',
+    'Nothing Phone (2a)',
+    'Nothing Phone (2)',
+    'Nothing Phone (1)',
+    'CMF Phone 2 Pro',
+    'CMF Phone 1'
+  ],
+
+  Lava: [
+    'Lava Agni 3',
+    'Lava Agni 2',
+    'Lava Agni 5G',
+    'Lava Blaze Curve 5G',
+    'Lava Blaze X',
+    'Lava Blaze 5G',
+    'Lava Blaze 2',
+    'Lava Storm 5G',
+    'Lava Storm Play',
+    'Lava Yuva 5G',
+    'Lava Yuva 3',
+    'Lava O2'
+  ],
+
+  Mivi: []
+
+};
+
+// -------------------------------------
+// CREATE / FIND DATALISTS
+// -------------------------------------
+
+function getOrCreateDatalist(id) {
+  let list = document.getElementById(id);
+
+  if (!list) {
+    list = document.createElement('datalist');
+    list.id = id;
+    document.body.appendChild(list);
+  }
+
+  return list;
+}
+
+const phoneBrandOptions = getOrCreateDatalist(
+  'phoneBrandOptions'
+);
+
+const phoneModelOptions = getOrCreateDatalist(
+  'phoneModelOptions'
+);
+
+// -------------------------------------
+// POPULATE BRAND SUGGESTIONS
+// -------------------------------------
+
+function updateBrandSuggestions() {
+  if (!phoneBrandOptions) return;
+
+  phoneBrandOptions.innerHTML = phoneBrands
+    .map(brand =>
+      `<option value="${escapeHTML(brand)}">`
+    )
+    .join('');
+}
+
+// -------------------------------------
+// FIND EXACT BRAND
+// -------------------------------------
+
+function getSelectedBrand(value) {
+  const entered = String(value || '').trim().toLowerCase();
+
+  if (!entered) return null;
+
+  return phoneBrands.find(
+    brand => brand.toLowerCase() === entered
+  ) || null;
+}
+
+// -------------------------------------
+// UPDATE MODEL SUGGESTIONS
+// -------------------------------------
+
+function updateModelSuggestions(brand) {
+  if (!phoneModelOptions) return;
+
+  const models = phoneModelsByBrand[brand] || [];
+
+  phoneModelOptions.innerHTML = models
+    .map(model =>
+      `<option value="${escapeHTML(model)}">`
+    )
+    .join('');
+}
+
+// -------------------------------------
+// RESET MODEL FIELD
+// -------------------------------------
+
+function resetModelField() {
+  if (!phoneModel) return;
+
+  phoneModel.value = '';
+  phoneModel.disabled = true;
+
+  phoneModel.placeholder = 'Select brand first';
+
+  if (phoneModelOptions) {
+    phoneModelOptions.innerHTML = '';
+  }
+}
+
+// -------------------------------------
+// ENABLE MODEL FIELD
+// -------------------------------------
+
+function enableModelField(brand) {
+  if (!phoneModel) return;
+
+  updateModelSuggestions(brand);
+
+  phoneModel.disabled = false;
+
+  phoneModel.placeholder = 'Search or enter your phone model';
+}
+
+// -------------------------------------
+// BRAND INPUT EVENTS
+// -------------------------------------
+
+let previousBrand = '';
+
+function handleBrandInput() {
+  if (!phoneBrand || !phoneModel) return;
+
+  const selectedBrand = getSelectedBrand(phoneBrand.value);
+
+  if (!selectedBrand) {
+    previousBrand = '';
+
+    resetModelField();
+
+    if (deviceMessage) {
+      deviceMessage.textContent = '';
+    }
+
+    return;
+  }
+
+  if (selectedBrand !== previousBrand) {
+    previousBrand = selectedBrand;
+
+    resetModelField();
+    enableModelField(selectedBrand);
+  }
+}
+
+phoneBrand?.addEventListener('input', handleBrandInput);
+
+phoneBrand?.addEventListener('change', handleBrandInput);
+
+// -------------------------------------
+// MODEL INPUT EVENTS
+// -------------------------------------
+
+phoneModel?.addEventListener('input', () => {
+  if (!deviceMessage) return;
+
+  deviceMessage.textContent = '';
+});
+
+// -------------------------------------
+// DEVICE FINDER SUBMISSION
+// -------------------------------------
+
 deviceFinder?.addEventListener('submit', event => {
   event.preventDefault();
 
-  if (!phoneBrand?.value || !phoneModel?.value) {
+  const selectedBrand = getSelectedBrand(
+    phoneBrand?.value
+  );
+
+  const selectedModel = String(
+    phoneModel?.value || ''
+  ).trim();
+
+  if (!selectedBrand) {
     if (deviceMessage) {
       deviceMessage.textContent =
-        'Please select your phone brand and model.';
+        'Please select a valid phone brand from the suggestions.';
     }
+
+    phoneBrand?.focus();
+
+    return;
+  }
+
+  if (!selectedModel) {
+    if (deviceMessage) {
+      deviceMessage.textContent =
+        'Please enter or select your phone model.';
+    }
+
+    phoneModel?.focus();
 
     return;
   }
 
   if (deviceMessage) {
     deviceMessage.textContent =
-      'Please confirm your selected phone model before ordering.';
+      `Selected device: ${selectedBrand} ${selectedModel}. Please confirm your phone model before ordering.`;
   }
 });
+
+// -------------------------------------
+// INITIALIZE DEVICE FINDER
+// -------------------------------------
+
+function initializeDeviceFinder() {
+  if (!phoneBrand || !phoneModel) return;
+
+  phoneBrand.setAttribute('list', 'phoneBrandOptions');
+
+  phoneModel.setAttribute('list', 'phoneModelOptions');
+
+  phoneBrand.setAttribute(
+    'autocomplete',
+    'off'
+  );
+
+  phoneModel.setAttribute(
+    'autocomplete',
+    'off'
+  );
+
+  updateBrandSuggestions();
+
+  const initialBrand = getSelectedBrand(
+    phoneBrand.value
+  );
+
+  if (initialBrand) {
+    previousBrand = initialBrand;
+
+    enableModelField(initialBrand);
+  } else {
+    resetModelField();
+  }
+}
 
 // =====================================
 // INITIAL RENDER
@@ -834,3 +1459,4 @@ deviceFinder?.addEventListener('submit', event => {
 
 renderCart();
 updateCitySuggestions();
+initializeDeviceFinder();
