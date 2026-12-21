@@ -1,11 +1,389 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <title>About FREE360 | Mobile Access</title>
+
 <meta name="description" content="FREE360 is an online retail store operated by Mobile Access, featuring premium mobile accessories under the HAMDANIT brand.">
-<link rel="stylesheet" href="styles.css">
+
+<meta name="theme-color" content="#073B4C">
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  color: #17252d;
+  background: #f8fafb;
+  line-height: 1.7;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+.announcement {
+  background: #073B4C;
+  color: white;
+  text-align: center;
+  padding: 10px 15px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+.header {
+  background: white;
+  padding: 18px 7%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 25px;
+  border-bottom: 1px solid #edf0f2;
+}
+
+.logo {
+  font-size: 28px;
+  font-weight: 900;
+  letter-spacing: 2px;
+  color: #073B4C;
+  line-height: 1;
+}
+
+.logo span {
+  color: #19a7a0;
+}
+
+.logo small {
+  display: block;
+  font-size: 9px;
+  letter-spacing: 3px;
+  margin-top: 6px;
+}
+
+nav {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+}
+
+nav a {
+  font-size: 13px;
+  font-weight: 700;
+  color: #42515a;
+}
+
+nav a:hover,
+nav a.active {
+  color: #159b95;
+}
+
+.head-actions a {
+  display: inline-block;
+  background: #073B4C;
+  color: white;
+  padding: 12px 20px;
+  border-radius: 30px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.inner-hero {
+  background: linear-gradient(135deg, #073B4C, #0b6670);
+  color: white;
+  padding: 100px 8%;
+  text-align: center;
+}
+
+.eyebrow {
+  display: inline-block;
+  color: #19a7a0;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 3px;
+  margin-bottom: 18px;
+}
+
+.inner-hero .eyebrow {
+  color: #8ee4dc;
+}
+
+.inner-hero h1 {
+  font-size: clamp(38px, 6vw, 68px);
+  line-height: 1.12;
+  margin-bottom: 25px;
+  letter-spacing: -2px;
+}
+
+em {
+  color: #19a7a0;
+  font-style: normal;
+}
+
+.inner-hero em {
+  color: #8ee4dc;
+}
+
+.inner-hero p {
+  max-width: 650px;
+  margin: auto;
+  font-size: 16px;
+  color: #d6e8e9;
+}
+
+.about-content {
+  max-width: 1150px;
+  margin: 80px auto;
+  padding: 0 25px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 25px;
+}
+
+.about-card {
+  background: white;
+  padding: 45px;
+  border-radius: 18px;
+  border: 1px solid #e9eff0;
+  box-shadow: 0 10px 35px rgba(7,59,76,0.05);
+}
+
+.about-card h2 {
+  font-size: 32px;
+  line-height: 1.25;
+  margin-bottom: 20px;
+}
+
+.about-card p {
+  color: #65737a;
+  font-size: 15px;
+  margin-bottom: 12px;
+}
+
+.dark-card {
+  background: #073B4C;
+  color: white;
+}
+
+.dark-card p {
+  color: #d2e1e4;
+}
+
+.dark-card .eyebrow {
+  color: #8ee4dc;
+}
+
+.dark-card em {
+  color: #8ee4dc;
+}
+
+.btn {
+  display: inline-block;
+  margin-top: 20px;
+  padding: 14px 24px;
+  border-radius: 30px;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.btn-light {
+  background: white;
+  color: #073B4C;
+}
+
+.section {
+  max-width: 1150px;
+  margin: 90px auto;
+  padding: 0 25px;
+}
+
+.section > h2 {
+  font-size: 38px;
+  margin-bottom: 35px;
+}
+
+.benefit-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+
+.benefit-cards > div {
+  background: white;
+  padding: 35px 28px;
+  border-radius: 16px;
+  border: 1px solid #e9eff0;
+  box-shadow: 0 8px 25px rgba(7,59,76,0.04);
+}
+
+.benefit-cards b {
+  display: block;
+  color: #19a7a0;
+  font-size: 28px;
+  margin-bottom: 20px;
+}
+
+.benefit-cards h3 {
+  font-size: 19px;
+  margin-bottom: 10px;
+}
+
+.benefit-cards p {
+  font-size: 14px;
+  color: #718087;
+}
+
+.business-card {
+  background: white;
+  padding: 35px;
+  border-radius: 16px;
+  border: 1px solid #e9eff0;
+}
+
+.business-card p {
+  padding: 12px 0;
+  border-bottom: 1px solid #edf0f2;
+  font-size: 14px;
+}
+
+.business-card p:last-child {
+  border-bottom: none;
+}
+
+.footer {
+  background: #071e29;
+  color: white;
+  padding: 65px 7% 25px;
+}
+
+.footer-top {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1.5fr;
+  gap: 50px;
+  max-width: 1200px;
+  margin: auto;
+  padding-bottom: 45px;
+}
+
+.logo-light {
+  color: white;
+  display: inline-block;
+}
+
+.footer-top p {
+  color: #aebdc2;
+  margin-top: 18px;
+  font-size: 14px;
+}
+
+.footer-top b {
+  display: block;
+  margin-bottom: 20px;
+  font-size: 14px;
+}
+
+.footer-top a:not(.logo) {
+  display: block;
+  color: #b9c8cc;
+  font-size: 13px;
+  margin: 12px 0;
+}
+
+.footer-top a:hover {
+  color: #65d6ca;
+}
+
+.footer-bottom {
+  border-top: 1px solid #29404a;
+  padding-top: 25px;
+  text-align: center;
+  color: #9aabb1;
+  font-size: 12px;
+}
+
+.footer-bottom a {
+  margin: 0 8px;
+}
+
+@media(max-width: 800px) {
+  .header {
+    flex-wrap: wrap;
+    justify-content: space-between;
+    padding: 18px 5%;
+  }
+
+  nav {
+    order: 3;
+    width: 100%;
+    justify-content: center;
+    gap: 22px;
+    padding-top: 12px;
+  }
+
+  .about-content {
+    grid-template-columns: 1fr;
+    margin: 50px auto;
+  }
+
+  .benefit-cards {
+    grid-template-columns: 1fr;
+  }
+
+  .footer-top {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media(max-width: 500px) {
+  .inner-hero {
+    padding: 75px 22px;
+  }
+
+  .about-card {
+    padding: 30px 23px;
+  }
+
+  .about-card h2 {
+    font-size: 27px;
+  }
+
+  .section {
+    margin: 60px auto;
+  }
+
+  .section > h2 {
+    font-size: 30px;
+  }
+
+  .footer-top {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+
+  .head-actions a {
+    padding: 10px 14px;
+  }
+
+  nav {
+    gap: 18px;
+  }
+
+  nav a {
+    font-size: 12px;
+  }
+}
+</style>
 </head>
 
 <body>
@@ -15,6 +393,7 @@
 </div>
 
 <header class="header">
+
 <a class="logo" href="index.html">
 FREE<span>360</span>
 <small>STYLE YOUR DEVICE</small>
@@ -28,38 +407,55 @@ FREE<span>360</span>
 </nav>
 
 <div class="head-actions">
-<a class="icon-btn" href="index.html#shop">Shop now →</a>
+<a href="index.html#shop">Shop now →</a>
 </div>
+
 </header>
 
 <main>
 
 <section class="inner-hero">
+
 <span class="eyebrow">GET TO KNOW US</span>
-<h1>More than a case.<br><em>It's your style.</em></h1>
+
+<h1>
+More than a case.<br>
+<em>It's your style.</em>
+</h1>
 
 <p>
 FREE360 is an online retail store operated by Mobile Access,
 offering premium mobile cases and accessories.
 </p>
+
 </section>
 
 <section class="about-content">
 
 <div class="about-card">
+
 <span class="eyebrow">OUR BRAND</span>
-<h2>Introducing <em>HAMDANIT.</em></h2>
+
+<h2>
+Introducing <em>HAMDANIT.</em>
+</h2>
 
 <p>
 HAMDANIT is our registered brand. Through FREE360,
 we aim to bring stylish mobile accessories and
 personalised phone protection to customers.
 </p>
+
 </div>
 
 <div class="about-card dark-card">
+
 <span class="eyebrow">OUR BUSINESS</span>
-<h2>Our business.<br><em>Our promise.</em></h2>
+
+<h2>
+Our business.<br>
+<em>Our promise.</em>
+</h2>
 
 <p>
 FREE360 is operated by Mobile Access, a proprietorship
@@ -70,13 +466,18 @@ reliable and enjoyable online shopping experience.
 <a class="btn btn-light" href="index.html#shop">
 Explore the collection →
 </a>
+
 </div>
 
 </section>
 
 <section class="section">
+
 <span class="eyebrow">WHY FREE360</span>
-<h2>Made for your <em>everyday.</em></h2>
+
+<h2>
+Made for your <em>everyday.</em>
+</h2>
 
 <div class="benefit-cards">
 
@@ -99,18 +500,25 @@ Explore the collection →
 </div>
 
 </div>
+
 </section>
 
 <section class="section">
-<span class="eyebrow">BUSINESS INFORMATION</span>
-<h2>Official <em>Details.</em></h2>
 
-<div class="about-card">
+<span class="eyebrow">BUSINESS INFORMATION</span>
+
+<h2>
+Official <em>Details.</em>
+</h2>
+
+<div class="business-card">
+
 <p><strong>Business Name:</strong> Mobile Access</p>
 <p><strong>Business Type:</strong> Proprietorship</p>
 <p><strong>Brand Name:</strong> HAMDANIT</p>
 <p><strong>Online Store:</strong> FREE360</p>
-<p><strong>Website:</strong> https://free360.in</p>
+<p><strong>Website:</strong> free360.in</p>
+
 </div>
 
 </section>
@@ -122,33 +530,45 @@ Explore the collection →
 <div class="footer-top">
 
 <div>
+
 <a class="logo logo-light" href="index.html">
 FREE<span>360</span>
 <small>STYLE YOUR DEVICE</small>
 </a>
+
 <p>Make every angle yours.</p>
+
 </div>
 
 <div>
+
 <b>Explore</b>
+
 <a href="index.html#shop">Shop</a>
 <a href="about.html">About Us</a>
 <a href="contact.html">Contact</a>
+
 </div>
 
 <div>
+
 <b>Customer Support</b>
+
 <a href="mailto:support@free360.in">support@free360.in</a>
 <a href="mailto:orders@free360.in">orders@free360.in</a>
+
 </div>
 
 </div>
 
 <div class="footer-bottom">
+
 © 2026 FREE360. All rights reserved.
+
 <a href="contact.html">Contact us</a>
 <span>·</span>
 <a href="privacy-policy.html">Privacy Policy</a>
+
 </div>
 
 </footer>
