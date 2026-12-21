@@ -3,22 +3,31 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+
 <title>FREE360 | Premium Mobile Cases & Free 360° Skin</title>
+
 <meta name="description" content="Shop stylish mobile cases at FREE360 and get a free 360-degree mobile skin with every order.">
 <meta name="theme-color" content="#073B4C">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
 <link rel="stylesheet" href="styles.css">
+
 </head>
 
 <body>
 
+<!-- ANNOUNCEMENT -->
+
 <button class="announcement" id="freeSkinOpen" type="button">
 CLAIM YOUR FREE 360° SKIN <span>→</span>
 </button>
+
+
+<!-- HEADER -->
 
 <header class="header">
 
@@ -40,13 +49,16 @@ FREE<span>360</span>
 <div class="head-actions">
 
 <button class="icon-btn" id="cartOpen" aria-label="Open shopping cart">
+
 <svg class="cart-icon" viewBox="0 0 24 24" aria-hidden="true">
 <path d="M3 4h2l2.2 11.1a2 2 0 0 0 2 1.6h8.9a2 2 0 0 0 1.9-1.4L22 8H6"/>
 <circle cx="10" cy="20" r="1.3"/>
 <circle cx="18" cy="20" r="1.3"/>
 </svg>
+
 <span>Cart</span>
 <b id="cartCount">0</b>
+
 </button>
 
 <button class="menu-btn" id="menuBtn" aria-label="Toggle menu">☰</button>
@@ -54,7 +66,9 @@ FREE<span>360</span>
 </div>
 </header>
 
+
 <main>
+
 
 <!-- THANK YOU PAGE -->
 
@@ -143,7 +157,8 @@ Continue Shopping
 
 </section>
 
-<!-- ORIGINAL HOMEPAGE -->
+
+<!-- HERO -->
 
 <section class="hero">
 
@@ -175,6 +190,7 @@ Explore collection <span>→</span>
 </div>
 
 <div class="hero-art">
+
 <div class="orb orb-one"></div>
 
 <div class="phone phone-back">
@@ -193,7 +209,11 @@ FREE<br>
 </div>
 
 </div>
+
 </section>
+
+
+<!-- BENEFITS -->
 
 <section class="benefits">
 
@@ -223,87 +243,158 @@ FREE<br>
 
 </section>
 
-<!-- PHONE FINDER -->
+
+<!-- ADVANCED SMART DEVICE FINDER -->
 
 <section class="device-finder" id="find-device">
 
-<div>
+<div class="device-finder-intro">
+
 <span class="eyebrow">SHOP THE RIGHT FIT</span>
 
-<h2>Find a case for <em>your phone.</em></h2>
+<h2>
+Find a case for <em>your phone.</em>
+</h2>
 
 <p>
-Choose your phone brand and model to explore compatible designs.
+Search your phone brand or model and find the right device.
 </p>
+
+<div class="finder-trust">
+
+<span>✓ Smart search</span>
+<span>✓ Quick suggestions</span>
+<span>✓ Easy selection</span>
+
 </div>
 
-<form id="deviceFinder" class="device-form">
+</div>
+
+
+<form id="deviceFinder" class="device-form" autocomplete="off">
+
+
+<!-- BRAND FIELD -->
+
+<div class="finder-field">
 
 <label for="phoneBrand">
 Phone brand
+</label>
+
+<div class="finder-input-wrap">
+
+<span class="finder-search-icon" aria-hidden="true">⌕</span>
 
 <input
 id="phoneBrand"
 name="phoneBrand"
 type="text"
-list="phoneBrandOptions"
-placeholder="Search or select brand"
+placeholder="Search phone brand..."
 autocomplete="off"
+autocapitalize="words"
+aria-autocomplete="list"
+aria-controls="brandDropdown"
+aria-expanded="false"
 required
 >
 
-<datalist id="phoneBrandOptions">
+<button
+type="button"
+class="finder-clear"
+id="brandClear"
+aria-label="Clear brand"
+hidden
+>
+×
+</button>
 
-<option value="Apple">
-<option value="Samsung">
-<option value="OnePlus">
-<option value="Vivo">
-<option value="Oppo">
-<option value="Google">
-<option value="Motorola">
-<option value="Realme">
-<option value="HMD">
-<option value="Infinix">
-<option value="Boltt">
-<option value="Tecno">
-<option value="AI+">
-<option value="Poco">
-<option value="Nothing">
-<option value="Lava">
-<option value="Mivi">
+</div>
 
-</datalist>
+<div
+class="finder-dropdown"
+id="brandDropdown"
+role="listbox"
+aria-label="Phone brands"
+hidden
+></div>
 
-</label>
+</div>
+
+
+<!-- MODEL FIELD -->
+
+<div class="finder-field">
 
 <label for="phoneModel">
 Phone model
+</label>
+
+<div class="finder-input-wrap">
+
+<span class="finder-search-icon" aria-hidden="true">⌕</span>
 
 <input
 id="phoneModel"
 name="phoneModel"
 type="text"
-list="phoneModelOptions"
 placeholder="Select brand first"
 autocomplete="off"
+autocapitalize="words"
 maxlength="80"
+aria-autocomplete="list"
+aria-controls="modelDropdown"
+aria-expanded="false"
 required
 disabled
 >
 
-<datalist id="phoneModelOptions">
-</datalist>
-
-</label>
-
-<button class="btn btn-dark" type="submit">
-Find my case →
+<button
+type="button"
+class="finder-clear"
+id="modelClear"
+aria-label="Clear model"
+hidden
+>
+×
 </button>
 
-<p id="deviceMessage" role="status"></p>
+</div>
+
+<div
+class="finder-dropdown"
+id="modelDropdown"
+role="listbox"
+aria-label="Phone models"
+hidden
+></div>
+
+</div>
+
+
+<button class="btn btn-dark finder-submit" type="submit">
+Find my case <span>→</span>
+</button>
+
+<p id="deviceMessage" role="status" aria-live="polite"></p>
 
 </form>
+
+
+<!-- RECENT SEARCHES -->
+
+<div class="finder-recent" id="recentDevices" hidden>
+
+<span class="finder-recent-title">
+RECENTLY SEARCHED
+</span>
+
+<div id="recentDeviceList"></div>
+
+</div>
+
 </section>
+
 
 <!-- BRAND STRIP -->
 
@@ -312,6 +403,7 @@ Find my case →
 <span>SHOP BY BRAND</span>
 
 <div>
+
 <b>APPLE</b>
 <b>SAMSUNG</b>
 <b>ONEPLUS</b>
@@ -321,9 +413,11 @@ Find my case →
 <b>REALME</b>
 <b>POCO</b>
 <b>NOTHING</b>
+
 </div>
 
 </section>
+
 
 <!-- SHOP SECTION -->
 
@@ -332,34 +426,56 @@ Find my case →
 <div class="section-heading">
 
 <div>
+
 <span class="eyebrow">THE COLLECTION</span>
-<h2>Find your <em>next favourite.</em></h2>
-<p>Explore our featured mobile accessories.</p>
+
+<h2>
+Find your <em>next favourite.</em>
+</h2>
+
+<p>
+Explore our featured mobile accessories.
+</p>
+
 </div>
 
 <div class="filters">
+
 <button class="filter active" data-filter="all">All</button>
+
 <button class="filter" data-filter="case">Cases</button>
+
 <button class="filter" data-filter="skin">Skins</button>
+
 </div>
 
 </div>
+
 
 <div class="product-grid" id="products">
+
 
 <article class="product" data-category="case">
 
 <div class="product-art art-lilac">
+
 <span class="product-badge">POPULAR</span>
-<div class="mock-phone"><i></i><i></i><i></i></div>
+
+<div class="mock-phone">
+<i></i><i></i><i></i>
+</div>
+
 </div>
 
 <div class="product-info">
+
 <div>
 <h3>Lavender Flow Case</h3>
 <p>Everyday protection</p>
 </div>
+
 <strong>₹499</strong>
+
 </div>
 
 <button class="add-btn" data-name="Lavender Flow Case" data-price="499">
@@ -368,18 +484,26 @@ Add to bag <span>+</span>
 
 </article>
 
+
 <article class="product" data-category="case">
 
 <div class="product-art art-black">
-<div class="mock-phone"><i></i><i></i><i></i></div>
+
+<div class="mock-phone">
+<i></i><i></i><i></i>
+</div>
+
 </div>
 
 <div class="product-info">
+
 <div>
 <h3>Midnight Matte Case</h3>
 <p>Minimal. Clean. Classic.</p>
 </div>
+
 <strong>₹549</strong>
+
 </div>
 
 <button class="add-btn" data-name="Midnight Matte Case" data-price="549">
@@ -388,18 +512,26 @@ Add to bag <span>+</span>
 
 </article>
 
+
 <article class="product" data-category="case">
 
 <div class="product-art art-blue">
-<div class="mock-phone"><i></i><i></i><i></i></div>
+
+<div class="mock-phone">
+<i></i><i></i><i></i>
+</div>
+
 </div>
 
 <div class="product-info">
+
 <div>
 <h3>Ocean Wave Case</h3>
 <p>A pop of colour</p>
 </div>
+
 <strong>₹499</strong>
+
 </div>
 
 <button class="add-btn" data-name="Ocean Wave Case" data-price="499">
@@ -408,18 +540,27 @@ Add to bag <span>+</span>
 
 </article>
 
+
 <article class="product" data-category="skin">
 
 <div class="product-art art-skin">
-<span class="skin-word">360°<small>FULL WRAP SKIN</small></span>
+
+<span class="skin-word">
+360°
+<small>FULL WRAP SKIN</small>
+</span>
+
 </div>
 
 <div class="product-info">
+
 <div>
 <h3>Signature 360° Skin</h3>
 <p>Fresh look for your phone</p>
 </div>
+
 <strong>FREE*</strong>
+
 </div>
 
 <button class="add-btn" data-name="Signature 360° Skin" data-price="0">
@@ -428,7 +569,9 @@ Add to bag <span>+</span>
 
 </article>
 
+
 </div>
+
 
 <p class="fineprint">
 *One complimentary 360° skin is included with each eligible case order.
@@ -437,61 +580,109 @@ Final availability and compatibility should be confirmed before purchase.
 
 </section>
 
+
 <!-- PROMOTION -->
 
 <section class="promo">
 
-<div class="promo-symbol">360<span>°</span></div>
+<div class="promo-symbol">
+360<span>°</span>
+</div>
 
 <div>
+
 <span class="eyebrow">THE FREE360 EXTRA</span>
-<h2>One order.<br><em>One free skin.</em></h2>
+
+<h2>
+One order.<br>
+<em>One free skin.</em>
+</h2>
+
 <p>
 Because your phone deserves a look that goes all the way around.
 Get a complimentary 360° skin with every case order.
 </p>
+
 </div>
 
-<a class="btn btn-dark" href="#shop">Shop cases →</a>
+<a class="btn btn-dark" href="#shop">
+Shop cases →
+</a>
 
 </section>
+
 
 <!-- REVIEWS -->
 
 <section class="reviews section">
 
 <div class="section-heading">
+
 <div>
+
 <span class="eyebrow">THE FREE360 PROMISE</span>
-<h2>Made to be <em>loved.</em></h2>
-<p>Thoughtful details. Everyday style. A little something extra.</p>
+
+<h2>
+Made to be <em>loved.</em>
+</h2>
+
+<p>
+Thoughtful details. Everyday style. A little something extra.
+</p>
+
 </div>
+
 </div>
+
 
 <div class="review-grid">
 
 <article>
+
 <div class="stars">★★★★★</div>
-<p>“A clean look for your phone, with a little extra in the box.”</p>
+
+<p>
+“A clean look for your phone, with a little extra in the box.”
+</p>
+
 <b>FREE360 customer</b>
+
 <small>Sample review layout</small>
+
 </article>
 
-<article>
-<div class="stars">★★★★★</div>
-<p>“Love having different styles to choose from.”</p>
-<b>FREE360 customer</b>
-<small>Sample review layout</small>
-</article>
 
 <article>
+
 <div class="stars">★★★★★</div>
-<p>“The free 360° skin makes the order feel special.”</p>
+
+<p>
+“Love having different styles to choose from.”
+</p>
+
 <b>FREE360 customer</b>
+
 <small>Sample review layout</small>
+
+</article>
+
+
+<article>
+
+<div class="stars">★★★★★</div>
+
+<p>
+“The free 360° skin makes the order feel special.”
+</p>
+
+<b>FREE360 customer</b>
+
+<small>Sample review layout</small>
+
 </article>
 
 </div>
+
 
 <p class="fineprint">
 These are design placeholders, not verified customer testimonials.
@@ -500,45 +691,72 @@ Replace them with genuine reviews only after receiving customer permission.
 
 </section>
 
+
 <!-- FAQ -->
 
 <section class="section faq">
 
 <div>
+
 <span class="eyebrow">GOOD TO KNOW</span>
-<h2>Quick <em>answers.</em></h2>
+
+<h2>
+Quick <em>answers.</em>
+</h2>
+
 </div>
+
 
 <div class="faq-list">
 
 <details>
-<summary>Do I really get a free 360° skin?</summary>
+
+<summary>
+Do I really get a free 360° skin?
+</summary>
+
 <p>
 Yes. One complimentary 360° skin is included with each eligible mobile case order,
 subject to device compatibility and availability.
 </p>
+
 </details>
 
+
 <details>
-<summary>How do I choose my phone model?</summary>
+
+<summary>
+How do I choose my phone model?
+</summary>
+
 <p>
 Select your phone brand first. Then search for or select your exact phone model
 from the available model suggestions.
 </p>
+
 </details>
 
+
 <details>
-<summary>Can I place an order on this website?</summary>
+
+<summary>
+Can I place an order on this website?
+</summary>
+
 <p>
 Checkout is being connected. Orders and payments will be enabled only after secure
 backend and payment gateway setup and testing are complete.
 </p>
+
 </details>
 
 </div>
+
 </section>
 
+
 </main>
+
 
 <!-- FOOTER -->
 
@@ -546,76 +764,119 @@ backend and payment gateway setup and testing are complete.
 
 <div class="footer-top">
 
+
 <div>
+
 <a class="logo logo-light" href="index.html">
 FREE<span>360</span>
 <small>STYLE YOUR DEVICE</small>
 </a>
+
 <p>Make every angle yours.</p>
+
 </div>
 
+
 <div>
+
 <b>Explore</b>
+
 <a href="#shop">Shop</a>
 <a href="track-order.html">Track Your Order</a>
 <a href="about.html">About Us</a>
 <a href="contact.html">Contact</a>
 <a href="privacy-policy.html">Privacy Policy</a>
+
 </div>
 
+
 <div>
+
 <b>Need help?</b>
+
 <a href="mailto:support@free360.in">support@free360.in</a>
 <a href="mailto:orders@free360.in">orders@free360.in</a>
 <a href="contact.html">Contact us</a>
+
 </div>
+
 
 <div class="footer-offer">
+
 FREE 360° SKIN<br>
 <strong>WITH EVERY ORDER*</strong>
-</div>
 
 </div>
+
+
+</div>
+
 
 <div class="footer-bottom">
+
 © 2026 FREE360. All rights reserved.
+
 <span>Designed for your everyday style.</span>
+
 </div>
 
 </footer>
+
 
 <!-- CART -->
 
 <div class="cart-backdrop" id="backdrop"></div>
 
+
 <aside class="cart-drawer" id="cartDrawer" aria-label="Shopping bag">
 
 <div class="cart-head">
+
 <h2>Your bag</h2>
+
 <button id="cartClose" aria-label="Close cart">✕</button>
+
 </div>
 
+
 <div id="cartItems" class="cart-items">
-<p class="empty">Your bag is waiting for something good.</p>
+
+<p class="empty">
+Your bag is waiting for something good.
+</p>
+
 </div>
+
 
 <div class="cart-bottom">
 
 <div class="cart-total">
+
 <span>Subtotal</span>
+
 <strong id="cartTotal">₹0</strong>
+
 </div>
 
-<p>Shipping and final offer eligibility are confirmed at checkout.</p>
 
-<button class="btn btn-dark checkout" id="checkout">Continue</button>
+<p>
+Shipping and final offer eligibility are confirmed at checkout.
+</p>
+
+
+<button class="btn btn-dark checkout" id="checkout">
+Continue
+</button>
+
 
 <small class="demo-note">
 Secure checkout status is subject to backend verification and payment gateway configuration.
 </small>
 
 </div>
+
 </aside>
+
 
 <!-- FREE SKIN CLAIM MODAL -->
 
@@ -623,52 +884,102 @@ Secure checkout status is subject to backend verification and payment gateway co
 
 <div class="claim-card" role="dialog" aria-modal="true" aria-labelledby="claimTitle">
 
-<button class="claim-x" id="claimClose" type="button" aria-label="Close">×</button>
+<button class="claim-x" id="claimClose" type="button" aria-label="Close">
+×
+</button>
 
 <span class="eyebrow">A LITTLE EXTRA, ON US</span>
 
-<h2 id="claimTitle">Your free <em>360° skin.</em></h2>
+<h2 id="claimTitle">
+Your free <em>360° skin.</em>
+</h2>
 
 <p class="claim-intro">
 Enter your details to register your free skin claim.
 We’ll use them to process your request.
 </p>
 
+
 <form id="claimForm">
 
-<label>
-Your Name
-<input name="claimName" autocomplete="name" required maxlength="80" placeholder="Your full name">
-</label>
 
 <label>
-Your Email Address
-<input name="claimEmail" type="email" autocomplete="email" required maxlength="160" placeholder="you@example.com">
+
+Your Name
+
+<input
+name="claimName"
+autocomplete="name"
+required
+maxlength="80"
+placeholder="Your full name"
+>
+
 </label>
+
+
+<label>
+
+Your Email Address
+
+<input
+name="claimEmail"
+type="email"
+autocomplete="email"
+required
+maxlength="160"
+placeholder="you@example.com"
+>
+
+</label>
+
 
 <label class="consent">
+
 <input type="checkbox" name="privacyConsent" required>
+
 <span>
+
 I agree to the
-<a href="privacy-policy.html" target="_blank" rel="noopener">Privacy Policy</a>
+
+<a href="privacy-policy.html" target="_blank" rel="noopener">
+Privacy Policy
+</a>
+
 and understand how my information will be used to process this claim.
+
 </span>
+
 </label>
+
 
 <label class="consent optional">
+
 <input type="checkbox" name="marketingConsent">
-<span>I'd also like to receive occasional offers and updates by email. (Optional)</span>
+
+<span>
+I'd also like to receive occasional offers and updates by email. (Optional)
+</span>
+
 </label>
 
-<button class="btn btn-dark" type="submit">CLAIM MY FREE SKIN →</button>
+
+<button class="btn btn-dark" type="submit">
+CLAIM MY FREE SKIN →
+</button>
+
 
 <p class="claim-status" id="claimStatus" role="status">
 Your details are not submitted to a server yet; claim registration will be activated with the website backend.
 </p>
 
+
 </form>
+
 </div>
+
 </div>
+
 
 <!-- CHECKOUT MODAL -->
 
@@ -676,55 +987,145 @@ Your details are not submitted to a server yet; claim registration will be activ
 
 <div class="checkout-card" role="dialog" aria-modal="true" aria-labelledby="checkoutTitle">
 
-<button class="checkout-x" id="checkoutClose" aria-label="Close">×</button>
+<button class="checkout-x" id="checkoutClose" aria-label="Close">
+×
+</button>
 
 <span class="eyebrow">SECURE CHECKOUT</span>
 
-<h2 id="checkoutTitle">Delivery <em>details.</em></h2>
+<h2 id="checkoutTitle">
+Delivery <em>details.</em>
+</h2>
+
 
 <form id="checkoutForm">
 
 <div class="checkout-fields">
 
+
 <label>
+
 Full Name
-<input name="name" type="text" required maxlength="80" autocomplete="name" placeholder="Enter your full name">
+
+<input
+name="name"
+type="text"
+required
+maxlength="80"
+autocomplete="name"
+placeholder="Enter your full name"
+>
+
 </label>
 
+
 <label>
+
 Email Address
-<input name="email" type="email" required maxlength="160" autocomplete="email" list="emailSuggestions" placeholder="you@example.com">
+
+<input
+name="email"
+type="email"
+required
+maxlength="160"
+autocomplete="email"
+list="emailSuggestions"
+placeholder="you@example.com"
+>
+
 <datalist id="emailSuggestions"></datalist>
+
 </label>
 
+
 <label class="wide">
+
 Mobile Number
+
 <span class="phone-input-wrap">
+
 <span class="phone-country">🇮🇳 +91</span>
-<input name="phone" type="tel" inputmode="numeric" pattern="[0-9]{10}" maxlength="10" minlength="10" required autocomplete="tel-national" placeholder="10-digit mobile number">
+
+<input
+name="phone"
+type="tel"
+inputmode="numeric"
+pattern="[0-9]{10}"
+maxlength="10"
+minlength="10"
+required
+autocomplete="tel-national"
+placeholder="10-digit mobile number"
+>
+
 </span>
+
 </label>
 
+
 <label class="wide">
+
 House / Flat / Door Number + Floor
-<input name="houseFlat" type="text" required maxlength="140" autocomplete="address-line1" placeholder="e.g. Flat 204, 2nd Floor, House 12B">
+
+<input
+name="houseFlat"
+type="text"
+required
+maxlength="140"
+autocomplete="address-line1"
+placeholder="e.g. Flat 204, 2nd Floor, House 12B"
+>
+
 </label>
 
+
 <label class="wide">
+
 Area / Street
-<input name="area" type="text" required maxlength="160" autocomplete="address-line2" placeholder="Enter area, street or locality">
+
+<input
+name="area"
+type="text"
+required
+maxlength="160"
+autocomplete="address-line2"
+placeholder="Enter area, street or locality"
+>
+
 </label>
 
+
 <label class="wide">
+
 Landmark <small>(Optional)</small>
-<input name="landmark" type="text" maxlength="140" placeholder="e.g. Near Metro Station">
+
+<input
+name="landmark"
+type="text"
+maxlength="140"
+placeholder="e.g. Near Metro Station"
+>
+
 </label>
+
 
 <label>
+
 State
-<input name="state" type="text" required maxlength="80" autocomplete="address-level1" list="indiaStates" placeholder="Select or type state">
+
+<input
+name="state"
+type="text"
+required
+maxlength="80"
+autocomplete="address-level1"
+list="indiaStates"
+placeholder="Select or type state"
+>
+
 
 <datalist id="indiaStates">
+
 <option value="Andhra Pradesh">
 <option value="Arunachal Pradesh">
 <option value="Assam">
@@ -761,46 +1162,98 @@ State
 <option value="Ladakh">
 <option value="Lakshadweep">
 <option value="Puducherry">
+
 </datalist>
+
 </label>
 
+
 <label>
+
 City
-<input name="city" type="text" required maxlength="100" autocomplete="address-level2" list="citySuggestions" placeholder="Type your city">
+
+<input
+name="city"
+type="text"
+required
+maxlength="100"
+autocomplete="address-level2"
+list="citySuggestions"
+placeholder="Type your city"
+>
+
 <datalist id="citySuggestions"></datalist>
+
 </label>
 
+
 <label>
+
 PIN Code
-<input name="pincode" type="text" inputmode="numeric" pattern="[0-9]{6}" minlength="6" maxlength="6" required autocomplete="postal-code" placeholder="6-digit PIN code">
+
+<input
+name="pincode"
+type="text"
+inputmode="numeric"
+pattern="[0-9]{6}"
+minlength="6"
+maxlength="6"
+required
+autocomplete="postal-code"
+placeholder="6-digit PIN code"
+>
+
 </label>
+
 
 <label class="wide">
+
 Payment Option
+
 <select name="advance" required>
-<option value="30">₹30 Advance + Balance COD (Cash on Delivery)</option>
-<option value="full">Full Payment — Pay total amount now</option>
+
+<option value="30">
+₹30 Advance + Balance COD (Cash on Delivery)
+</option>
+
+<option value="full">
+Full Payment — Pay total amount now
+</option>
+
 </select>
+
 </label>
 
+
 </div>
+
 
 <p class="checkout-explain">
 Choose full payment, or pay ₹30 now and the remaining product balance at delivery (COD — Cash on Delivery).
 </p>
 
+
 <button class="btn btn-dark" type="submit" id="payNow">
 Continue to secure payment →
 </button>
 
+
 <p id="checkoutMessage" role="status" aria-live="polite"></p>
 
+
 </form>
-</div>
+
 </div>
 
+</div>
+
+
+<!-- PAYMENT SCRIPT -->
+
 <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
-<script src="script.js?v=20261222-1"></script>
+
+<script src="script.js?v=20261222-2"></script>
+
 
 </body>
 </html>
