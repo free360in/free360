@@ -31,6 +31,7 @@ FREE<span>360</span>
 <a class="active" href="index.html">Home</a>
 <a href="#find-device">Find your phone</a>
 <a href="#shop">Shop</a>
+<a href="track-order.html">Track Your Order</a>
 <a href="about.html">About</a>
 <a href="contact.html">Contact</a>
 </nav>
@@ -53,6 +54,100 @@ FREE<span>360</span>
 </header>
 
 <main>
+
+<!-- =================================
+     THANK YOU PAGE
+     Shown after verified payment
+================================== -->
+
+<section class="thank-you-page" id="thankYouPage" hidden>
+
+<div class="thank-you-container">
+
+<div class="thank-you-card">
+
+<div class="success-icon" aria-hidden="true">✓</div>
+
+<span class="eyebrow">THANK YOU FOR SHOPPING WITH FREE360</span>
+
+<h1>Payment <em>Successful!</em></h1>
+
+<p class="thank-you-subtitle">
+Your payment has been verified successfully.
+Thank you for choosing FREE360.
+</p>
+
+<div class="order-status">
+✓ ORDER CONFIRMED
+</div>
+
+<div class="order-details">
+
+<h3 class="order-details-heading">Order Details</h3>
+
+<div class="order-detail-row">
+<span>Order ID</span>
+<strong class="order-id" id="thankYouOrderId">—</strong>
+</div>
+
+<div class="order-detail-row">
+<span>Order Status</span>
+<strong id="thankYouStatus">Confirmed</strong>
+</div>
+
+<div class="order-detail-row">
+<span>Payment Method</span>
+<strong id="thankYouPaymentMode">—</strong>
+</div>
+
+</div>
+
+<div class="payment-summary">
+
+<h3>Payment Summary</h3>
+
+<div class="payment-summary-row">
+<span>Order Total</span>
+<strong id="thankYouTotal">—</strong>
+</div>
+
+<div class="payment-summary-row payment-paid">
+<span>Amount Paid</span>
+<strong id="thankYouPaid">—</strong>
+</div>
+
+<div class="payment-summary-row payment-balance">
+<span>Remaining Balance</span>
+<strong id="thankYouBalance">—</strong>
+</div>
+
+</div>
+
+<p class="thank-you-subtitle" id="thankYouMessage">
+Your order details are ready.
+You can track your order using your Order ID and registered phone number.
+</p>
+
+<div class="thank-you-actions">
+
+<a href="track-order.html" class="track-order-btn">
+Track Your Order →
+</a>
+
+<a href="index.html#shop" class="continue-shopping-btn">
+Continue Shopping
+</a>
+
+</div>
+
+</div>
+</div>
+
+</section>
+
+<!-- =================================
+     ORIGINAL HOMEPAGE
+================================== -->
 
 <section class="hero">
 
@@ -404,6 +499,7 @@ FREE<span>360</span>
 <div>
 <b>Explore</b>
 <a href="#shop">Shop</a>
+<a href="track-order.html">Track Your Order</a>
 <a href="about.html">About Us</a>
 <a href="contact.html">Contact</a>
 </div>
@@ -456,7 +552,7 @@ FREE 360° SKIN<br>
 <button class="btn btn-dark checkout" id="checkout">Continue</button>
 
 <small class="demo-note">
-Secure checkout activates after the store owner completes gateway setup and testing.
+Secure checkout status is subject to backend verification and payment gateway configuration.
 </small>
 
 </div>
@@ -515,7 +611,7 @@ Your details are not submitted to a server yet; claim registration will be activ
 </div>
 </div>
 
-<!-- UPDATED CHECKOUT MODAL -->
+<!-- CHECKOUT MODAL -->
 
 <div class="checkout-modal" id="checkoutModal" hidden>
 
@@ -645,7 +741,7 @@ Continue to secure payment →
 </div>
 
 <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
-<script src="script.js?v=20261221-2"></script>
+<script src="script.js?v=20261221-3"></script>
 
 </body>
 </html>
