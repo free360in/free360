@@ -21,3 +21,80 @@
 
 /* Device finder, brand strip and review layout */
 .device-finder{margin:0 clamp(20px,7vw,100px) 45px;padding:38px clamp(22px,5vw,65px);background:#f2f1fb;display:grid;grid-template-columns:1fr 1.2fr;gap:35px;align-items:center}.device-finder h2{font-size:clamp(28px,4vw,43px);letter-spacing:-2px;margin:8px 0}.device-finder h2 em{font-style:normal;color:#6d62db}.device-finder p{font-size:12px;color:#777e8e;line-height:1.7}.device-form{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:end}.device-form label{display:grid;gap:7px;font-size:11px;font-weight:700}.device-form input,.device-form select{width:100%;padding:13px;border:1px solid #dfe2e9;background:#fff;font:inherit;font-size:12px}.device-form .btn{grid-column:1/-1;border:0;cursor:pointer}.device-form #deviceMessage{grid-column:1/-1;margin:0}.brand-strip{padding:20px clamp(22px,8vw,115px) 65px;text-align:center}.brand-strip>span{font-size:9px;letter-spacing:.18em;color:#9297a3;font-weight:800}.brand-strip div{display:flex;justify-content:space-around;gap:20px;flex-wrap:wrap;margin-top:22px;color:#777e8e;font-size:13px;letter-spacing:.12em}.review-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:28px}.review-grid article{border:1px solid #e8e9ed;padding:25px;background:#fff}.review-grid .stars{color:#6d62db;letter-spacing:3px}.review-grid p{font-size:13px;line-height:1.8;min-height:68px}.review-grid b,.review-grid small{display:block;font-size:10px}.review-grid small{color:#9297a3;margin-top:5px}.reviews{padding-top:15px!important}@media(max-width:700px){.device-finder{grid-template-columns:1fr;margin:0 15px 35px;padding:28px 20px}.device-form{grid-template-columns:1fr}.device-form .btn,.device-form #deviceMessage{grid-column:auto}.review-grid{grid-template-columns:1fr}.brand-strip{padding-bottom:45px}}
+
+/* FREE360 typography and contrast refinement */
+:root{--ink:#202333;--muted:#62697a;--accent:#5147a8;--accent-strong:#40368f;--line:#e7e8ef;--surface:#fbfbfd}
+html{scroll-behavior:smooth}
+body{font-family:'Manrope',Arial,sans-serif;color:var(--ink);background:var(--surface);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+button,input,select,textarea{font-family:inherit}
+.header nav{color:#4e5566;font-weight:650}
+.header nav a:hover,.header nav a.active{color:var(--accent-strong)}
+.logo span,.eyebrow,.benefits>div>b,.benefit-cards b{color:var(--accent)}
+.hero h1,.inner-hero h1,.section h2,.promo h2,.about-card h2,.contact-panel h2,.device-finder h2,.checkout-card h2,.claim-card h2{font-family:'Manrope',Arial,sans-serif;font-weight:800;letter-spacing:-.045em}
+.hero h1 em,.section h2 em,.promo h2 em,.inner-hero h1 em,.about-card h2 em,.contact-panel h2 em,.checkout-card h2 em,.claim-card h2 em,.device-finder h2 em{color:#a99ff5}
+.hero-copy>p,.inner-hero p,.dark-card p{color:#d5d8e3}
+.section-heading p,.about-card p,.contact-panel p,.device-finder p{color:#62697a}
+.product-info h3,.cart-row b,.checkout-fields label,.claim-card form>label:not(.consent){color:#292e40}
+.product-info p,.benefits small,.fineprint,.form-note{color:#697183}
+.filter{color:#454c5d;border-color:#d9dce6;font-weight:650}
+.filter.active,.btn-dark{background:var(--accent-strong);color:#fff}
+.btn-dark:hover,.add-btn:hover{background:#342b7c;color:#fff}
+.add-btn{color:#383e50;border-color:#d9dce6;font-weight:700}
+.icon-btn b{background:var(--accent-strong)}
+.announcement{background:#292546;color:#fff;letter-spacing:.09em}
+.announcement span{color:#d5ceff}
+.checkout-card,.claim-card{border:1px solid #ececf2;box-shadow:0 24px 80px rgba(18,20,42,.18)}
+.checkout-card h2,.claim-card h2{color:#24283a}
+.checkout-fields label,.claim-card form>label:not(.consent){font-size:12px;font-weight:700}
+.checkout-fields input,.checkout-fields textarea,.checkout-fields select,.claim-card input:not([type=checkbox]){border-color:#d8dbe5;border-radius:7px;color:#272c3c}
+.checkout-fields input:focus,.checkout-fields textarea:focus,.checkout-fields select:focus,.claim-card input:focus{outline:3px solid rgba(81,71,168,.15);border-color:#7167c4}
+#checkoutMessage[data-state="error"]{color:#b42318}
+#checkoutMessage[data-state="success"]{color:#167348;font-weight:700}
+button:disabled{opacity:.65;cursor:not-allowed}
+@media(max-width:600px){.hero h1{letter-spacing:-.04em}.section h2,.promo h2{letter-spacing:-.04em}}
+
+
+/* FREE360 Ocean Blue & Teal theme */
+:root{
+  --ink:#12313b;
+  --muted:#58727a;
+  --accent:#0f9d9a;
+  --accent-strong:#087f83;
+  --line:#d9e9e9;
+  --surface:#f4fbfb;
+}
+body{color:var(--ink);background:var(--surface)}
+.announcement{background:#073b4c;color:#fff}
+.announcement span{color:#70e0d4}
+.header{background:#fff;border-bottom-color:#d9e9e9}
+.logo{display:block;color:#073b4c;letter-spacing:-1.5px}
+.logo span{color:#0f9d9a}
+.logo small{display:block;color:#66838a}
+.header nav a:hover,.header nav a.active{color:#087f83}
+.eyebrow,.benefits>div>b,.benefit-cards b{color:#0f9d9a}
+.hero{background:linear-gradient(125deg,#073b4c 0%,#075b68 58%,#087f83 100%)}
+.hero h1 em,.section h2 em,.promo h2 em,.inner-hero h1 em,
+.about-card h2 em,.contact-panel h2 em,.checkout-card h2 em,
+.claim-card h2 em,.device-finder h2 em{color:#70e0d4}
+.orb{background:radial-gradient(circle,#1aa9a4,#0b6570 65%,transparent 66%)}
+.phone-back{background:linear-gradient(145deg,#70e0d4,#087f83)}
+.phone-front{background:linear-gradient(150deg,#e0fbf6,#75cfc6)}
+.screen-glow{background:linear-gradient(125deg,#ffffff70,transparent 45%,#087f8355)}
+.screen-label{color:#073b4c}
+.free-tag{background:#baf4e9;color:#07535a}
+.btn-dark,.filter.active{background:#087f83;color:#fff}
+.btn-dark:hover,.add-btn:hover{background:#075b68;color:#fff}
+.icon-btn b{background:#0f9d9a;color:#073b4c}
+.icon-btn{display:inline-flex;align-items:center;gap:8px;color:#12313b}
+.cart-icon{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.product-art.art-blue{background:linear-gradient(145deg,#d9f5f1,#80cbc4)}
+.skin-word{color:#087f83}
+.promo{background:#dff5f1}
+.promo-symbol{color:#087f83}
+.review-grid .stars{color:#0f9d9a}
+.filter{border-color:#cfe3e3}
+.add-btn{border-color:#cfe3e3}
+.claim-card,.checkout-card{border-color:#d9e9e9;box-shadow:0 24px 80px rgba(7,59,76,.18)}
+.checkout-fields input:focus,.checkout-fields textarea:focus,.checkout-fields select:focus,
+.claim-card input:focus{outline:3px solid rgba(15,157,154,.16);border-color:#0f9d9a}
+@media(max-width:700px){.icon-btn{padding:10px 12px}}
