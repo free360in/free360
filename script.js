@@ -66,10 +66,7 @@ function cartQuantity() {
 
 function saveCart() {
   try {
-    localStorage.setItem(
-      CART_KEY,
-      JSON.stringify(cart)
-    );
+    localStorage.setItem(CART_KEY, JSON.stringify(cart));
   } catch {
     // Local storage unavailable.
   }
@@ -94,9 +91,7 @@ function renderCart() {
         <div class="cart-row">
           <div>
             <b>${escapeHTML(item.name)}</b><br>
-            <small>
-              ${money(item.price)} × ${item.qty}
-            </small>
+            <small>${money(item.price)} × ${item.qty}</small>
           </div>
 
           <div>
@@ -148,15 +143,9 @@ $$('.add-btn').forEach(button => {
     const name = button.dataset.name;
     const price = Number(button.dataset.price);
 
-    if (
-      !name ||
-      !Number.isFinite(price) ||
-      price <= 0
-    ) return;
+    if (!name || !Number.isFinite(price) || price <= 0) return;
 
-    const existing = cart.find(
-      item => item.name === name
-    );
+    const existing = cart.find(item => item.name === name);
 
     if (existing) {
       if (existing.qty >= MAX_QTY) {
@@ -166,11 +155,7 @@ $$('.add-btn').forEach(button => {
 
       existing.qty++;
     } else {
-      cart.push({
-        name,
-        price,
-        qty: 1
-      });
+      cart.push({ name, price, qty: 1 });
     }
 
     renderCart();
@@ -203,10 +188,7 @@ $('#cartItems')?.addEventListener('click', event => {
 $$('.filter').forEach(button => {
   button.addEventListener('click', () => {
     $$('.filter').forEach(item => {
-      item.classList.toggle(
-        'active',
-        item === button
-      );
+      item.classList.toggle('active', item === button);
     });
 
     $$('.product').forEach(product => {
@@ -223,6 +205,8 @@ const checkoutModal = $('#checkoutModal');
 const checkoutForm = $('#checkoutForm');
 const checkoutButton = $('#payNow');
 const checkoutMessage = $('#checkoutMessage');
+
+let paymentInProgress = false;
 
 function setCheckoutMessage(message, type = 'info') {
   if (!checkoutMessage) return;
@@ -256,20 +240,23 @@ $('#checkout')?.addEventListener('click', () => {
   }
 
   setCheckoutMessage(
-    'Choose your payment option. Payment will be enabled after secure backend integration.'
+    'Enter your delivery details and select a payment option.'
   );
 });
 
 // CLOSE CHECKOUT
 
 $('#checkoutClose')?.addEventListener('click', () => {
-  if (checkoutModal) {
+  if (!paymentInProgress && checkoutModal) {
     checkoutModal.hidden = true;
   }
 });
 
 checkoutModal?.addEventListener('click', event => {
-  if (event.target === checkoutModal) {
+  if (
+    event.target === checkoutModal &&
+    !paymentInProgress
+  ) {
     checkoutModal.hidden = true;
   }
 });
@@ -283,7 +270,6 @@ emailInput?.addEventListener('input', () => {
   if (!emailSuggestions) return;
 
   const value = emailInput.value.trim();
-
   const atIndex = value.indexOf('@');
 
   if (atIndex < 0) {
@@ -344,7 +330,9 @@ function updateCitySuggestions() {
   if (!citySuggestions || !stateInput) return;
 
   const selectedState = Object.keys(stateCities).find(
-    state => state.toLowerCase() === stateInput.value.trim().toLowerCase()
+    state =>
+      state.toLowerCase() ===
+      stateInput.value.trim().toLowerCase()
   );
 
   const cities = selectedState
@@ -359,12 +347,224 @@ function updateCitySuggestions() {
 stateInput?.addEventListener('input', updateCitySuggestions);
 stateInput?.addEventListener('change', updateCitySuggestions);
 
-// CHECKOUT PAYMENT SAFETY
+// LOAD RAZORPAY CHECKOUT
 
-checkoutForm?.addEventListener('submit', event => {
+let razorpayScriptPromise;
+
+function loadRazorpay() {
+  if (window.Razorpay) {
+    return Promise.resolve(true);
+  }
+
+  if (razorpayScriptPromise) {
+    return razorpayScriptPromise;
+  }
+
+  razorpayScriptPromise = new Promise(resolve => {
+    const script = document.createElement('script');
+
+    script.src = 'https://checkout.razorpay.com/v1/checkout.js';
+    script.async = true;
+
+    script.onload = () => resolve(!!window.Razorpay);
+
+    script.onerror = () => {
+      razorpayScriptPromise = null;
+      resolve(false);
+    };
+
+    document.head.appendChild(script);
+  });
+
+  return razorpayScriptPromise;
+}
+
+// API HELPER
+
+async function postJSON(url, payload) {
+  const response = await fetch(url, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json'
+    },
+    body: JSON.stringify(payload)
+  });
+
+  let result;
+
+  try {
+    result = await response.json();
+  } catch {
+    throw new Error('Invalid response from payment server.');
+  }
+
+  if (!response.ok) {
+    throw new Error(
+      result.error || 'Payment server request failed.'
+    );
+  }
+
+  return result;
+}
+
+// OPEN RAZORPAY CHECKOUT
+
+async function startPayment(customer, selectedOption) {
+  const razorpayAvailable = await loadRazorpay();
+
+  if (!razorpayAvailable) {
+    throw new Error(
+      'Unable to load secure payment checkout. Please try again.'
+    );
+  }
+
+  setCheckoutMessage(
+    'Creating your secure payment order…'
+  );
+
+  const items = cart.map(item => ({
+    name: item.name,
+    qty: item.qty
+  }));
+
+  const order = await postJSON(
+    '/api/payment/create-order',
+    {
+      customer,
+      items,
+      paymentOption: selectedOption
+    }
+  );
+
+  if (
+    !order.keyId ||
+    !order.razorpayOrderId ||
+    !Number.isInteger(Number(order.amount)) ||
+    Number(order.amount) <= 0 ||
+    !order.orderId
+  ) {
+    throw new Error(
+      'Payment order response is incomplete.'
+    );
+  }
+
+  return new Promise((resolve, reject) => {
+    let completed = false;
+
+    const options = {
+      key: order.keyId,
+      amount: Number(order.amount),
+      currency: order.currency || 'INR',
+      name: 'FREE360',
+      description: 'Mobile Case Order',
+      order_id: order.razorpayOrderId,
+
+      prefill: {
+        name: customer.name,
+        email: customer.email,
+        contact: customer.phone
+      },
+
+      notes: {
+        store: 'FREE360',
+        order_reference: order.orderId
+      },
+
+      theme: {
+        color: '#073B4C'
+      },
+
+      handler: async function (paymentResponse) {
+        try {
+          setCheckoutMessage(
+            'Payment received. Verifying securely…'
+          );
+
+          const verification = await postJSON(
+            '/api/payment/verify',
+            {
+              razorpay_order_id:
+                paymentResponse.razorpay_order_id,
+
+              razorpay_payment_id:
+                paymentResponse.razorpay_payment_id,
+
+              razorpay_signature:
+                paymentResponse.razorpay_signature,
+
+              orderId: order.orderId
+            }
+          );
+
+          if (!verification.success) {
+            throw new Error(
+              'Payment verification was not successful.'
+            );
+          }
+
+          completed = true;
+
+          resolve({
+            success: true,
+            orderId: order.orderId,
+            paymentMode: verification.paymentMode,
+            balancePaise: verification.balancePaise
+          });
+
+        } catch (error) {
+          completed = true;
+
+          reject(new Error(
+            'Payment response received, but verification could not be completed. Please contact support@free360.in with your order reference: ' +
+            order.orderId
+          ));
+        }
+      },
+
+      modal: {
+        ondismiss: function () {
+          if (!completed) {
+            completed = true;
+
+            reject(new Error(
+              'Payment window closed. Your order has not been confirmed.'
+            ));
+          }
+        }
+      }
+    };
+
+    try {
+      const razorpay = new window.Razorpay(options);
+
+      razorpay.on('payment.failed', function () {
+        if (!completed) {
+          completed = true;
+
+          reject(new Error(
+            'Payment was not completed. Please try again.'
+          ));
+        }
+      });
+
+      razorpay.open();
+
+    } catch {
+      reject(new Error(
+        'Unable to open secure payment checkout.'
+      ));
+    }
+  });
+}
+
+// CHECKOUT FORM SUBMISSION
+
+checkoutForm?.addEventListener('submit', async event => {
   event.preventDefault();
 
-  if (!cart.length) {
+  if (paymentInProgress) return;
+
+  if (!cart.length || cartSubtotal() <= 0) {
     setCheckoutMessage(
       'Your bag is empty. Add a case before continuing.',
       'error'
@@ -372,14 +572,12 @@ checkoutForm?.addEventListener('submit', event => {
     return;
   }
 
-  if (!checkoutForm.reportValidity()) {
-    return;
-  }
+  if (!checkoutForm.reportValidity()) return;
 
   const data = new FormData(checkoutForm);
 
-  const phone = String(data.get('phone') || '');
-  const pincode = String(data.get('pincode') || '');
+  const phone = String(data.get('phone') || '').trim();
+  const pincode = String(data.get('pincode') || '').trim();
 
   if (!/^[0-9]{10}$/.test(phone)) {
     setCheckoutMessage(
@@ -397,10 +595,90 @@ checkoutForm?.addEventListener('submit', event => {
     return;
   }
 
-  setCheckoutMessage(
-    'Your details are valid. Secure payment is temporarily unavailable while the payment backend is being updated.',
-    'error'
+  const selectedOption = String(
+    data.get('advance') || ''
   );
+
+  if (!['30', 'full'].includes(selectedOption)) {
+    setCheckoutMessage(
+      'Please select a valid payment option.',
+      'error'
+    );
+    return;
+  }
+
+  const customer = {
+    name: String(data.get('name') || '').trim(),
+    email: String(data.get('email') || '').trim(),
+    phone,
+    houseFlat: String(data.get('houseFlat') || '').trim(),
+    area: String(data.get('area') || '').trim(),
+    landmark: String(data.get('landmark') || '').trim(),
+    state: String(data.get('state') || '').trim(),
+    city: String(data.get('city') || '').trim(),
+    pincode
+  };
+
+  if (
+    !customer.name ||
+    !customer.email ||
+    !customer.houseFlat ||
+    !customer.area ||
+    !customer.state ||
+    !customer.city
+  ) {
+    setCheckoutMessage(
+      'Please complete all required delivery details.',
+      'error'
+    );
+    return;
+  }
+
+  paymentInProgress = true;
+
+  setPayButtonBusy(true, 'Connecting securely…');
+
+  try {
+    const result = await startPayment(
+      customer,
+      selectedOption
+    );
+
+    cart = [];
+    renderCart();
+
+    checkoutForm.reset();
+    updateCitySuggestions();
+
+    setCheckoutMessage(
+      selectedOption === 'full'
+        ? `Full payment verified successfully! Your order ID is ${result.orderId}.`
+        : `₹30 advance verified successfully! Your order ID is ${result.orderId}. Remaining balance will be payable on delivery.`,
+      'success'
+    );
+
+    setPayButtonBusy(false, 'Payment Successful ✓');
+
+    setTimeout(() => {
+      if (checkoutModal) {
+        checkoutModal.hidden = true;
+      }
+
+      setPayButtonBusy(false);
+      setCheckoutMessage('');
+    }, 6000);
+
+  } catch (error) {
+    setCheckoutMessage(
+      error.message ||
+      'Something went wrong. Please contact support@free360.in.',
+      'error'
+    );
+
+    setPayButtonBusy(false);
+  } finally {
+    paymentInProgress = false;
+  }
 });
 
 // FREE SKIN CLAIM
@@ -408,12 +686,13 @@ checkoutForm?.addEventListener('submit', event => {
 const claimForm = $('#claimForm');
 const claimStatus = $('#claimStatus');
 
-claimForm?.addEventListener('submit', async event => {
+claimForm?.addEventListener('submit', event => {
   event.preventDefault();
 
   if (claimStatus) {
     claimStatus.textContent =
       'Skin claim service is temporarily unavailable. Please try again later.';
+
     claimStatus.dataset.state = 'error';
   }
 });
@@ -433,6 +712,7 @@ deviceFinder?.addEventListener('submit', event => {
       deviceMessage.textContent =
         'Please select your phone brand and model.';
     }
+
     return;
   }
 
@@ -445,5 +725,4 @@ deviceFinder?.addEventListener('submit', event => {
 // INITIAL RENDER
 
 renderCart();
-
 updateCitySuggestions();
