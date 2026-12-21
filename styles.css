@@ -1,135 +1,310 @@
-/* =========================================
-   FREE360 - UPDATED CHECKOUT FORM
-   Ocean Blue & Teal Theme
-========================================= */
+/* =====================================
+   FREE360 - THANK YOU PAGE
+===================================== */
 
-/* Checkout modal */
-.checkout-modal {
-  position: fixed;
-  inset: 0;
-  background: rgba(7, 35, 45, 0.78);
-  z-index: 50;
-  display: grid;
-  place-items: center;
-  padding: 16px;
-  overflow-y: auto;
+.thank-you-page,
+.track-order-page {
+  min-height: 80vh;
+  padding: 60px 20px;
+  background: var(--surface);
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
-.checkout-modal[hidden] {
+.thank-you-container,
+.track-order-container {
+  width: 100%;
+  max-width: 650px;
+  margin: auto;
+}
+
+.thank-you-card,
+.track-order-card {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  padding: 38px 30px;
+  text-align: center;
+  box-shadow: 0 15px 45px rgba(18, 49, 59, 0.08);
+}
+
+.success-icon {
+  width: 76px;
+  height: 76px;
+  margin: 0 auto 22px;
+  border-radius: 50%;
+  background: #e5f8f2;
+  color: #119b70;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 38px;
+  font-weight: 800;
+}
+
+.thank-you-card h1,
+.track-order-card h1 {
+  color: var(--ink);
+  font-size: clamp(27px, 5vw, 36px);
+  margin: 0 0 12px;
+}
+
+.thank-you-subtitle {
+  color: var(--muted);
+  line-height: 1.7;
+  margin-bottom: 28px;
+}
+
+.order-status {
+  display: inline-block;
+  padding: 9px 18px;
+  background: #e5f8f2;
+  color: #087f60;
+  border-radius: 30px;
+  font-size: 14px;
+  font-weight: 700;
+  margin-bottom: 25px;
+}
+
+/* Order Details */
+
+.order-details {
+  text-align: left;
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  padding: 20px;
+  margin: 20px 0;
+}
+
+.order-details-heading {
+  color: var(--ink);
+  font-size: 18px;
+  margin: 0 0 16px;
+}
+
+.order-detail-row,
+.payment-summary-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 14px;
+}
+
+.order-detail-row:last-child,
+.payment-summary-row:last-child {
+  border-bottom: 0;
+}
+
+.order-detail-row span:first-child,
+.payment-summary-row span:first-child {
+  color: var(--muted);
+}
+
+.order-detail-row strong,
+.payment-summary-row strong {
+  color: var(--ink);
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+.order-id {
+  color: var(--accent-strong);
+  font-weight: 800;
+}
+
+/* Payment Summary */
+
+.payment-summary {
+  background: #f4fbfb;
+  border-radius: 15px;
+  padding: 20px;
+  margin: 20px 0;
+  text-align: left;
+}
+
+.payment-summary h3 {
+  color: var(--ink);
+  margin: 0 0 12px;
+}
+
+.payment-paid strong {
+  color: #119b70;
+}
+
+.payment-balance strong {
+  color: var(--accent-strong);
+}
+
+/* Buttons */
+
+.thank-you-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 28px;
+}
+
+.track-order-btn,
+.continue-shopping-btn {
+  min-height: 48px;
+  padding: 13px 22px;
+  border-radius: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  font-weight: 700;
+  transition: 0.2s ease;
+}
+
+.track-order-btn {
+  background: var(--accent);
+  color: #fff;
+  border: 1px solid var(--accent);
+}
+
+.continue-shopping-btn {
+  background: #fff;
+  color: var(--accent-strong);
+  border: 1px solid var(--accent);
+}
+
+.track-order-btn:hover {
+  background: var(--accent-strong);
+}
+
+.continue-shopping-btn:hover {
+  background: var(--surface);
+}
+
+/* =====================================
+   FREE360 - TRACK ORDER PAGE
+===================================== */
+
+.track-order-card {
+  text-align: left;
+}
+
+.track-order-card > h1,
+.track-order-card > p {
+  text-align: center;
+}
+
+.track-order-card > p {
+  color: var(--muted);
+  line-height: 1.7;
+}
+
+.track-order-form {
+  margin-top: 25px;
+}
+
+.track-order-form label {
+  display: block;
+  color: var(--ink);
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.track-order-form input {
+  width: 100%;
+  min-height: 50px;
+  padding: 13px 15px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  outline: none;
+  font: inherit;
+  margin-bottom: 18px;
+  background: #fff;
+  color: var(--ink);
+}
+
+.track-order-form input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(15, 157, 154, 0.12);
+}
+
+.track-order-form button {
+  width: 100%;
+  min-height: 50px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--accent);
+  color: #fff;
+  font-size: 15px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.track-order-form button:hover {
+  background: var(--accent-strong);
+}
+
+#trackingMessage {
+  margin-top: 18px;
+  padding: 13px;
+  border-radius: 10px;
+  font-size: 14px;
+  line-height: 1.6;
   display: none;
 }
 
-.checkout-card {
-  position: relative;
-  background: #ffffff;
-  width: min(680px, 100%);
-  max-height: 95vh;
-  overflow-y: auto;
-  padding: 32px;
-  border-radius: 12px;
-  border: 1px solid #d9e9e9;
-  box-shadow: 0 24px 80px rgba(7, 59, 76, 0.22);
+#trackingMessage.success {
+  display: block;
+  background: #e5f8f2;
+  color: #087f60;
 }
 
-.checkout-card h2 {
-  font-size: 36px;
-  letter-spacing: -2px;
-  margin: 10px 0 22px;
-  color: #073b4c;
+#trackingMessage.error {
+  display: block;
+  background: #fff0f0;
+  color: #b42318;
 }
 
-.checkout-card h2 em {
-  font-style: normal;
-  color: #0f9d9a;
-}
+/* =====================================
+   MOBILE RESPONSIVE
+===================================== */
 
-.checkout-x {
-  position: absolute;
-  right: 18px;
-  top: 14px;
-  border: 0;
-  background: transparent;
-  font-size: 28px;
-  cursor: pointer;
-  color: #073b4c;
-}
+@media (max-width: 600px) {
+  .thank-you-page,
+  .track-order-page {
+    padding: 35px 14px;
+  }
 
-/* Form layout */
-.checkout-fields {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 15px;
-}
+  .thank-you-card,
+  .track-order-card {
+    padding: 28px 18px;
+    border-radius: 17px;
+  }
 
-.checkout-fields label {
-  display: flex;
-  flex-direction: column;
-  gap: 7px;
-  font-size: 12px;
-  font-weight: 700;
-  color: #12313b;
-}
+  .success-icon {
+    width: 66px;
+    height: 66px;
+    font-size: 32px;
+  }
 
-.checkout-fields .wide {
-  grid-column: 1 / -1;
-}
+  .order-details,
+  .payment-summary {
+    padding: 15px;
+  }
 
-/* Input fields */
-.checkout-fields input,
-.checkout-fields textarea,
-.checkout-fields select {
-  width: 100%;
-  min-height: 45px;
-  border: 1px solid #cfe3e3;
-  border-radius: 7px;
-  padding: 12px;
-  font: inherit;
-  font-size: 13px;
-  color: #12313b;
-  background: #ffffff;
-  outline: none;
-  transition: border-color 0.2s, box-shadow 0.2s;
-}
+  .order-detail-row,
+  .payment-summary-row {
+    font-size: 13px;
+    gap: 10px;
+  }
 
-.checkout-fields input::placeholder {
-  color: #9aaeb2;
-}
+  .thank-you-actions {
+    flex-direction: column;
+  }
 
-.checkout-fields input:focus,
-.checkout-fields textarea:focus,
-.checkout-fields select:focus {
-  border-color: #0f9d9a;
-  box-shadow: 0 0 0 3px rgba(15, 157, 154, 0.13);
-  outline: none;
+  .track-order-btn,
+  .continue-shopping-btn {
+    width: 100%;
+  }
 }
-
-/* Optional field text */
-.checkout-fields label small {
-  display: inline;
-  font-size: 10px;
-  font-weight: 400;
-  color: #71878c;
-}
-
-/* India +91 phone number */
-.phone-input-wrap {
-  display: flex;
-  align-items: center;
-  width: 100%;
-  border: 1px solid #cfe3e3;
-  border-radius: 7px;
-  overflow: hidden;
-  background: #ffffff;
-}
-
-.phone-country {
-  flex-shrink: 0;
-  padding: 0 12px;
-  min-height: 45px;
-  display: flex;
-  align-items: center;
-  background: #edf8f7;
-  color: #075b68;
-  font-size: 13px;
-  font-weight: 800;
-  border
