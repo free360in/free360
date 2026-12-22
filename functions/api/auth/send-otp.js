@@ -1,4 +1,6 @@
+// ============================================
 // FREE360 - SEND EMAIL OTP API
+// ============================================
 
 import {
   json,
@@ -14,6 +16,7 @@ import {
 
 export async function onRequestPost({ request, env }) {
   try {
+
     // REQUIRED CONFIGURATION
 
     if (
@@ -34,7 +37,7 @@ export async function onRequestPost({ request, env }) {
       }, 403);
     }
 
-    // INPUT VALIDATION
+    // READ REQUEST
 
     let body;
 
@@ -49,16 +52,27 @@ export async function onRequestPost({ request, env }) {
     const email = normalizeEmail(body?.email);
     const purpose = body?.purpose || "signup";
 
+    // EMAIL VALIDATION
+
     if (!isValidEmail(email)) {
       return json({
         error: "Please enter a valid email address."
       }, 400);
     }
 
+    // PASSWORD RECOVERY MUST USE DEDICATED API
+
+    if (purpose === "forgot_password") {
+      return json({
+        error: "Please use the forgot password service."
+      }, 400);
+    }
+
+    // ALLOWED VERIFICATION PURPOSES
+
     const allowedPurposes = [
       "signup",
       "login",
-      "forgot_password",
       "email_verification"
     ];
 
@@ -95,26 +109,36 @@ export async function onRequestPost({ request, env }) {
         expires_at
       )
       SELECT ?, 'email', ?, ?, ?, 0, ?
+
       WHERE NOT EXISTS (
         SELECT 1
         FROM otp_verifications
         WHERE destination = ?
         AND channel = 'email'
-        AND created_at >= datetime('now', '-60 seconds')
+        AND created_at >= datetime(
+          'now', '-60 seconds'
+        )
       )
+
       AND (
         SELECT COUNT(*)
         FROM otp_verifications
         WHERE destination = ?
         AND channel = 'email'
-        AND created_at >= datetime('now', '-1 hour')
+        AND created_at >= datetime(
+          'now', '-1 hour'
+        )
       ) < 5
+
       AND (
         SELECT COUNT(*)
         FROM otp_verifications
         WHERE channel = 'email'
-        AND created_at >= datetime('now', '-1 day')
+        AND created_at >= datetime(
+          'now', '-1 day'
+        )
       ) < 80
+
     `).bind(
       challengeId,
       email,
@@ -136,9 +160,15 @@ export async function onRequestPost({ request, env }) {
     // SEND OTP EMAIL
 
     try {
-      await sendOTPEmail(env, email, otp);
+
+      await sendOTPEmail(
+        env,
+        email,
+        otp
+      );
 
     } catch {
+
       await env.DB.prepare(`
         UPDATE otp_verifications
         SET consumed_at = CURRENT_TIMESTAMP
@@ -183,9 +213,11 @@ export async function onRequestPost({ request, env }) {
     });
 
   } catch {
+
     return json({
       error: "Something went wrong. Please try again."
     }, 500);
+
   }
 }
 
