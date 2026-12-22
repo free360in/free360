@@ -1,26 +1,24 @@
-// ============================================
-// FREE360 CUSTOMER ACCOUNT SYSTEM V1
-// COMMON AUTHENTICATION & SECURITY UTILITIES
-// ============================================
+import { scrypt, timingSafeEqual } from "node:crypto";
+
+// =========================================
+// FREE360 - AUTHENTICATION UTILITIES
+// =========================================
 
 const encoder = new TextEncoder();
 
+const SCRYPT_N = 16384;
+const SCRYPT_R = 8;
+const SCRYPT_P = 5;
+const SCRYPT_KEY_LENGTH = 32;
+const SCRYPT_MAX_MEMORY = 32 * 1024 * 1024;
+
 const PASSWORD_ITERATIONS = 600000;
 
-export const OTP_EXPIRY_MINUTES = 5;
-export const OTP_MAX_ATTEMPTS = 5;
-export const SESSION_EXPIRY_DAYS = 30;
-
-// ============================================
+// =========================================
 // JSON RESPONSE
-// ============================================
+// =========================================
 
-export function json(
-  data,
-  status = 200,
-  headers = {}
-) {
-
+export function json(data, status = 200, headers = {}) {
   return new Response(JSON.stringify(data), {
     status,
     headers: {
@@ -29,184 +27,161 @@ export function json(
       ...headers
     }
   });
-
 }
 
-// ============================================
-// RANDOM ID
-// ============================================
+// =========================================
+// ID AND TOKEN UTILITIES
+// =========================================
 
 export function generateId() {
-
   return crypto.randomUUID();
-
 }
 
-// ============================================
-// HEX CONVERSION
-// ============================================
-
 function toHex(buffer) {
-
   return Array.from(new Uint8Array(buffer))
-    .map(byte =>
-      byte.toString(16).padStart(2, "0")
-    )
+    .map(byte => byte.toString(16).padStart(2, "0"))
     .join("");
-
 }
 
 function fromHex(hex) {
-
-  if (!/^(?:[a-f0-9]{2})+$/i.test(hex)) {
-    throw new Error("Invalid hex value");
+  if (
+    typeof hex !== "string" ||
+    !/^(?:[a-f0-9]{2})+$/i.test(hex)
+  ) {
+    throw new Error("Invalid hexadecimal value");
   }
 
   return Uint8Array.from(
     hex.match(/.{2}/g),
     byte => parseInt(byte, 16)
   );
-
 }
-
-// ============================================
-// SECURE RANDOM TOKEN
-// ============================================
 
 export function generateToken() {
-
   return toHex(
-    crypto.getRandomValues(
-      new Uint8Array(32)
-    )
+    crypto.getRandomValues(new Uint8Array(32))
   );
-
 }
 
-// ============================================
-// SHA-256 HASH
-// ============================================
-
 export async function hashToken(token) {
-
-  const result = await crypto.subtle.digest(
+  const digest = await crypto.subtle.digest(
     "SHA-256",
     encoder.encode(token)
   );
 
-  return toHex(result);
-
+  return toHex(digest);
 }
 
-// ============================================
-// CONSTANT TIME COMPARISON
-// ============================================
-
 export function safeCompare(a, b) {
-
   if (
     typeof a !== "string" ||
-    typeof b !== "string" ||
-    a.length !== b.length
+    typeof b !== "string"
   ) {
     return false;
   }
 
-  let result = 0;
+  const first = encoder.encode(a);
+  const second = encoder.encode(b);
 
-  for (let i = 0; i < a.length; i++) {
-
-    result |=
-      a.charCodeAt(i) ^ b.charCodeAt(i);
-
+  if (first.length !== second.length) {
+    return false;
   }
 
-  return result === 0;
-
+  return timingSafeEqual(first, second);
 }
 
-// ============================================
-// EMAIL NORMALIZATION
-// ============================================
+// =========================================
+// EMAIL VALIDATION
+// =========================================
 
 export function normalizeEmail(email) {
-
   return String(email || "")
     .trim()
     .toLowerCase();
-
 }
 
-// ============================================
-// EMAIL VALIDATION
-// ============================================
-
 export function isValidEmail(email) {
-
   return (
     typeof email === "string" &&
     email.length <= 254 &&
     /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)
   );
-
 }
 
-// ============================================
-// INDIAN MOBILE NUMBER
-// ============================================
+// =========================================
+// MOBILE NUMBER VALIDATION
+// =========================================
 
 export function normalizePhone(phone) {
-
-  let number = String(phone || "")
+  let value = String(phone || "")
     .replace(/\D/g, "");
 
   if (
-    number.length === 12 &&
-    number.startsWith("91")
+    value.length === 12 &&
+    value.startsWith("91")
   ) {
-
-    number = number.slice(2);
-
+    value = value.slice(2);
   }
 
-  return number;
-
+  return value;
 }
 
 export function isValidPhone(phone) {
-
   return (
     typeof phone === "string" &&
     /^[6-9]\d{9}$/.test(phone)
   );
-
 }
 
-// ============================================
+// =========================================
 // PASSWORD VALIDATION
-// MINIMUM 8 - MAXIMUM 128 CHARACTERS
-// ============================================
+// =========================================
 
 export function isValidPassword(password) {
-
   return (
     typeof password === "string" &&
     password.length >= 8 &&
     password.length <= 128
   );
-
 }
 
-// ============================================
-// PASSWORD KEY DERIVATION
-// ============================================
+// =========================================
+// SCRYPT PASSWORD DERIVATION
+// =========================================
 
-async function derivePassword(
+function deriveScrypt(password, salt) {
+  return new Promise((resolve, reject) => {
+    scrypt(
+      password,
+      salt,
+      SCRYPT_KEY_LENGTH,
+      {
+        N: SCRYPT_N,
+        r: SCRYPT_R,
+        p: SCRYPT_P,
+        maxmem: SCRYPT_MAX_MEMORY
+      },
+      (error, derivedKey) => {
+        if (error) {
+          reject(error);
+          return;
+        }
+
+        resolve(derivedKey.toString("hex"));
+      }
+    );
+  });
+}
+
+// =========================================
+// LEGACY PBKDF2 COMPATIBILITY
+// =========================================
+
+async function deriveLegacyPassword(
   password,
   salt,
   iterations
 ) {
-
   const key = await crypto.subtle.importKey(
     "raw",
     encoder.encode(password),
@@ -215,7 +190,7 @@ async function derivePassword(
     ["deriveBits"]
   );
 
-  return crypto.subtle.deriveBits(
+  const derived = await crypto.subtle.deriveBits(
     {
       name: "PBKDF2",
       hash: "SHA-256",
@@ -226,18 +201,16 @@ async function derivePassword(
     256
   );
 
+  return toHex(derived);
 }
 
-// ============================================
+// =========================================
 // PASSWORD HASHING
-// ============================================
+// =========================================
 
 export async function hashPassword(password) {
-
   if (!isValidPassword(password)) {
-
     throw new Error("Invalid password");
-
   }
 
   const salt = crypto.getRandomValues(
@@ -245,113 +218,130 @@ export async function hashPassword(password) {
   );
 
   try {
-
-    const hash = await derivePassword(
+    const hash = await deriveScrypt(
       password,
-      salt,
-      PASSWORD_ITERATIONS
+      salt
     );
 
     return [
-      "pbkdf2",
-      PASSWORD_ITERATIONS,
+      "scrypt",
+      SCRYPT_N,
+      SCRYPT_R,
+      SCRYPT_P,
       toHex(salt),
-      toHex(hash)
+      hash
     ].join("$");
 
   } catch (error) {
-
     console.error(
       "FREE360_PASSWORD_HASH_FAILED",
-      error?.name || "UnknownError"
+      {
+        algorithm: "scrypt",
+        errorType: error?.name || "UnknownError"
+      }
     );
 
     throw new Error("Password hashing failed");
-
   }
-
 }
 
-// ============================================
+// =========================================
 // PASSWORD VERIFICATION
-// ============================================
+// =========================================
 
 export async function verifyPassword(
   password,
   storedHash
 ) {
+  if (
+    typeof password !== "string" ||
+    password.length > 128 ||
+    typeof storedHash !== "string"
+  ) {
+    return false;
+  }
 
   try {
-
-    if (
-      typeof password !== "string" ||
-      password.length > 128 ||
-      typeof storedHash !== "string"
-    ) {
-
-      return false;
-
-    }
-
     const parts = storedHash.split("$");
 
-    if (parts.length !== 4) {
-
-      return false;
-
-    }
-
-    const [
-      algorithm,
-      iterations,
-      salt,
-      expectedHash
-    ] = parts;
-
-    const count = Number(iterations);
+    // Current scrypt password format
 
     if (
-      algorithm !== "pbkdf2" ||
-      count !== PASSWORD_ITERATIONS ||
-      !/^[a-f0-9]{32}$/.test(salt) ||
-      !/^[a-f0-9]{64}$/.test(expectedHash)
+      parts[0] === "scrypt" &&
+      parts.length === 6
     ) {
+      const [, n, r, p, saltHex, expected] = parts;
 
-      return false;
+      if (
+        n !== String(SCRYPT_N) ||
+        r !== String(SCRYPT_R) ||
+        p !== String(SCRYPT_P) ||
+        !/^[a-f0-9]{32}$/i.test(saltHex) ||
+        !/^[a-f0-9]{64}$/i.test(expected)
+      ) {
+        return false;
+      }
 
-    }
-
-    const calculatedHash =
-      await derivePassword(
+      const actual = await deriveScrypt(
         password,
-        fromHex(salt),
-        count
+        fromHex(saltHex)
       );
 
-    return safeCompare(
-      toHex(calculatedHash),
-      expectedHash
-    );
+      return safeCompare(
+        actual,
+        expected.toLowerCase()
+      );
+    }
 
-  } catch (error) {
+    // Existing PBKDF2 password format
 
-    console.error(
-      "FREE360_PASSWORD_VERIFY_FAILED",
-      error?.name || "UnknownError"
-    );
+    if (
+      parts[0] === "pbkdf2" &&
+      parts.length === 4
+    ) {
+      const [, count, saltHex, expected] = parts;
+
+      const iterations = Number(count);
+
+      if (
+        iterations !== PASSWORD_ITERATIONS ||
+        !/^[a-f0-9]{32}$/i.test(saltHex) ||
+        !/^[a-f0-9]{64}$/i.test(expected)
+      ) {
+        return false;
+      }
+
+      const actual = await deriveLegacyPassword(
+        password,
+        fromHex(saltHex),
+        iterations
+      );
+
+      return safeCompare(
+        actual,
+        expected.toLowerCase()
+      );
+    }
 
     return false;
 
-  }
+  } catch (error) {
+    console.error(
+      "FREE360_PASSWORD_VERIFY_FAILED",
+      {
+        errorType: error?.name || "UnknownError"
+      }
+    );
 
+    return false;
+  }
 }
 
-// ============================================
-// SECURE SIX-DIGIT OTP
-// ============================================
+// =========================================
+// SECURE OTP GENERATION
+// =========================================
 
 export function generateOTP() {
-
   const range = 1000000;
 
   const limit =
@@ -360,19 +350,16 @@ export function generateOTP() {
   const random = new Uint32Array(1);
 
   do {
-
     crypto.getRandomValues(random);
-
   } while (random[0] >= limit);
 
   return String(random[0] % range)
     .padStart(6, "0");
-
 }
 
-// ============================================
-// OTP HASHING USING HMAC
-// ============================================
+// =========================================
+// SECURE OTP HASHING
+// =========================================
 
 export async function hashOTP(
   env,
@@ -381,24 +368,19 @@ export async function hashOTP(
   otp,
   challengeId
 ) {
-
   if (
-    !env.OTP_SECRET ||
+    typeof env.OTP_SECRET !== "string" ||
     env.OTP_SECRET.length < 32
   ) {
-
     throw new Error(
-      "OTP security not configured"
+      "OTP secret is not configured"
     );
-
   }
 
   if (!challengeId) {
-
     throw new Error(
-      "Missing OTP challenge ID"
+      "OTP challenge ID is required"
     );
-
   }
 
   const key = await crypto.subtle.importKey(
@@ -412,7 +394,7 @@ export async function hashOTP(
     ["sign"]
   );
 
-  const message = JSON.stringify([
+  const payload = JSON.stringify([
     challengeId,
     destination,
     purpose,
@@ -422,326 +404,359 @@ export async function hashOTP(
   const signature = await crypto.subtle.sign(
     "HMAC",
     key,
-    encoder.encode(message)
+    encoder.encode(payload)
   );
 
   return toHex(signature);
-
 }
 
-// ============================================
-// OTP EXPIRY
-// ============================================
+// =========================================
+// AUTHENTICATION SETTINGS
+// =========================================
+
+export const OTP_EXPIRY_MINUTES = 5;
+
+export const OTP_MAX_ATTEMPTS = 5;
+
+export const SESSION_EXPIRY_DAYS = 30;
+
+// =========================================
+// EXPIRATION UTILITIES
+// =========================================
 
 export function getOTPExpiry() {
-
   return new Date(
     Date.now() +
     OTP_EXPIRY_MINUTES * 60 * 1000
   ).toISOString();
-
 }
-
-// ============================================
-// SESSION EXPIRY
-// ============================================
 
 export function getSessionExpiry() {
-
   return new Date(
     Date.now() +
-    SESSION_EXPIRY_DAYS * 86400000
+    SESSION_EXPIRY_DAYS * 24 * 60 * 60 * 1000
   ).toISOString();
-
 }
 
-// ============================================
-// CREATE SESSION COOKIE
-// ============================================
+// =========================================
+// SECURE SESSION COOKIES
+// =========================================
+
+const SESSION_COOKIE_NAME =
+  "__Host-free360_session";
 
 export function createSessionCookie(token) {
-
   return [
-    `__Host-free360_session=${token}`,
+    `${SESSION_COOKIE_NAME}=${token}`,
     "Path=/",
     "HttpOnly",
     "Secure",
     "SameSite=Lax",
     `Max-Age=${SESSION_EXPIRY_DAYS * 86400}`
   ].join("; ");
-
 }
 
-// ============================================
-// READ SESSION COOKIE
-// ============================================
-
 export function readSessionCookie(request) {
-
-  const cookies =
+  const cookieHeader =
     request.headers.get("Cookie") || "";
 
-  for (const cookie of cookies.split(";")) {
+  const prefix =
+    `${SESSION_COOKIE_NAME}=`;
 
+  const cookies = cookieHeader.split(";");
+
+  for (const cookie of cookies) {
     const value = cookie.trim();
 
-    if (
-      value.startsWith(
-        "__Host-free360_session="
-      )
-    ) {
+    if (value.startsWith(prefix)) {
+      const token = value.slice(prefix.length);
 
-      const token = value.slice(
-        "__Host-free360_session=".length
-      );
+      if (/^[a-f0-9]{64}$/.test(token)) {
+        return token;
+      }
 
-      return /^[a-f0-9]{64}$/.test(token)
-        ? token
-        : null;
-
+      return null;
     }
-
   }
 
   return null;
-
 }
 
-// ============================================
-// CLEAR SESSION COOKIE
-// ============================================
-
 export function clearSessionCookie() {
-
   return [
-    "__Host-free360_session=",
+    `${SESSION_COOKIE_NAME}=`,
     "Path=/",
     "HttpOnly",
     "Secure",
     "SameSite=Lax",
     "Max-Age=0"
   ].join("; ");
-
 }
 
-// ============================================
-// SAME-ORIGIN REQUEST PROTECTION
-// ============================================
+// =========================================
+// SAME ORIGIN PROTECTION
+// =========================================
 
 export function isSameOrigin(request) {
+  const origin = request.headers.get("Origin");
 
-  const origin =
-    request.headers.get("Origin");
+  if (!origin) {
+    return false;
+  }
 
-  return origin ===
-    new URL(request.url).origin;
-
+  return origin === new URL(request.url).origin;
 }
 
-// ============================================
-// RESEND EMAIL DELIVERY
-// ============================================
+// =========================================
+// RESEND EMAIL SERVICE
+// =========================================
 
 export async function sendEmail(
   env,
   { to, subject, html, text }
 ) {
-
   if (!env.RESEND_API_KEY) {
-
     throw new Error(
-      "Email service not configured"
+      "Email service is not configured"
     );
-
   }
 
-  if (!isValidEmail(to)) {
+  const email = normalizeEmail(to);
 
+  if (!isValidEmail(email)) {
     throw new Error(
-      "Invalid email address"
+      "Invalid recipient email"
     );
-
   }
 
   const response = await fetch(
     "https://api.resend.com/emails",
     {
-
       method: "POST",
 
       headers: {
-
-        "Authorization":
+        Authorization:
           `Bearer ${env.RESEND_API_KEY}`,
 
         "Content-Type":
           "application/json"
-
       },
 
       body: JSON.stringify({
-
         from: "FREE360 <otp@free360.in>",
-
-        to: [to],
-
+        to: [email],
         subject,
-
         html,
-
         text
-
       })
-
     }
   );
 
   if (!response.ok) {
-
     console.error(
       "FREE360_EMAIL_DELIVERY_FAILED",
-      response.status
+      {
+        status: response.status
+      }
     );
 
     throw new Error(
       "Email delivery request failed"
     );
-
   }
 
   return response.json();
-
 }
 
-// ============================================
-// FREE360 OTP EMAIL TEMPLATE
-// ============================================
+// =========================================
+// FREE360 BRANDED OTP EMAIL
+// =========================================
 
 export async function sendOTPEmail(
   env,
   email,
   otp
 ) {
-
-  if (!/^\d{6}$/.test(otp)) {
-
+  if (
+    typeof otp !== "string" ||
+    !/^\d{6}$/.test(otp)
+  ) {
     throw new Error("Invalid OTP");
-
   }
 
+  const subject =
+    "Your FREE360 Verification Code";
+
+  const html = `
+    <!DOCTYPE html>
+    <html lang="en">
+
+    <head>
+      <meta charset="UTF-8">
+      <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1"
+      >
+    </head>
+
+    <body style="
+      margin:0;
+      padding:24px;
+      background:#f5f8f8;
+      font-family:Arial,sans-serif;
+      color:#17232b;
+    ">
+
+      <div style="
+        max-width:520px;
+        margin:0 auto;
+        background:#ffffff;
+        border:1px solid #e5ebed;
+        border-radius:16px;
+        overflow:hidden;
+      ">
+
+        <div style="
+          background:#073b4c;
+          color:#ffffff;
+          padding:30px;
+          text-align:center;
+        ">
+
+          <div style="
+            font-size:32px;
+            font-weight:800;
+            letter-spacing:-1px;
+          ">
+            FREE<span style="
+              color:#30d5c8;
+            ">360</span>
+          </div>
+
+          <div style="
+            font-size:10px;
+            letter-spacing:3px;
+            margin-top:8px;
+          ">
+            STYLE YOUR DEVICE
+          </div>
+
+        </div>
+
+        <div style="
+          padding:32px 24px;
+          text-align:center;
+        ">
+
+          <h2 style="
+            color:#073b4c;
+            margin-top:0;
+          ">
+            Verify Your Account
+          </h2>
+
+          <p style="
+            font-size:15px;
+            line-height:1.7;
+            color:#66757d;
+          ">
+            Use the verification code below
+            to continue securely with FREE360.
+          </p>
+
+          <div style="
+            background:#edf8f7;
+            border:1px solid #bde5df;
+            border-radius:12px;
+            padding:24px 12px;
+            margin:24px 0;
+            font-size:34px;
+            font-weight:800;
+            letter-spacing:8px;
+            color:#073b4c;
+          ">
+            ${otp}
+          </div>
+
+          <p style="
+            font-size:14px;
+            color:#66757d;
+          ">
+            This code expires in
+            <strong>5 minutes.</strong>
+          </p>
+
+          <p style="
+            font-size:13px;
+            color:#66757d;
+            line-height:1.7;
+          ">
+            Never share this verification code
+            with anyone.
+          </p>
+
+          <p style="
+            font-size:13px;
+            color:#66757d;
+            line-height:1.7;
+          ">
+            If you did not request this code,
+            you can safely ignore this email.
+          </p>
+
+        </div>
+
+        <div style="
+          padding:22px;
+          background:#f5f8f8;
+          text-align:center;
+          font-size:12px;
+          color:#77838b;
+          line-height:1.8;
+        ">
+
+          <strong>FREE360</strong>
+
+          <br>
+
+          free360.in
+
+          <br>
+
+          support@free360.in
+
+        </div>
+
+      </div>
+
+    </body>
+    </html>
+  `;
+
+  const text = [
+    "FREE360 - STYLE YOUR DEVICE",
+    "",
+    `Your verification code is: ${otp}`,
+    "",
+    "This code expires in 5 minutes.",
+    "Never share this code with anyone.",
+    "",
+    "If you did not request this code,",
+    "you can safely ignore this email.",
+    "",
+    "FREE360",
+    "free360.in",
+    "support@free360.in"
+  ].join("\n");
+
   return sendEmail(env, {
-
     to: email,
-
-    subject: "Your FREE360 Verification Code",
-
-    text: `
-Your FREE360 verification code is ${otp}.
-
-This code expires in 5 minutes.
-
-Do not share this code with anyone.
-
-If you did not request this code,
-you can ignore this email.
-
-FREE360
-STYLE YOUR DEVICE
-    `.trim(),
-
-    html: `
-<div style="
-  max-width:520px;
-  margin:20px auto;
-  font-family:Arial,sans-serif;
-  border:1px solid #e5ebed;
-  border-radius:16px;
-  overflow:hidden;
-">
-
-  <div style="
-    background:#073b4c;
-    color:white;
-    padding:28px;
-    text-align:center;
-  ">
-
-    <h1 style="margin:0;">
-      FREE<span style="color:#2dd4bf;">360</span>
-    </h1>
-
-    <p style="
-      letter-spacing:3px;
-      font-size:11px;
-    ">
-      STYLE YOUR DEVICE
-    </p>
-
-  </div>
-
-  <div style="
-    padding:30px;
-    text-align:center;
-  ">
-
-    <h2 style="color:#073b4c;">
-      Verify Your Account
-    </h2>
-
-    <p>Your verification code is:</p>
-
-    <div style="
-      background:#eef8f7;
-      color:#073b4c;
-      padding:20px;
-      border-radius:12px;
-      font-size:36px;
-      font-weight:bold;
-      letter-spacing:8px;
-    ">
-      ${otp}
-    </div>
-
-    <p>
-      This code expires in 5 minutes.
-    </p>
-
-    <p style="
-      color:#b42318;
-      font-size:13px;
-    ">
-      Do not share this code with anyone.
-    </p>
-
-    <p style="
-      color:#77838b;
-      font-size:13px;
-    ">
-      If you did not request this code,
-      you can safely ignore this email.
-    </p>
-
-  </div>
-
-  <div style="
-    background:#f5f8f8;
-    padding:20px;
-    text-align:center;
-    font-size:12px;
-    color:#77838b;
-  ">
-
-    FREE360 | free360.in
-
-    <br>
-
-    support@free360.in
-
-  </div>
-
-</div>
-    `
-
+    subject,
+    html,
+    text
   });
-
 }
+
+// =========================================
+// END OF FREE360 AUTHENTICATION UTILITIES
+// =========================================
