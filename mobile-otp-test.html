@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
@@ -8,6 +9,7 @@
 <title>FREE360 Account Testing</title>
 
 <style>
+
 * {
   box-sizing: border-box;
 }
@@ -67,6 +69,16 @@ input {
   font-size: 16px;
 }
 
+input:focus {
+  outline: none;
+  border-color: #0f9d9a;
+}
+
+input[readonly] {
+  background: #f0fdf4;
+  border-color: #16a34a;
+}
+
 button {
   width: 100%;
   padding: 15px;
@@ -78,6 +90,7 @@ button {
   font-size: 15px;
   font-weight: 700;
   cursor: pointer;
+  transition: background .2s, opacity .2s;
 }
 
 button:disabled {
@@ -93,10 +106,26 @@ button:disabled {
   background: #b42318;
 }
 
+#registerBtn:not(:disabled) {
+  background: #15803d;
+  opacity: 1;
+  cursor: pointer;
+}
+
 hr {
   border: 0;
   border-top: 1px solid #e5ebed;
   margin: 28px 0;
+}
+
+#verificationStatus {
+  display: none;
+  padding: 12px;
+  border-radius: 10px;
+  margin-top: 12px;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.5;
 }
 
 #result {
@@ -122,14 +151,31 @@ hr {
   background: #e0f2fe;
   color: #075985;
 }
+
+@media (max-width: 480px) {
+
+  body {
+    padding: 12px;
+  }
+
+  .container {
+    margin: 12px auto;
+    padding: 22px;
+  }
+
+}
+
 </style>
+
 </head>
 
 <body>
 
 <div class="container">
 
-  <div class="logo">FREE<span>360</span></div>
+  <div class="logo">
+    FREE<span>360</span>
+  </div>
 
   <h2>Customer Account Testing</h2>
 
@@ -158,6 +204,12 @@ hr {
     placeholder="10-digit mobile number"
   >
 
+  <div
+    id="verificationStatus"
+    role="status"
+    aria-live="polite"
+  ></div>
+
   <label for="password">Password</label>
 
   <input
@@ -172,12 +224,13 @@ hr {
 
   <h3>1. Mobile Signup</h3>
 
-  <button id="verifyBtn">
+  <button id="verifyBtn" type="button">
     Verify Mobile Number
   </button>
 
   <button
     id="registerBtn"
+    type="button"
     class="secondary"
     disabled
   >
@@ -188,12 +241,13 @@ hr {
 
   <h3>2. Customer Login</h3>
 
-  <button id="passwordLoginBtn">
+  <button id="passwordLoginBtn" type="button">
     Login with Mobile + Password
   </button>
 
   <button
     id="otpLoginBtn"
+    type="button"
     class="secondary"
   >
     Login with Mobile OTP
@@ -203,32 +257,93 @@ hr {
 
   <h3>3. Session Testing</h3>
 
-  <button id="sessionBtn">
+  <button id="sessionBtn" type="button">
     Check Login Session
   </button>
 
   <button
     id="logoutBtn"
+    type="button"
     class="danger"
   >
     Logout
   </button>
 
-  <div id="result" role="status" aria-live="polite"></div>
+  <div
+    id="result"
+    role="status"
+    aria-live="polite"
+  ></div>
 
 </div>
 
-<script src="/mobile-otp.js"></script>
+<script src="/mobile-otp.js?v=3"></script>
 
 <script>
+
 "use strict";
+
+// ========================================
+// ELEMENTS AND STATE
+// ========================================
 
 const $ = id => document.getElementById(id);
 
 let verificationToken = null;
 let verifiedPhone = null;
+let verificationExpiresAt = 0;
 let expiryTimer = null;
 let busy = false;
+let widgetAttempt = 0;
+
+// ========================================
+// VALIDATION
+// ========================================
+
+function normalizePhone(value) {
+
+  let phone = String(value || "")
+    .replace(/\D/g, "");
+
+  if (
+    phone.length === 12 &&
+    phone.startsWith("91")
+  ) {
+    phone = phone.slice(2);
+  }
+
+  return phone;
+
+}
+
+function validPhone(phone) {
+
+  return /^[6-9]\d{9}$/.test(phone);
+
+}
+
+function validToken(token) {
+
+  return (
+    typeof token === "string" &&
+    /^[a-f0-9]{64}$/.test(token)
+  );
+
+}
+
+function hasValidVerification() {
+
+  return (
+    validToken(verificationToken) &&
+    validPhone(verifiedPhone) &&
+    Date.now() < verificationExpiresAt
+  );
+
+}
+
+// ========================================
+// RESULT MESSAGES
+// ========================================
 
 function showResult(message, type = "info") {
 
@@ -236,25 +351,30 @@ function showResult(message, type = "info") {
 
   box.style.display = "block";
   box.className = type;
-  box.textContent = message;
+  box.textContent = String(message);
+
+  box.scrollIntoView({
+    behavior: "smooth",
+    block: "nearest"
+  });
 
 }
 
-function clearVerification() {
+function showVerification(message, type = "success") {
 
-  verificationToken = null;
-  verifiedPhone = null;
+  const box = $("verificationStatus");
 
-  clearTimeout(expiryTimer);
-
-  $("registerBtn").disabled = true;
-  $("phone").readOnly = false;
+  box.style.display = "block";
+  box.className = type;
+  box.textContent = String(message);
 
 }
 
-function setBusy(value) {
+// ========================================
+// BUTTON STATE
+// ========================================
 
-  busy = value;
+function updateButtons() {
 
   [
     "verifyBtn",
@@ -264,14 +384,171 @@ function setBusy(value) {
     "logoutBtn"
   ].forEach(id => {
 
-    $(id).disabled = value;
+    $(id).disabled = busy;
 
   });
 
-  $("registerBtn").disabled =
-    value || !verificationToken;
+  const canRegister =
+    !busy && hasValidVerification();
+
+  $("registerBtn").disabled = !canRegister;
+
+  if (canRegister) {
+
+    $("registerBtn").removeAttribute("disabled");
+
+    $("registerBtn").textContent =
+      "Create Customer Account";
+
+  } else if (busy) {
+
+    $("registerBtn").textContent =
+      "Please wait...";
+
+  } else {
+
+    $("registerBtn").textContent =
+      "Create Customer Account";
+
+  }
 
 }
+
+function setBusy(value) {
+
+  busy = Boolean(value);
+
+  updateButtons();
+
+}
+
+// ========================================
+// CLEAR VERIFICATION
+// ========================================
+
+function clearVerification() {
+
+  verificationToken = null;
+  verifiedPhone = null;
+  verificationExpiresAt = 0;
+
+  clearTimeout(expiryTimer);
+
+  expiryTimer = null;
+
+  $("phone").readOnly = false;
+
+  $("verificationStatus").style.display = "none";
+
+  $("verifyBtn").textContent =
+    "Verify Mobile Number";
+
+  updateButtons();
+
+}
+
+// ========================================
+// ACTIVATE VERIFIED SIGNUP
+// ========================================
+
+function activateVerification(data) {
+
+  const phone = normalizePhone(data?.phone);
+  const token = data?.verificationToken;
+
+  if (
+    data?.success !== true ||
+    data?.verified !== true ||
+    data?.purpose !== "signup" ||
+    !validPhone(phone) ||
+    !validToken(token)
+  ) {
+
+    clearVerification();
+
+    throw new Error(
+      "Invalid verification response. Please check the mobile OTP integration."
+    );
+
+  }
+
+  clearTimeout(expiryTimer);
+
+  verifiedPhone = phone;
+  verificationToken = token;
+
+  const serverExpiry = Number(data.expiresIn);
+
+  if (
+    !Number.isFinite(serverExpiry) ||
+    serverExpiry <= 0
+  ) {
+
+    clearVerification();
+
+    throw new Error(
+      "Invalid verification expiry returned by server."
+    );
+
+  }
+
+  const expirySeconds = Math.min(
+    serverExpiry,
+    600
+  );
+
+  verificationExpiresAt =
+    Date.now() + expirySeconds * 1000;
+
+  $("phone").value = verifiedPhone;
+
+  $("phone").readOnly = true;
+
+  $("verifyBtn").textContent =
+    "Mobile Verified - Verify Again";
+
+  showVerification(
+    "✓ Mobile number successfully verified.",
+    "success"
+  );
+
+  busy = false;
+
+  updateButtons();
+
+  expiryTimer = setTimeout(() => {
+
+    clearVerification();
+
+    showVerification(
+      "Verification expired. Please verify again.",
+      "error"
+    );
+
+    showResult(
+      "Mobile verification expired.",
+      "error"
+    );
+
+  }, expirySeconds * 1000);
+
+  showResult(
+    "SUCCESS! Mobile number verified. Create Customer Account button is now enabled.",
+    "success"
+  );
+
+  $("registerBtn").scrollIntoView({
+
+    behavior: "smooth",
+    block: "center"
+
+  });
+
+}
+
+// ========================================
+// BACKEND API
+// ========================================
 
 async function api(path, body, method = "POST") {
 
@@ -286,7 +563,9 @@ async function api(path, body, method = "POST") {
   if (method !== "GET") {
 
     options.headers = {
+
       "Content-Type": "application/json"
+
     };
 
     options.body = JSON.stringify(body || {});
@@ -309,10 +588,17 @@ async function api(path, body, method = "POST") {
 
   }
 
-  if (!response.ok || result.success !== true) {
+  if (
+    !response.ok ||
+    result?.success !== true
+  ) {
 
     throw new Error(
-      result.error || "Request failed."
+
+      result?.error ||
+      result?.message ||
+      "Request failed. HTTP " + response.status
+
     );
 
   }
@@ -331,48 +617,61 @@ $("verifyBtn").addEventListener("click", () => {
 
   clearVerification();
 
-  if (typeof window.openMobileSignupOTP !== "function") {
+  const attempt = ++widgetAttempt;
 
-    showResult("Mobile OTP script unavailable.", "error");
+  if (
+    typeof window.openMobileSignupOTP !== "function"
+  ) {
+
+    showResult(
+      "Mobile OTP script unavailable.",
+      "error"
+    );
+
     return;
 
   }
 
-  showResult("Opening mobile verification...");
+  showResult(
+    "Opening mobile verification...",
+    "info"
+  );
 
   window.openMobileSignupOTP(
 
     data => {
 
-      verifiedPhone = data.phone;
-      verificationToken = data.verificationToken;
+      if (attempt !== widgetAttempt) return;
 
-      $("phone").value = verifiedPhone;
-      $("phone").readOnly = true;
-      $("registerBtn").disabled = false;
+      try {
 
-      expiryTimer = setTimeout(() => {
+        activateVerification(data);
+
+      } catch (error) {
 
         clearVerification();
 
         showResult(
-          "Verification expired. Please verify again.",
+          error.message,
           "error"
         );
 
-      }, 600000);
-
-      showResult(
-        "SUCCESS! Mobile number verified. Enter name and password, then create account.",
-        "success"
-      );
+      }
 
     },
 
     error => {
 
+      if (attempt !== widgetAttempt) return;
+
       clearVerification();
-      showResult(String(error), "error");
+
+      setBusy(false);
+
+      showResult(
+        String(error),
+        "error"
+      );
 
     }
 
@@ -384,264 +683,449 @@ $("verifyBtn").addEventListener("click", () => {
 // CREATE MOBILE ACCOUNT
 // ========================================
 
-$("registerBtn").addEventListener("click", async () => {
+$("registerBtn").addEventListener(
+  "click",
+  async () => {
 
-  if (busy) return;
+    if (busy) return;
 
-  if (!verificationToken || !verifiedPhone) {
+    if (!hasValidVerification()) {
 
-    showResult("Verify mobile number first.", "error");
-    return;
+      clearVerification();
 
-  }
+      showResult(
+        "Please verify your mobile number first.",
+        "error"
+      );
 
-  const fullName = $("fullName").value.trim();
-  const password = $("password").value;
+      return;
 
-  if (fullName.length < 2 || password.length < 8) {
+    }
+
+    const fullName =
+      $("fullName").value.trim();
+
+    const password =
+      $("password").value;
+
+    if (
+      fullName.length < 2 ||
+      fullName.length > 100
+    ) {
+
+      showResult(
+        "Please enter a valid full name.",
+        "error"
+      );
+
+      $("fullName").focus();
+
+      return;
+
+    }
+
+    if (
+      password.length < 8 ||
+      password.length > 128
+    ) {
+
+      showResult(
+        "Password must contain 8 to 128 characters.",
+        "error"
+      );
+
+      $("password").focus();
+
+      return;
+
+    }
+
+    setBusy(true);
 
     showResult(
-      "Enter a valid name and password of at least 8 characters.",
-      "error"
+      "Creating customer account...",
+      "info"
     );
 
-    return;
+    try {
+
+      await api(
+
+        "/api/auth/register-mobile",
+
+        {
+
+          fullName,
+          phone: verifiedPhone,
+          password,
+          verificationToken
+
+        }
+
+      );
+
+      clearVerification();
+
+      $("password").value = "";
+
+      showVerification(
+        "✓ Customer account created successfully.",
+        "success"
+      );
+
+      showResult(
+        "SUCCESS! Mobile customer account created. You can now test login.",
+        "success"
+      );
+
+    } catch (error) {
+
+      showResult(
+        "Account creation failed: " +
+        error.message,
+        "error"
+      );
+
+    } finally {
+
+      setBusy(false);
+
+    }
 
   }
-
-  setBusy(true);
-
-  try {
-
-    await api("/api/auth/register-mobile", {
-
-      fullName,
-      phone: verifiedPhone,
-      password,
-      verificationToken
-
-    });
-
-    clearVerification();
-
-    $("password").value = "";
-
-    showResult(
-      "SUCCESS! Mobile customer account created. You can now test login.",
-      "success"
-    );
-
-  } catch (error) {
-
-    showResult(error.message, "error");
-
-  } finally {
-
-    setBusy(false);
-
-  }
-
-});
+);
 
 // ========================================
 // MOBILE PASSWORD LOGIN
 // ========================================
 
-$("passwordLoginBtn").addEventListener("click", async () => {
+$("passwordLoginBtn").addEventListener(
+  "click",
+  async () => {
 
-  if (busy) return;
+    if (busy) return;
 
-  const phone = $("phone").value.trim();
-  const password = $("password").value;
+    const phone =
+      normalizePhone($("phone").value);
 
-  if (!/^[6-9]\d{9}$/.test(phone) || !password) {
+    const password =
+      $("password").value;
 
-    showResult(
-      "Enter mobile number and password.",
-      "error"
-    );
+    if (
+      !validPhone(phone) ||
+      !password
+    ) {
 
-    return;
+      showResult(
+        "Enter your registered mobile number and password.",
+        "error"
+      );
 
-  }
+      return;
 
-  setBusy(true);
+    }
 
-  try {
+    widgetAttempt++;
 
-    const result = await api(
-
-      "/api/auth/login-mobile",
-
-      { phone, password }
-
-    );
-
-    clearVerification();
+    setBusy(true);
 
     showResult(
-      "SUCCESS! Password login completed. Welcome " +
-      result.user.fullName,
-      "success"
+      "Checking login details...",
+      "info"
     );
 
-  } catch (error) {
+    try {
 
-    showResult(error.message, "error");
+      const result = await api(
 
-  } finally {
+        "/api/auth/login-mobile",
 
-    $("password").value = "";
-    setBusy(false);
+        {
+          phone,
+          password
+        }
+
+      );
+
+      clearVerification();
+
+      $("password").value = "";
+
+      showResult(
+
+        "SUCCESS! Password login completed. Welcome " +
+        (result.user?.fullName || "Customer"),
+
+        "success"
+
+      );
+
+    } catch (error) {
+
+      showResult(
+        error.message,
+        "error"
+      );
+
+    } finally {
+
+      setBusy(false);
+
+    }
 
   }
-
-});
+);
 
 // ========================================
 // MOBILE OTP LOGIN
 // ========================================
 
-$("otpLoginBtn").addEventListener("click", () => {
+$("otpLoginBtn").addEventListener(
+  "click",
+  () => {
 
-  if (busy) return;
+    if (busy) return;
 
-  clearVerification();
+    clearVerification();
 
-  if (typeof window.openMobileLoginOTP !== "function") {
+    const attempt = ++widgetAttempt;
 
-    showResult("Mobile OTP script unavailable.", "error");
-    return;
+    if (
+      typeof window.openMobileLoginOTP !== "function"
+    ) {
 
-  }
+      showResult(
+        "Mobile OTP script unavailable.",
+        "error"
+      );
 
-  window.openMobileLoginOTP(
-
-    async data => {
-
-      setBusy(true);
-
-      try {
-
-        const result = await api(
-
-          "/api/auth/login-mobile-otp",
-
-          {
-            phone: data.phone,
-            verificationToken: data.verificationToken
-          }
-
-        );
-
-        $("phone").value = data.phone;
-
-        showResult(
-          "SUCCESS! OTP login completed. Welcome " +
-          result.user.fullName,
-          "success"
-        );
-
-      } catch (error) {
-
-        showResult(error.message, "error");
-
-      } finally {
-
-        setBusy(false);
-
-      }
-
-    },
-
-    error => {
-
-      showResult(String(error), "error");
-
-    }
-
-  );
-
-});
-
-// ========================================
-// CHECK CUSTOMER SESSION
-// ========================================
-
-$("sessionBtn").addEventListener("click", async () => {
-
-  if (busy) return;
-
-  setBusy(true);
-
-  try {
-
-    const result = await api(
-
-      "/api/auth/me",
-      null,
-      "GET"
-
-    );
-
-    if (result.authenticated !== true) {
-
-      throw new Error("No active login session.");
+      return;
 
     }
 
     showResult(
-      "SUCCESS! Active session found for " +
-      result.user.fullName,
-      "success"
+      "Opening mobile OTP login...",
+      "info"
     );
 
-  } catch (error) {
+    window.openMobileLoginOTP(
 
-    showResult(error.message, "error");
+      async data => {
 
-  } finally {
+        if (attempt !== widgetAttempt) return;
 
-    setBusy(false);
+        const phone =
+          normalizePhone(data?.phone);
+
+        if (
+          data?.success !== true ||
+          data?.verified !== true ||
+          data?.purpose !== "login" ||
+          !validPhone(phone) ||
+          !validToken(data?.verificationToken)
+        ) {
+
+          showResult(
+            "Invalid mobile login verification.",
+            "error"
+          );
+
+          return;
+
+        }
+
+        setBusy(true);
+
+        try {
+
+          const result = await api(
+
+            "/api/auth/login-mobile-otp",
+
+            {
+
+              phone,
+              verificationToken:
+                data.verificationToken
+
+            }
+
+          );
+
+          $("phone").value = phone;
+
+          $("password").value = "";
+
+          showResult(
+
+            "SUCCESS! OTP login completed. Welcome " +
+            (result.user?.fullName || "Customer"),
+
+            "success"
+
+          );
+
+        } catch (error) {
+
+          showResult(
+            error.message,
+            "error"
+          );
+
+        } finally {
+
+          setBusy(false);
+
+        }
+
+      },
+
+      error => {
+
+        if (attempt !== widgetAttempt) return;
+
+        setBusy(false);
+
+        showResult(
+          String(error),
+          "error"
+        );
+
+      }
+
+    );
 
   }
+);
 
-});
+// ========================================
+// CHECK LOGIN SESSION
+// ========================================
+
+$("sessionBtn").addEventListener(
+  "click",
+  async () => {
+
+    if (busy) return;
+
+    setBusy(true);
+
+    try {
+
+      const result = await api(
+
+        "/api/auth/me",
+        null,
+        "GET"
+
+      );
+
+      if (result.authenticated !== true) {
+
+        throw new Error(
+          "No active login session."
+        );
+
+      }
+
+      showResult(
+
+        "SUCCESS! Active session found for " +
+        (result.user?.fullName || "Customer"),
+
+        "success"
+
+      );
+
+    } catch (error) {
+
+      showResult(
+        error.message,
+        "error"
+      );
+
+    } finally {
+
+      setBusy(false);
+
+    }
+
+  }
+);
 
 // ========================================
 // LOGOUT
 // ========================================
 
-$("logoutBtn").addEventListener("click", async () => {
+$("logoutBtn").addEventListener(
+  "click",
+  async () => {
 
-  if (busy) return;
+    if (busy) return;
 
-  setBusy(true);
+    widgetAttempt++;
 
-  try {
+    setBusy(true);
 
-    await api("/api/auth/logout", {});
+    try {
+
+      await api(
+        "/api/auth/logout",
+        {}
+      );
+
+      clearVerification();
+
+      $("password").value = "";
+
+      showResult(
+        "SUCCESS! Customer logged out.",
+        "success"
+      );
+
+    } catch (error) {
+
+      showResult(
+        error.message,
+        "error"
+      );
+
+    } finally {
+
+      setBusy(false);
+
+    }
+
+  }
+);
+
+// ========================================
+// MOBILE INPUT VALIDATION
+// ========================================
+
+$("phone").addEventListener("input", () => {
+
+  if ($("phone").readOnly) return;
+
+  $("phone").value = normalizePhone(
+    $("phone").value
+  ).slice(0, 10);
+
+  if (verificationToken) {
 
     clearVerification();
-
-    $("password").value = "";
-
-    showResult(
-      "SUCCESS! Customer logged out.",
-      "success"
-    );
-
-  } catch (error) {
-
-    showResult(error.message, "error");
-
-  } finally {
-
-    setBusy(false);
 
   }
 
 });
+
+// ========================================
+// INITIALIZE PAGE
+// ========================================
+
+clearVerification();
+
+updateButtons();
 
 </script>
 
