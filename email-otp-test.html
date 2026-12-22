@@ -1,0 +1,1233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+
+<title>FREE360 Email Account Testing</title>
+
+<style>
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 24px;
+  font-family: Arial, sans-serif;
+  background: #f3f7f7;
+  color: #17232b;
+}
+
+.container {
+  max-width: 480px;
+  margin: 30px auto;
+  padding: 28px;
+  background: white;
+  border-radius: 24px;
+  box-shadow: 0 15px 45px rgba(0,0,0,.08);
+}
+
+.logo {
+  text-align: center;
+  font-size: 32px;
+  font-weight: 800;
+  color: #073b4c;
+}
+
+.logo span {
+  color: #0f9d9a;
+}
+
+h2 {
+  text-align: center;
+}
+
+.subtitle {
+  text-align: center;
+  color: #77838b;
+  line-height: 1.6;
+}
+
+label {
+  display: block;
+  font-size: 14px;
+  font-weight: 700;
+  margin: 16px 0 8px;
+}
+
+input {
+  width: 100%;
+  padding: 14px;
+  border: 1px solid #dce5e7;
+  border-radius: 10px;
+  font-size: 16px;
+}
+
+input:focus {
+  outline: none;
+  border-color: #0f9d9a;
+}
+
+input[readonly] {
+  background: #f0fdf4;
+  border-color: #16a34a;
+}
+
+button {
+  width: 100%;
+  padding: 15px;
+  margin-top: 12px;
+  border: 0;
+  border-radius: 10px;
+  background: #073b4c;
+  color: white;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: .5;
+  cursor: not-allowed;
+}
+
+.secondary {
+  background: #0f9d9a;
+}
+
+.danger {
+  background: #b42318;
+}
+
+#registerBtn:not(:disabled) {
+  background: #15803d;
+}
+
+hr {
+  border: 0;
+  border-top: 1px solid #e5ebed;
+  margin: 28px 0;
+}
+
+.password-box {
+  position: relative;
+}
+
+.password-box input {
+  padding-right: 75px;
+}
+
+.toggle {
+  position: absolute;
+  right: 8px;
+  top: 7px;
+  width: auto;
+  margin: 0;
+  padding: 8px;
+  background: transparent;
+  color: #073b4c;
+  font-size: 12px;
+}
+
+#verificationStatus,
+#result {
+  display: none;
+  padding: 14px;
+  margin-top: 16px;
+  border-radius: 12px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.success {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.error {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.info {
+  background: #e0f2fe;
+  color: #075985;
+}
+
+@media (max-width: 480px) {
+
+  body {
+    padding: 12px;
+  }
+
+  .container {
+    margin: 12px auto;
+    padding: 22px;
+  }
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+  <div class="logo">
+    FREE<span>360</span>
+  </div>
+
+  <h2>Email Account Testing</h2>
+
+  <p class="subtitle">
+    FREE360 email registration, login
+    and session testing.
+  </p>
+
+  <hr>
+
+  <h3>1. Email Signup</h3>
+
+  <label for="fullName">Full Name</label>
+
+  <input
+    id="fullName"
+    type="text"
+    autocomplete="name"
+    maxlength="100"
+    placeholder="Enter full name"
+  >
+
+  <label for="signupEmail">Email Address</label>
+
+  <input
+    id="signupEmail"
+    type="email"
+    autocomplete="email"
+    maxlength="254"
+    placeholder="Enter email address"
+  >
+
+  <button id="sendOtpBtn" type="button">
+    Send Email OTP
+  </button>
+
+  <label for="otp">Verification Code</label>
+
+  <input
+    id="otp"
+    type="text"
+    inputmode="numeric"
+    autocomplete="one-time-code"
+    maxlength="6"
+    placeholder="Enter 6-digit OTP"
+  >
+
+  <button
+    id="verifyOtpBtn"
+    type="button"
+    class="secondary"
+    disabled
+  >
+    Verify Email OTP
+  </button>
+
+  <div
+    id="verificationStatus"
+    role="status"
+    aria-live="polite"
+  ></div>
+
+  <label for="signupPassword">
+    Create Password
+  </label>
+
+  <div class="password-box">
+
+    <input
+      id="signupPassword"
+      type="password"
+      autocomplete="new-password"
+      minlength="8"
+      maxlength="128"
+      placeholder="Minimum 8 characters"
+    >
+
+    <button
+      class="toggle"
+      type="button"
+      data-target="signupPassword"
+    >
+      Show
+    </button>
+
+  </div>
+
+  <label for="confirmPassword">
+    Confirm Password
+  </label>
+
+  <div class="password-box">
+
+    <input
+      id="confirmPassword"
+      type="password"
+      autocomplete="new-password"
+      maxlength="128"
+      placeholder="Re-enter password"
+    >
+
+    <button
+      class="toggle"
+      type="button"
+      data-target="confirmPassword"
+    >
+      Show
+    </button>
+
+  </div>
+
+  <button
+    id="registerBtn"
+    type="button"
+    disabled
+  >
+    Create Customer Account
+  </button>
+
+  <hr>
+
+  <h3>2. Email Login</h3>
+
+  <label for="loginEmail">
+    Registered Email Address
+  </label>
+
+  <input
+    id="loginEmail"
+    type="email"
+    autocomplete="username"
+    maxlength="254"
+    placeholder="Enter registered email"
+  >
+
+  <label for="loginPassword">
+    Password
+  </label>
+
+  <div class="password-box">
+
+    <input
+      id="loginPassword"
+      type="password"
+      autocomplete="current-password"
+      maxlength="128"
+      placeholder="Enter account password"
+    >
+
+    <button
+      class="toggle"
+      type="button"
+      data-target="loginPassword"
+    >
+      Show
+    </button>
+
+  </div>
+
+  <button id="loginBtn" type="button">
+    Login with Email + Password
+  </button>
+
+  <hr>
+
+  <h3>3. Session Testing</h3>
+
+  <button id="sessionBtn" type="button">
+    Check Login Session
+  </button>
+
+  <button
+    id="logoutBtn"
+    type="button"
+    class="danger"
+  >
+    Logout
+  </button>
+
+  <div
+    id="result"
+    role="status"
+    aria-live="polite"
+  ></div>
+
+</div>
+
+<script>
+
+"use strict";
+
+// ========================================
+// ELEMENTS AND STATE
+// ========================================
+
+const $ = id => document.getElementById(id);
+
+let busy = false;
+
+let otpSent = false;
+
+let challengeId = null;
+
+let verificationToken = null;
+
+let verifiedEmail = null;
+
+let verificationExpiresAt = 0;
+
+let expiryTimer = null;
+
+let resendAvailableAt = 0;
+
+// ========================================
+// VALIDATION
+// ========================================
+
+function normalizeEmail(value) {
+
+  return String(value || "")
+    .trim()
+    .toLowerCase();
+
+}
+
+function validEmail(email) {
+
+  return (
+    email.length <= 254 &&
+    /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)
+  );
+
+}
+
+function validPassword(password) {
+
+  return (
+    typeof password === "string" &&
+    password.length >= 8 &&
+    password.length <= 128
+  );
+
+}
+
+function validToken(token) {
+
+  return (
+    typeof token === "string" &&
+    /^[a-f0-9]{64}$/.test(token)
+  );
+
+}
+
+function hasValidVerification() {
+
+  return (
+    validToken(verificationToken) &&
+    validEmail(verifiedEmail || "") &&
+    Date.now() < verificationExpiresAt
+  );
+
+}
+
+// ========================================
+// RESULT MESSAGES
+// ========================================
+
+function showResult(message, type = "info") {
+
+  const box = $("result");
+
+  box.style.display = "block";
+
+  box.className = type;
+
+  box.textContent = String(message);
+
+  box.scrollIntoView({
+    behavior: "smooth",
+    block: "nearest"
+  });
+
+}
+
+function showVerification(
+  message,
+  type = "success"
+) {
+
+  const box = $("verificationStatus");
+
+  box.style.display = "block";
+
+  box.className = type;
+
+  box.textContent = String(message);
+
+}
+
+// ========================================
+// BUTTON STATE
+// ========================================
+
+function updateButtons() {
+
+  const remaining = Math.max(
+    0,
+    Math.ceil(
+      (resendAvailableAt - Date.now()) / 1000
+    )
+  );
+
+  $("sendOtpBtn").disabled =
+    busy || remaining > 0;
+
+  $("sendOtpBtn").textContent =
+    remaining > 0
+      ? `Resend OTP in ${remaining}s`
+      : otpSent
+        ? "Resend Email OTP"
+        : "Send Email OTP";
+
+  $("verifyOtpBtn").disabled =
+    busy || !otpSent || hasValidVerification();
+
+  $("registerBtn").disabled =
+    busy || !hasValidVerification();
+
+  $("loginBtn").disabled = busy;
+
+  $("sessionBtn").disabled = busy;
+
+  $("logoutBtn").disabled = busy;
+
+  $("signupEmail").readOnly =
+    busy || hasValidVerification();
+
+}
+
+function setBusy(value) {
+
+  busy = Boolean(value);
+
+  updateButtons();
+
+}
+
+// ========================================
+// CLEAR VERIFICATION
+// ========================================
+
+function clearVerification() {
+
+  verificationToken = null;
+
+  verifiedEmail = null;
+
+  verificationExpiresAt = 0;
+
+  challengeId = null;
+
+  otpSent = false;
+
+  clearTimeout(expiryTimer);
+
+  expiryTimer = null;
+
+  $("otp").value = "";
+
+  $("verificationStatus").style.display =
+    "none";
+
+  updateButtons();
+
+}
+
+// ========================================
+// BACKEND API
+// ========================================
+
+async function api(
+  path,
+  body,
+  method = "POST"
+) {
+
+  const options = {
+    method,
+    credentials: "same-origin",
+    cache: "no-store"
+  };
+
+  if (method !== "GET") {
+
+    options.headers = {
+      "Content-Type": "application/json"
+    };
+
+    options.body = JSON.stringify(
+      body || {}
+    );
+
+  }
+
+  const response = await fetch(
+    path,
+    options
+  );
+
+  let result;
+
+  try {
+
+    result = await response.json();
+
+  } catch {
+
+    throw new Error(
+      "Invalid server response. HTTP " +
+      response.status
+    );
+
+  }
+
+  if (
+    !response.ok ||
+    result?.success !== true
+  ) {
+
+    throw new Error(
+      result?.error ||
+      result?.message ||
+      "Request failed. HTTP " +
+      response.status
+    );
+
+  }
+
+  return result;
+
+}
+
+// ========================================
+// SHOW / HIDE PASSWORD
+// ========================================
+
+document.querySelectorAll(".toggle")
+  .forEach(button => {
+
+    button.addEventListener("click", () => {
+
+      const input = $(
+        button.dataset.target
+      );
+
+      const show =
+        input.type === "password";
+
+      input.type =
+        show ? "text" : "password";
+
+      button.textContent =
+        show ? "Hide" : "Show";
+
+    });
+
+  });
+
+// ========================================
+// SEND EMAIL OTP
+// ========================================
+
+$("sendOtpBtn").addEventListener(
+  "click",
+  async () => {
+
+    if (
+      busy ||
+      Date.now() < resendAvailableAt
+    ) return;
+
+    const email = normalizeEmail(
+      $("signupEmail").value
+    );
+
+    if (!validEmail(email)) {
+
+      showResult(
+        "Enter a valid email address.",
+        "error"
+      );
+
+      return;
+
+    }
+
+    clearVerification();
+
+    setBusy(true);
+
+    showResult(
+      "Sending email verification code...",
+      "info"
+    );
+
+    try {
+
+      const result = await api(
+
+        "/api/auth/send-otp",
+
+        {
+          email,
+          purpose: "signup"
+        }
+
+      );
+
+      challengeId =
+        result.challengeId || null;
+
+      otpSent = true;
+
+      resendAvailableAt =
+        Date.now() + 60000;
+
+      showResult(
+        "SUCCESS! Email OTP request accepted. Check your inbox and spam folder.",
+        "success"
+      );
+
+      $("otp").focus();
+
+    } catch (error) {
+
+      showResult(
+        error.message,
+        "error"
+      );
+
+    } finally {
+
+      setBusy(false);
+
+    }
+
+  }
+);
+
+// ========================================
+// VERIFY EMAIL OTP
+// ========================================
+
+$("verifyOtpBtn").addEventListener(
+  "click",
+  async () => {
+
+    if (busy || !otpSent) return;
+
+    const email = normalizeEmail(
+      $("signupEmail").value
+    );
+
+    const otp = $("otp").value.trim();
+
+    if (!validEmail(email)) {
+
+      showResult(
+        "Enter a valid email address.",
+        "error"
+      );
+
+      return;
+
+    }
+
+    if (!/^\d{6}$/.test(otp)) {
+
+      showResult(
+        "Enter the 6-digit email OTP.",
+        "error"
+      );
+
+      return;
+
+    }
+
+    setBusy(true);
+
+    showResult(
+      "Verifying email OTP...",
+      "info"
+    );
+
+    try {
+
+      const payload = {
+        email,
+        otp,
+        purpose: "signup"
+      };
+
+      if (challengeId) {
+
+        payload.challengeId =
+          challengeId;
+
+      }
+
+      const result = await api(
+
+        "/api/auth/verify-otp",
+
+        payload
+
+      );
+
+      if (
+        !validToken(
+          result.verificationToken
+        )
+      ) {
+
+        throw new Error(
+          "Verification token missing or invalid."
+        );
+
+      }
+
+      verificationToken =
+        result.verificationToken;
+
+      verifiedEmail = email;
+
+      const seconds = Number(
+        result.expiresIn || 600
+      );
+
+      const expiry = Math.min(
+        Number.isFinite(seconds) &&
+        seconds > 0
+          ? seconds
+          : 600,
+        600
+      );
+
+      verificationExpiresAt =
+        Date.now() + expiry * 1000;
+
+      clearTimeout(expiryTimer);
+
+      expiryTimer = setTimeout(() => {
+
+        clearVerification();
+
+        showVerification(
+          "Verification expired. Please verify again.",
+          "error"
+        );
+
+      }, expiry * 1000);
+
+      $("signupEmail").value =
+        verifiedEmail;
+
+      $("otp").value = "";
+
+      showVerification(
+        "Email successfully verified.",
+        "success"
+      );
+
+      showResult(
+        "SUCCESS! Email verified. You can now create your customer account.",
+        "success"
+      );
+
+    } catch (error) {
+
+      showResult(
+        error.message,
+        "error"
+      );
+
+    } finally {
+
+      setBusy(false);
+
+    }
+
+  }
+);
+
+// ========================================
+// CREATE CUSTOMER ACCOUNT
+// ========================================
+
+$("registerBtn").addEventListener(
+  "click",
+  async () => {
+
+    if (busy) return;
+
+    if (!hasValidVerification()) {
+
+      clearVerification();
+
+      showResult(
+        "Please verify your email first.",
+        "error"
+      );
+
+      return;
+
+    }
+
+    const fullName =
+      $("fullName").value.trim();
+
+    const password =
+      $("signupPassword").value;
+
+    const confirmPassword =
+      $("confirmPassword").value;
+
+    if (
+      fullName.length < 2 ||
+      fullName.length > 100
+    ) {
+
+      showResult(
+        "Enter a valid full name.",
+        "error"
+      );
+
+      return;
+
+    }
+
+    if (!validPassword(password)) {
+
+      showResult(
+        "Password must contain 8 to 128 characters.",
+        "error"
+      );
+
+      return;
+
+    }
+
+    if (password !== confirmPassword) {
+
+      showResult(
+        "Passwords do not match.",
+        "error"
+      );
+
+      return;
+
+    }
+
+    setBusy(true);
+
+    showResult(
+      "Creating customer account...",
+      "info"
+    );
+
+    try {
+
+      const email = verifiedEmail;
+
+      await api(
+
+        "/api/auth/register",
+
+        {
+          fullName,
+          email,
+          password,
+          verificationToken
+        }
+
+      );
+
+      clearVerification();
+
+      $("signupPassword").value = "";
+
+      $("confirmPassword").value = "";
+
+      $("loginEmail").value = email;
+
+      showVerification(
+        "Customer account created successfully.",
+        "success"
+      );
+
+      showResult(
+        "SUCCESS! Email customer account created. You can now test login.",
+        "success"
+      );
+
+    } catch (error) {
+
+      showResult(
+        "Account creation failed: " +
+        error.message,
+        "error"
+      );
+
+    } finally {
+
+      setBusy(false);
+
+    }
+
+  }
+);
+
+// ========================================
+// EMAIL PASSWORD LOGIN
+// ========================================
+
+$("loginBtn").addEventListener(
+  "click",
+  async () => {
+
+    if (busy) return;
+
+    const email = normalizeEmail(
+      $("loginEmail").value
+    );
+
+    const password =
+      $("loginPassword").value;
+
+    if (
+      !validEmail(email) ||
+      !validPassword(password)
+    ) {
+
+      showResult(
+        "Enter your registered email and password.",
+        "error"
+      );
+
+      return;
+
+    }
+
+    setBusy(true);
+
+    showResult(
+      "Checking login details...",
+      "info"
+    );
+
+    try {
+
+      const result = await api(
+
+        "/api/auth/login",
+
+        {
+          email,
+          password
+        }
+
+      );
+
+      $("loginPassword").value = "";
+
+      showResult(
+        "SUCCESS! Email password login completed. Welcome " +
+        (result.user?.fullName || "Customer"),
+        "success"
+      );
+
+    } catch (error) {
+
+      showResult(
+        error.message,
+        "error"
+      );
+
+    } finally {
+
+      setBusy(false);
+
+    }
+
+  }
+);
+
+// ========================================
+// CHECK LOGIN SESSION
+// ========================================
+
+$("sessionBtn").addEventListener(
+  "click",
+  async () => {
+
+    if (busy) return;
+
+    setBusy(true);
+
+    showResult(
+      "Checking login session...",
+      "info"
+    );
+
+    try {
+
+      const result = await api(
+
+        "/api/auth/me",
+
+        null,
+
+        "GET"
+
+      );
+
+      if (
+        result.authenticated !== true
+      ) {
+
+        throw new Error(
+          "No active login session."
+        );
+
+      }
+
+      showResult(
+        "SUCCESS! Active session found for " +
+        (result.user?.fullName || "Customer"),
+        "success"
+      );
+
+    } catch (error) {
+
+      showResult(
+        error.message,
+        "error"
+      );
+
+    } finally {
+
+      setBusy(false);
+
+    }
+
+  }
+);
+
+// ========================================
+// LOGOUT
+// ========================================
+
+$("logoutBtn").addEventListener(
+  "click",
+  async () => {
+
+    if (busy) return;
+
+    setBusy(true);
+
+    showResult(
+      "Logging out...",
+      "info"
+    );
+
+    try {
+
+      await api(
+        "/api/auth/logout",
+        {}
+      );
+
+      clearVerification();
+
+      $("signupPassword").value = "";
+
+      $("confirmPassword").value = "";
+
+      $("loginPassword").value = "";
+
+      showResult(
+        "SUCCESS! Customer logged out.",
+        "success"
+      );
+
+    } catch (error) {
+
+      showResult(
+        error.message,
+        "error"
+      );
+
+    } finally {
+
+      setBusy(false);
+
+    }
+
+  }
+);
+
+// ========================================
+// INPUT VALIDATION
+// ========================================
+
+$("otp").addEventListener("input", () => {
+
+  $("otp").value =
+    $("otp").value
+      .replace(/\D/g, "")
+      .slice(0, 6);
+
+});
+
+$("signupEmail").addEventListener(
+  "input",
+  () => {
+
+    if (!busy) {
+
+      clearVerification();
+
+    }
+
+  }
+);
+
+// ========================================
+// INITIALIZE
+// ========================================
+
+clearVerification();
+
+updateButtons();
+
+setInterval(updateButtons, 1000);
+
+</script>
+
+</body>
+</html>
