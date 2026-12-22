@@ -1,8 +1,9 @@
 import { scrypt, timingSafeEqual } from "node:crypto";
 
-// =========================================
+// ============================================
 // FREE360 - AUTHENTICATION UTILITIES
-// =========================================
+// PASSWORD VERIFICATION DIAGNOSTICS
+// ============================================
 
 const encoder = new TextEncoder();
 
@@ -14,9 +15,9 @@ const SCRYPT_MAX_MEMORY = 32 * 1024 * 1024;
 
 const PASSWORD_ITERATIONS = 600000;
 
-// =========================================
+// ============================================
 // JSON RESPONSE
-// =========================================
+// ============================================
 
 export function json(data, status = 200, headers = {}) {
   return new Response(JSON.stringify(data), {
@@ -29,9 +30,9 @@ export function json(data, status = 200, headers = {}) {
   });
 }
 
-// =========================================
+// ============================================
 // ID AND TOKEN UTILITIES
-// =========================================
+// ============================================
 
 export function generateId() {
   return crypto.randomUUID();
@@ -90,9 +91,9 @@ export function safeCompare(a, b) {
   return timingSafeEqual(first, second);
 }
 
-// =========================================
+// ============================================
 // EMAIL VALIDATION
-// =========================================
+// ============================================
 
 export function normalizeEmail(email) {
   return String(email || "")
@@ -108,9 +109,9 @@ export function isValidEmail(email) {
   );
 }
 
-// =========================================
+// ============================================
 // MOBILE NUMBER VALIDATION
-// =========================================
+// ============================================
 
 export function normalizePhone(phone) {
   let value = String(phone || "")
@@ -133,9 +134,9 @@ export function isValidPhone(phone) {
   );
 }
 
-// =========================================
+// ============================================
 // PASSWORD VALIDATION
-// =========================================
+// ============================================
 
 export function isValidPassword(password) {
   return (
@@ -145,9 +146,23 @@ export function isValidPassword(password) {
   );
 }
 
-// =========================================
+// ============================================
+// SAFE INTERNAL PASSWORD DIAGNOSTICS
+// ============================================
+
+function passwordDiagnostic(code, algorithm = "unknown") {
+  console.log(
+    "FREE360_PASSWORD_DIAGNOSTIC",
+    JSON.stringify({
+      code,
+      algorithm
+    })
+  );
+}
+
+// ============================================
 // SCRYPT PASSWORD DERIVATION
-// =========================================
+// ============================================
 
 function deriveScrypt(password, salt) {
   return new Promise((resolve, reject) => {
@@ -167,15 +182,19 @@ function deriveScrypt(password, salt) {
           return;
         }
 
-        resolve(derivedKey.toString("hex"));
+        try {
+          resolve(derivedKey.toString("hex"));
+        } catch (conversionError) {
+          reject(conversionError);
+        }
       }
     );
   });
 }
 
-// =========================================
+// ============================================
 // LEGACY PBKDF2 COMPATIBILITY
-// =========================================
+// ============================================
 
 async function deriveLegacyPassword(
   password,
@@ -204,12 +223,17 @@ async function deriveLegacyPassword(
   return toHex(derived);
 }
 
-// =========================================
+// ============================================
 // PASSWORD HASHING
-// =========================================
+// ============================================
 
 export async function hashPassword(password) {
   if (!isValidPassword(password)) {
+    passwordDiagnostic(
+      "PASSWORD_INPUT_INVALID",
+      "scrypt"
+    );
+
     throw new Error("Invalid password");
   }
 
@@ -223,6 +247,15 @@ export async function hashPassword(password) {
       salt
     );
 
+    if (!/^[a-f0-9]{64}$/i.test(hash)) {
+      throw new Error("Invalid derived hash");
+    }
+
+    passwordDiagnostic(
+      "PASSWORD_HASH_CREATED",
+      "scrypt"
+    );
+
     return [
       "scrypt",
       SCRYPT_N,
@@ -232,22 +265,20 @@ export async function hashPassword(password) {
       hash
     ].join("$");
 
-  } catch (error) {
-    console.error(
-      "FREE360_PASSWORD_HASH_FAILED",
-      {
-        algorithm: "scrypt",
-        errorType: error?.name || "UnknownError"
-      }
+  } catch {
+
+    passwordDiagnostic(
+      "SCRYPT_HASH_CREATION_FAILED",
+      "scrypt"
     );
 
     throw new Error("Password hashing failed");
   }
 }
 
-// =========================================
+// ============================================
 // PASSWORD VERIFICATION
-// =========================================
+// ============================================
 
 export async function verifyPassword(
   password,
@@ -255,91 +286,251 @@ export async function verifyPassword(
 ) {
   if (
     typeof password !== "string" ||
-    password.length > 128 ||
-    typeof storedHash !== "string"
+    password.length > 128
   ) {
+    passwordDiagnostic(
+      "PASSWORD_INPUT_INVALID"
+    );
+
     return false;
   }
 
-  try {
-    const parts = storedHash.split("$");
+  if (
+    typeof storedHash !== "string" ||
+    !storedHash
+  ) {
+    passwordDiagnostic(
+      "HASH_FORMAT_INVALID"
+    );
 
-    // Current scrypt password format
+    return false;
+  }
+
+  const parts = storedHash.split("$");
+
+  // ==========================================
+  // CURRENT SCRYPT PASSWORD FORMAT
+  // ==========================================
+
+  if (parts[0] === "scrypt") {
+
+    if (parts.length !== 6) {
+
+      passwordDiagnostic(
+        "HASH_FORMAT_INVALID",
+        "scrypt"
+      );
+
+      return false;
+    }
+
+    const [
+      ,
+      n,
+      r,
+      p,
+      saltHex,
+      expected
+    ] = parts;
+
+    // Validate scrypt security parameters
 
     if (
-      parts[0] === "scrypt" &&
-      parts.length === 6
+      n !== String(SCRYPT_N) ||
+      r !== String(SCRYPT_R) ||
+      p !== String(SCRYPT_P)
     ) {
-      const [, n, r, p, saltHex, expected] = parts;
 
-      if (
-        n !== String(SCRYPT_N) ||
-        r !== String(SCRYPT_R) ||
-        p !== String(SCRYPT_P) ||
-        !/^[a-f0-9]{32}$/i.test(saltHex) ||
-        !/^[a-f0-9]{64}$/i.test(expected)
-      ) {
-        return false;
-      }
+      passwordDiagnostic(
+        "SCRYPT_PARAMETERS_INVALID",
+        "scrypt"
+      );
 
-      const actual = await deriveScrypt(
+      return false;
+    }
+
+    // Validate salt and hash format
+
+    if (
+      !/^[a-f0-9]{32}$/i.test(saltHex) ||
+      !/^[a-f0-9]{64}$/i.test(expected)
+    ) {
+
+      passwordDiagnostic(
+        "HASH_FORMAT_INVALID",
+        "scrypt"
+      );
+
+      return false;
+    }
+
+    let actual;
+
+    try {
+
+      actual = await deriveScrypt(
         password,
         fromHex(saltHex)
       );
 
-      return safeCompare(
+    } catch {
+
+      passwordDiagnostic(
+        "SCRYPT_RUNTIME_FAILED",
+        "scrypt"
+      );
+
+      return false;
+    }
+
+    if (!/^[a-f0-9]{64}$/i.test(actual)) {
+
+      passwordDiagnostic(
+        "DERIVED_HASH_INVALID",
+        "scrypt"
+      );
+
+      return false;
+    }
+
+    let matched;
+
+    try {
+
+      matched = safeCompare(
         actual,
         expected.toLowerCase()
       );
+
+    } catch {
+
+      passwordDiagnostic(
+        "PASSWORD_COMPARISON_FAILED",
+        "scrypt"
+      );
+
+      return false;
     }
 
-    // Existing PBKDF2 password format
+    passwordDiagnostic(
+      matched
+        ? "PASSWORD_VERIFIED"
+        : "PASSWORD_MISMATCH",
+      "scrypt"
+    );
+
+    return matched;
+  }
+
+  // ==========================================
+  // LEGACY PBKDF2 PASSWORD FORMAT
+  // ==========================================
+
+  if (parts[0] === "pbkdf2") {
+
+    if (parts.length !== 4) {
+
+      passwordDiagnostic(
+        "HASH_FORMAT_INVALID",
+        "pbkdf2"
+      );
+
+      return false;
+    }
+
+    const [
+      ,
+      count,
+      saltHex,
+      expected
+    ] = parts;
+
+    const iterations = Number(count);
+
+    if (iterations !== PASSWORD_ITERATIONS) {
+
+      passwordDiagnostic(
+        "PBKDF2_PARAMETERS_INVALID",
+        "pbkdf2"
+      );
+
+      return false;
+    }
 
     if (
-      parts[0] === "pbkdf2" &&
-      parts.length === 4
+      !/^[a-f0-9]{32}$/i.test(saltHex) ||
+      !/^[a-f0-9]{64}$/i.test(expected)
     ) {
-      const [, count, saltHex, expected] = parts;
 
-      const iterations = Number(count);
+      passwordDiagnostic(
+        "HASH_FORMAT_INVALID",
+        "pbkdf2"
+      );
 
-      if (
-        iterations !== PASSWORD_ITERATIONS ||
-        !/^[a-f0-9]{32}$/i.test(saltHex) ||
-        !/^[a-f0-9]{64}$/i.test(expected)
-      ) {
-        return false;
-      }
+      return false;
+    }
 
-      const actual = await deriveLegacyPassword(
+    let actual;
+
+    try {
+
+      actual = await deriveLegacyPassword(
         password,
         fromHex(saltHex),
         iterations
       );
 
-      return safeCompare(
+    } catch {
+
+      passwordDiagnostic(
+        "PBKDF2_RUNTIME_FAILED",
+        "pbkdf2"
+      );
+
+      return false;
+    }
+
+    let matched;
+
+    try {
+
+      matched = safeCompare(
         actual,
         expected.toLowerCase()
       );
+
+    } catch {
+
+      passwordDiagnostic(
+        "PASSWORD_COMPARISON_FAILED",
+        "pbkdf2"
+      );
+
+      return false;
     }
 
-    return false;
-
-  } catch (error) {
-    console.error(
-      "FREE360_PASSWORD_VERIFY_FAILED",
-      {
-        errorType: error?.name || "UnknownError"
-      }
+    passwordDiagnostic(
+      matched
+        ? "PASSWORD_VERIFIED"
+        : "PASSWORD_MISMATCH",
+      "pbkdf2"
     );
 
-    return false;
+    return matched;
   }
+
+  // Unknown password algorithm
+
+  passwordDiagnostic(
+    "PASSWORD_ALGORITHM_UNSUPPORTED"
+  );
+
+  return false;
 }
 
-// =========================================
+// ============================================
 // SECURE OTP GENERATION
-// =========================================
+// ============================================
 
 export function generateOTP() {
   const range = 1000000;
@@ -357,9 +548,9 @@ export function generateOTP() {
     .padStart(6, "0");
 }
 
-// =========================================
+// ============================================
 // SECURE OTP HASHING
-// =========================================
+// ============================================
 
 export async function hashOTP(
   env,
@@ -410,9 +601,9 @@ export async function hashOTP(
   return toHex(signature);
 }
 
-// =========================================
+// ============================================
 // AUTHENTICATION SETTINGS
-// =========================================
+// ============================================
 
 export const OTP_EXPIRY_MINUTES = 5;
 
@@ -420,9 +611,9 @@ export const OTP_MAX_ATTEMPTS = 5;
 
 export const SESSION_EXPIRY_DAYS = 30;
 
-// =========================================
+// ============================================
 // EXPIRATION UTILITIES
-// =========================================
+// ============================================
 
 export function getOTPExpiry() {
   return new Date(
@@ -438,9 +629,9 @@ export function getSessionExpiry() {
   ).toISOString();
 }
 
-// =========================================
+// ============================================
 // SECURE SESSION COOKIES
-// =========================================
+// ============================================
 
 const SESSION_COOKIE_NAME =
   "__Host-free360_session";
@@ -493,9 +684,9 @@ export function clearSessionCookie() {
   ].join("; ");
 }
 
-// =========================================
+// ============================================
 // SAME ORIGIN PROTECTION
-// =========================================
+// ============================================
 
 export function isSameOrigin(request) {
   const origin = request.headers.get("Origin");
@@ -507,9 +698,9 @@ export function isSameOrigin(request) {
   return origin === new URL(request.url).origin;
 }
 
-// =========================================
+// ============================================
 // RESEND EMAIL SERVICE
-// =========================================
+// ============================================
 
 export async function sendEmail(
   env,
@@ -553,6 +744,7 @@ export async function sendEmail(
   );
 
   if (!response.ok) {
+
     console.error(
       "FREE360_EMAIL_DELIVERY_FAILED",
       {
@@ -568,9 +760,9 @@ export async function sendEmail(
   return response.json();
 }
 
-// =========================================
+// ============================================
 // FREE360 BRANDED OTP EMAIL
-// =========================================
+// ============================================
 
 export async function sendOTPEmail(
   env,
@@ -757,6 +949,6 @@ export async function sendOTPEmail(
   });
 }
 
-// =========================================
+// ============================================
 // END OF FREE360 AUTHENTICATION UTILITIES
-// =========================================
+// ============================================
