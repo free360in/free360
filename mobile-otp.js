@@ -9,8 +9,7 @@
 
   const WIDGET_ID = "366c766c7153393035393232";
 
-  // Paste your MSG91 CLIENT-SIDE widget token here
-  const WIDGET_TOKEN = "PASTE_CLIENT_WIDGET_TOKEN_HERE";
+  const WIDGET_TOKEN = "602605TJopmOHKXZ6b2a7cfeP1";
 
   const SCRIPT_URLS = [
     "https://verify.msg91.com/otp-provider.js",
@@ -60,9 +59,11 @@
         };
 
         script.onerror = function () {
+
           script.remove();
           index++;
           attempt();
+
         };
 
         document.head.appendChild(script);
@@ -106,16 +107,21 @@
       return;
     }
 
-    // VALIDATE WIDGET CONFIGURATION
+    // VALIDATE WIDGET ID
+
+    if (!WIDGET_ID.trim()) {
+      fail("MSG91 Widget ID is missing.");
+      return;
+    }
+
+    // VALIDATE WIDGET TOKEN
 
     if (
       !WIDGET_TOKEN.trim() ||
       WIDGET_TOKEN === "YOUR_WIDGET_TOKEN" ||
       WIDGET_TOKEN === "PASTE_CLIENT_WIDGET_TOKEN_HERE"
     ) {
-      fail(
-        "MSG91 client-side widget token is missing."
-      );
+      fail("MSG91 client-side widget token is missing.");
       return;
     }
 
@@ -123,7 +129,7 @@
 
     const configuration = {
 
-      widgetId: WIDGET_ID,
+      widgetId: WIDGET_ID.trim(),
 
       tokenAuth: WIDGET_TOKEN.trim(),
 
@@ -141,7 +147,7 @@
 
           if (
             typeof accessToken !== "string" ||
-            !accessToken
+            !accessToken.trim()
           ) {
             throw new Error(
               "Invalid OTP verification response."
@@ -190,16 +196,16 @@
 
           if (
             !response.ok ||
-            result.success !== true ||
-            result.verified !== true ||
-            result.purpose !== purpose ||
-            !/^[6-9]\d{9}$/.test(result.phone || "") ||
+            result?.success !== true ||
+            result?.verified !== true ||
+            result?.purpose !== purpose ||
+            !/^[6-9]\d{9}$/.test(result?.phone || "") ||
             !/^[a-f0-9]{64}$/.test(
-              result.verificationToken || ""
+              result?.verificationToken || ""
             )
           ) {
             throw new Error(
-              result.error ||
+              result?.error ||
               "Mobile verification failed."
             );
           }
@@ -211,13 +217,20 @@
           if (typeof onVerified === "function") {
 
             onVerified({
+
               success: true,
+
               verified: true,
+
               phone: result.phone,
+
               purpose: result.purpose,
+
               verificationToken:
                 result.verificationToken,
+
               expiresIn: result.expiresIn
+
             });
 
           }
