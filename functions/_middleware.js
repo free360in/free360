@@ -3,6 +3,7 @@
 // ============================================
 
 export async function onRequest(context) {
+
   const { request, env, next } = context;
 
   const path = new URL(request.url)
@@ -51,36 +52,65 @@ export async function onRequest(context) {
     );
   }
 
+  function unauthorized() {
+    return new Response(
+      "Authentication required.",
+      {
+        status: 401,
+        headers: {
+          ...securityHeaders,
+          "WWW-Authenticate":
+            'Basic realm="FREE360 Secure Testing", charset="UTF-8"'
+        }
+      }
+    );
+  }
+
+  const authorization =
+    request.headers.get("Authorization") || "";
+
+  const match = authorization.match(
+    /^Basic\s+([A-Za-z0-9+/]+={0,2})$/i
+  );
+
+  if (!match) {
+    return unauthorized();
+  }
+
+  let credentials;
+
   try {
-    const encoder = new TextEncoder();
 
-    // UTF-8 SAFE BASIC AUTH ENCODING
+    const decoded = atob(match[1]);
 
-    const credentialBytes = encoder.encode(
-      "free360:" + password
+    const bytes = Uint8Array.from(
+      decoded,
+      character => character.charCodeAt(0)
     );
 
-    const binaryCredentials = Array.from(
-      credentialBytes,
-      byte => String.fromCharCode(byte)
-    ).join("");
+    credentials = new TextDecoder(
+      "utf-8",
+      { fatal: true }
+    ).decode(bytes);
 
-    const expected =
-      "Basic " + btoa(binaryCredentials);
+  } catch {
+    return unauthorized();
+  }
 
-    const received =
-      request.headers.get("Authorization") || "";
+  try {
 
-    // CONSTANT-TIME HASH COMPARISON
+    const encoder = new TextEncoder();
 
-    const a = new Uint8Array(
+    const expected = "free360:" + password;
+
+    const receivedHash = new Uint8Array(
       await crypto.subtle.digest(
         "SHA-256",
-        encoder.encode(received)
+        encoder.encode(credentials)
       )
     );
 
-    const b = new Uint8Array(
+    const expectedHash = new Uint8Array(
       await crypto.subtle.digest(
         "SHA-256",
         encoder.encode(expected)
@@ -89,25 +119,17 @@ export async function onRequest(context) {
 
     let difference = 0;
 
-    for (let i = 0; i < a.length; i++) {
-      difference |= a[i] ^ b[i];
+    for (let i = 0; i < expectedHash.length; i++) {
+      difference |=
+        receivedHash[i] ^ expectedHash[i];
     }
 
     if (difference !== 0) {
-      return new Response(
-        "Authentication required.",
-        {
-          status: 401,
-          headers: {
-            ...securityHeaders,
-            "WWW-Authenticate":
-              'Basic realm="FREE360 Private Testing", charset="UTF-8"'
-          }
-        }
-      );
+      return unauthorized();
     }
 
   } catch {
+
     console.error(
       "FREE360_PRIVATE_AUTH_ERROR"
     );
@@ -119,9 +141,8 @@ export async function onRequest(context) {
         headers: securityHeaders
       }
     );
-  }
 
-  // ALLOW AUTHENTICATED REQUEST
+  }
 
   const response = await next();
 
