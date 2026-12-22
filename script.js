@@ -2,6 +2,7 @@
 
 const $ = (selector, root = document) => root.querySelector(selector);
 const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
+
 const CART_KEY = 'free360_cart';
 const money = value => `₹${Number(value || 0).toLocaleString('en-IN')}`;
 
@@ -9,17 +10,39 @@ function readCart() {
   try {
     const saved = JSON.parse(localStorage.getItem(CART_KEY) || '[]');
     if (!Array.isArray(saved)) return [];
-    return saved.filter(item => item && typeof item.name === 'string' && Number.isFinite(Number(item.price)) && Number.isInteger(Number(item.qty)) && Number(item.qty) > 0)
-      .map(item => ({ name: item.name, price: Math.max(0, Number(item.price)), qty: Math.min(5, Number(item.qty)) }));
-  } catch { return []; }
+
+    return saved
+      .filter(item =>
+        item &&
+        typeof item.name === 'string' &&
+        Number.isFinite(Number(item.price)) &&
+        Number.isInteger(Number(item.qty)) &&
+        Number(item.qty) > 0
+      )
+      .map(item => ({
+        name: item.name,
+        price: Math.max(0, Number(item.price)),
+        qty: Math.min(5, Number(item.qty))
+      }));
+  } catch {
+    return [];
+  }
 }
+
 let cart = readCart();
 
-function cartSubtotal() { return cart.reduce((sum, item) => sum + item.price * item.qty, 0); }
-function cartQuantity() { return cart.reduce((sum, item) => sum + item.qty, 0); }
+function cartSubtotal() {
+  return cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+}
+
+function cartQuantity() {
+  return cart.reduce((sum, item) => sum + item.qty, 0);
+}
 
 function saveCart() {
-  try { localStorage.setItem(CART_KEY, JSON.stringify(cart)); } catch { /* Storage may be unavailable. */ }
+  try {
+    localStorage.setItem(CART_KEY, JSON.stringify(cart));
+  } catch {}
 }
 
 function renderCart() {
@@ -31,11 +54,25 @@ function renderCart() {
   if (total) total.textContent = money(cartSubtotal());
 
   if (items) {
-    items.innerHTML = cart.length ? cart.map((item, index) => `
-      <div class="cart-row">
-        <div><b>${escapeHTML(item.name)}</b><br><small>${money(item.price)} × ${item.qty}</small></div>
-        <div><b>${money(item.price * item.qty)}</b><br><button type="button" data-remove="${index}" aria-label="Remove ${escapeHTML(item.name)}">Remove</button></div>
-      </div>`).join('') : '<p class="empty">Your bag is waiting for something good.</p>';
+    items.innerHTML = cart.length
+      ? cart.map((item, index) => `
+        <div class="cart-row">
+          <div>
+            <b>${escapeHTML(item.name)}</b><br>
+            <small>${money(item.price)} × ${item.qty}</small>
+          </div>
+          <div>
+            <b>${money(item.price * item.qty)}</b><br>
+            <button
+              type="button"
+              data-remove="${index}"
+              aria-label="Remove ${escapeHTML(item.name)}">
+              Remove
+            </button>
+          </div>
+        </div>
+      `).join('')
+      : '<p class="empty">Your bag is waiting for something good.</p>';
   }
 
   saveCart();
@@ -51,62 +88,129 @@ function escapeHTML(value) {
   }[char]));
 }
 
-function openCart() { document.body.classList.add('cart-open'); }
-function closeCart() { document.body.classList.remove('cart-open'); }
+function openCart() {
+  document.body.classList.add('cart-open');
+}
+
+function closeCart() {
+  document.body.classList.remove('cart-open');
+}
 
 $('#cartOpen')?.addEventListener('click', openCart);
 $('#cartClose')?.addEventListener('click', closeCart);
 $('#backdrop')?.addEventListener('click', closeCart);
 
-$('#menuBtn')?.addEventListener('click', () => $('#nav')?.classList.toggle('show'));
+$('#menuBtn')?.addEventListener('click', () => {
+  $('#nav')?.classList.toggle('show');
+});
 
 $('#nav')?.addEventListener('click', event => {
-  if (event.target.closest('a')) $('#nav').classList.remove('show');
+  if (event.target.closest('a')) {
+    $('#nav').classList.remove('show');
+  }
 });
 
-$$('.add-btn').forEach(button => button.addEventListener('click', () => {
-  const name = button.dataset.name;
-  const price = Number(button.dataset.price);
 
-  if (!name || !Number.isFinite(price) || price < 0) return;
+// =========================================
+// ADD TO CART + REMOVE FROM CART
+// =========================================
 
-  const existing = cart.find(item => item.name === name);
+document.addEventListener('click', event => {
 
-  if (existing) {
-    if (existing.qty >= 5) {
-      alert('Maximum 5 of this item can be added.');
+  const addButton = event.target.closest(
+    '.add-btn, [data-add-to-cart]'
+  );
+
+  if (addButton) {
+    event.preventDefault();
+
+    const name = String(
+      addButton.dataset.name ||
+      addButton.getAttribute('data-name') ||
+      ''
+    ).trim();
+
+    const price = Number(
+      addButton.dataset.price ||
+      addButton.getAttribute('data-price')
+    );
+
+    if (!name || !Number.isFinite(price) || price < 0) {
+      console.error(
+        'FREE360: Add-to-cart button needs data-name and data-price.',
+        addButton
+      );
+
+      alert('Product details missing. Please refresh the page and try again.');
       return;
     }
-    existing.qty += 1;
-  } else {
-    cart.push({ name, price, qty: 1 });
+
+    const existing = cart.find(item => item.name === name);
+
+    if (existing) {
+      if (existing.qty >= 5) {
+        alert('Maximum 5 of this item can be added.');
+        return;
+      }
+
+      existing.qty += 1;
+
+    } else {
+      cart.push({
+        name,
+        price,
+        qty: 1
+      });
+    }
+
+    renderCart();
+    openCart();
+
+    return;
   }
 
-  renderCart();
-  openCart();
-}));
-
-$('#cartItems')?.addEventListener('click', event => {
   const removeButton = event.target.closest('[data-remove]');
-  if (!removeButton) return;
 
-  const index = Number(removeButton.dataset.remove);
+  if (removeButton) {
+    const index = Number(removeButton.dataset.remove);
 
-  if (Number.isInteger(index) && index >= 0 && index < cart.length) {
-    cart.splice(index, 1);
+    if (
+      Number.isInteger(index) &&
+      index >= 0 &&
+      index < cart.length
+    ) {
+      cart.splice(index, 1);
+      renderCart();
+    }
   }
 
-  renderCart();
 });
 
-$$('.filter').forEach(button => button.addEventListener('click', () => {
-  $$('.filter').forEach(item => item.classList.toggle('active', item === button));
 
-  $$('.product').forEach(product => {
-    product.hidden = button.dataset.filter !== 'all' &&
-      product.dataset.category !== button.dataset.filter;
+// =========================================
+// PRODUCT FILTERS
+// =========================================
+
+$$('.filter').forEach(button => {
+  button.addEventListener('click', () => {
+
+    $$('.filter').forEach(item => {
+      item.classList.toggle('active', item === button);
+    });
+
+    $$('.product').forEach(product => {
+      product.hidden =
+        button.dataset.filter !== 'all' &&
+        product.dataset.category !== button.dataset.filter;
+    });
+
   });
-}));
+});
+
+
+// =========================================
+// CHECKOUT MODAL
+// =========================================
 
 const checkoutModal = $('#checkoutModal');
 const checkoutForm = $('#checkoutForm');
@@ -115,45 +219,109 @@ const checkoutMessage = $('#checkoutMessage');
 
 function setCheckoutMessage(message, type = 'info') {
   if (!checkoutMessage) return;
+
   checkoutMessage.textContent = message;
   checkoutMessage.dataset.state = type;
 }
 
 function setPayButtonBusy(busy, label) {
   if (!checkoutButton) return;
+
   checkoutButton.disabled = busy;
-  checkoutButton.textContent = label || (busy ? 'Please wait…' : 'Pay advance & place order →');
+
+  checkoutButton.textContent =
+    label ||
+    (busy ? 'Please wait…' : 'Pay advance & place order →');
 }
 
-$('#checkout')?.addEventListener('click', () => {
+function openCheckout() {
+
   if (!cart.length || cartSubtotal() <= 0) {
     alert('Please add a mobile case to your bag before checkout.');
     return;
   }
 
-  if (checkoutModal) checkoutModal.hidden = false;
+  if (!checkoutModal) {
+    console.error('FREE360: #checkoutModal was not found.');
 
-  setCheckoutMessage('Your remaining product balance is payable at delivery (COD).');
-});
+    alert('Checkout window is unavailable. Please refresh the page.');
+    return;
+  }
 
-$('#checkoutClose')?.addEventListener('click', () => {
-  if (checkoutModal) checkoutModal.hidden = true;
+  checkoutModal.hidden = false;
+  checkoutModal.removeAttribute('hidden');
+
+  checkoutModal.setAttribute('aria-hidden', 'false');
+
+  checkoutModal.classList.add('open', 'active', 'show');
+
+  checkoutModal.style.display = 'flex';
+
+  document.body.style.overflow = 'hidden';
+
+  setCheckoutMessage(
+    'Your remaining product balance is payable at delivery (COD).'
+  );
+}
+
+function closeCheckout() {
+  if (!checkoutModal) return;
+
+  checkoutModal.hidden = true;
+
+  checkoutModal.setAttribute('aria-hidden', 'true');
+
+  checkoutModal.classList.remove('open', 'active', 'show');
+
+  checkoutModal.style.display = 'none';
+
+  document.body.style.overflow = '';
+}
+
+
+// Delegated checkout button handling
+document.addEventListener('click', event => {
+
+  if (event.target.closest('#checkout')) {
+    event.preventDefault();
+    openCheckout();
+  }
+
+  if (event.target.closest('#checkoutClose')) {
+    event.preventDefault();
+    closeCheckout();
+  }
+
 });
 
 checkoutModal?.addEventListener('click', event => {
-  if (event.target === checkoutModal) checkoutModal.hidden = true;
+  if (event.target === checkoutModal) {
+    closeCheckout();
+  }
 });
 
+
+// =========================================
+// RAZORPAY PAYMENT
+// =========================================
+
 checkoutForm?.addEventListener('submit', async event => {
+
   event.preventDefault();
 
   if (!cart.length) {
-    setCheckoutMessage('Your bag is empty. Add a case before continuing.', 'error');
+    setCheckoutMessage(
+      'Your bag is empty. Add a case before continuing.',
+      'error'
+    );
     return;
   }
 
   if (!window.Razorpay) {
-    setCheckoutMessage('Secure payment could not load. Check your internet connection and refresh the page.', 'error');
+    setCheckoutMessage(
+      'Secure payment could not load. Check your internet connection and refresh the page.',
+      'error'
+    );
     return;
   }
 
@@ -178,32 +346,58 @@ checkoutForm?.addEventListener('submit', async event => {
   const advance = String(form.get('advance') || '');
 
   setPayButtonBusy(true, 'Creating secure payment…');
-  setCheckoutMessage('Connecting securely to Razorpay. Please do not close this window.');
+
+  setCheckoutMessage(
+    'Connecting securely to Razorpay. Please do not close this window.'
+  );
 
   try {
+
     const response = await fetch('/api/payment/create-order', {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ customer, items, advance })
+
+      headers: {
+        'Content-Type': 'application/json'
+      },
+
+      body: JSON.stringify({
+        customer,
+        items,
+        advance
+      })
     });
 
     const data = await response.json().catch(() => ({}));
 
     if (!response.ok) {
-      throw new Error(data.error || 'Checkout could not start. Please try again.');
+      throw new Error(
+        data.error || 'Checkout could not start. Please try again.'
+      );
     }
 
-    if (!data.keyId || !data.razorpayOrderId || !data.orderId ||
-        !Number.isInteger(Number(data.amount))) {
-      throw new Error('The payment service returned incomplete details. Please contact support.');
+    if (
+      !data.keyId ||
+      !data.razorpayOrderId ||
+      !data.orderId ||
+      !Number.isInteger(Number(data.amount))
+    ) {
+      throw new Error(
+        'The payment service returned incomplete details. Please contact support.'
+      );
     }
 
     const options = {
+
       key: data.keyId,
+
       amount: Number(data.amount),
+
       currency: data.currency || 'INR',
+
       name: 'FREE360',
+
       description: 'Advance payment — remaining balance COD',
+
       order_id: data.razorpayOrderId,
 
       prefill: {
@@ -222,26 +416,44 @@ checkoutForm?.addEventListener('submit', async event => {
 
       modal: {
         ondismiss: () => {
-          setCheckoutMessage('Payment was not completed. Your order is not confirmed. You can try again.');
+
+          setCheckoutMessage(
+            'Payment was not completed. Your order is not confirmed. You can try again.'
+          );
+
           setPayButtonBusy(false);
         }
       },
 
       handler: async paymentResponse => {
+
         setPayButtonBusy(true, 'Verifying payment…');
-        setCheckoutMessage('Payment received by the gateway. Verifying it securely…');
+
+        setCheckoutMessage(
+          'Payment received by the gateway. Verifying it securely…'
+        );
 
         try {
-          const verifyResponse = await fetch('/api/payment/verify', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-              ...paymentResponse,
-              orderId: data.orderId
-            })
-          });
 
-          const verification = await verifyResponse.json().catch(() => ({}));
+          const verifyResponse = await fetch(
+            '/api/payment/verify',
+            {
+              method: 'POST',
+
+              headers: {
+                'Content-Type': 'application/json'
+              },
+
+              body: JSON.stringify({
+                ...paymentResponse,
+                orderId: data.orderId
+              })
+            }
+          );
+
+          const verification = await verifyResponse
+            .json()
+            .catch(() => ({}));
 
           if (!verifyResponse.ok || !verification.success) {
             throw new Error(
@@ -256,13 +468,17 @@ checkoutForm?.addEventListener('submit', async event => {
           );
 
           cart = [];
+
           renderCart();
+
           closeCart();
+
           checkoutForm.reset();
 
           setPayButtonBusy(false, 'Payment verified');
 
         } catch (error) {
+
           setCheckoutMessage(
             error.message ||
             'Payment status is being checked. Please contact support before retrying.',
@@ -277,6 +493,7 @@ checkoutForm?.addEventListener('submit', async event => {
     const razorpayCheckout = new window.Razorpay(options);
 
     razorpayCheckout.on('payment.failed', failure => {
+
       setCheckoutMessage(
         failure?.error?.description ||
         'Payment failed. No order confirmation was issued. Please try again.',
@@ -289,6 +506,7 @@ checkoutForm?.addEventListener('submit', async event => {
     razorpayCheckout.open();
 
   } catch (error) {
+
     setCheckoutMessage(
       error.message || 'Something went wrong. Please try again.',
       'error'
@@ -296,6 +514,7 @@ checkoutForm?.addEventListener('submit', async event => {
 
     setPayButtonBusy(false);
   }
+
 });
 // =========================================
 // FREE360 CLAIM POPUP
@@ -307,7 +526,9 @@ function openClaim() {
   if (!claimModal) return;
 
   claimModal.hidden = false;
+
   claimModal.setAttribute('aria-hidden', 'false');
+
   document.body.style.overflow = 'hidden';
 
   $('#claimForm input[name="claimName"]')?.focus();
@@ -317,11 +538,14 @@ function closeClaim() {
   if (!claimModal) return;
 
   claimModal.hidden = true;
+
   claimModal.setAttribute('aria-hidden', 'true');
+
   document.body.style.overflow = '';
 }
 
 $('#freeSkinOpen')?.addEventListener('click', () => {
+
   try {
     sessionStorage.setItem('free360_claim_popup_seen', '1');
   } catch {}
@@ -330,6 +554,7 @@ $('#freeSkinOpen')?.addEventListener('click', () => {
 });
 
 $('#claimClose')?.addEventListener('click', () => {
+
   try {
     sessionStorage.setItem('free360_claim_popup_seen', '1');
   } catch {}
@@ -337,102 +562,140 @@ $('#claimClose')?.addEventListener('click', () => {
   closeClaim();
 });
 
-// Automatically show popup once per browser tab session.
 if (claimModal && document.body.contains($('#freeSkinOpen'))) {
+
   let popupAlreadySeen = false;
 
   try {
-    popupAlreadySeen = sessionStorage.getItem('free360_claim_popup_seen') === '1';
+    popupAlreadySeen =
+      sessionStorage.getItem('free360_claim_popup_seen') === '1';
   } catch {}
 
   if (!popupAlreadySeen) {
+
     window.setTimeout(() => {
+
       let stillUnseen = false;
 
       try {
-        stillUnseen = sessionStorage.getItem('free360_claim_popup_seen') !== '1';
+        stillUnseen =
+          sessionStorage.getItem('free360_claim_popup_seen') !== '1';
       } catch {
         stillUnseen = true;
       }
 
       if (stillUnseen) {
+
         try {
           sessionStorage.setItem('free360_claim_popup_seen', '1');
         } catch {}
 
         openClaim();
       }
+
     }, 2200);
   }
 }
 
 claimModal?.addEventListener('click', event => {
-  if (event.target === claimModal) closeClaim();
+  if (event.target === claimModal) {
+    closeClaim();
+  }
 });
 
 document.addEventListener('keydown', event => {
+
   if (event.key === 'Escape') {
-    if (claimModal && !claimModal.hidden) closeClaim();
+
+    if (claimModal && !claimModal.hidden) {
+      closeClaim();
+    }
 
     if (checkoutModal && !checkoutModal.hidden) {
-      checkoutModal.hidden = true;
+      closeCheckout();
     }
 
     closeCart();
   }
+
 });
 
 $('#claimForm')?.addEventListener('submit', async event => {
+
   event.preventDefault();
 
   const formElement = event.currentTarget;
+
   const form = new FormData(formElement);
+
   const status = $('#claimStatus');
+
   const submit = $('button[type="submit"]', formElement);
 
   if (submit) submit.disabled = true;
-  if (status) status.textContent = 'Submitting your claim…';
+
+  if (status) {
+    status.textContent = 'Submitting your claim…';
+  }
 
   try {
+
     const response = await fetch('/api/claim', {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+
+      headers: {
+        'Content-Type': 'application/json'
+      },
 
       body: JSON.stringify({
+
         name: String(form.get('claimName') || '').trim(),
+
         email: String(form.get('claimEmail') || '').trim(),
+
         privacyConsent: form.get('privacyConsent') === 'on',
+
         marketingConsent: form.get('marketingConsent') === 'on'
+
       })
     });
 
     const result = await response.json().catch(() => ({}));
 
     if (!response.ok) {
-      throw new Error(result.error || 'Could not submit your claim. Please try again.');
+      throw new Error(
+        result.error || 'Could not submit your claim. Please try again.'
+      );
     }
 
     if (status) {
-      status.textContent = 'Thank you! Your free skin claim request has been received.';
+      status.textContent =
+        'Thank you! Your free skin claim request has been received.';
     }
 
     formElement.reset();
 
   } catch (error) {
+
     if (status) {
-      status.textContent = error.message === 'Failed to fetch'
-        ? 'Claim registration will activate after the website backend is deployed.'
-        : (error.message || 'Could not submit your claim.');
+
+      status.textContent =
+        error.message === 'Failed to fetch'
+          ? 'Claim registration will activate after the website backend is deployed.'
+          : (error.message || 'Could not submit your claim.');
     }
 
   } finally {
+
     if (submit) submit.disabled = false;
+
   }
+
 });
 
 
 // =========================================
-// FREE360 ADVANCED DEVICE FINDER
+// FREE360 DEVICE FINDER DATABASE
 // =========================================
 
 const phoneBrands = [
@@ -456,10 +719,6 @@ const phoneBrands = [
   'Redmi',
   'Xiaomi'
 ];
-
-
-// Common India-market models.
-// Additional models can be added to these arrays.
 
 const phoneModelsByBrand = {
 
@@ -948,24 +1207,38 @@ const phoneModelsByBrand = {
     'Mi A2',
     'Mi A1'
   ]
+
 };
 // =========================================
-// DEVICE FINDER FUNCTIONALITY
+// ADVANCED DEVICE FINDER
 // =========================================
 
 (() => {
+
   const form = $('#deviceFinder');
   const brandInput = $('#phoneBrand');
   const modelInput = $('#phoneModel');
+
   const brandMenu = $('#brandDropdown');
   const modelMenu = $('#modelDropdown');
+
   const brandClear = $('#brandClear');
   const modelClear = $('#modelClear');
+
   const message = $('#deviceMessage');
+
   const recentWrap = $('#recentDevices');
   const recentList = $('#recentDeviceList');
 
-  if (!form || !brandInput || !modelInput || !brandMenu || !modelMenu) return;
+  if (
+    !form ||
+    !brandInput ||
+    !modelInput ||
+    !brandMenu ||
+    !modelMenu
+  ) {
+    return;
+  }
 
   const RECENT_KEY = 'free360_recent_devices';
 
@@ -973,10 +1246,12 @@ const phoneModelsByBrand = {
   let brandActive = -1;
   let modelActive = -1;
 
-  const norm = value => String(value || '').trim().toLocaleLowerCase();
+  const norm = value =>
+    String(value || '').trim().toLocaleLowerCase();
 
   function say(text, state = '') {
     if (!message) return;
+
     message.textContent = text;
     message.dataset.state = state;
   }
@@ -991,66 +1266,98 @@ const phoneModelsByBrand = {
   }
 
   function clearVisibility() {
-    if (brandClear) brandClear.hidden = !brandInput.value;
-    if (modelClear) modelClear.hidden = !modelInput.value;
+    if (brandClear) {
+      brandClear.hidden = !brandInput.value;
+    }
+
+    if (modelClear) {
+      modelClear.hidden = !modelInput.value;
+    }
   }
 
   function draw(menu, values, select, emptyText, which) {
+
     menu.replaceChildren();
 
     if (!values.length) {
+
       const empty = document.createElement('div');
+
       empty.className = 'finder-empty';
       empty.textContent = emptyText;
+
       menu.append(empty);
+
       show(menu);
       return;
     }
 
     values.slice(0, 60).forEach(value => {
+
       const option = document.createElement('button');
 
       option.type = 'button';
       option.className = 'finder-option';
+
       option.setAttribute('role', 'option');
+
       option.textContent = value;
 
-      option.addEventListener('mousedown', event => event.preventDefault());
-      option.addEventListener('click', () => select(value));
+      option.addEventListener('mousedown', event => {
+        event.preventDefault();
+      });
+
+      option.addEventListener('click', () => {
+        select(value);
+      });
 
       menu.append(option);
     });
 
-    if (which === 'brand') brandActive = -1;
-    else modelActive = -1;
+    if (which === 'brand') {
+      brandActive = -1;
+    } else {
+      modelActive = -1;
+    }
 
     show(menu);
   }
 
   function selectBrand(brand) {
+
     chosenBrand = brand;
+
     brandInput.value = brand;
+
     modelInput.value = '';
+
     modelInput.disabled = false;
 
-    modelInput.placeholder = (phoneModelsByBrand[brand] || []).length
-      ? 'Search your phone model'
-      : 'Enter your phone model';
+    modelInput.placeholder =
+      (phoneModelsByBrand[brand] || []).length
+        ? 'Search your phone model'
+        : 'Enter your phone model';
 
     hide(brandMenu);
     hide(modelMenu);
+
     clearVisibility();
 
     say(`Now search your ${brand} phone model.`);
+
     modelInput.focus();
   }
 
   function searchBrands() {
+
     const q = norm(brandInput.value);
 
     chosenBrand = '';
+
     modelInput.value = '';
+
     modelInput.disabled = true;
+
     modelInput.placeholder = 'Select brand first';
 
     hide(modelMenu);
@@ -1071,12 +1378,14 @@ const phoneModelsByBrand = {
   }
 
   function searchModels() {
+
     if (!chosenBrand) {
       hide(modelMenu);
       return;
     }
 
     const q = norm(modelInput.value);
+
     const models = phoneModelsByBrand[chosenBrand] || [];
 
     const matches = models.filter(model =>
@@ -1087,9 +1396,13 @@ const phoneModelsByBrand = {
       modelMenu,
       matches,
       value => {
+
         modelInput.value = value;
+
         hide(modelMenu);
+
         clearVisibility();
+
         say(`Selected device: ${chosenBrand} ${value}`);
       },
       models.length
@@ -1100,7 +1413,10 @@ const phoneModelsByBrand = {
   }
 
   function keyboard(event, menu, select, which) {
-    const options = [...menu.querySelectorAll('.finder-option')];
+
+    const options = [
+      ...menu.querySelectorAll('.finder-option')
+    ];
 
     if (event.key === 'Escape') {
       hide(menu);
@@ -1109,59 +1425,92 @@ const phoneModelsByBrand = {
 
     if (!options.length) return;
 
-    let active = which === 'brand' ? brandActive : modelActive;
+    let active =
+      which === 'brand' ? brandActive : modelActive;
 
     if (event.key === 'ArrowDown') {
+
       event.preventDefault();
+
       active = Math.min(active + 1, options.length - 1);
+
     } else if (event.key === 'ArrowUp') {
+
       event.preventDefault();
+
       active = Math.max(active - 1, 0);
+
     } else if (event.key === 'Enter' && active >= 0) {
+
       event.preventDefault();
+
       select(options[active].textContent);
+
       return;
+
     } else {
       return;
     }
 
     options.forEach((element, index) => {
-      element.classList.toggle('active', index === active);
+
+      element.classList.toggle(
+        'active',
+        index === active
+      );
 
       if (index === active) {
-        element.scrollIntoView({ block: 'nearest' });
+        element.scrollIntoView({
+          block: 'nearest'
+        });
       }
+
     });
 
-    if (which === 'brand') brandActive = active;
-    else modelActive = active;
+    if (which === 'brand') {
+      brandActive = active;
+    } else {
+      modelActive = active;
+    }
   }
 
   function recentRead() {
+
     try {
-      const value = JSON.parse(localStorage.getItem(RECENT_KEY) || '[]');
+
+      const value = JSON.parse(
+        localStorage.getItem(RECENT_KEY) || '[]'
+      );
+
       return Array.isArray(value) ? value : [];
+
     } catch {
       return [];
     }
   }
 
   function renderRecent() {
+
     if (!recentWrap || !recentList) return;
 
     const recent = recentRead();
 
     recentList.replaceChildren();
+
     recentWrap.hidden = !recent.length;
 
     recent.forEach(device => {
+
       const button = document.createElement('button');
 
       button.type = 'button';
+
       button.className = 'recent-device';
+
       button.textContent = device;
 
       button.addEventListener('click', () => {
+
         const brand = phoneBrands.find(item =>
           device.startsWith(item + ' ')
         );
@@ -1170,9 +1519,11 @@ const phoneModelsByBrand = {
 
         selectBrand(brand);
 
-        modelInput.value = device.slice(brand.length).trim();
+        modelInput.value =
+          device.slice(brand.length).trim();
 
         clearVisibility();
+
         say(`Selected device: ${device}`);
       });
 
@@ -1181,24 +1532,40 @@ const phoneModelsByBrand = {
   }
 
   function saveRecent(device) {
+
     const next = [
       device,
       ...recentRead().filter(item => item !== device)
     ].slice(0, 6);
 
     try {
-      localStorage.setItem(RECENT_KEY, JSON.stringify(next));
+      localStorage.setItem(
+        RECENT_KEY,
+        JSON.stringify(next)
+      );
     } catch {}
 
     renderRecent();
   }
 
+
+  // Brand search
+
   brandInput.addEventListener('input', searchBrands);
+
   brandInput.addEventListener('focus', searchBrands);
 
   brandInput.addEventListener('keydown', event => {
-    keyboard(event, brandMenu, selectBrand, 'brand');
+    keyboard(
+      event,
+      brandMenu,
+      selectBrand,
+      'brand'
+    );
   });
+
+
+  // Model search
 
   modelInput.addEventListener('input', () => {
     searchModels();
@@ -1206,62 +1573,102 @@ const phoneModelsByBrand = {
   });
 
   modelInput.addEventListener('focus', () => {
-    if (chosenBrand) searchModels();
+    if (chosenBrand) {
+      searchModels();
+    }
   });
 
   modelInput.addEventListener('keydown', event => {
+
     keyboard(
       event,
       modelMenu,
       value => {
+
         modelInput.value = value;
+
         hide(modelMenu);
+
         clearVisibility();
+
       },
       'model'
     );
+
   });
 
+
+  // Clear brand
+
   brandClear?.addEventListener('click', () => {
+
     brandInput.value = '';
+
     modelInput.value = '';
+
     chosenBrand = '';
 
     modelInput.disabled = true;
+
     modelInput.placeholder = 'Select brand first';
 
     hide(brandMenu);
     hide(modelMenu);
 
     clearVisibility();
+
     say('');
 
     brandInput.focus();
   });
 
+
+  // Clear model
+
   modelClear?.addEventListener('click', () => {
+
     modelInput.value = '';
 
     hide(modelMenu);
+
     clearVisibility();
 
     modelInput.focus();
   });
 
+
+  // Finder submit
+
   form.addEventListener('submit', event => {
+
     event.preventDefault();
 
-    if (!chosenBrand || norm(brandInput.value) !== norm(chosenBrand)) {
-      say('Please select a phone brand from the suggestions.', 'error');
+    if (
+      !chosenBrand ||
+      norm(brandInput.value) !== norm(chosenBrand)
+    ) {
+
+      say(
+        'Please select a phone brand from the suggestions.',
+        'error'
+      );
+
       brandInput.focus();
+
       return;
     }
 
     const model = modelInput.value.trim();
 
     if (!model) {
-      say('Please select or enter your phone model.', 'error');
+
+      say(
+        'Please select or enter your phone model.',
+        'error'
+      );
+
       modelInput.focus();
+
       return;
     }
 
@@ -1277,26 +1684,45 @@ const phoneModelsByBrand = {
       'success'
     );
 
-    $('#shop')?.scrollIntoView({ behavior: 'smooth' });
+    $('#shop')?.scrollIntoView({
+      behavior: 'smooth'
+    });
+
   });
+
+
+  // Close dropdowns on outside click
 
   document.addEventListener('click', event => {
+
     if (!form.contains(event.target)) {
+
       hide(brandMenu);
+
       hide(modelMenu);
     }
+
   });
 
+
+  // Initial state
+
   modelInput.disabled = true;
+
   modelInput.placeholder = 'Select brand first';
 
   hide(brandMenu);
   hide(modelMenu);
 
   clearVisibility();
+
   renderRecent();
+
 })();
 
 
-// Initial cart render
+// =========================================
+// INITIAL CART RENDER
+// =========================================
+
 renderCart();
