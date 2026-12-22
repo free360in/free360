@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+
+<title>FREE360 - Mobile OTP Test</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #f4f8f8;
+  font-family: Arial, sans-serif;
+  padding: 20px;
+}
+
+.card {
+  background: white;
+  padding: 32px;
+  border-radius: 20px;
+  width: 100%;
+  max-width: 420px;
+  box-shadow: 0 15px 45px rgba(0,0,0,.08);
+  text-align: center;
+}
+
+h1 {
+  color: #073b4c;
+  margin-bottom: 10px;
+}
+
+h1 span {
+  color: #0f9d9a;
+}
+
+p {
+  color: #667085;
+  line-height: 1.6;
+}
+
+button {
+  width: 100%;
+  border: none;
+  padding: 16px;
+  border-radius: 12px;
+  background: #073b4c;
+  color: white;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+#result {
+  margin-top: 20px;
+  padding: 15px;
+  border-radius: 10px;
+  overflow-wrap: anywhere;
+  font-size: 14px;
+}
+
+.success {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.error {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.loading {
+  background: #e0f2fe;
+  color: #075985;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+  <h1>FREE<span>360</span></h1>
+
+  <h2>Mobile OTP Test</h2>
+
+  <p>
+    Test mobile number verification using MSG91
+    and the FREE360 authentication backend.
+  </p>
+
+  <button id="verifyButton" type="button">
+    Verify Mobile Number
+  </button>
+
+  <div id="result" role="status"></div>
+
+</div>
+
+<script src="/mobile-otp.js"></script>
+
+<script>
+"use strict";
+
+const button = document.getElementById("verifyButton");
+const result = document.getElementById("result");
+
+function showResult(message, type) {
+  result.textContent = message;
+  result.className = type;
+}
+
+button.addEventListener("click", function () {
+
+  if (typeof window.openMobileOTP !== "function") {
+    showResult("Mobile OTP script not loaded.", "error");
+    return;
+  }
+
+  showResult("Opening OTP verification...", "loading");
+
+  try {
+
+    window.openMobileOTP(
+
+      function (data) {
+
+        if (
+          data.success === true &&
+          data.verified === true
+        ) {
+
+          showResult(
+            "SUCCESS! Mobile OTP verified by FREE360 backend.",
+            "success"
+          );
+
+        } else {
+
+          showResult(
+            "Backend verification failed.",
+            "error"
+          );
+
+        }
+
+      },
+
+      function (error) {
+
+        showResult(
+          error || "OTP verification failed.",
+          "error"
+        );
+
+      }
+
+    );
+
+  } catch (error) {
+
+    showResult(
+      "Unable to open OTP verification.",
+      "error"
+    );
+
+  }
+
+});
+</script>
+
+</body>
+</html>
