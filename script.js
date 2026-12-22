@@ -1,14 +1,48 @@
 'use strict';
 
-const $ = (selector, root = document) => root.querySelector(selector);
-const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
+// =========================================
+// FREE360 - COMPLETE WEBSITE JAVASCRIPT
+// PART 1/2
+// =========================================
+
+const $ = (selector, root = document) =>
+  root.querySelector(selector);
+
+const $$ = (selector, root = document) =>
+  [...root.querySelectorAll(selector)];
 
 const CART_KEY = 'free360_cart';
-const money = value => `₹${Number(value || 0).toLocaleString('en-IN')}`;
+const MAX_QTY = 5;
+
+const money = value =>
+  `₹${Number(value || 0).toLocaleString('en-IN')}`;
+
+
+// =========================================
+// HTML SECURITY
+// =========================================
+
+function escapeHTML(value) {
+  return String(value).replace(/[&<>"']/g, char => ({
+    '&': '&amp;',
+    '<': '&lt;',
+    '>': '&gt;',
+    '"': '&quot;',
+    "'": '&#39;'
+  }[char]));
+}
+
+
+// =========================================
+// CART DATA
+// =========================================
 
 function readCart() {
   try {
-    const saved = JSON.parse(localStorage.getItem(CART_KEY) || '[]');
+    const saved = JSON.parse(
+      localStorage.getItem(CART_KEY) || '[]'
+    );
+
     if (!Array.isArray(saved)) return [];
 
     return saved
@@ -22,8 +56,9 @@ function readCart() {
       .map(item => ({
         name: item.name,
         price: Math.max(0, Number(item.price)),
-        qty: Math.min(5, Number(item.qty))
+        qty: Math.min(MAX_QTY, Number(item.qty))
       }));
+
   } catch {
     return [];
   }
@@ -32,87 +67,146 @@ function readCart() {
 let cart = readCart();
 
 function cartSubtotal() {
-  return cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+  return cart.reduce(
+    (sum, item) => sum + item.price * item.qty,
+    0
+  );
 }
 
 function cartQuantity() {
-  return cart.reduce((sum, item) => sum + item.qty, 0);
+  return cart.reduce(
+    (sum, item) => sum + item.qty,
+    0
+  );
 }
 
 function saveCart() {
   try {
-    localStorage.setItem(CART_KEY, JSON.stringify(cart));
-  } catch {}
+    localStorage.setItem(
+      CART_KEY,
+      JSON.stringify(cart)
+    );
+  } catch (error) {
+    console.error('FREE360: Cart could not be saved.', error);
+  }
 }
+
+
+// =========================================
+// CART OPEN / CLOSE - FIXED
+// =========================================
+
+function openCart() {
+  const drawer = $('#cartDrawer');
+  const backdrop = $('#backdrop');
+
+  if (!drawer || !backdrop) {
+    console.error(
+      'FREE360: Cart drawer or backdrop element missing.'
+    );
+    return;
+  }
+
+  drawer.classList.add('open');
+  backdrop.classList.add('show');
+
+  document.body.style.overflow = 'hidden';
+
+  drawer.setAttribute('aria-hidden', 'false');
+}
+
+function closeCart() {
+  const drawer = $('#cartDrawer');
+  const backdrop = $('#backdrop');
+
+  drawer?.classList.remove('open');
+  backdrop?.classList.remove('show');
+
+  drawer?.setAttribute('aria-hidden', 'true');
+
+  document.body.style.overflow = '';
+}
+
+
+// Cart buttons
+
+$('#cartOpen')?.addEventListener('click', event => {
+  event.preventDefault();
+  renderCart();
+  openCart();
+});
+
+$('#cartClose')?.addEventListener('click', event => {
+  event.preventDefault();
+  closeCart();
+});
+
+$('#backdrop')?.addEventListener('click', closeCart);
+
+
+// =========================================
+// CART RENDER
+// =========================================
 
 function renderCart() {
   const count = $('#cartCount');
   const total = $('#cartTotal');
   const items = $('#cartItems');
 
-  if (count) count.textContent = String(cartQuantity());
-  if (total) total.textContent = money(cartSubtotal());
-
-  if (items) {
-    items.innerHTML = cart.length
-      ? cart.map((item, index) => `
-        <div class="cart-row">
-          <div>
-            <b>${escapeHTML(item.name)}</b><br>
-            <small>${money(item.price)} × ${item.qty}</small>
-          </div>
-          <div>
-            <b>${money(item.price * item.qty)}</b><br>
-            <button
-              type="button"
-              data-remove="${index}"
-              aria-label="Remove ${escapeHTML(item.name)}">
-              Remove
-            </button>
-          </div>
-        </div>
-      `).join('')
-      : '<p class="empty">Your bag is waiting for something good.</p>';
+  if (count) {
+    count.textContent = String(cartQuantity());
   }
+
+  if (total) {
+    total.textContent = money(cartSubtotal());
+  }
+
+  if (!items) {
+    saveCart();
+    return;
+  }
+
+  if (!cart.length) {
+    items.innerHTML = `
+      <p class="empty">
+        Your bag is waiting for something good.
+      </p>
+    `;
+
+    saveCart();
+    return;
+  }
+
+  items.innerHTML = cart.map((item, index) => `
+    <div class="cart-item">
+      <div>
+        <h4>${escapeHTML(item.name)}</h4>
+        <p>
+          ${money(item.price)} × ${item.qty}
+        </p>
+      </div>
+
+      <div>
+        <strong>
+          ${money(item.price * item.qty)}
+        </strong>
+
+        <button
+          type="button"
+          data-remove="${index}"
+          aria-label="Remove ${escapeHTML(item.name)}">
+          Remove
+        </button>
+      </div>
+    </div>
+  `).join('');
 
   saveCart();
 }
 
-function escapeHTML(value) {
-  return String(value).replace(/[&<>"']/g, char => ({
-    '&': '&amp;',
-    '<': '&lt;',
-    '>': '&gt;',
-    '"': '&quot;',
-    "'": '&#39;'
-  }[char]));
-}
-
-function openCart() {
-  document.body.classList.add('cart-open');
-}
-
-function closeCart() {
-  document.body.classList.remove('cart-open');
-}
-
-$('#cartOpen')?.addEventListener('click', openCart);
-$('#cartClose')?.addEventListener('click', closeCart);
-$('#backdrop')?.addEventListener('click', closeCart);
-
-$('#menuBtn')?.addEventListener('click', () => {
-  $('#nav')?.classList.toggle('show');
-});
-
-$('#nav')?.addEventListener('click', event => {
-  if (event.target.closest('a')) {
-    $('#nav').classList.remove('show');
-  }
-});
-
 
 // =========================================
-// ADD TO CART + REMOVE FROM CART
+// ADD TO CART / REMOVE
 // =========================================
 
 document.addEventListener('click', event => {
@@ -125,30 +219,30 @@ document.addEventListener('click', event => {
     event.preventDefault();
 
     const name = String(
-      addButton.dataset.name ||
-      addButton.getAttribute('data-name') ||
-      ''
+      addButton.dataset.name || ''
     ).trim();
 
     const price = Number(
-      addButton.dataset.price ||
-      addButton.getAttribute('data-price')
+      addButton.dataset.price
     );
 
-    if (!name || !Number.isFinite(price) || price < 0) {
-      console.error(
-        'FREE360: Add-to-cart button needs data-name and data-price.',
-        addButton
+    if (
+      !name ||
+      !Number.isFinite(price) ||
+      price < 0
+    ) {
+      alert(
+        'Product details missing. Please refresh the page.'
       );
-
-      alert('Product details missing. Please refresh the page and try again.');
       return;
     }
 
-    const existing = cart.find(item => item.name === name);
+    const existing = cart.find(
+      item => item.name === name
+    );
 
     if (existing) {
-      if (existing.qty >= 5) {
+      if (existing.qty >= MAX_QTY) {
         alert('Maximum 5 of this item can be added.');
         return;
       }
@@ -169,10 +263,14 @@ document.addEventListener('click', event => {
     return;
   }
 
-  const removeButton = event.target.closest('[data-remove]');
+  const removeButton = event.target.closest(
+    '[data-remove]'
+  );
 
   if (removeButton) {
-    const index = Number(removeButton.dataset.remove);
+    const index = Number(
+      removeButton.dataset.remove
+    );
 
     if (
       Number.isInteger(index) &&
@@ -188,23 +286,45 @@ document.addEventListener('click', event => {
 
 
 // =========================================
+// MOBILE NAVIGATION
+// =========================================
+
+$('#menuBtn')?.addEventListener('click', () => {
+  $('#nav')?.classList.toggle('show');
+});
+
+$('#nav')?.addEventListener('click', event => {
+  if (event.target.closest('a')) {
+    $('#nav')?.classList.remove('show');
+  }
+});
+
+
+// =========================================
 // PRODUCT FILTERS
 // =========================================
 
 $$('.filter').forEach(button => {
+
   button.addEventListener('click', () => {
 
     $$('.filter').forEach(item => {
-      item.classList.toggle('active', item === button);
+      item.classList.toggle(
+        'active',
+        item === button
+      );
     });
 
     $$('.product').forEach(product => {
+
       product.hidden =
         button.dataset.filter !== 'all' &&
         product.dataset.category !== button.dataset.filter;
+
     });
 
   });
+
 });
 
 
@@ -217,7 +337,10 @@ const checkoutForm = $('#checkoutForm');
 const checkoutButton = $('#payNow');
 const checkoutMessage = $('#checkoutMessage');
 
-function setCheckoutMessage(message, type = 'info') {
+function setCheckoutMessage(
+  message,
+  type = 'info'
+) {
   if (!checkoutMessage) return;
 
   checkoutMessage.textContent = message;
@@ -231,27 +354,39 @@ function setPayButtonBusy(busy, label) {
 
   checkoutButton.textContent =
     label ||
-    (busy ? 'Please wait…' : 'Pay advance & place order →');
+    (
+      busy
+        ? 'Please wait…'
+        : 'Pay advance & place order →'
+    );
 }
 
 function openCheckout() {
 
   if (!cart.length || cartSubtotal() <= 0) {
-    alert('Please add a mobile case to your bag before checkout.');
+    alert(
+      'Please add a mobile case to your bag before checkout.'
+    );
     return;
   }
 
   if (!checkoutModal) {
-    console.error('FREE360: #checkoutModal was not found.');
-
-    alert('Checkout window is unavailable. Please refresh the page.');
+    alert(
+      'Checkout window is unavailable. Please refresh the page.'
+    );
     return;
   }
 
+  closeCart();
+
   checkoutModal.hidden = false;
+
   checkoutModal.removeAttribute('hidden');
 
-  checkoutModal.setAttribute('aria-hidden', 'false');
+  checkoutModal.setAttribute(
+    'aria-hidden',
+    'false'
+  );
 
   checkoutModal.classList.add('open', 'active', 'show');
 
@@ -265,13 +400,21 @@ function openCheckout() {
 }
 
 function closeCheckout() {
+
   if (!checkoutModal) return;
 
   checkoutModal.hidden = true;
 
-  checkoutModal.setAttribute('aria-hidden', 'true');
+  checkoutModal.setAttribute(
+    'aria-hidden',
+    'true'
+  );
 
-  checkoutModal.classList.remove('open', 'active', 'show');
+  checkoutModal.classList.remove(
+    'open',
+    'active',
+    'show'
+  );
 
   checkoutModal.style.display = 'none';
 
@@ -279,7 +422,8 @@ function closeCheckout() {
 }
 
 
-// Delegated checkout button handling
+// Checkout click
+
 document.addEventListener('click', event => {
 
   if (event.target.closest('#checkout')) {
@@ -295,9 +439,11 @@ document.addEventListener('click', event => {
 });
 
 checkoutModal?.addEventListener('click', event => {
+
   if (event.target === checkoutModal) {
     closeCheckout();
   }
+
 });
 
 
@@ -305,217 +451,396 @@ checkoutModal?.addEventListener('click', event => {
 // RAZORPAY PAYMENT
 // =========================================
 
-checkoutForm?.addEventListener('submit', async event => {
+checkoutForm?.addEventListener(
+  'submit',
+  async event => {
 
-  event.preventDefault();
+    event.preventDefault();
 
-  if (!cart.length) {
-    setCheckoutMessage(
-      'Your bag is empty. Add a case before continuing.',
-      'error'
-    );
-    return;
-  }
-
-  if (!window.Razorpay) {
-    setCheckoutMessage(
-      'Secure payment could not load. Check your internet connection and refresh the page.',
-      'error'
-    );
-    return;
-  }
-
-  const form = new FormData(checkoutForm);
-
-  const customer = {
-    name: String(form.get('name') || '').trim(),
-    email: String(form.get('email') || '').trim(),
-    phone: String(form.get('phone') || '').replace(/\D/g, ''),
-    phoneModel: String(form.get('phoneModel') || '').trim(),
-    address: String(form.get('address') || '').trim(),
-    city: String(form.get('city') || '').trim(),
-    state: String(form.get('state') || '').trim(),
-    pincode: String(form.get('pincode') || '').trim()
-  };
-
-  const items = cart.map(item => ({
-    name: item.name,
-    qty: item.qty
-  }));
-
-  const advance = String(form.get('advance') || '');
-
-  setPayButtonBusy(true, 'Creating secure payment…');
-
-  setCheckoutMessage(
-    'Connecting securely to Razorpay. Please do not close this window.'
-  );
-
-  try {
-
-    const response = await fetch('/api/payment/create-order', {
-      method: 'POST',
-
-      headers: {
-        'Content-Type': 'application/json'
-      },
-
-      body: JSON.stringify({
-        customer,
-        items,
-        advance
-      })
-    });
-
-    const data = await response.json().catch(() => ({}));
-
-    if (!response.ok) {
-      throw new Error(
-        data.error || 'Checkout could not start. Please try again.'
+    if (!cart.length) {
+      setCheckoutMessage(
+        'Your bag is empty. Add a case before continuing.',
+        'error'
       );
+      return;
     }
 
-    if (
-      !data.keyId ||
-      !data.razorpayOrderId ||
-      !data.orderId ||
-      !Number.isInteger(Number(data.amount))
-    ) {
-      throw new Error(
-        'The payment service returned incomplete details. Please contact support.'
+    if (!window.Razorpay) {
+      setCheckoutMessage(
+        'Secure payment could not load. Check your internet connection and refresh the page.',
+        'error'
       );
+      return;
     }
 
-    const options = {
+    const form = new FormData(checkoutForm);
 
-      key: data.keyId,
+    // HTML field names ke according address collect karna
 
-      amount: Number(data.amount),
+    const houseFlat = String(
+      form.get('houseFlat') || ''
+    ).trim();
 
-      currency: data.currency || 'INR',
+    const area = String(
+      form.get('area') || ''
+    ).trim();
 
-      name: 'FREE360',
+    const landmark = String(
+      form.get('landmark') || ''
+    ).trim();
 
-      description: 'Advance payment — remaining balance COD',
+    const customer = {
 
-      order_id: data.razorpayOrderId,
+      name: String(
+        form.get('name') || ''
+      ).trim(),
 
-      prefill: {
-        name: customer.name,
-        email: customer.email,
-        contact: customer.phone
-      },
+      email: String(
+        form.get('email') || ''
+      ).trim(),
 
-      notes: {
-        free360_order_id: data.orderId
-      },
+      phone: String(
+        form.get('phone') || ''
+      ).replace(/\D/g, ''),
 
-      theme: {
-        color: '#5147A8'
-      },
+      phoneModel: String(
+        form.get('phoneModel') || ''
+      ).trim(),
 
-      modal: {
-        ondismiss: () => {
+      houseFlat,
+      area,
+      landmark,
 
-          setCheckoutMessage(
-            'Payment was not completed. Your order is not confirmed. You can try again.'
-          );
+      address: [
+        houseFlat,
+        area,
+        landmark
+      ].filter(Boolean).join(', '),
 
-          setPayButtonBusy(false);
+      city: String(
+        form.get('city') || ''
+      ).trim(),
+
+      state: String(
+        form.get('state') || ''
+      ).trim(),
+
+      pincode: String(
+        form.get('pincode') || ''
+      ).trim()
+
+    };
+
+    const items = cart.map(item => ({
+      name: item.name,
+      qty: item.qty
+    }));
+
+    const advance = String(
+      form.get('advance') || ''
+    );
+
+    setPayButtonBusy(
+      true,
+      'Creating secure payment…'
+    );
+
+    setCheckoutMessage(
+      'Connecting securely to Razorpay. Please do not close this window.'
+    );
+
+    try {
+
+      const response = await fetch(
+        '/api/payment/create-order',
+        {
+          method: 'POST',
+
+          headers: {
+            'Content-Type': 'application/json'
+          },
+
+          body: JSON.stringify({
+            customer,
+            items,
+            advance
+          })
         }
-      },
+      );
 
-      handler: async paymentResponse => {
+      const data = await response
+        .json()
+        .catch(() => ({}));
 
-        setPayButtonBusy(true, 'Verifying payment…');
-
-        setCheckoutMessage(
-          'Payment received by the gateway. Verifying it securely…'
+      if (!response.ok) {
+        throw new Error(
+          data.error ||
+          'Checkout could not start. Please try again.'
         );
+      }
 
-        try {
+      if (
+        !data.keyId ||
+        !data.razorpayOrderId ||
+        !data.orderId ||
+        !Number.isInteger(Number(data.amount))
+      ) {
+        throw new Error(
+          'Payment service returned incomplete details. Please contact support.'
+        );
+      }
 
-          const verifyResponse = await fetch(
-            '/api/payment/verify',
-            {
-              method: 'POST',
+      const options = {
 
-              headers: {
-                'Content-Type': 'application/json'
-              },
+        key: data.keyId,
 
-              body: JSON.stringify({
-                ...paymentResponse,
-                orderId: data.orderId
-              })
-            }
-          );
+        amount: Number(data.amount),
 
-          const verification = await verifyResponse
-            .json()
-            .catch(() => ({}));
+        currency: data.currency || 'INR',
 
-          if (!verifyResponse.ok || !verification.success) {
-            throw new Error(
-              verification.error ||
-              'Payment verification could not be completed. Please contact support before paying again.'
+        name: 'FREE360',
+
+        description:
+          'Advance payment — remaining balance COD',
+
+        order_id: data.razorpayOrderId,
+
+        prefill: {
+          name: customer.name,
+          email: customer.email,
+          contact: customer.phone
+        },
+
+        notes: {
+          free360_order_id: data.orderId
+        },
+
+        theme: {
+          color: '#073B4C'
+        },
+
+        modal: {
+
+          ondismiss: () => {
+
+            setCheckoutMessage(
+              'Payment was not completed. Your order is not confirmed. You can try again.'
             );
+
+            setPayButtonBusy(false);
+
           }
 
-          setCheckoutMessage(
-            `${verification.message || 'Your advance payment is verified.'} Order reference: ${verification.orderId || data.orderId}.`,
-            'success'
+        },
+
+        handler: async paymentResponse => {
+
+          setPayButtonBusy(
+            true,
+            'Verifying payment…'
           );
 
-          cart = [];
+          setCheckoutMessage(
+            'Payment received by the gateway. Verifying it securely…'
+          );
 
-          renderCart();
+          try {
 
-          closeCart();
+            const verifyResponse = await fetch(
+              '/api/payment/verify',
+              {
+                method: 'POST',
 
-          checkoutForm.reset();
+                headers: {
+                  'Content-Type': 'application/json'
+                },
 
-          setPayButtonBusy(false, 'Payment verified');
+                body: JSON.stringify({
+                  ...paymentResponse,
+                  orderId: data.orderId
+                })
+              }
+            );
 
-        } catch (error) {
+            const verification = await verifyResponse
+              .json()
+              .catch(() => ({}));
+
+            if (
+              !verifyResponse.ok ||
+              !verification.success
+            ) {
+              throw new Error(
+                verification.error ||
+                'Payment verification could not be completed. Please contact support before paying again.'
+              );
+            }
+
+            setCheckoutMessage(
+              verification.message ||
+              'Your advance payment is verified.',
+              'success'
+            );
+
+            // Cart clear only after verified payment
+
+            cart = [];
+
+            renderCart();
+
+            checkoutForm.reset();
+
+            setPayButtonBusy(
+              false,
+              'Payment verified'
+            );
+
+            showThankYouPage(
+              verification,
+              data
+            );
+
+          } catch (error) {
+
+            setCheckoutMessage(
+              error.message ||
+              'Payment status is being checked. Please contact support before retrying.',
+              'error'
+            );
+
+            setPayButtonBusy(false);
+
+          }
+
+        }
+
+      };
+
+      const razorpayCheckout =
+        new window.Razorpay(options);
+
+      razorpayCheckout.on(
+        'payment.failed',
+        failure => {
 
           setCheckoutMessage(
-            error.message ||
-            'Payment status is being checked. Please contact support before retrying.',
+            failure?.error?.description ||
+            'Payment failed. Please try again.',
             'error'
           );
 
           setPayButtonBusy(false);
+
         }
-      }
-    };
+      );
 
-    const razorpayCheckout = new window.Razorpay(options);
+      razorpayCheckout.open();
 
-    razorpayCheckout.on('payment.failed', failure => {
+    } catch (error) {
 
       setCheckoutMessage(
-        failure?.error?.description ||
-        'Payment failed. No order confirmation was issued. Please try again.',
+        error.message ||
+        'Something went wrong. Please try again.',
         'error'
       );
 
       setPayButtonBusy(false);
-    });
 
-    razorpayCheckout.open();
+    }
 
-  } catch (error) {
+  }
+);
 
-    setCheckoutMessage(
-      error.message || 'Something went wrong. Please try again.',
-      'error'
-    );
 
-    setPayButtonBusy(false);
+// =========================================
+// THANK YOU PAGE
+// =========================================
+
+function showThankYouPage(verification, orderData) {
+
+  const page = $('#thankYouPage');
+
+  if (!page) {
+    closeCheckout();
+    return;
   }
 
-});
+  const orderId =
+    verification.orderId ||
+    orderData.orderId ||
+    '';
+
+  const status =
+    verification.status ||
+    'Payment verified';
+
+  const paymentMode =
+    verification.paymentMode ||
+    'Advance payment + COD';
+
+  const total =
+    verification.total ||
+    orderData.total ||
+    '';
+
+  const paid =
+    verification.paid ||
+    orderData.amount ||
+    '';
+
+  const balance =
+    verification.balance ||
+    '';
+
+  if ($('#thankYouOrderId')) {
+    $('#thankYouOrderId').textContent = orderId;
+  }
+
+  if ($('#thankYouStatus')) {
+    $('#thankYouStatus').textContent = status;
+  }
+
+  if ($('#thankYouPaymentMode')) {
+    $('#thankYouPaymentMode').textContent = paymentMode;
+  }
+
+  if ($('#thankYouTotal')) {
+    $('#thankYouTotal').textContent =
+      total === '' ? '—' : money(total);
+  }
+
+  if ($('#thankYouPaid')) {
+    $('#thankYouPaid').textContent =
+      paid === '' ? '—' : money(paid);
+  }
+
+  if ($('#thankYouBalance')) {
+    $('#thankYouBalance').textContent =
+      balance === '' ? '—' : money(balance);
+  }
+
+  if ($('#thankYouMessage')) {
+    $('#thankYouMessage').textContent =
+      verification.message ||
+      'Thank you for shopping with FREE360.';
+  }
+
+  closeCheckout();
+
+  page.hidden = false;
+
+  page.scrollIntoView({
+    behavior: 'smooth',
+    block: 'start'
+  });
+
+}
+
+
+// =========================================
+// PART 1 ENDS HERE
+// PART 2 WILL CONTINUE
+// =========================================
 // =========================================
 // FREE360 CLAIM POPUP
 // =========================================
@@ -544,31 +869,50 @@ function closeClaim() {
   document.body.style.overflow = '';
 }
 
+
+// Open claim popup
+
 $('#freeSkinOpen')?.addEventListener('click', () => {
 
   try {
-    sessionStorage.setItem('free360_claim_popup_seen', '1');
+    sessionStorage.setItem(
+      'free360_claim_popup_seen',
+      '1'
+    );
   } catch {}
 
   openClaim();
+
 });
+
+
+// Close claim popup
 
 $('#claimClose')?.addEventListener('click', () => {
 
   try {
-    sessionStorage.setItem('free360_claim_popup_seen', '1');
+    sessionStorage.setItem(
+      'free360_claim_popup_seen',
+      '1'
+    );
   } catch {}
 
   closeClaim();
+
 });
 
-if (claimModal && document.body.contains($('#freeSkinOpen'))) {
+
+// Automatic popup
+
+if (claimModal && $('#freeSkinOpen')) {
 
   let popupAlreadySeen = false;
 
   try {
     popupAlreadySeen =
-      sessionStorage.getItem('free360_claim_popup_seen') === '1';
+      sessionStorage.getItem(
+        'free360_claim_popup_seen'
+      ) === '1';
   } catch {}
 
   if (!popupAlreadySeen) {
@@ -579,7 +923,9 @@ if (claimModal && document.body.contains($('#freeSkinOpen'))) {
 
       try {
         stillUnseen =
-          sessionStorage.getItem('free360_claim_popup_seen') !== '1';
+          sessionStorage.getItem(
+            'free360_claim_popup_seen'
+          ) !== '1';
       } catch {
         stillUnseen = true;
       }
@@ -587,115 +933,139 @@ if (claimModal && document.body.contains($('#freeSkinOpen'))) {
       if (stillUnseen) {
 
         try {
-          sessionStorage.setItem('free360_claim_popup_seen', '1');
+          sessionStorage.setItem(
+            'free360_claim_popup_seen',
+            '1'
+          );
         } catch {}
 
         openClaim();
+
       }
 
     }, 2200);
+
   }
+
 }
 
+
+// Close popup by clicking outside
+
 claimModal?.addEventListener('click', event => {
+
   if (event.target === claimModal) {
     closeClaim();
-  }
-});
-
-document.addEventListener('keydown', event => {
-
-  if (event.key === 'Escape') {
-
-    if (claimModal && !claimModal.hidden) {
-      closeClaim();
-    }
-
-    if (checkoutModal && !checkoutModal.hidden) {
-      closeCheckout();
-    }
-
-    closeCart();
-  }
-
-});
-
-$('#claimForm')?.addEventListener('submit', async event => {
-
-  event.preventDefault();
-
-  const formElement = event.currentTarget;
-
-  const form = new FormData(formElement);
-
-  const status = $('#claimStatus');
-
-  const submit = $('button[type="submit"]', formElement);
-
-  if (submit) submit.disabled = true;
-
-  if (status) {
-    status.textContent = 'Submitting your claim…';
-  }
-
-  try {
-
-    const response = await fetch('/api/claim', {
-      method: 'POST',
-
-      headers: {
-        'Content-Type': 'application/json'
-      },
-
-      body: JSON.stringify({
-
-        name: String(form.get('claimName') || '').trim(),
-
-        email: String(form.get('claimEmail') || '').trim(),
-
-        privacyConsent: form.get('privacyConsent') === 'on',
-
-        marketingConsent: form.get('marketingConsent') === 'on'
-
-      })
-    });
-
-    const result = await response.json().catch(() => ({}));
-
-    if (!response.ok) {
-      throw new Error(
-        result.error || 'Could not submit your claim. Please try again.'
-      );
-    }
-
-    if (status) {
-      status.textContent =
-        'Thank you! Your free skin claim request has been received.';
-    }
-
-    formElement.reset();
-
-  } catch (error) {
-
-    if (status) {
-
-      status.textContent =
-        error.message === 'Failed to fetch'
-          ? 'Claim registration will activate after the website backend is deployed.'
-          : (error.message || 'Could not submit your claim.');
-    }
-
-  } finally {
-
-    if (submit) submit.disabled = false;
-
   }
 
 });
 
 
 // =========================================
-// FREE360 DEVICE FINDER DATABASE
+// CLAIM FORM SUBMISSION
+// =========================================
+
+$('#claimForm')?.addEventListener(
+  'submit',
+  async event => {
+
+    event.preventDefault();
+
+    const formElement = event.currentTarget;
+
+    const form = new FormData(formElement);
+
+    const status = $('#claimStatus');
+
+    const submit = $(
+      'button[type="submit"]',
+      formElement
+    );
+
+    if (submit) {
+      submit.disabled = true;
+    }
+
+    if (status) {
+      status.textContent = 'Submitting your claim…';
+    }
+
+    try {
+
+      const response = await fetch('/api/claim', {
+
+        method: 'POST',
+
+        headers: {
+          'Content-Type': 'application/json'
+        },
+
+        body: JSON.stringify({
+
+          name: String(
+            form.get('claimName') || ''
+          ).trim(),
+
+          email: String(
+            form.get('claimEmail') || ''
+          ).trim(),
+
+          privacyConsent:
+            form.get('privacyConsent') === 'on',
+
+          marketingConsent:
+            form.get('marketingConsent') === 'on'
+
+        })
+
+      });
+
+      const result = await response
+        .json()
+        .catch(() => ({}));
+
+      if (!response.ok) {
+        throw new Error(
+          result.error ||
+          'Could not submit your claim. Please try again.'
+        );
+      }
+
+      if (status) {
+        status.textContent =
+          'Thank you! Your free skin claim request has been received.';
+      }
+
+      formElement.reset();
+
+    } catch (error) {
+
+      if (status) {
+
+        status.textContent =
+          error.message === 'Failed to fetch'
+            ? 'Claim registration is currently unavailable. Please try again later.'
+            : (
+              error.message ||
+              'Could not submit your claim.'
+            );
+
+      }
+
+    } finally {
+
+      if (submit) {
+        submit.disabled = false;
+      }
+
+    }
+
+  }
+);
+
+
+// =========================================
+// DEVICE FINDER DATABASE
 // =========================================
 
 const phoneBrands = [
@@ -719,6 +1089,7 @@ const phoneBrands = [
   'Redmi',
   'Xiaomi'
 ];
+
 
 const phoneModelsByBrand = {
 
@@ -1209,6 +1580,8 @@ const phoneModelsByBrand = {
   ]
 
 };
+
+
 // =========================================
 // ADVANCED DEVICE FINDER
 // =========================================
@@ -1216,19 +1589,25 @@ const phoneModelsByBrand = {
 (() => {
 
   const form = $('#deviceFinder');
+
   const brandInput = $('#phoneBrand');
+
   const modelInput = $('#phoneModel');
 
   const brandMenu = $('#brandDropdown');
+
   const modelMenu = $('#modelDropdown');
 
   const brandClear = $('#brandClear');
+
   const modelClear = $('#modelClear');
 
   const message = $('#deviceMessage');
 
   const recentWrap = $('#recentDevices');
+
   const recentList = $('#recentDeviceList');
+
 
   if (
     !form ||
@@ -1240,32 +1619,59 @@ const phoneModelsByBrand = {
     return;
   }
 
+
   const RECENT_KEY = 'free360_recent_devices';
 
   let chosenBrand = '';
+
   let brandActive = -1;
+
   let modelActive = -1;
 
+
   const norm = value =>
-    String(value || '').trim().toLocaleLowerCase();
+    String(value || '')
+      .trim()
+      .toLocaleLowerCase();
+
+
+  // Show message
 
   function say(text, state = '') {
+
     if (!message) return;
 
     message.textContent = text;
+
     message.dataset.state = state;
+
   }
+
+
+  // Hide dropdown
 
   function hide(menu) {
+
     menu.hidden = true;
+
     menu.innerHTML = '';
+
   }
+
+
+  // Show dropdown
 
   function show(menu) {
+
     menu.hidden = false;
+
   }
 
+
+  // Clear buttons visibility
+
   function clearVisibility() {
+
     if (brandClear) {
       brandClear.hidden = !brandInput.value;
     }
@@ -1273,9 +1679,19 @@ const phoneModelsByBrand = {
     if (modelClear) {
       modelClear.hidden = !modelInput.value;
     }
+
   }
 
-  function draw(menu, values, select, emptyText, which) {
+
+  // Draw dropdown options
+
+  function draw(
+    menu,
+    values,
+    select,
+    emptyText,
+    which
+  ) {
 
     menu.replaceChildren();
 
@@ -1284,35 +1700,45 @@ const phoneModelsByBrand = {
       const empty = document.createElement('div');
 
       empty.className = 'finder-empty';
+
       empty.textContent = emptyText;
 
       menu.append(empty);
 
       show(menu);
+
       return;
+
     }
+
 
     values.slice(0, 60).forEach(value => {
 
       const option = document.createElement('button');
 
       option.type = 'button';
+
       option.className = 'finder-option';
 
       option.setAttribute('role', 'option');
 
       option.textContent = value;
 
+
       option.addEventListener('mousedown', event => {
         event.preventDefault();
       });
+
 
       option.addEventListener('click', () => {
         select(value);
       });
 
+
       menu.append(option);
+
     });
+
 
     if (which === 'brand') {
       brandActive = -1;
@@ -1321,7 +1747,11 @@ const phoneModelsByBrand = {
     }
 
     show(menu);
+
   }
+
+
+  // Select brand
 
   function selectBrand(brand) {
 
@@ -1333,20 +1763,30 @@ const phoneModelsByBrand = {
 
     modelInput.disabled = false;
 
+
     modelInput.placeholder =
       (phoneModelsByBrand[brand] || []).length
         ? 'Search your phone model'
         : 'Enter your phone model';
 
+
     hide(brandMenu);
+
     hide(modelMenu);
 
     clearVisibility();
 
-    say(`Now search your ${brand} phone model.`);
+
+    say(
+      `Now search your ${brand} phone model.`
+    );
 
     modelInput.focus();
+
   }
+
+
+  // Search brands
 
   function searchBrands() {
 
@@ -1362,9 +1802,11 @@ const phoneModelsByBrand = {
 
     hide(modelMenu);
 
+
     const matches = phoneBrands.filter(brand =>
       norm(brand).includes(q)
     );
+
 
     draw(
       brandMenu,
@@ -1374,27 +1816,40 @@ const phoneModelsByBrand = {
       'brand'
     );
 
+
     clearVisibility();
+
   }
+
+
+  // Search models
 
   function searchModels() {
 
     if (!chosenBrand) {
+
       hide(modelMenu);
+
       return;
+
     }
+
 
     const q = norm(modelInput.value);
 
-    const models = phoneModelsByBrand[chosenBrand] || [];
+    const models =
+      phoneModelsByBrand[chosenBrand] || [];
+
 
     const matches = models.filter(model =>
       norm(model).includes(q)
     );
 
+
     draw(
       modelMenu,
       matches,
+
       value => {
 
         modelInput.value = value;
@@ -1403,44 +1858,76 @@ const phoneModelsByBrand = {
 
         clearVisibility();
 
-        say(`Selected device: ${chosenBrand} ${value}`);
+        say(
+          `Selected device: ${chosenBrand} ${value}`
+        );
+
       },
+
       models.length
         ? 'No matching model found. You can enter the model manually.'
         : 'No suggestions for this brand. Enter your model manually.',
+
       'model'
     );
+
   }
 
-  function keyboard(event, menu, select, which) {
+
+  // Keyboard navigation
+
+  function keyboard(
+    event,
+    menu,
+    select,
+    which
+  ) {
 
     const options = [
       ...menu.querySelectorAll('.finder-option')
     ];
 
+
     if (event.key === 'Escape') {
+
       hide(menu);
+
       return;
+
     }
+
 
     if (!options.length) return;
 
+
     let active =
-      which === 'brand' ? brandActive : modelActive;
+      which === 'brand'
+        ? brandActive
+        : modelActive;
+
 
     if (event.key === 'ArrowDown') {
 
       event.preventDefault();
 
-      active = Math.min(active + 1, options.length - 1);
+      active = Math.min(
+        active + 1,
+        options.length - 1
+      );
 
     } else if (event.key === 'ArrowUp') {
 
       event.preventDefault();
 
-      active = Math.max(active - 1, 0);
+      active = Math.max(
+        active - 1,
+        0
+      );
 
-    } else if (event.key === 'Enter' && active >= 0) {
+    } else if (
+      event.key === 'Enter' &&
+      active >= 0
+    ) {
 
       event.preventDefault();
 
@@ -1449,8 +1936,11 @@ const phoneModelsByBrand = {
       return;
 
     } else {
+
       return;
+
     }
+
 
     options.forEach((element, index) => {
 
@@ -1459,20 +1949,32 @@ const phoneModelsByBrand = {
         index === active
       );
 
+
       if (index === active) {
+
         element.scrollIntoView({
           block: 'nearest'
         });
+
       }
 
     });
 
+
     if (which === 'brand') {
+
       brandActive = active;
+
     } else {
+
       modelActive = active;
+
     }
+
   }
+
+
+  // Read recent devices
 
   function recentRead() {
 
@@ -1482,22 +1984,32 @@ const phoneModelsByBrand = {
         localStorage.getItem(RECENT_KEY) || '[]'
       );
 
-      return Array.isArray(value) ? value : [];
+      return Array.isArray(value)
+        ? value
+        : [];
 
     } catch {
+
       return [];
+
     }
+
   }
+
+
+  // Render recent devices
 
   function renderRecent() {
 
     if (!recentWrap || !recentList) return;
+
 
     const recent = recentRead();
 
     recentList.replaceChildren();
 
     recentWrap.hidden = !recent.length;
+
 
     recent.forEach(device => {
 
@@ -1509,209 +2021,304 @@ const phoneModelsByBrand = {
 
       button.textContent = device;
 
+
       button.addEventListener('click', () => {
 
         const brand = phoneBrands.find(item =>
           device.startsWith(item + ' ')
         );
 
+
         if (!brand) return;
 
+
         selectBrand(brand);
+
 
         modelInput.value =
           device.slice(brand.length).trim();
 
+
         clearVisibility();
 
+
         say(`Selected device: ${device}`);
+
       });
 
+
       recentList.append(button);
+
     });
+
   }
+
+
+  // Save recent device
 
   function saveRecent(device) {
 
     const next = [
+
       device,
-      ...recentRead().filter(item => item !== device)
+
+      ...recentRead().filter(
+        item => item !== device
+      )
+
     ].slice(0, 6);
 
+
     try {
+
       localStorage.setItem(
         RECENT_KEY,
         JSON.stringify(next)
       );
+
     } catch {}
 
+
     renderRecent();
+
   }
 
 
-  // Brand search
+  // =======================================
+  // BRAND INPUT EVENTS
+  // =======================================
 
-  brandInput.addEventListener('input', searchBrands);
+  brandInput.addEventListener(
+    'input',
+    searchBrands
+  );
 
-  brandInput.addEventListener('focus', searchBrands);
+  brandInput.addEventListener(
+    'focus',
+    searchBrands
+  );
 
-  brandInput.addEventListener('keydown', event => {
-    keyboard(
-      event,
-      brandMenu,
-      selectBrand,
-      'brand'
-    );
-  });
+  brandInput.addEventListener(
+    'keydown',
+    event => {
+
+      keyboard(
+        event,
+        brandMenu,
+        selectBrand,
+        'brand'
+      );
+
+    }
+  );
 
 
-  // Model search
+  // =======================================
+  // MODEL INPUT EVENTS
+  // =======================================
 
-  modelInput.addEventListener('input', () => {
-    searchModels();
-    clearVisibility();
-  });
+  modelInput.addEventListener(
+    'input',
+    () => {
 
-  modelInput.addEventListener('focus', () => {
-    if (chosenBrand) {
       searchModels();
+
+      clearVisibility();
+
     }
-  });
-
-  modelInput.addEventListener('keydown', event => {
-
-    keyboard(
-      event,
-      modelMenu,
-      value => {
-
-        modelInput.value = value;
-
-        hide(modelMenu);
-
-        clearVisibility();
-
-      },
-      'model'
-    );
-
-  });
+  );
 
 
-  // Clear brand
+  modelInput.addEventListener(
+    'focus',
+    () => {
 
-  brandClear?.addEventListener('click', () => {
+      if (chosenBrand) {
+        searchModels();
+      }
 
-    brandInput.value = '';
-
-    modelInput.value = '';
-
-    chosenBrand = '';
-
-    modelInput.disabled = true;
-
-    modelInput.placeholder = 'Select brand first';
-
-    hide(brandMenu);
-    hide(modelMenu);
-
-    clearVisibility();
-
-    say('');
-
-    brandInput.focus();
-  });
+    }
+  );
 
 
-  // Clear model
+  modelInput.addEventListener(
+    'keydown',
+    event => {
 
-  modelClear?.addEventListener('click', () => {
+      keyboard(
+        event,
+        modelMenu,
 
-    modelInput.value = '';
+        value => {
 
-    hide(modelMenu);
+          modelInput.value = value;
 
-    clearVisibility();
+          hide(modelMenu);
 
-    modelInput.focus();
-  });
+          clearVisibility();
 
+        },
 
-  // Finder submit
-
-  form.addEventListener('submit', event => {
-
-    event.preventDefault();
-
-    if (
-      !chosenBrand ||
-      norm(brandInput.value) !== norm(chosenBrand)
-    ) {
-
-      say(
-        'Please select a phone brand from the suggestions.',
-        'error'
+        'model'
       );
 
-      brandInput.focus();
-
-      return;
     }
-
-    const model = modelInput.value.trim();
-
-    if (!model) {
-
-      say(
-        'Please select or enter your phone model.',
-        'error'
-      );
-
-      modelInput.focus();
-
-      return;
-    }
-
-    const device = `${chosenBrand} ${model}`;
-
-    saveRecent(device);
-
-    hide(brandMenu);
-    hide(modelMenu);
-
-    say(
-      `Selected device: ${device}. Please confirm exact compatibility before ordering.`,
-      'success'
-    );
-
-    $('#shop')?.scrollIntoView({
-      behavior: 'smooth'
-    });
-
-  });
+  );
 
 
-  // Close dropdowns on outside click
+  // =======================================
+  // CLEAR BRAND
+  // =======================================
 
-  document.addEventListener('click', event => {
+  brandClear?.addEventListener(
+    'click',
+    () => {
 
-    if (!form.contains(event.target)) {
+      brandInput.value = '';
+
+      modelInput.value = '';
+
+      chosenBrand = '';
+
+      modelInput.disabled = true;
+
+      modelInput.placeholder = 'Select brand first';
+
 
       hide(brandMenu);
 
       hide(modelMenu);
+
+      clearVisibility();
+
+      say('');
+
+      brandInput.focus();
+
     }
+  );
 
-  });
+
+  // =======================================
+  // CLEAR MODEL
+  // =======================================
+
+  modelClear?.addEventListener(
+    'click',
+    () => {
+
+      modelInput.value = '';
+
+      hide(modelMenu);
+
+      clearVisibility();
+
+      modelInput.focus();
+
+    }
+  );
 
 
-  // Initial state
+  // =======================================
+  // DEVICE FINDER SUBMIT
+  // =======================================
+
+  form.addEventListener(
+    'submit',
+    event => {
+
+      event.preventDefault();
+
+
+      if (
+        !chosenBrand ||
+        norm(brandInput.value) !== norm(chosenBrand)
+      ) {
+
+        say(
+          'Please select a phone brand from the suggestions.',
+          'error'
+        );
+
+        brandInput.focus();
+
+        return;
+
+      }
+
+
+      const model = modelInput.value.trim();
+
+
+      if (!model) {
+
+        say(
+          'Please select or enter your phone model.',
+          'error'
+        );
+
+        modelInput.focus();
+
+        return;
+
+      }
+
+
+      const device = `${chosenBrand} ${model}`;
+
+
+      saveRecent(device);
+
+
+      hide(brandMenu);
+
+      hide(modelMenu);
+
+
+      say(
+        `Selected device: ${device}. Please confirm exact compatibility before ordering.`,
+        'success'
+      );
+
+
+      $('#shop')?.scrollIntoView({
+        behavior: 'smooth'
+      });
+
+    }
+  );
+
+
+  // =======================================
+  // CLOSE DROPDOWNS ON OUTSIDE CLICK
+  // =======================================
+
+  document.addEventListener(
+    'click',
+    event => {
+
+      if (!form.contains(event.target)) {
+
+        hide(brandMenu);
+
+        hide(modelMenu);
+
+      }
+
+    }
+  );
+
+
+  // =======================================
+  // INITIAL STATE
+  // =======================================
 
   modelInput.disabled = true;
 
   modelInput.placeholder = 'Select brand first';
 
   hide(brandMenu);
+
   hide(modelMenu);
 
   clearVisibility();
@@ -1722,7 +2329,42 @@ const phoneModelsByBrand = {
 
 
 // =========================================
+// KEYBOARD ESCAPE
+// =========================================
+
+document.addEventListener('keydown', event => {
+
+  if (event.key !== 'Escape') return;
+
+
+  if (claimModal && !claimModal.hidden) {
+
+    closeClaim();
+
+  }
+
+
+  if (checkoutModal && !checkoutModal.hidden) {
+
+    closeCheckout();
+
+  }
+
+
+  closeCart();
+
+});
+
+
+// =========================================
 // INITIAL CART RENDER
 // =========================================
 
 renderCart();
+
+
+// =========================================
+// FREE360 JAVASCRIPT INITIALIZED
+// =========================================
+
+console.log('FREE360 website JavaScript loaded successfully.');
