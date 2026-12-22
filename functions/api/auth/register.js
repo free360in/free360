@@ -82,7 +82,7 @@ export async function onRequestPost({ request, env }) {
 
     if (!isValidPassword(password)) {
       return json({
-        error: "Password must contain 12 to 128 characters."
+        error: error: "Password must contain 8 to 128 characters."
       }, 400);
     }
 
