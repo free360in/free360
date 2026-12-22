@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1">
+
+<meta name="robots" content="noindex,nofollow">
+
+<title>FREE360 - OTP Testing</title>
+
+<style>
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 25px;
+  background: #f5f8f8;
+  font-family: Arial, sans-serif;
+  color: #073b4c;
+}
+
+.card {
+  max-width: 440px;
+  margin: 40px auto;
+  padding: 30px;
+  background: white;
+  border-radius: 20px;
+  box-shadow: 0 10px 40px rgba(0,0,0,.08);
+}
+
+.logo {
+  font-size: 32px;
+  font-weight: 800;
+  text-align: center;
+}
+
+.logo span {
+  color: #0f9d9a;
+}
+
+.tagline {
+  text-align: center;
+  font-size: 10px;
+  letter-spacing: 3px;
+  margin-top: 5px;
+}
+
+h2 {
+  text-align: center;
+  margin-top: 30px;
+}
+
+.description {
+  text-align: center;
+  color: #77838b;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+label {
+  display: block;
+  margin: 20px 0 8px;
+  font-size: 14px;
+  font-weight: bold;
+}
+
+input {
+  width: 100%;
+  padding: 15px;
+  border: 1px solid #dce5e7;
+  border-radius: 10px;
+  font-size: 16px;
+}
+
+input:focus {
+  outline: 2px solid #0f9d9a;
+}
+
+button {
+  width: 100%;
+  padding: 15px;
+  margin-top: 15px;
+  border: none;
+  border-radius: 10px;
+  background: #073b4c;
+  color: white;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: .5;
+  cursor: not-allowed;
+}
+
+.secondary {
+  background: #0f9d9a;
+}
+
+.message {
+  margin-top: 20px;
+  padding: 15px;
+  border-radius: 10px;
+  background: #f5f8f8;
+  font-size: 14px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.success {
+  background: #e8f8ef;
+  color: #087443;
+}
+
+.error {
+  background: #fff0ef;
+  color: #b42318;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+.footer {
+  text-align: center;
+  font-size: 12px;
+  color: #77838b;
+  margin-top: 25px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="card">
+
+  <div class="logo">
+    FREE<span>360</span>
+  </div>
+
+  <div class="tagline">
+    STYLE YOUR DEVICE
+  </div>
+
+  <h2>Email OTP Testing</h2>
+
+  <p class="description">
+    Temporary internal testing page for
+    FREE360 Customer Account System.
+    Use only your own email address.
+  </p>
+
+  <form id="sendForm">
+
+    <label for="email">
+      Email Address
+    </label>
+
+    <input
+      type="email"
+      id="email"
+      placeholder="Enter your email address"
+      maxlength="254"
+      required
+    >
+
+    <button type="submit" id="sendBtn">
+      Send OTP
+    </button>
+
+  </form>
+
+  <div id="otpSection" hidden>
+
+    <form id="verifyForm">
+
+      <label for="otp">
+        Enter 6-digit OTP
+      </label>
+
+      <input
+        type="text"
+        id="otp"
+        inputmode="numeric"
+        autocomplete="one-time-code"
+        maxlength="6"
+        pattern="[0-9]{6}"
+        placeholder="000000"
+        required
+      >
+
+      <button
+        type="submit"
+        class="secondary"
+        id="verifyBtn"
+      >
+        Verify OTP
+      </button>
+
+    </form>
+
+    <button type="button" id="resendBtn">
+      Resend OTP
+    </button>
+
+  </div>
+
+  <div
+    id="message"
+    class="message"
+    role="status"
+    aria-live="polite"
+  >
+    Ready for OTP testing.
+  </div>
+
+  <div class="footer">
+    FREE360 Authentication Test v1.0
+  </div>
+
+</div>
+
+<script>
+
+"use strict";
+
+const emailInput =
+  document.getElementById("email");
+
+const otpInput =
+  document.getElementById("otp");
+
+const sendForm =
+  document.getElementById("sendForm");
+
+const verifyForm =
+  document.getElementById("verifyForm");
+
+const sendBtn =
+  document.getElementById("sendBtn");
+
+const verifyBtn =
+  document.getElementById("verifyBtn");
+
+const resendBtn =
+  document.getElementById("resendBtn");
+
+const otpSection =
+  document.getElementById("otpSection");
+
+const message =
+  document.getElementById("message");
+
+let challengeId = null;
+let verifiedEmail = null;
+let cooldown = 0;
+let timer = null;
+let busy = false;
+
+function showMessage(text, type = "") {
+  message.textContent = text;
+  message.className = "message " + type;
+}
+
+function updateButtons() {
+
+  sendBtn.disabled =
+    busy || cooldown > 0;
+
+  resendBtn.disabled =
+    busy || cooldown > 0;
+
+  verifyBtn.disabled =
+    busy || !challengeId;
+
+  resendBtn.textContent =
+    cooldown > 0
+      ? `Resend OTP (${cooldown}s)`
+      : "Resend OTP";
+}
+
+function startCooldown(seconds) {
+
+  clearInterval(timer);
+
+  cooldown = seconds;
+
+  updateButtons();
+
+  timer = setInterval(() => {
+
+    cooldown = Math.max(0, cooldown - 1);
+
+    updateButtons();
+
+    if (cooldown === 0) {
+      clearInterval(timer);
+    }
+
+  }, 1000);
+}
+
+async function apiRequest(path, body) {
+
+  const response = await fetch(path, {
+
+    method: "POST",
+
+    headers: {
+      "Content-Type": "application/json"
+    },
+
+    credentials: "same-origin",
+
+    body: JSON.stringify(body)
+
+  });
+
+  let data;
+
+  try {
+    data = await response.json();
+  } catch {
+    throw new Error(
+      `Invalid API response. HTTP ${response.status}`
+    );
+  }
+
+  if (!response.ok || !data.success) {
+
+    throw new Error(
+      data.error || `HTTP ${response.status}`
+    );
+
+  }
+
+  return data;
+}
+
+async function sendOTP() {
+
+  if (busy || cooldown > 0) {
+    return;
+  }
+
+  if (!emailInput.reportValidity()) {
+    return;
+  }
+
+  const email =
+    emailInput.value.trim().toLowerCase();
+
+  busy = true;
+
+  updateButtons();
+
+  showMessage("Sending verification code...");
+
+  try {
+
+    const data = await apiRequest(
+      "/api/auth/send-otp",
+      {
+        email,
+        purpose: "signup"
+      }
+    );
+
+    if (!data.challengeId) {
+      throw new Error("Missing challenge ID.");
+    }
+
+    challengeId = data.challengeId;
+    verifiedEmail = email;
+
+    emailInput.readOnly = true;
+    otpInput.value = "";
+
+    otpSection.hidden = false;
+
+    showMessage(
+      "OTP sent successfully. Check your email inbox and spam folder.",
+      "success"
+    );
+
+    startCooldown(data.resendAfter || 60);
+
+    otpInput.focus();
+
+  } catch (error) {
+
+    showMessage(error.message, "error");
+
+  } finally {
+
+    busy = false;
+
+    updateButtons();
+
+  }
+}
+
+async function verifyOTP() {
+
+  if (busy || !challengeId) {
+    return;
+  }
+
+  const otp = otpInput.value.trim();
+
+  if (!/^[0-9]{6}$/.test(otp)) {
+
+    showMessage(
+      "Please enter a valid 6-digit OTP.",
+      "error"
+    );
+
+    return;
+  }
+
+  busy = true;
+
+  updateButtons();
+
+  showMessage("Verifying OTP...");
+
+  try {
+
+    const data = await apiRequest(
+      "/api/auth/verify-otp",
+      {
+        email: verifiedEmail,
+        otp,
+        challengeId,
+        purpose: "signup"
+      }
+    );
+
+    if (data.verified !== true) {
+      throw new Error("Verification not confirmed.");
+    }
+
+    challengeId = null;
+    otpInput.value = "";
+
+    otpSection.hidden = true;
+
+    clearInterval(timer);
+
+    cooldown = 0;
+
+    emailInput.readOnly = false;
+
+    showMessage(
+      "SUCCESS! Email OTP verified successfully.",
+      "success"
+    );
+
+  } catch (error) {
+
+    showMessage(error.message, "error");
+
+  } finally {
+
+    busy = false;
+
+    updateButtons();
+
+  }
+}
+
+sendForm.addEventListener("submit", event => {
+
+  event.preventDefault();
+
+  sendOTP();
+
+});
+
+verifyForm.addEventListener("submit", event => {
+
+  event.preventDefault();
+
+  verifyOTP();
+
+});
+
+resendBtn.addEventListener("click", sendOTP);
+
+otpInput.addEventListener("input", () => {
+
+  otpInput.value =
+    otpInput.value.replace(/\D/g, "").slice(0, 6);
+
+});
+
+updateButtons();
+
+</script>
+
+</body>
+</html>
