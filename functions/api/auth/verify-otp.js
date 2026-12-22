@@ -2,6 +2,9 @@
 
 import {
   json,
+  generateId,
+  generateToken,
+  hashToken,
   hashOTP,
   safeCompare,
   normalizeEmail,
@@ -60,7 +63,7 @@ export async function onRequestPost({ request, env }) {
       }, 400);
     }
 
-    // RESERVE A VERIFICATION ATTEMPT
+    // RESERVE OTP VERIFICATION ATTEMPT
 
     const record = await env.DB.prepare(`
       UPDATE otp_verifications
@@ -82,11 +85,11 @@ export async function onRequestPost({ request, env }) {
 
     if (!record) {
       return json({
-        error: "Invalid, expired or exhausted OTP. Request a new code."
+        error: "Invalid or expired OTP. Request a new code."
       }, 400);
     }
 
-    // CALCULATE OTP HMAC
+    // VERIFY OTP HASH
 
     const calculatedMac = await hashOTP(
       env,
@@ -95,8 +98,6 @@ export async function onRequestPost({ request, env }) {
       otp,
       challengeId
     );
-
-    // VERIFY OTP
 
     if (!safeCompare(
       calculatedMac,
@@ -111,27 +112,92 @@ export async function onRequestPost({ request, env }) {
       }, 400);
     }
 
-    // CONSUME OTP ATOMICALLY
+    // GENERATE VERIFICATION TOKEN
 
-    const result = await env.DB.prepare(`
-      UPDATE otp_verifications
-      SET consumed_at = CURRENT_TIMESTAMP
-      WHERE id = ?
-      AND consumed_at IS NULL
-      AND datetime(expires_at) > datetime('now')
-    `).bind(challengeId).run();
+    const verificationToken = generateToken();
 
-    if (result.meta.changes !== 1) {
+    const tokenHash = await hashToken(
+      verificationToken
+    );
+
+    const tokenId = generateId();
+
+    const expiresAt = new Date(
+      Date.now() + 10 * 60 * 1000
+    ).toISOString();
+
+    // ATOMIC TOKEN CREATION AND OTP CONSUMPTION
+
+    const results = await env.DB.batch([
+
+      env.DB.prepare(`
+        INSERT INTO auth_verification_tokens (
+          id,
+          token_hash,
+          channel,
+          destination,
+          purpose,
+          expires_at
+        )
+        SELECT ?, ?, 'email', ?, ?, ?
+        WHERE EXISTS (
+          SELECT 1
+          FROM otp_verifications
+          WHERE id = ?
+          AND destination = ?
+          AND channel = 'email'
+          AND purpose = ?
+          AND code_mac = ?
+          AND consumed_at IS NULL
+          AND datetime(expires_at) > datetime('now')
+        )
+      `).bind(
+        tokenId,
+        tokenHash,
+        email,
+        purpose,
+        expiresAt,
+        challengeId,
+        email,
+        purpose,
+        calculatedMac
+      ),
+
+      env.DB.prepare(`
+        UPDATE otp_verifications
+        SET consumed_at = CURRENT_TIMESTAMP
+        WHERE id = ?
+        AND consumed_at IS NULL
+        AND EXISTS (
+          SELECT 1
+          FROM auth_verification_tokens
+          WHERE id = ?
+          AND token_hash = ?
+        )
+      `).bind(
+        challengeId,
+        tokenId,
+        tokenHash
+      )
+
+    ]);
+
+    if (
+      results[0].meta.changes !== 1 ||
+      results[1].meta.changes !== 1
+    ) {
       return json({
-        error: "Verification code expired or already used."
+        error: "OTP expired or already used."
       }, 400);
     }
 
-    // VERIFICATION SUCCESS
+    // SUCCESS RESPONSE
 
     return json({
       success: true,
       verified: true,
+      verificationToken,
+      expiresIn: 600,
       message: "Email verification successful."
     });
 
