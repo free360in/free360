@@ -18,19 +18,23 @@ export async function onRequest(context) {
     "/email-otp-test",
     "/email-otp-test.html",
 
+    "/password-reset-test",
+    "/password-reset-test.html",
+
     "/otp-test",
     "/otp-test.html",
 
     "/api/auth/hash-test"
   ];
 
-  // Allow normal website pages
-
   if (!protectedPaths.includes(path)) {
     return next();
   }
 
-  // Check private testing configuration
+  const securityHeaders = {
+    "Cache-Control": "no-store",
+    "X-Robots-Tag": "noindex, nofollow"
+  };
 
   const password = env.OTP_TEST_PASSWORD;
 
@@ -42,63 +46,82 @@ export async function onRequest(context) {
       "Private testing unavailable.",
       {
         status: 503,
-        headers: {
-          "Cache-Control": "no-store"
-        }
+        headers: securityHeaders
       }
     );
   }
 
-  // Validate private testing credentials
+  try {
+    const encoder = new TextEncoder();
 
-  const expected =
-    "Basic " + btoa("free360:" + password);
+    // UTF-8 SAFE BASIC AUTH ENCODING
 
-  const received =
-    request.headers.get("Authorization") || "";
+    const credentialBytes = encoder.encode(
+      "free360:" + password
+    );
 
-  const encoder = new TextEncoder();
+    const binaryCredentials = Array.from(
+      credentialBytes,
+      byte => String.fromCharCode(byte)
+    ).join("");
 
-  const a = new Uint8Array(
-    await crypto.subtle.digest(
-      "SHA-256",
-      encoder.encode(received)
-    )
-  );
+    const expected =
+      "Basic " + btoa(binaryCredentials);
 
-  const b = new Uint8Array(
-    await crypto.subtle.digest(
-      "SHA-256",
-      encoder.encode(expected)
-    )
-  );
+    const received =
+      request.headers.get("Authorization") || "";
 
-  let difference = 0;
+    // CONSTANT-TIME HASH COMPARISON
 
-  for (let i = 0; i < a.length; i++) {
-    difference |= a[i] ^ b[i];
-  }
+    const a = new Uint8Array(
+      await crypto.subtle.digest(
+        "SHA-256",
+        encoder.encode(received)
+      )
+    );
 
-  // Request username and password
+    const b = new Uint8Array(
+      await crypto.subtle.digest(
+        "SHA-256",
+        encoder.encode(expected)
+      )
+    );
 
-  if (difference !== 0) {
+    let difference = 0;
+
+    for (let i = 0; i < a.length; i++) {
+      difference |= a[i] ^ b[i];
+    }
+
+    if (difference !== 0) {
+      return new Response(
+        "Authentication required.",
+        {
+          status: 401,
+          headers: {
+            ...securityHeaders,
+            "WWW-Authenticate":
+              'Basic realm="FREE360 Private Testing", charset="UTF-8"'
+          }
+        }
+      );
+    }
+
+  } catch {
+    console.error(
+      "FREE360_PRIVATE_AUTH_ERROR"
+    );
+
     return new Response(
-      "Authentication required.",
+      "Private testing unavailable.",
       {
-        status: 401,
-        headers: {
-          "WWW-Authenticate":
-            'Basic realm="FREE360 Private Testing"',
-
-          "Cache-Control": "no-store",
-
-          "X-Robots-Tag": "noindex, nofollow"
-        }
+        status: 503,
+        headers: securityHeaders
       }
     );
   }
 
-  // Allow authenticated testing
+  // ALLOW AUTHENTICATED REQUEST
 
   const response = await next();
 
