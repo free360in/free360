@@ -1,43 +1,30 @@
-/* =========================================
-   FREE360 - COMPLETE WEBSITE STYLES
-   Premium Mobile Accessories Store
-   Updated: Advanced Smart Device Finder
-========================================= */
-
-/* =========================================
-   1. ROOT VARIABLES
-========================================= */
+/* FREE360 - COMPLETE WEBSITE STYLES
+   Ocean Blue & Teal
+   Mobile Navigation Fix
+*/
 
 :root {
   --primary: #073b4c;
   --primary-dark: #052c39;
   --accent: #0f9d9a;
   --accent-strong: #087c7a;
-
   --ink: #17232b;
   --muted: #77838b;
-
   --surface: #f5f8f9;
   --white: #ffffff;
   --border: #e3e9ec;
-
   --success: #16845b;
   --danger: #d94b4b;
-
   --radius-sm: 8px;
   --radius-md: 14px;
   --radius-lg: 22px;
-
-  --shadow-sm: 0 5px 18px rgba(7, 59, 76, .06);
-  --shadow-md: 0 12px 35px rgba(7, 59, 76, .11);
-  --shadow-lg: 0 22px 60px rgba(7, 59, 76, .16);
-
+  --shadow-sm: 0 5px 18px rgba(7,59,76,.06);
+  --shadow-md: 0 12px 35px rgba(7,59,76,.11);
+  --shadow-lg: 0 22px 60px rgba(7,59,76,.16);
   --transition: .25s ease;
 }
 
-/* =========================================
-   2. RESET
-========================================= */
+/* RESET */
 
 * {
   box-sizing: border-box;
@@ -58,24 +45,15 @@ body {
   overflow-x: hidden;
 }
 
-body,
-button,
-input,
-select,
-textarea {
+body, button, input, select, textarea {
   font-family: 'Manrope', sans-serif;
 }
 
-button,
-input,
-select,
-textarea {
+button, input, select, textarea {
   font-size: inherit;
 }
 
-button {
-  cursor: pointer;
-}
+button { cursor: pointer; }
 
 button:disabled {
   cursor: not-allowed;
@@ -101,9 +79,7 @@ img {
   color: white;
 }
 
-/* =========================================
-   3. COMMON ELEMENTS
-========================================= */
+/* COMMON ELEMENTS */
 
 .eyebrow {
   display: inline-block;
@@ -114,16 +90,12 @@ img {
   line-height: 1.5;
 }
 
-h1,
-h2,
-h3,
-h4 {
+h1, h2, h3, h4 {
   line-height: 1.2;
   letter-spacing: -1px;
 }
 
-h1 em,
-h2 em {
+h1 em, h2 em {
   color: var(--accent);
   font-style: normal;
 }
@@ -143,9 +115,7 @@ h2 em {
   transition: var(--transition);
 }
 
-.btn:hover {
-  transform: translateY(-2px);
-}
+.btn:hover { transform: translateY(-2px); }
 
 .btn-dark {
   color: white;
@@ -162,13 +132,9 @@ h2 em {
   background: white;
 }
 
-.btn-light:hover {
-  background: #eaf5f5;
-}
+.btn-light:hover { background: #eaf5f5; }
 
-/* =========================================
-   4. ANNOUNCEMENT
-========================================= */
+/* ANNOUNCEMENT */
 
 .announcement {
   display: flex;
@@ -192,13 +158,9 @@ h2 em {
   background: var(--accent-strong);
 }
 
-.announcement span {
-  font-size: 15px;
-}
+.announcement span { font-size: 15px; }
 
-/* =========================================
-   5. HEADER
-========================================= */
+/* HEADER */
 
 .header {
   position: sticky;
@@ -225,9 +187,7 @@ h2 em {
   line-height: 1;
 }
 
-.logo > span {
-  color: var(--accent);
-}
+.logo > span { color: var(--accent); }
 
 .logo small {
   margin-top: 5px;
@@ -306,9 +266,7 @@ h2 em {
   font-size: 23px;
 }
 
-/* =========================================
-   6. HERO
-========================================= */
+/* HERO */
 
 .hero {
   position: relative;
@@ -321,7 +279,7 @@ h2 em {
   color: white;
   background:
     radial-gradient(circle at 75% 35%, rgba(15,157,154,.28), transparent 35%),
-    linear-gradient(125deg, #052c39, #073b4c 60%, #0a5360);
+    linear-gradient(125deg,#052c39,#073b4c 60%,#0a5360);
 }
 
 .hero-copy {
@@ -330,21 +288,17 @@ h2 em {
   max-width: 550px;
 }
 
-.hero-eyebrow {
-  color: #75d8ce;
-}
+.hero-eyebrow { color: #75d8ce; }
 
 .hero-title {
   margin: 23px 0;
-  font-size: clamp(42px, 5.5vw, 72px);
+  font-size: clamp(42px,5.5vw,72px);
   font-weight: 800;
   letter-spacing: -4px;
   line-height: 1.08;
 }
 
-.hero-title em {
-  color: #6ee0d3;
-}
+.hero-title em { color: #6ee0d3; }
 
 .hero-description {
   margin-bottom: 28px;
@@ -374,7 +328,7 @@ h2 em {
   height: 310px;
   border: 1px solid rgba(255,255,255,.16);
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(30,183,173,.18), transparent 70%);
+  background: radial-gradient(circle,rgba(30,183,173,.18),transparent 70%);
 }
 
 .orb-one {
@@ -395,7 +349,7 @@ h2 em {
   z-index: 1;
   margin-left: -110px;
   transform: rotate(-13deg);
-  background: linear-gradient(140deg, #a5b6bd, #496a75);
+  background: linear-gradient(140deg,#a5b6bd,#496a75);
 }
 
 .phone-back > span {
@@ -412,7 +366,7 @@ h2 em {
   height: 65px;
   margin: 15px;
   border-radius: 15px;
-  background: radial-gradient(circle, #10191e 10%, #36474d 12%, #10191e 20%, #738b91 22%);
+  background: radial-gradient(circle,#10191e 10%,#36474d 12%,#10191e 20%,#738b91 22%);
 }
 
 .phone-front {
@@ -420,13 +374,13 @@ h2 em {
   margin-left: 100px;
   transform: rotate(11deg);
   overflow: hidden;
-  background: linear-gradient(150deg, #172c38, #0b1015);
+  background: linear-gradient(150deg,#172c38,#0b1015);
 }
 
 .screen-glow {
   position: absolute;
   inset: 0;
-  background: radial-gradient(circle at 50% 35%, rgba(42,193,177,.6), transparent 60%);
+  background: radial-gradient(circle at 50% 35%,rgba(42,193,177,.6),transparent 60%);
 }
 
 .screen-label {
@@ -454,17 +408,13 @@ h2 em {
   transform: rotate(5deg);
 }
 
-.free-tag b {
-  font-size: 13px;
-}
+.free-tag b { font-size: 13px; }
 
-/* =========================================
-   7. BENEFITS
-========================================= */
+/* BENEFITS */
 
 .benefits {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3,1fr);
   gap: 25px;
   padding: 35px 9%;
   border-bottom: 1px solid var(--border);
@@ -488,18 +438,14 @@ h2 em {
   gap: 3px;
 }
 
-.benefits strong {
-  font-size: 12px;
-}
+.benefits strong { font-size: 12px; }
 
 .benefits small {
   color: var(--muted);
   font-size: 10px;
 }
 
-/* =========================================
-   8. ADVANCED DEVICE FINDER
-========================================= */
+/* ADVANCED DEVICE FINDER */
 
 .device-finder {
   position: relative;
@@ -512,13 +458,11 @@ h2 em {
   overflow: visible;
 }
 
-.device-finder-intro {
-  max-width: 440px;
-}
+.device-finder-intro { max-width: 440px; }
 
 .device-finder-intro h2 {
   margin: 13px 0;
-  font-size: clamp(30px, 3.5vw, 43px);
+  font-size: clamp(30px,3.5vw,43px);
   font-weight: 800;
   letter-spacing: -2px;
 }
@@ -635,8 +579,6 @@ h2 em {
   background: var(--danger);
 }
 
-/* Dropdown */
-
 .finder-dropdown {
   position: absolute;
   top: calc(100% + 7px);
@@ -653,9 +595,7 @@ h2 em {
   overscroll-behavior: contain;
 }
 
-.finder-dropdown::-webkit-scrollbar {
-  width: 5px;
-}
+.finder-dropdown::-webkit-scrollbar { width: 5px; }
 
 .finder-dropdown::-webkit-scrollbar-thumb {
   border-radius: 5px;
@@ -739,9 +679,7 @@ h2 em {
   margin-top: 5px;
 }
 
-.finder-submit span {
-  font-size: 16px;
-}
+.finder-submit span { font-size: 16px; }
 
 #deviceMessage {
   grid-column: 1 / -1;
@@ -752,15 +690,8 @@ h2 em {
   font-weight: 700;
 }
 
-#deviceMessage.error {
-  color: var(--danger);
-}
-
-#deviceMessage.success {
-  color: var(--success);
-}
-
-/* Recent devices */
+#deviceMessage.error { color: var(--danger); }
+#deviceMessage.success { color: var(--success); }
 
 .finder-recent {
   grid-column: 1 / -1;
@@ -799,9 +730,7 @@ h2 em {
   background: #effaf8;
 }
 
-/* =========================================
-   9. BRAND STRIP
-========================================= */
+/* BRAND STRIP */
 
 .brand-strip {
   padding: 25px 8%;
@@ -833,13 +762,9 @@ h2 em {
   letter-spacing: 1px;
 }
 
-/* =========================================
-   10. SHOP SECTION
-========================================= */
+/* SHOP */
 
-.section {
-  padding: 85px 9%;
-}
+.section { padding: 85px 9%; }
 
 .section-heading {
   display: flex;
@@ -851,7 +776,7 @@ h2 em {
 
 .section-heading h2 {
   margin: 12px 0;
-  font-size: clamp(30px, 4vw, 43px);
+  font-size: clamp(30px,4vw,43px);
 }
 
 .section-heading p {
@@ -883,13 +808,11 @@ h2 em {
   background: var(--primary);
 }
 
-/* =========================================
-   11. PRODUCT GRID
-========================================= */
+/* PRODUCT GRID */
 
 .product-grid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(4,minmax(0,1fr));
   gap: 20px;
 }
 
@@ -917,19 +840,19 @@ h2 em {
 }
 
 .art-lilac {
-  background: linear-gradient(140deg, #e9dff5, #c7a9e6);
+  background: linear-gradient(140deg,#e9dff5,#c7a9e6);
 }
 
 .art-black {
-  background: linear-gradient(140deg, #394149, #151a20);
+  background: linear-gradient(140deg,#394149,#151a20);
 }
 
 .art-blue {
-  background: linear-gradient(140deg, #b3d9eb, #5e9fc2);
+  background: linear-gradient(140deg,#b3d9eb,#5e9fc2);
 }
 
 .art-skin {
-  background: linear-gradient(140deg, #d4f1ec, #87c9bd);
+  background: linear-gradient(140deg,#d4f1ec,#87c9bd);
 }
 
 .product-badge {
@@ -951,7 +874,7 @@ h2 em {
   height: 190px;
   border: 6px solid rgba(30,40,45,.85);
   border-radius: 19px;
-  background: linear-gradient(145deg, rgba(255,255,255,.25), rgba(0,0,0,.18));
+  background: linear-gradient(145deg,rgba(255,255,255,.25),rgba(0,0,0,.18));
   box-shadow: 0 15px 30px rgba(0,0,0,.18);
   transform: rotate(-8deg);
 }
@@ -1039,9 +962,7 @@ h2 em {
   background: var(--primary);
 }
 
-.add-btn span {
-  font-size: 17px;
-}
+.add-btn span { font-size: 17px; }
 
 .fineprint {
   margin-top: 22px;
@@ -1050,9 +971,7 @@ h2 em {
   line-height: 1.8;
 }
 
-/* =========================================
-   12. PROMO
-========================================= */
+/* PROMO */
 
 .promo {
   display: grid;
@@ -1072,9 +991,7 @@ h2 em {
   letter-spacing: -5px;
 }
 
-.promo-symbol span {
-  color: var(--accent);
-}
+.promo-symbol span { color: var(--accent); }
 
 .promo h2 {
   margin: 10px 0;
@@ -1088,17 +1005,13 @@ h2 em {
   line-height: 1.9;
 }
 
-/* =========================================
-   13. REVIEWS
-========================================= */
+/* REVIEWS */
 
-.reviews {
-  background: #fbfcfc;
-}
+.reviews { background: #fbfcfc; }
 
 .review-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3,1fr);
   gap: 18px;
 }
 
@@ -1139,9 +1052,7 @@ h2 em {
   font-size: 9px;
 }
 
-/* =========================================
-   14. FAQ
-========================================= */
+/* FAQ */
 
 .faq {
   display: grid;
@@ -1192,9 +1103,7 @@ h2 em {
   line-height: 1.9;
 }
 
-/* =========================================
-   15. FOOTER
-========================================= */
+/* FOOTER */
 
 .footer {
   padding: 55px 8% 20px;
@@ -1209,13 +1118,8 @@ h2 em {
   padding-bottom: 40px;
 }
 
-.logo-light {
-  color: white;
-}
-
-.logo-light small {
-  color: #9db5bb;
-}
+.logo-light { color: white; }
+.logo-light small { color: #9db5bb; }
 
 .footer-top > div > p {
   margin-top: 16px;
@@ -1270,9 +1174,7 @@ h2 em {
   font-size: 9px;
 }
 
-/* =========================================
-   16. CART BACKDROP
-========================================= */
+/* CART BACKDROP */
 
 .cart-backdrop {
   position: fixed;
@@ -1289,9 +1191,7 @@ h2 em {
   opacity: 1;
 }
 
-/* =========================================
-   17. CART DRAWER
-========================================= */
+/* CART DRAWER */
 
 .cart-drawer {
   position: fixed;
@@ -1300,7 +1200,7 @@ h2 em {
   z-index: 201;
   display: flex;
   flex-direction: column;
-  width: min(420px, 100%);
+  width: min(420px,100%);
   height: 100dvh;
   padding: 25px;
   background: white;
@@ -1321,9 +1221,7 @@ h2 em {
   border-bottom: 1px solid var(--border);
 }
 
-.cart-head h2 {
-  font-size: 22px;
-}
+.cart-head h2 { font-size: 22px; }
 
 .cart-head button {
   width: 35px;
@@ -1394,9 +1292,7 @@ h2 em {
   font-size: 9px;
 }
 
-.checkout {
-  width: 100%;
-}
+.checkout { width: 100%; }
 
 .demo-note {
   display: block;
@@ -1407,9 +1303,7 @@ h2 em {
   text-align: center;
 }
 
-/* =========================================
-   18. CLAIM MODAL
-========================================= */
+/* CLAIM MODAL */
 
 .claim-modal {
   position: fixed;
@@ -1424,7 +1318,7 @@ h2 em {
 
 .claim-card {
   position: relative;
-  width: min(460px, 100%);
+  width: min(460px,100%);
   max-height: 90dvh;
   padding: 35px;
   overflow-y: auto;
@@ -1505,9 +1399,7 @@ h2 em {
   text-decoration: underline;
 }
 
-#claimForm > button {
-  width: 100%;
-}
+#claimForm > button { width: 100%; }
 
 .claim-status {
   margin-top: 14px;
@@ -1516,9 +1408,7 @@ h2 em {
   line-height: 1.7;
 }
 
-/* =========================================
-   19. CHECKOUT MODAL
-========================================= */
+/* CHECKOUT MODAL */
 
 .checkout-modal {
   position: fixed;
@@ -1533,7 +1423,7 @@ h2 em {
 
 .checkout-card {
   position: relative;
-  width: min(650px, 100%);
+  width: min(650px,100%);
   max-height: 94dvh;
   padding: 35px;
   overflow-y: auto;
@@ -1631,9 +1521,7 @@ h2 em {
   line-height: 1.8;
 }
 
-#payNow {
-  width: 100%;
-}
+#payNow { width: 100%; }
 
 #checkoutMessage {
   margin-top: 13px;
@@ -1642,9 +1530,7 @@ h2 em {
   line-height: 1.7;
 }
 
-/* =========================================
-   20. THANK YOU PAGE
-========================================= */
+/* THANK YOU PAGE */
 
 .thank-you-page {
   min-height: 80vh;
@@ -1653,7 +1539,7 @@ h2 em {
 }
 
 .thank-you-container {
-  width: min(650px, 100%);
+  width: min(650px,100%);
   margin: auto;
 }
 
@@ -1782,9 +1668,7 @@ h2 em {
   background: white;
 }
 
-/* =========================================
-   21. TRACK ORDER PAGE
-========================================= */
+/* TRACK ORDER PAGE */
 
 .track-page {
   min-height: 70vh;
@@ -1793,7 +1677,7 @@ h2 em {
 }
 
 .track-container {
-  width: min(600px, 100%);
+  width: min(600px,100%);
   margin: auto;
   padding: 35px;
   border: 1px solid var(--border);
@@ -1848,9 +1732,7 @@ h2 em {
   line-height: 1.8;
 }
 
-/* =========================================
-   22. GENERAL FORM ACCESSIBILITY
-========================================= */
+/* ACCESSIBILITY */
 
 input:focus-visible,
 select:focus-visible,
@@ -1866,9 +1748,7 @@ input:focus:not(:focus-visible) {
   outline: none;
 }
 
-/* =========================================
-   23. RESPONSIVE - TABLETS
-========================================= */
+/* RESPONSIVE TABLETS */
 
 @media (max-width: 1000px) {
 
@@ -1877,13 +1757,9 @@ input:focus:not(:focus-visible) {
     padding-left: 4%;
   }
 
-  .header nav {
-    gap: 15px;
-  }
+  .header nav { gap: 15px; }
 
-  .header nav a {
-    font-size: 10px;
-  }
+  .header nav a { font-size: 10px; }
 
   .hero {
     padding-right: 6%;
@@ -1902,37 +1778,29 @@ input:focus:not(:focus-visible) {
   }
 
   .product-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(2,minmax(0,1fr));
   }
 
-  .product-art {
-    min-height: 260px;
-  }
+  .product-art { min-height: 260px; }
 
   .footer-top {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2,1fr);
   }
 
 }
 
-/* =========================================
-   24. RESPONSIVE - MOBILE
-========================================= */
+/* RESPONSIVE MOBILE */
 
 @media (max-width: 760px) {
 
-  html {
-    scroll-padding-top: 75px;
-  }
+  html { scroll-padding-top: 75px; }
 
   .header {
     min-height: 68px;
     padding: 10px 5%;
   }
 
-  .logo {
-    font-size: 24px;
-  }
+  .logo { font-size: 24px; }
 
   .header nav {
     position: absolute;
@@ -1949,7 +1817,10 @@ input:focus:not(:focus-visible) {
     box-shadow: var(--shadow-md);
   }
 
-  .header nav.open {
+  /* MOBILE MENU FIX */
+
+  .header nav.open,
+  .header nav.show {
     display: flex;
   }
 
@@ -1959,9 +1830,7 @@ input:focus:not(:focus-visible) {
     font-size: 11px;
   }
 
-  .menu-btn {
-    display: block;
-  }
+  .menu-btn { display: block; }
 
   .hero {
     grid-template-columns: 1fr;
@@ -1970,7 +1839,7 @@ input:focus:not(:focus-visible) {
   }
 
   .hero-title {
-    font-size: clamp(43px, 10vw, 65px);
+    font-size: clamp(43px,10vw,65px);
   }
 
   .hero-art {
@@ -2029,26 +1898,18 @@ input:focus:not(:focus-visible) {
     max-height: 250px;
   }
 
-  .brand-strip > div {
-    gap: 18px;
-  }
+  .brand-strip > div { gap: 18px; }
 
-  .section {
-    padding: 60px 6%;
-  }
+  .section { padding: 60px 6%; }
 
   .section-heading {
     align-items: flex-start;
     flex-direction: column;
   }
 
-  .product-grid {
-    gap: 13px;
-  }
+  .product-grid { gap: 13px; }
 
-  .product-art {
-    min-height: 200px;
-  }
+  .product-art { min-height: 200px; }
 
   .mock-phone {
     width: 90px;
@@ -2062,13 +1923,8 @@ input:focus:not(:focus-visible) {
     padding: 35px 7%;
   }
 
-  .promo-symbol {
-    font-size: 48px;
-  }
-
-  .promo h2 {
-    font-size: 32px;
-  }
+  .promo-symbol { font-size: 48px; }
+  .promo h2 { font-size: 32px; }
 
   .promo > .btn {
     justify-self: start;
@@ -2078,18 +1934,14 @@ input:focus:not(:focus-visible) {
     grid-template-columns: 1fr;
   }
 
-  .review-grid p {
-    min-height: auto;
-  }
+  .review-grid p { min-height: auto; }
 
   .faq {
     grid-template-columns: 1fr;
     gap: 25px;
   }
 
-  .faq h2 {
-    font-size: 35px;
-  }
+  .faq h2 { font-size: 35px; }
 
   .footer {
     padding: 45px 7% 20px;
@@ -2101,9 +1953,7 @@ input:focus:not(:focus-visible) {
 
 }
 
-/* =========================================
-   25. RESPONSIVE - SMALL MOBILE
-========================================= */
+/* SMALL MOBILE */
 
 @media (max-width: 480px) {
 
@@ -2113,9 +1963,7 @@ input:focus:not(:focus-visible) {
     letter-spacing: 1px;
   }
 
-  .header {
-    gap: 8px;
-  }
+  .header { gap: 8px; }
 
   .icon-btn {
     gap: 5px;
@@ -2129,56 +1977,38 @@ input:focus:not(:focus-visible) {
     font-size: 9px;
   }
 
-  .hero {
-    padding-top: 55px;
-  }
+  .hero { padding-top: 55px; }
 
   .hero-title {
     font-size: 44px;
     letter-spacing: -2.5px;
   }
 
-  .hero-description {
-    font-size: 11px;
-  }
+  .hero-description { font-size: 11px; }
 
-  .hero-art {
-    min-height: 300px;
-  }
+  .hero-art { min-height: 300px; }
 
   .phone {
     width: 112px;
     height: 215px;
   }
 
-  .phone-back {
-    margin-left: -80px;
-  }
+  .phone-back { margin-left: -80px; }
 
-  .phone-front {
-    margin-left: 70px;
-  }
+  .phone-front { margin-left: 70px; }
 
-  .finder-trust {
-    gap: 7px;
-  }
+  .finder-trust { gap: 7px; }
 
-  .finder-trust span {
-    font-size: 8px;
-  }
+  .finder-trust span { font-size: 8px; }
 
   .product-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(2,minmax(0,1fr));
     gap: 9px;
   }
 
-  .product {
-    padding: 6px;
-  }
+  .product { padding: 6px; }
 
-  .product-art {
-    min-height: 155px;
-  }
+  .product-art { min-height: 155px; }
 
   .mock-phone {
     width: 75px;
@@ -2207,9 +2037,7 @@ input:focus:not(:focus-visible) {
     left: 9px;
   }
 
-  .skin-word {
-    font-size: 39px;
-  }
+  .skin-word { font-size: 39px; }
 
   .skin-word small {
     font-size: 7px;
@@ -2223,17 +2051,11 @@ input:focus:not(:focus-visible) {
     padding: 12px 3px;
   }
 
-  .product-info h3 {
-    font-size: 10px;
-  }
+  .product-info h3 { font-size: 10px; }
 
-  .product-info p {
-    font-size: 8px;
-  }
+  .product-info p { font-size: 8px; }
 
-  .product-info > strong {
-    font-size: 11px;
-  }
+  .product-info > strong { font-size: 11px; }
 
   .add-btn {
     padding: 9px;
@@ -2262,17 +2084,13 @@ input:focus:not(:focus-visible) {
     grid-column: 1;
   }
 
-  .checkout-card h2 {
-    font-size: 29px;
-  }
+  .checkout-card h2 { font-size: 29px; }
 
   .thank-you-card {
     padding: 27px 18px;
   }
 
-  .thank-you-card h1 {
-    font-size: 30px;
-  }
+  .thank-you-card h1 { font-size: 30px; }
 
   .order-details,
   .payment-summary {
@@ -2295,9 +2113,7 @@ input:focus:not(:focus-visible) {
 
 }
 
-/* =========================================
-   26. REDUCED MOTION
-========================================= */
+/* REDUCED MOTION */
 
 @media (prefers-reduced-motion: reduce) {
 
@@ -2311,3 +2127,5 @@ input:focus:not(:focus-visible) {
   }
 
 }
+
+/* END OF FREE360 STYLES */
