@@ -1,6 +1,6 @@
 // ============================================
 // FREE360 CUSTOMER ACCOUNT SYSTEM V1
-// CHANGE PASSWORD API
+// SECURE CHANGE PASSWORD API
 // File: functions/api/auth/change-password.js
 // ============================================
 
@@ -24,6 +24,7 @@ export async function onRequestPost({ request, env }) {
 
     if (!env.DB) {
       return json({
+        success: false,
         error: "Account service unavailable."
       }, 503);
     }
@@ -32,6 +33,7 @@ export async function onRequestPost({ request, env }) {
 
     if (!isSameOrigin(request)) {
       return json({
+        success: false,
         error: "Invalid request origin."
       }, 403);
     }
@@ -42,6 +44,7 @@ export async function onRequestPost({ request, env }) {
 
     if (!sessionToken) {
       return json({
+        success: false,
         error: "Please log in first."
       }, 401);
     }
@@ -73,6 +76,7 @@ export async function onRequestPost({ request, env }) {
 
     if (!user) {
       return json({
+        success: false,
         error: "Session expired. Please log in again."
       }, 401, {
         "Set-Cookie": clearSessionCookie()
@@ -83,11 +87,12 @@ export async function onRequestPost({ request, env }) {
 
     if (!user.password_hash) {
       return json({
+        success: false,
         error: "No password is configured for this account."
       }, 400);
     }
 
-    // READ REQUEST
+    // READ REQUEST BODY
 
     let body;
 
@@ -95,6 +100,7 @@ export async function onRequestPost({ request, env }) {
       body = await request.json();
     } catch {
       return json({
+        success: false,
         error: "Invalid request."
       }, 400);
     }
@@ -104,29 +110,29 @@ export async function onRequestPost({ request, env }) {
 
     // VALIDATE PASSWORDS
 
-    if (
-      typeof currentPassword !== "string" ||
-      currentPassword.length < 8 ||
-      currentPassword.length > 128
-    ) {
+    if (!isValidPassword(currentPassword)) {
       return json({
+        success: false,
         error: "Please enter your current password."
       }, 400);
     }
 
     if (!isValidPassword(newPassword)) {
       return json({
+        success: false,
         error: "New password must contain 8 to 128 characters."
       }, 400);
     }
 
     if (currentPassword === newPassword) {
       return json({
+        success: false,
         error: "New password must be different from your current password."
       }, 400);
     }
 
     // ATOMIC PASSWORD ATTEMPT LIMIT
+    // MAXIMUM 5 ATTEMPTS PER 15 MINUTES
 
     const attemptId = generateId();
 
@@ -136,7 +142,9 @@ export async function onRequestPost({ request, env }) {
         user_id,
         event_type
       )
+
       SELECT ?, ?, 'password_change_attempt'
+
       WHERE (
         SELECT COUNT(*)
         FROM user_security_logs
@@ -144,14 +152,68 @@ export async function onRequestPost({ request, env }) {
         AND event_type = 'password_change_attempt'
         AND created_at >= datetime('now', '-15 minutes')
       ) < 5
+
+      AND EXISTS (
+        SELECT 1
+        FROM user_sessions
+        INNER JOIN users
+          ON users.id = user_sessions.user_id
+
+        WHERE user_sessions.id = ?
+        AND user_sessions.user_id = ?
+        AND user_sessions.token_hash = ?
+        AND user_sessions.revoked_at IS NULL
+        AND datetime(user_sessions.expires_at)
+            > datetime('now')
+        AND users.account_status = 'active'
+        AND users.password_hash = ?
+      )
     `).bind(
       attemptId,
       user.id,
-      user.id
+      user.id,
+      user.session_id,
+      user.id,
+      tokenHash,
+      user.password_hash
     ).run();
 
     if (attempt.meta.changes !== 1) {
+
+      const activeSession = await env.DB.prepare(`
+        SELECT user_sessions.id
+        FROM user_sessions
+        INNER JOIN users
+          ON users.id = user_sessions.user_id
+
+        WHERE user_sessions.id = ?
+        AND user_sessions.user_id = ?
+        AND user_sessions.token_hash = ?
+        AND user_sessions.revoked_at IS NULL
+        AND datetime(user_sessions.expires_at)
+            > datetime('now')
+        AND users.account_status = 'active'
+        AND users.password_hash = ?
+
+        LIMIT 1
+      `).bind(
+        user.session_id,
+        user.id,
+        tokenHash,
+        user.password_hash
+      ).first();
+
+      if (!activeSession) {
+        return json({
+          success: false,
+          error: "Session expired. Please log in again."
+        }, 401, {
+          "Set-Cookie": clearSessionCookie()
+        });
+      }
+
       return json({
+        success: false,
         error: "Too many attempts. Please try again after 15 minutes."
       }, 429, {
         "Retry-After": "900"
@@ -173,16 +235,24 @@ export async function onRequestPost({ request, env }) {
           user_id,
           event_type
         )
-        VALUES (?, ?, 'password_change_failed')
+
+        SELECT ?, ?, 'password_change_failed'
+
+        WHERE EXISTS (
+          SELECT 1
+          FROM users
+          WHERE id = ?
+        )
       `).bind(
         generateId(),
+        user.id,
         user.id
       ).run();
 
       return json({
+        success: false,
         error: "Current password is incorrect."
       }, 400);
-
     }
 
     // HASH NEW PASSWORD
@@ -195,10 +265,11 @@ export async function onRequestPost({ request, env }) {
 
     const results = await env.DB.batch([
 
-      // UPDATE PASSWORD
+      // 1. UPDATE CUSTOMER PASSWORD
 
       env.DB.prepare(`
         UPDATE users
+
         SET password_hash = ?,
             updated_at = CURRENT_TIMESTAMP
 
@@ -224,10 +295,11 @@ export async function onRequestPost({ request, env }) {
         tokenHash
       ),
 
-      // REVOKE ALL EXISTING SESSIONS
+      // 2. REVOKE ALL EXISTING SESSIONS
 
       env.DB.prepare(`
         UPDATE user_sessions
+
         SET revoked_at = CURRENT_TIMESTAMP
 
         WHERE user_id = ?
@@ -245,16 +317,24 @@ export async function onRequestPost({ request, env }) {
         newPasswordHash
       ),
 
-      // INVALIDATE PASSWORD RECOVERY TOKENS
+      // 3. INVALIDATE PASSWORD RECOVERY TOKENS
 
       env.DB.prepare(`
         UPDATE auth_verification_tokens
+
         SET consumed_at = CURRENT_TIMESTAMP
 
-        WHERE destination = ?
-        AND channel = 'email'
-        AND purpose = 'forgot_password'
+        WHERE purpose = 'forgot_password'
         AND consumed_at IS NULL
+
+        AND (
+          user_id = ?
+          OR (
+            user_id IS NULL
+            AND channel = 'email'
+            AND destination = ?
+          )
+        )
 
         AND EXISTS (
           SELECT 1
@@ -263,20 +343,53 @@ export async function onRequestPost({ request, env }) {
           AND password_hash = ?
         )
       `).bind(
+        user.id,
         user.email,
         user.id,
         newPasswordHash
       ),
 
-      // INVALIDATE OLD RECOVERY OTP CODES
+      // 4. INVALIDATE OLD RECOVERY OTP CODES
 
       env.DB.prepare(`
         UPDATE otp_verifications
+
         SET consumed_at = CURRENT_TIMESTAMP
 
-        WHERE destination = ?
-        AND channel = 'email'
-        AND purpose = 'forgot_password'
+        WHERE purpose = 'forgot_password'
+        AND consumed_at IS NULL
+
+        AND (
+          user_id = ?
+          OR (
+            user_id IS NULL
+            AND channel = 'email'
+            AND destination = ?
+          )
+        )
+
+        AND EXISTS (
+          SELECT 1
+          FROM users
+          WHERE id = ?
+          AND password_hash = ?
+        )
+      `).bind(
+        user.id,
+        user.email,
+        user.id,
+        newPasswordHash
+      ),
+
+      // 5. INVALIDATE SESSION-BOUND TOKENS
+
+      env.DB.prepare(`
+        UPDATE auth_verification_tokens
+
+        SET consumed_at = CURRENT_TIMESTAMP
+
+        WHERE user_id = ?
+        AND session_id IS NOT NULL
         AND consumed_at IS NULL
 
         AND EXISTS (
@@ -286,12 +399,57 @@ export async function onRequestPost({ request, env }) {
           AND password_hash = ?
         )
       `).bind(
-        user.email,
+        user.id,
         user.id,
         newPasswordHash
       ),
 
-      // RECORD SECURITY EVENT
+      // 6. INVALIDATE SESSION-BOUND OTP CODES
+
+      env.DB.prepare(`
+        UPDATE otp_verifications
+
+        SET consumed_at = CURRENT_TIMESTAMP
+
+        WHERE user_id = ?
+        AND session_id IS NOT NULL
+        AND consumed_at IS NULL
+
+        AND EXISTS (
+          SELECT 1
+          FROM users
+          WHERE id = ?
+          AND password_hash = ?
+        )
+      `).bind(
+        user.id,
+        user.id,
+        newPasswordHash
+      ),
+
+      // 7. INVALIDATE LEGACY PASSWORD RESET TOKENS
+
+      env.DB.prepare(`
+        UPDATE password_resets
+
+        SET consumed_at = CURRENT_TIMESTAMP
+
+        WHERE user_id = ?
+        AND consumed_at IS NULL
+
+        AND EXISTS (
+          SELECT 1
+          FROM users
+          WHERE id = ?
+          AND password_hash = ?
+        )
+      `).bind(
+        user.id,
+        user.id,
+        newPasswordHash
+      ),
+
+      // 8. RECORD SECURITY EVENT
 
       env.DB.prepare(`
         INSERT INTO user_security_logs (
@@ -299,6 +457,7 @@ export async function onRequestPost({ request, env }) {
           user_id,
           event_type
         )
+
         SELECT ?, ?, 'password_changed'
 
         WHERE EXISTS (
@@ -320,6 +479,7 @@ export async function onRequestPost({ request, env }) {
 
     if (results[0].meta.changes !== 1) {
       return json({
+        success: false,
         error: "Password could not be changed. Please log in again."
       }, 409);
     }
@@ -356,11 +516,15 @@ export async function onRequestPost({ request, env }) {
 
 }
 
+// ============================================
 // BLOCK GET REQUESTS
+// ============================================
 
 export function onRequestGet() {
 
   return json({
+
+    success: false,
 
     error: "Method not allowed."
 
