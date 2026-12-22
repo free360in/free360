@@ -1,7 +1,6 @@
 // ============================================
 // FREE360 CUSTOMER ACCOUNT SYSTEM V1
 // SECURE PASSWORD RESET API
-// File: functions/api/auth/reset-password.js
 // ============================================
 
 import {
@@ -84,15 +83,17 @@ export async function onRequestPost({ request, env }) {
       verificationToken
     );
 
-    // FIND VALID RECOVERY TOKEN
+    // FIND ACCOUNT-BOUND RECOVERY TOKEN
 
     const verification = await env.DB.prepare(`
-      SELECT id
+      SELECT id, user_id
       FROM auth_verification_tokens
       WHERE token_hash = ?
       AND destination = ?
       AND channel = 'email'
       AND purpose = 'forgot_password'
+      AND user_id IS NOT NULL
+      AND session_id IS NULL
       AND consumed_at IS NULL
       AND datetime(expires_at) > datetime('now')
       LIMIT 1
@@ -107,17 +108,21 @@ export async function onRequestPost({ request, env }) {
       }, 400);
     }
 
-    // FIND CUSTOMER ACCOUNT
+    // FIND VERIFIED CUSTOMER ACCOUNT
 
     const user = await env.DB.prepare(`
-      SELECT id
+      SELECT id, password_hash
       FROM users
-      WHERE email = ?
+      WHERE id = ?
+      AND email = ?
       AND email_verified = 1
       AND account_status = 'active'
       AND password_hash IS NOT NULL
       LIMIT 1
-    `).bind(email).first();
+    `).bind(
+      verification.user_id,
+      email
+    ).first();
 
     if (!user) {
       return json({
@@ -135,7 +140,7 @@ export async function onRequestPost({ request, env }) {
 
     const results = await env.DB.batch([
 
-      // UPDATE CUSTOMER PASSWORD
+      // UPDATE PASSWORD
 
       env.DB.prepare(`
         UPDATE users
@@ -145,7 +150,7 @@ export async function onRequestPost({ request, env }) {
         AND email = ?
         AND email_verified = 1
         AND account_status = 'active'
-        AND password_hash IS NOT NULL
+        AND password_hash = ?
 
         AND EXISTS (
           SELECT 1
@@ -153,8 +158,10 @@ export async function onRequestPost({ request, env }) {
           WHERE id = ?
           AND token_hash = ?
           AND destination = ?
+          AND user_id = ?
           AND channel = 'email'
           AND purpose = 'forgot_password'
+          AND session_id IS NULL
           AND consumed_at IS NULL
           AND datetime(expires_at) > datetime('now')
         )
@@ -162,9 +169,11 @@ export async function onRequestPost({ request, env }) {
         passwordHash,
         user.id,
         email,
+        user.password_hash,
         verification.id,
         tokenHash,
-        email
+        email,
+        user.id
       ),
 
       // REVOKE ALL EXISTING SESSIONS
@@ -174,6 +183,48 @@ export async function onRequestPost({ request, env }) {
         SET revoked_at = CURRENT_TIMESTAMP
         WHERE user_id = ?
         AND revoked_at IS NULL
+
+        AND EXISTS (
+          SELECT 1
+          FROM users
+          WHERE id = ?
+          AND password_hash = ?
+        )
+      `).bind(
+        user.id,
+        user.id,
+        passwordHash
+      ),
+
+      // INVALIDATE ALL RECOVERY TOKENS
+
+      env.DB.prepare(`
+        UPDATE auth_verification_tokens
+        SET consumed_at = CURRENT_TIMESTAMP
+        WHERE user_id = ?
+        AND purpose = 'forgot_password'
+        AND consumed_at IS NULL
+
+        AND EXISTS (
+          SELECT 1
+          FROM users
+          WHERE id = ?
+          AND password_hash = ?
+        )
+      `).bind(
+        user.id,
+        user.id,
+        passwordHash
+      ),
+
+      // INVALIDATE OLD RECOVERY OTP CODES
+
+      env.DB.prepare(`
+        UPDATE otp_verifications
+        SET consumed_at = CURRENT_TIMESTAMP
+        WHERE user_id = ?
+        AND purpose = 'forgot_password'
+        AND consumed_at IS NULL
 
         AND EXISTS (
           SELECT 1
@@ -205,50 +256,6 @@ export async function onRequestPost({ request, env }) {
       `).bind(
         generateId(),
         user.id,
-        user.id,
-        passwordHash
-      ),
-
-      // INVALIDATE ALL RECOVERY TOKENS
-
-      env.DB.prepare(`
-        UPDATE auth_verification_tokens
-        SET consumed_at = CURRENT_TIMESTAMP
-        WHERE destination = ?
-        AND channel = 'email'
-        AND purpose = 'forgot_password'
-        AND consumed_at IS NULL
-
-        AND EXISTS (
-          SELECT 1
-          FROM users
-          WHERE id = ?
-          AND password_hash = ?
-        )
-      `).bind(
-        email,
-        user.id,
-        passwordHash
-      ),
-
-      // INVALIDATE OLD RECOVERY OTP CODES
-
-      env.DB.prepare(`
-        UPDATE otp_verifications
-        SET consumed_at = CURRENT_TIMESTAMP
-        WHERE destination = ?
-        AND channel = 'email'
-        AND purpose = 'forgot_password'
-        AND consumed_at IS NULL
-
-        AND EXISTS (
-          SELECT 1
-          FROM users
-          WHERE id = ?
-          AND password_hash = ?
-        )
-      `).bind(
-        email,
         user.id,
         passwordHash
       )
