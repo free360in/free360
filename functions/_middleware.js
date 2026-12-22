@@ -11,21 +11,38 @@ export async function onRequest(context) {
     .replace(/\/+$/, "");
 
   const protectedPaths = [
+
+    // MOBILE AUTHENTICATION TESTING
+
     "/mobile-otp-test",
     "/mobile-otp-test.html",
     "/mobile-otp.js",
     "/api/auth/verify-mobile-otp",
 
+    // EMAIL AUTHENTICATION TESTING
+
     "/email-otp-test",
     "/email-otp-test.html",
+
+    // PASSWORD RECOVERY TESTING
 
     "/password-reset-test",
     "/password-reset-test.html",
 
+    // CHANGE PASSWORD TESTING
+
+    "/change-password-test",
+    "/change-password-test.html",
+
+    // GENERAL OTP TESTING
+
     "/otp-test",
     "/otp-test.html",
 
+    // SECURITY DIAGNOSTICS
+
     "/api/auth/hash-test"
+
   ];
 
   if (!protectedPaths.includes(path)) {
