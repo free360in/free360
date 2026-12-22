@@ -1,4 +1,6 @@
+// ============================================
 // FREE360 - EMAIL OTP VERIFICATION API
+// ============================================
 
 import {
   json,
@@ -63,7 +65,7 @@ export async function onRequestPost({ request, env }) {
       }, 400);
     }
 
-    // RESERVE OTP VERIFICATION ATTEMPT
+    // RESERVE VERIFICATION ATTEMPT
 
     const record = await env.DB.prepare(`
       UPDATE otp_verifications
@@ -75,7 +77,12 @@ export async function onRequestPost({ request, env }) {
       AND consumed_at IS NULL
       AND datetime(expires_at) > datetime('now')
       AND attempts < ?
-      RETURNING id, code_mac, attempts
+      AND session_id IS NULL
+      AND (
+        purpose != 'forgot_password'
+        OR user_id IS NOT NULL
+      )
+      RETURNING id, code_mac, attempts, user_id
     `).bind(
       challengeId,
       email,
@@ -112,6 +119,35 @@ export async function onRequestPost({ request, env }) {
       }, 400);
     }
 
+    // PASSWORD RECOVERY ACCOUNT BINDING
+
+    let recoveryUserId = null;
+
+    if (purpose === "forgot_password") {
+
+      const user = await env.DB.prepare(`
+        SELECT id
+        FROM users
+        WHERE id = ?
+        AND email = ?
+        AND email_verified = 1
+        AND account_status = 'active'
+        AND password_hash IS NOT NULL
+        LIMIT 1
+      `).bind(
+        record.user_id,
+        email
+      ).first();
+
+      if (!user) {
+        return json({
+          error: "Invalid or expired recovery request."
+        }, 400);
+      }
+
+      recoveryUserId = user.id;
+    }
+
     // GENERATE VERIFICATION TOKEN
 
     const verificationToken = generateToken();
@@ -137,9 +173,10 @@ export async function onRequestPost({ request, env }) {
           channel,
           destination,
           purpose,
-          expires_at
+          expires_at,
+          user_id
         )
-        SELECT ?, ?, 'email', ?, ?, ?
+        SELECT ?, ?, 'email', ?, ?, ?, ?
         WHERE EXISTS (
           SELECT 1
           FROM otp_verifications
@@ -149,7 +186,28 @@ export async function onRequestPost({ request, env }) {
           AND purpose = ?
           AND code_mac = ?
           AND consumed_at IS NULL
+          AND session_id IS NULL
           AND datetime(expires_at) > datetime('now')
+          AND (
+            (
+              purpose != 'forgot_password'
+              AND user_id IS NULL
+            )
+            OR
+            (
+              purpose = 'forgot_password'
+              AND user_id = ?
+              AND EXISTS (
+                SELECT 1
+                FROM users
+                WHERE users.id = otp_verifications.user_id
+                AND users.email = otp_verifications.destination
+                AND users.email_verified = 1
+                AND users.account_status = 'active'
+                AND users.password_hash IS NOT NULL
+              )
+            )
+          )
         )
       `).bind(
         tokenId,
@@ -157,10 +215,12 @@ export async function onRequestPost({ request, env }) {
         email,
         purpose,
         expiresAt,
+        recoveryUserId,
         challengeId,
         email,
         purpose,
-        calculatedMac
+        calculatedMac,
+        recoveryUserId
       ),
 
       env.DB.prepare(`
@@ -207,6 +267,8 @@ export async function onRequestPost({ request, env }) {
     }, 500);
   }
 }
+
+// BLOCK UNSUPPORTED METHODS
 
 export function onRequestGet() {
   return json({
