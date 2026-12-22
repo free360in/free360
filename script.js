@@ -1,16 +1,439 @@
-// =====================================
-// DEVICE FINDER - EXPANDED DATABASE
-// INDIA MODELS: 2016–2026
-// =====================================
+'use strict';
 
-const deviceFinder = $('#deviceFinder');
-const phoneBrand = $('#phoneBrand');
-const phoneModel = $('#phoneModel');
-const deviceMessage = $('#deviceMessage');
+const $ = (selector, root = document) => root.querySelector(selector);
+const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
+const CART_KEY = 'free360_cart';
+const money = value => `₹${Number(value || 0).toLocaleString('en-IN')}`;
 
-// -------------------------------------
-// SUPPORTED BRANDS
-// -------------------------------------
+function readCart() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(CART_KEY) || '[]');
+    if (!Array.isArray(saved)) return [];
+    return saved.filter(item => item && typeof item.name === 'string' && Number.isFinite(Number(item.price)) && Number.isInteger(Number(item.qty)) && Number(item.qty) > 0)
+      .map(item => ({ name: item.name, price: Math.max(0, Number(item.price)), qty: Math.min(5, Number(item.qty)) }));
+  } catch { return []; }
+}
+let cart = readCart();
+
+function cartSubtotal() { return cart.reduce((sum, item) => sum + item.price * item.qty, 0); }
+function cartQuantity() { return cart.reduce((sum, item) => sum + item.qty, 0); }
+
+function saveCart() {
+  try { localStorage.setItem(CART_KEY, JSON.stringify(cart)); } catch { /* Storage may be unavailable. */ }
+}
+
+function renderCart() {
+  const count = $('#cartCount');
+  const total = $('#cartTotal');
+  const items = $('#cartItems');
+
+  if (count) count.textContent = String(cartQuantity());
+  if (total) total.textContent = money(cartSubtotal());
+
+  if (items) {
+    items.innerHTML = cart.length ? cart.map((item, index) => `
+      <div class="cart-row">
+        <div><b>${escapeHTML(item.name)}</b><br><small>${money(item.price)} × ${item.qty}</small></div>
+        <div><b>${money(item.price * item.qty)}</b><br><button type="button" data-remove="${index}" aria-label="Remove ${escapeHTML(item.name)}">Remove</button></div>
+      </div>`).join('') : '<p class="empty">Your bag is waiting for something good.</p>';
+  }
+
+  saveCart();
+}
+
+function escapeHTML(value) {
+  return String(value).replace(/[&<>"']/g, char => ({
+    '&': '&amp;',
+    '<': '&lt;',
+    '>': '&gt;',
+    '"': '&quot;',
+    "'": '&#39;'
+  }[char]));
+}
+
+function openCart() { document.body.classList.add('cart-open'); }
+function closeCart() { document.body.classList.remove('cart-open'); }
+
+$('#cartOpen')?.addEventListener('click', openCart);
+$('#cartClose')?.addEventListener('click', closeCart);
+$('#backdrop')?.addEventListener('click', closeCart);
+
+$('#menuBtn')?.addEventListener('click', () => $('#nav')?.classList.toggle('show'));
+
+$('#nav')?.addEventListener('click', event => {
+  if (event.target.closest('a')) $('#nav').classList.remove('show');
+});
+
+$$('.add-btn').forEach(button => button.addEventListener('click', () => {
+  const name = button.dataset.name;
+  const price = Number(button.dataset.price);
+
+  if (!name || !Number.isFinite(price) || price < 0) return;
+
+  const existing = cart.find(item => item.name === name);
+
+  if (existing) {
+    if (existing.qty >= 5) {
+      alert('Maximum 5 of this item can be added.');
+      return;
+    }
+    existing.qty += 1;
+  } else {
+    cart.push({ name, price, qty: 1 });
+  }
+
+  renderCart();
+  openCart();
+}));
+
+$('#cartItems')?.addEventListener('click', event => {
+  const removeButton = event.target.closest('[data-remove]');
+  if (!removeButton) return;
+
+  const index = Number(removeButton.dataset.remove);
+
+  if (Number.isInteger(index) && index >= 0 && index < cart.length) {
+    cart.splice(index, 1);
+  }
+
+  renderCart();
+});
+
+$$('.filter').forEach(button => button.addEventListener('click', () => {
+  $$('.filter').forEach(item => item.classList.toggle('active', item === button));
+
+  $$('.product').forEach(product => {
+    product.hidden = button.dataset.filter !== 'all' &&
+      product.dataset.category !== button.dataset.filter;
+  });
+}));
+
+const checkoutModal = $('#checkoutModal');
+const checkoutForm = $('#checkoutForm');
+const checkoutButton = $('#payNow');
+const checkoutMessage = $('#checkoutMessage');
+
+function setCheckoutMessage(message, type = 'info') {
+  if (!checkoutMessage) return;
+  checkoutMessage.textContent = message;
+  checkoutMessage.dataset.state = type;
+}
+
+function setPayButtonBusy(busy, label) {
+  if (!checkoutButton) return;
+  checkoutButton.disabled = busy;
+  checkoutButton.textContent = label || (busy ? 'Please wait…' : 'Pay advance & place order →');
+}
+
+$('#checkout')?.addEventListener('click', () => {
+  if (!cart.length || cartSubtotal() <= 0) {
+    alert('Please add a mobile case to your bag before checkout.');
+    return;
+  }
+
+  if (checkoutModal) checkoutModal.hidden = false;
+
+  setCheckoutMessage('Your remaining product balance is payable at delivery (COD).');
+});
+
+$('#checkoutClose')?.addEventListener('click', () => {
+  if (checkoutModal) checkoutModal.hidden = true;
+});
+
+checkoutModal?.addEventListener('click', event => {
+  if (event.target === checkoutModal) checkoutModal.hidden = true;
+});
+
+checkoutForm?.addEventListener('submit', async event => {
+  event.preventDefault();
+
+  if (!cart.length) {
+    setCheckoutMessage('Your bag is empty. Add a case before continuing.', 'error');
+    return;
+  }
+
+  if (!window.Razorpay) {
+    setCheckoutMessage('Secure payment could not load. Check your internet connection and refresh the page.', 'error');
+    return;
+  }
+
+  const form = new FormData(checkoutForm);
+
+  const customer = {
+    name: String(form.get('name') || '').trim(),
+    email: String(form.get('email') || '').trim(),
+    phone: String(form.get('phone') || '').replace(/\D/g, ''),
+    phoneModel: String(form.get('phoneModel') || '').trim(),
+    address: String(form.get('address') || '').trim(),
+    city: String(form.get('city') || '').trim(),
+    state: String(form.get('state') || '').trim(),
+    pincode: String(form.get('pincode') || '').trim()
+  };
+
+  const items = cart.map(item => ({
+    name: item.name,
+    qty: item.qty
+  }));
+
+  const advance = String(form.get('advance') || '');
+
+  setPayButtonBusy(true, 'Creating secure payment…');
+  setCheckoutMessage('Connecting securely to Razorpay. Please do not close this window.');
+
+  try {
+    const response = await fetch('/api/payment/create-order', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ customer, items, advance })
+    });
+
+    const data = await response.json().catch(() => ({}));
+
+    if (!response.ok) {
+      throw new Error(data.error || 'Checkout could not start. Please try again.');
+    }
+
+    if (!data.keyId || !data.razorpayOrderId || !data.orderId ||
+        !Number.isInteger(Number(data.amount))) {
+      throw new Error('The payment service returned incomplete details. Please contact support.');
+    }
+
+    const options = {
+      key: data.keyId,
+      amount: Number(data.amount),
+      currency: data.currency || 'INR',
+      name: 'FREE360',
+      description: 'Advance payment — remaining balance COD',
+      order_id: data.razorpayOrderId,
+
+      prefill: {
+        name: customer.name,
+        email: customer.email,
+        contact: customer.phone
+      },
+
+      notes: {
+        free360_order_id: data.orderId
+      },
+
+      theme: {
+        color: '#5147A8'
+      },
+
+      modal: {
+        ondismiss: () => {
+          setCheckoutMessage('Payment was not completed. Your order is not confirmed. You can try again.');
+          setPayButtonBusy(false);
+        }
+      },
+
+      handler: async paymentResponse => {
+        setPayButtonBusy(true, 'Verifying payment…');
+        setCheckoutMessage('Payment received by the gateway. Verifying it securely…');
+
+        try {
+          const verifyResponse = await fetch('/api/payment/verify', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              ...paymentResponse,
+              orderId: data.orderId
+            })
+          });
+
+          const verification = await verifyResponse.json().catch(() => ({}));
+
+          if (!verifyResponse.ok || !verification.success) {
+            throw new Error(
+              verification.error ||
+              'Payment verification could not be completed. Please contact support before paying again.'
+            );
+          }
+
+          setCheckoutMessage(
+            `${verification.message || 'Your advance payment is verified.'} Order reference: ${verification.orderId || data.orderId}.`,
+            'success'
+          );
+
+          cart = [];
+          renderCart();
+          closeCart();
+          checkoutForm.reset();
+
+          setPayButtonBusy(false, 'Payment verified');
+
+        } catch (error) {
+          setCheckoutMessage(
+            error.message ||
+            'Payment status is being checked. Please contact support before retrying.',
+            'error'
+          );
+
+          setPayButtonBusy(false);
+        }
+      }
+    };
+
+    const razorpayCheckout = new window.Razorpay(options);
+
+    razorpayCheckout.on('payment.failed', failure => {
+      setCheckoutMessage(
+        failure?.error?.description ||
+        'Payment failed. No order confirmation was issued. Please try again.',
+        'error'
+      );
+
+      setPayButtonBusy(false);
+    });
+
+    razorpayCheckout.open();
+
+  } catch (error) {
+    setCheckoutMessage(
+      error.message || 'Something went wrong. Please try again.',
+      'error'
+    );
+
+    setPayButtonBusy(false);
+  }
+});
+// =========================================
+// FREE360 CLAIM POPUP
+// =========================================
+
+const claimModal = $('#claimModal');
+
+function openClaim() {
+  if (!claimModal) return;
+
+  claimModal.hidden = false;
+  claimModal.setAttribute('aria-hidden', 'false');
+  document.body.style.overflow = 'hidden';
+
+  $('#claimForm input[name="claimName"]')?.focus();
+}
+
+function closeClaim() {
+  if (!claimModal) return;
+
+  claimModal.hidden = true;
+  claimModal.setAttribute('aria-hidden', 'true');
+  document.body.style.overflow = '';
+}
+
+$('#freeSkinOpen')?.addEventListener('click', () => {
+  try {
+    sessionStorage.setItem('free360_claim_popup_seen', '1');
+  } catch {}
+
+  openClaim();
+});
+
+$('#claimClose')?.addEventListener('click', () => {
+  try {
+    sessionStorage.setItem('free360_claim_popup_seen', '1');
+  } catch {}
+
+  closeClaim();
+});
+
+// Automatically show popup once per browser tab session.
+if (claimModal && document.body.contains($('#freeSkinOpen'))) {
+  let popupAlreadySeen = false;
+
+  try {
+    popupAlreadySeen = sessionStorage.getItem('free360_claim_popup_seen') === '1';
+  } catch {}
+
+  if (!popupAlreadySeen) {
+    window.setTimeout(() => {
+      let stillUnseen = false;
+
+      try {
+        stillUnseen = sessionStorage.getItem('free360_claim_popup_seen') !== '1';
+      } catch {
+        stillUnseen = true;
+      }
+
+      if (stillUnseen) {
+        try {
+          sessionStorage.setItem('free360_claim_popup_seen', '1');
+        } catch {}
+
+        openClaim();
+      }
+    }, 2200);
+  }
+}
+
+claimModal?.addEventListener('click', event => {
+  if (event.target === claimModal) closeClaim();
+});
+
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape') {
+    if (claimModal && !claimModal.hidden) closeClaim();
+
+    if (checkoutModal && !checkoutModal.hidden) {
+      checkoutModal.hidden = true;
+    }
+
+    closeCart();
+  }
+});
+
+$('#claimForm')?.addEventListener('submit', async event => {
+  event.preventDefault();
+
+  const formElement = event.currentTarget;
+  const form = new FormData(formElement);
+  const status = $('#claimStatus');
+  const submit = $('button[type="submit"]', formElement);
+
+  if (submit) submit.disabled = true;
+  if (status) status.textContent = 'Submitting your claim…';
+
+  try {
+    const response = await fetch('/api/claim', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+
+      body: JSON.stringify({
+        name: String(form.get('claimName') || '').trim(),
+        email: String(form.get('claimEmail') || '').trim(),
+        privacyConsent: form.get('privacyConsent') === 'on',
+        marketingConsent: form.get('marketingConsent') === 'on'
+      })
+    });
+
+    const result = await response.json().catch(() => ({}));
+
+    if (!response.ok) {
+      throw new Error(result.error || 'Could not submit your claim. Please try again.');
+    }
+
+    if (status) {
+      status.textContent = 'Thank you! Your free skin claim request has been received.';
+    }
+
+    formElement.reset();
+
+  } catch (error) {
+    if (status) {
+      status.textContent = error.message === 'Failed to fetch'
+        ? 'Claim registration will activate after the website backend is deployed.'
+        : (error.message || 'Could not submit your claim.');
+    }
+
+  } finally {
+    if (submit) submit.disabled = false;
+  }
+});
+
+
+// =========================================
+// FREE360 ADVANCED DEVICE FINDER
+// =========================================
 
 const phoneBrands = [
   'Apple',
@@ -34,446 +457,164 @@ const phoneBrands = [
   'Xiaomi'
 ];
 
-// -------------------------------------
-// PHONE MODELS DATABASE
-// -------------------------------------
+
+// Common India-market models.
+// Additional models can be added to these arrays.
 
 const phoneModelsByBrand = {
-
-  // ===================================
-  // APPLE IPHONE
-  // ===================================
 
   Apple: [
     'iPhone 18 Pro Max',
     'iPhone 18 Pro',
     'iPhone Air',
-
     'iPhone 17 Pro Max',
     'iPhone 17 Pro',
     'iPhone 17',
     'iPhone 17e',
-
     'iPhone 16 Pro Max',
     'iPhone 16 Pro',
     'iPhone 16 Plus',
     'iPhone 16',
     'iPhone 16e',
-
     'iPhone 15 Pro Max',
     'iPhone 15 Pro',
     'iPhone 15 Plus',
     'iPhone 15',
-
     'iPhone 14 Pro Max',
     'iPhone 14 Pro',
     'iPhone 14 Plus',
     'iPhone 14',
-
     'iPhone SE (2022)',
     'iPhone 13 Pro Max',
     'iPhone 13 Pro',
     'iPhone 13',
     'iPhone 13 mini',
-
     'iPhone 12 Pro Max',
     'iPhone 12 Pro',
     'iPhone 12',
     'iPhone 12 mini',
-
-    'iPhone SE (2020)',
     'iPhone 11 Pro Max',
     'iPhone 11 Pro',
     'iPhone 11',
-
-    'iPhone XS Max',
-    'iPhone XS',
     'iPhone XR',
-    'iPhone X',
-
-    'iPhone 8 Plus',
-    'iPhone 8',
-    'iPhone 7 Plus',
-    'iPhone 7',
-
-    'iPhone SE (2016)',
-    'iPhone 6s Plus',
-    'iPhone 6s',
-    'iPhone 6 Plus',
-    'iPhone 6',
-
-    'iPhone 5s',
-    'iPhone 5c',
-    'iPhone 5'
+    'iPhone XS',
+    'iPhone X'
   ],
-
-  // ===================================
-  // SAMSUNG
-  // ===================================
 
   Samsung: [
     'Galaxy S26 Ultra',
     'Galaxy S26+',
     'Galaxy S26',
-    'Galaxy Z Fold7',
-    'Galaxy Z Flip7',
-
     'Galaxy S25 Ultra',
     'Galaxy S25+',
     'Galaxy S25',
-    'Galaxy S25 Edge',
-    'Galaxy Z Fold6',
-    'Galaxy Z Flip6',
-
     'Galaxy S24 Ultra',
     'Galaxy S24+',
     'Galaxy S24',
     'Galaxy S24 FE',
-    'Galaxy Z Fold5',
-    'Galaxy Z Flip5',
-
     'Galaxy S23 Ultra',
     'Galaxy S23+',
     'Galaxy S23',
     'Galaxy S23 FE',
-    'Galaxy Z Fold4',
-    'Galaxy Z Flip4',
-
     'Galaxy S22 Ultra',
     'Galaxy S22+',
     'Galaxy S22',
-    'Galaxy S21 Ultra',
-    'Galaxy S21+',
-    'Galaxy S21',
     'Galaxy S21 FE',
-
-    'Galaxy S20 Ultra',
-    'Galaxy S20+',
-    'Galaxy S20',
-    'Galaxy S20 FE',
-
-    'Galaxy S10+',
-    'Galaxy S10',
-    'Galaxy S10e',
-    'Galaxy S9+',
-    'Galaxy S9',
-    'Galaxy S8+',
-    'Galaxy S8',
-
-    'Galaxy Note20 Ultra',
-    'Galaxy Note20',
-    'Galaxy Note10+',
-    'Galaxy Note10',
-    'Galaxy Note9',
-    'Galaxy Note8',
-
-    'Galaxy A90 5G',
-    'Galaxy A80',
-    'Galaxy A73',
-    'Galaxy A72',
-    'Galaxy A71',
-    'Galaxy A70',
+    'Galaxy A56',
     'Galaxy A55',
     'Galaxy A54',
     'Galaxy A53',
-    'Galaxy A52s',
     'Galaxy A52',
-    'Galaxy A51',
-    'Galaxy A50',
     'Galaxy A36',
     'Galaxy A35',
     'Galaxy A34',
     'Galaxy A33',
-    'Galaxy A32',
-    'Galaxy A31',
-    'Galaxy A30s',
-    'Galaxy A30',
     'Galaxy A26',
     'Galaxy A25',
     'Galaxy A24',
     'Galaxy A23',
-    'Galaxy A22',
-    'Galaxy A21s',
-    'Galaxy A20',
     'Galaxy A16',
     'Galaxy A15',
     'Galaxy A14',
     'Galaxy A13',
-    'Galaxy A12',
-    'Galaxy A11',
-    'Galaxy A10',
-    'Galaxy A06',
-    'Galaxy A05s',
-    'Galaxy A05',
-    'Galaxy A04s',
-    'Galaxy A04',
-    'Galaxy A03',
-    'Galaxy A02',
-
     'Galaxy M56',
-    'Galaxy M55s',
     'Galaxy M55',
-    'Galaxy M54',
-    'Galaxy M53',
-    'Galaxy M52',
-    'Galaxy M51',
-    'Galaxy M50s',
-    'Galaxy M40',
     'Galaxy M35',
     'Galaxy M34',
     'Galaxy M33',
-    'Galaxy M32',
-    'Galaxy M31s',
-    'Galaxy M31',
-    'Galaxy M30s',
-    'Galaxy M30',
-    'Galaxy M21',
-    'Galaxy M20',
     'Galaxy M15',
     'Galaxy M14',
-    'Galaxy M13',
-    'Galaxy M12',
-    'Galaxy M11',
-    'Galaxy M10',
-
     'Galaxy F56',
     'Galaxy F55',
-    'Galaxy F54',
-    'Galaxy F34',
-    'Galaxy F23',
-    'Galaxy F22',
-    'Galaxy F15',
-    'Galaxy F14',
-    'Galaxy F13',
-    'Galaxy F12',
-    'Galaxy F04',
-
-    'Galaxy J8',
-    'Galaxy J7 Pro',
-    'Galaxy J7 Prime',
-    'Galaxy J7',
-    'Galaxy J6+',
-    'Galaxy J6',
-    'Galaxy J4+',
-    'Galaxy J4',
-    'Galaxy J3',
-    'Galaxy J2',
-    'Galaxy J1'
+    'Galaxy F34'
   ],
-
-  // ===================================
-  // MOTOROLA
-  // ===================================
 
   Motorola: [
     'Motorola Edge 70',
-    'Motorola Edge 70 Fusion',
-    'Motorola Edge 60 Ultra',
     'Motorola Edge 60 Pro',
     'Motorola Edge 60 Fusion',
-    'Motorola Edge 60 Stylus',
-    'Motorola Edge 60',
-
-    'Motorola Edge 50 Ultra',
     'Motorola Edge 50 Pro',
     'Motorola Edge 50 Fusion',
-    'Motorola Edge 50 Neo',
-    'Motorola Edge 50',
-
-    'Motorola Edge 40 Pro',
     'Motorola Edge 40 Neo',
-    'Motorola Edge 40',
-    'Motorola Edge 30 Ultra',
-    'Motorola Edge 30 Fusion',
-    'Motorola Edge 30 Neo',
-    'Motorola Edge 30',
-    'Motorola Edge 20 Pro',
-    'Motorola Edge 20 Fusion',
-    'Motorola Edge 20',
-
     'Motorola Razr 60 Ultra',
-    'Motorola Razr 60',
-    'Motorola Razr 50 Ultra',
     'Motorola Razr 50',
-    'Motorola Razr 40 Ultra',
-    'Motorola Razr 40',
-    'Motorola Razr 5G',
-    'Motorola Razr 2019',
-
     'Moto G96',
     'Moto G86',
     'Moto G85',
     'Moto G75',
     'Moto G73',
-    'Moto G72',
-    'Moto G71',
-    'Moto G70',
     'Moto G64',
-    'Moto G62',
-    'Moto G60',
-    'Moto G55',
     'Moto G54',
-    'Moto G53',
-    'Moto G52',
-    'Moto G51',
-    'Moto G50',
     'Moto G45',
-    'Moto G42',
-    'Moto G40 Fusion',
-    'Moto G35',
     'Moto G34',
+    'Moto G84',
+    'Moto G82',
+    'Moto G72',
+    'Moto G62',
+    'Moto G52',
+    'Moto G42',
     'Moto G32',
-    'Moto G31',
-    'Moto G30',
     'Moto G22',
-    'Moto G22',
-    'Moto G20',
-    'Moto G10 Power',
     'Moto G10',
-    'Moto G9 Power',
-    'Moto G9 Plus',
-    'Moto G9',
-    'Moto G8 Plus',
-    'Moto G8 Power',
-    'Moto G8',
-    'Moto G7 Power',
-    'Moto G7',
-    'Moto G6 Plus',
-    'Moto G6',
-    'Moto G5 Plus',
-    'Moto G5',
-
     'Moto E40',
-    'Moto E32',
-    'Moto E30',
-    'Moto E22s',
-    'Moto E20',
-    'Moto E7 Plus',
-    'Moto E7',
-    'Moto E6s',
-    'Moto E6 Plus',
-    'Moto E6',
-    'Moto E5 Plus',
-    'Moto E5',
-    'Moto E4 Plus',
-    'Moto E4'
+    'Moto E32'
   ],
-
-  // ===================================
-  // VIVO
-  // ===================================
 
   Vivo: [
     'Vivo X300 Pro',
     'Vivo X300',
-    'Vivo X200 Ultra',
     'Vivo X200 Pro',
     'Vivo X200',
-    'Vivo X100 Ultra',
     'Vivo X100 Pro',
     'Vivo X100',
-    'Vivo X90 Pro+',
     'Vivo X90 Pro',
     'Vivo X90',
-    'Vivo X80 Pro',
-    'Vivo X80',
-    'Vivo X70 Pro+',
-    'Vivo X70 Pro',
-    'Vivo X70',
-    'Vivo X60 Pro+',
-    'Vivo X60 Pro',
-    'Vivo X60',
-    'Vivo X50 Pro+',
-    'Vivo X50 Pro',
-    'Vivo X50',
-
     'Vivo V60',
     'Vivo V50',
     'Vivo V40 Pro',
     'Vivo V40',
-    'Vivo V40e',
     'Vivo V30 Pro',
     'Vivo V30',
-    'Vivo V30e',
-    'Vivo V29 Pro',
     'Vivo V29',
-    'Vivo V29e',
-    'Vivo V27 Pro',
     'Vivo V27',
-    'Vivo V27e',
-    'Vivo V25 Pro',
     'Vivo V25',
-    'Vivo V25e',
-    'Vivo V23 Pro',
     'Vivo V23',
-    'Vivo V23e',
-    'Vivo V21',
-    'Vivo V20 Pro',
-    'Vivo V20',
-    'Vivo V19',
-    'Vivo V17 Pro',
-    'Vivo V17',
-    'Vivo V15 Pro',
-    'Vivo V15',
-    'Vivo V11 Pro',
-    'Vivo V11',
-    'Vivo V9',
-    'Vivo V7+',
-    'Vivo V7',
-
     'Vivo T4',
     'Vivo T3 Ultra',
     'Vivo T3 Pro',
     'Vivo T3',
-    'Vivo T3x',
     'Vivo T2 Pro',
-    'Vivo T2',
-    'Vivo T2x',
-    'Vivo T1 Pro',
-    'Vivo T1',
-    'Vivo T1x',
-
     'Vivo Y400',
     'Vivo Y300',
     'Vivo Y200',
     'Vivo Y100',
-    'Vivo Y78',
-    'Vivo Y77',
-    'Vivo Y75',
-    'Vivo Y73',
-    'Vivo Y72',
     'Vivo Y56',
-    'Vivo Y55',
-    'Vivo Y53',
-    'Vivo Y52',
-    'Vivo Y51',
-    'Vivo Y50',
     'Vivo Y36',
     'Vivo Y35',
-    'Vivo Y33',
-    'Vivo Y32',
-    'Vivo Y31',
-    'Vivo Y30',
-    'Vivo Y28',
     'Vivo Y27',
     'Vivo Y22',
-    'Vivo Y21',
-    'Vivo Y20',
-    'Vivo Y19',
-    'Vivo Y17',
-    'Vivo Y15',
-    'Vivo Y12',
-    'Vivo Y11',
-    'Vivo Y91',
-    'Vivo Y81',
-    'Vivo Y71',
-    'Vivo Y69',
-    'Vivo Y66'
+    'Vivo Y21'
   ],
-
-  // ===================================
-  // REALME
-  // ===================================
 
   Realme: [
     'Realme GT 8 Pro',
@@ -481,364 +622,140 @@ const phoneModelsByBrand = {
     'Realme GT 7',
     'Realme GT 6',
     'Realme GT 6T',
-    'Realme GT 5 Pro',
-    'Realme GT 5',
-    'Realme GT 3',
-    'Realme GT 2 Pro',
-    'Realme GT 2',
-    'Realme GT Neo 3T',
-    'Realme GT Neo 3',
-    'Realme GT Neo 2',
-    'Realme GT Master Edition',
-
     'Realme 16 Pro+',
     'Realme 16 Pro',
-    'Realme 16',
     'Realme 15 Pro',
-    'Realme 15',
     'Realme 14 Pro+',
     'Realme 14 Pro',
-    'Realme 14',
     'Realme 13 Pro+',
     'Realme 13 Pro',
-    'Realme 13+',
-    'Realme 13',
     'Realme 12 Pro+',
     'Realme 12 Pro',
-    'Realme 12+',
-    'Realme 12',
     'Realme 11 Pro+',
     'Realme 11 Pro',
-    'Realme 11',
     'Realme 10 Pro+',
-    'Realme 10 Pro',
-    'Realme 10',
     'Realme 9 Pro+',
-    'Realme 9 Pro',
-    'Realme 9',
-    'Realme 8 Pro',
-    'Realme 8',
-    'Realme 7 Pro',
-    'Realme 7',
-    'Realme 6 Pro',
-    'Realme 6',
-    'Realme 5 Pro',
-    'Realme 5',
-    'Realme 3 Pro',
-    'Realme 3',
-    'Realme 2 Pro',
-    'Realme 2',
-    'Realme 1',
-
     'Realme P4 Pro',
-    'Realme P4',
-    'Realme P3 Ultra',
     'Realme P3 Pro',
-    'Realme P3',
-    'Realme P2 Pro',
     'Realme P1 Pro',
-    'Realme P1',
-
     'Realme Narzo 80 Pro',
-    'Realme Narzo 80',
     'Realme Narzo 70 Pro',
-    'Realme Narzo 70',
-    'Realme Narzo 70x',
     'Realme Narzo 60 Pro',
-    'Realme Narzo 60',
-    'Realme Narzo 50 Pro',
     'Realme Narzo 50',
-    'Realme Narzo 30 Pro',
-    'Realme Narzo 30',
-    'Realme Narzo 20 Pro',
-    'Realme Narzo 20',
-    'Realme Narzo 10',
-    'Realme Narzo N65',
-    'Realme Narzo N55',
-    'Realme Narzo N53',
-
     'Realme C75',
     'Realme C67',
     'Realme C65',
-    'Realme C63',
     'Realme C55',
-    'Realme C53',
-    'Realme C51',
-    'Realme C35',
-    'Realme C33',
-    'Realme C31',
-    'Realme C30',
-    'Realme C25',
-    'Realme C21',
-    'Realme C20',
-    'Realme C15',
-    'Realme C12',
-    'Realme C11',
-    'Realme C3',
-    'Realme C2'
+    'Realme C53'
   ],
-
-  // ===================================
-  // HMD / NOKIA
-  // ===================================
 
   HMD: [
     'HMD Skyline',
     'HMD Fusion',
-    'HMD Fusion X1',
     'HMD Crest Max',
     'HMD Crest',
     'HMD Pulse Pro',
-    'HMD Pulse+',
     'HMD Pulse',
-    'HMD Arc',
-    'HMD Vibe',
-
     'Nokia X30',
     'Nokia X20',
     'Nokia X10',
     'Nokia XR21',
-    'Nokia XR20',
-
     'Nokia G60',
-    'Nokia G50',
     'Nokia G42',
     'Nokia G21',
     'Nokia G20',
-    'Nokia G11 Plus',
     'Nokia G11',
     'Nokia G10',
-
     'Nokia 8.3 5G',
     'Nokia 8.1',
-    'Nokia 8',
     'Nokia 7.2',
-    'Nokia 7.1',
-    'Nokia 7 Plus',
-    'Nokia 6.2',
     'Nokia 6.1 Plus',
-    'Nokia 6.1',
-    'Nokia 6',
-
     'Nokia 5.4',
-    'Nokia 5.3',
-    'Nokia 5.1 Plus',
-    'Nokia 5.1',
-    'Nokia 5',
-
-    'Nokia 4.2',
     'Nokia 3.4',
-    'Nokia 3.2',
-    'Nokia 3.1 Plus',
-    'Nokia 3.1',
-    'Nokia 3',
-
-    'Nokia 2.4',
-    'Nokia 2.3',
-    'Nokia 2.2',
-    'Nokia 2.1',
-    'Nokia 2',
-
-    'Nokia 1.4',
-    'Nokia 1 Plus',
-    'Nokia 1'
+    'Nokia 2.4'
   ],
-
-  // ===================================
-  // INFINIX
-  // ===================================
 
   Infinix: [
     'Infinix GT 30 Pro',
     'Infinix GT 30',
     'Infinix GT 20 Pro',
     'Infinix GT 10 Pro',
-
     'Infinix Note 50 Pro+',
     'Infinix Note 50 Pro',
     'Infinix Note 50',
-    'Infinix Note 40 Pro+',
     'Infinix Note 40 Pro',
     'Infinix Note 40',
-    'Infinix Note 30 VIP',
     'Infinix Note 30 Pro',
     'Infinix Note 30',
-    'Infinix Note 12 Pro',
-    'Infinix Note 12',
-    'Infinix Note 11 Pro',
-    'Infinix Note 11',
-    'Infinix Note 10 Pro',
-    'Infinix Note 10',
-    'Infinix Note 8',
-    'Infinix Note 7',
-
     'Infinix Zero 40',
     'Infinix Zero 30',
-    'Infinix Zero 20',
-    'Infinix Zero 8',
-    'Infinix Zero 5',
-
     'Infinix Hot 60 Pro+',
     'Infinix Hot 60 Pro',
-    'Infinix Hot 60i',
     'Infinix Hot 50 Pro+',
-    'Infinix Hot 50 Pro',
     'Infinix Hot 50',
     'Infinix Hot 40 Pro',
-    'Infinix Hot 40',
-    'Infinix Hot 30 5G',
     'Infinix Hot 30',
-    'Infinix Hot 20 5G',
-    'Infinix Hot 20',
-    'Infinix Hot 12 Pro',
-    'Infinix Hot 12',
-    'Infinix Hot 11S',
-    'Infinix Hot 11',
-    'Infinix Hot 10',
-    'Infinix Hot 9',
-    'Infinix Hot 8',
-    'Infinix Hot 7',
-
     'Infinix Smart 10',
     'Infinix Smart 9',
-    'Infinix Smart 8',
-    'Infinix Smart 7',
-    'Infinix Smart 6',
-    'Infinix Smart 5',
-    'Infinix Smart 4',
-    'Infinix Smart 3'
+    'Infinix Smart 8'
   ],
-
-  // ===================================
-  // GOOGLE PIXEL
-  // ===================================
 
   Google: [
     'Pixel 10 Pro Fold',
     'Pixel 10 Pro XL',
     'Pixel 10 Pro',
     'Pixel 10',
-    'Pixel 10a',
-
     'Pixel 9 Pro Fold',
     'Pixel 9 Pro XL',
     'Pixel 9 Pro',
     'Pixel 9',
     'Pixel 9a',
-
     'Pixel 8 Pro',
     'Pixel 8',
     'Pixel 8a',
-
-    'Pixel Fold',
     'Pixel 7 Pro',
     'Pixel 7',
     'Pixel 7a',
-
     'Pixel 6 Pro',
     'Pixel 6',
     'Pixel 6a',
-
-    'Pixel 5a',
     'Pixel 5',
-
-    'Pixel 4 XL',
-    'Pixel 4',
-    'Pixel 4a 5G',
-    'Pixel 4a',
-
-    'Pixel 3 XL',
-    'Pixel 3',
-    'Pixel 3a XL',
-    'Pixel 3a',
-
-    'Pixel 2 XL',
-    'Pixel 2',
-
-    'Pixel XL',
-    'Pixel'
+    'Pixel 4a'
   ],
 
-  // ===================================
-  // BOLTT
-  // ===================================
-
   Boltt: [],
-
-  // ===================================
-  // TECNO
-  // ===================================
 
   Tecno: [
     'Tecno Phantom V Fold2',
     'Tecno Phantom V Flip2',
     'Tecno Phantom V Fold',
     'Tecno Phantom V Flip',
-
     'Tecno Camon 40 Pro',
     'Tecno Camon 40',
     'Tecno Camon 30 Pro',
     'Tecno Camon 30',
     'Tecno Camon 20 Pro',
     'Tecno Camon 20',
-    'Tecno Camon 19 Pro',
-    'Tecno Camon 19',
-    'Tecno Camon 18 Premier',
-    'Tecno Camon 18',
-    'Tecno Camon 17 Pro',
-    'Tecno Camon 17',
-    'Tecno Camon 16 Premier',
-    'Tecno Camon 16',
-
     'Tecno Pova 7 Pro',
     'Tecno Pova 7',
     'Tecno Pova 6 Pro',
     'Tecno Pova 6',
     'Tecno Pova 5 Pro',
     'Tecno Pova 5',
-    'Tecno Pova 4 Pro',
-    'Tecno Pova 4',
-    'Tecno Pova 3',
-    'Tecno Pova 2',
-    'Tecno Pova',
-
     'Tecno Spark 30 Pro',
     'Tecno Spark 30',
     'Tecno Spark 20 Pro',
     'Tecno Spark 20',
     'Tecno Spark 10 Pro',
     'Tecno Spark 10',
-    'Tecno Spark 9 Pro',
-    'Tecno Spark 9',
-    'Tecno Spark 8 Pro',
-    'Tecno Spark 8',
-    'Tecno Spark 7 Pro',
-    'Tecno Spark 7',
-    'Tecno Spark 6',
-    'Tecno Spark 5',
-    'Tecno Spark 4',
-    'Tecno Spark 3',
-
     'Tecno Pop 9',
-    'Tecno Pop 8',
-    'Tecno Pop 7',
-    'Tecno Pop 6',
-    'Tecno Pop 5',
-    'Tecno Pop 4'
+    'Tecno Pop 8'
   ],
-
-  // ===================================
-  // AI+
-  // ===================================
 
   'AI+': [
     'AI+ Nova 5G',
     'AI+ Nova 4G'
   ],
-
-  // ===================================
-  // OPPO
-  // ===================================
 
   Oppo: [
     'Oppo Find X9 Pro',
@@ -847,14 +764,6 @@ const phoneModelsByBrand = {
     'Oppo Find X8',
     'Oppo Find X7 Ultra',
     'Oppo Find X7',
-    'Oppo Find X6 Pro',
-    'Oppo Find X6',
-    'Oppo Find X5 Pro',
-    'Oppo Find X5',
-    'Oppo Find X3 Pro',
-    'Oppo Find X2',
-    'Oppo Find X',
-
     'Oppo Reno 14 Pro',
     'Oppo Reno 14',
     'Oppo Reno 13 Pro',
@@ -866,23 +775,6 @@ const phoneModelsByBrand = {
     'Oppo Reno 10 Pro+',
     'Oppo Reno 10 Pro',
     'Oppo Reno 10',
-    'Oppo Reno 8 Pro',
-    'Oppo Reno 8',
-    'Oppo Reno 7 Pro',
-    'Oppo Reno 7',
-    'Oppo Reno 6 Pro',
-    'Oppo Reno 6',
-    'Oppo Reno 5 Pro',
-    'Oppo Reno 5',
-    'Oppo Reno 4 Pro',
-    'Oppo Reno 4',
-    'Oppo Reno 3 Pro',
-    'Oppo Reno 3',
-    'Oppo Reno 2',
-    'Oppo Reno',
-    'Oppo Reno 2F',
-    'Oppo Reno 2Z',
-
     'Oppo F29 Pro',
     'Oppo F29',
     'Oppo F27 Pro+',
@@ -890,54 +782,14 @@ const phoneModelsByBrand = {
     'Oppo F25 Pro',
     'Oppo F23',
     'Oppo F21 Pro',
-    'Oppo F21s Pro',
-    'Oppo F19 Pro+',
-    'Oppo F19 Pro',
-    'Oppo F19',
-    'Oppo F17 Pro',
-    'Oppo F17',
-    'Oppo F15',
-    'Oppo F11 Pro',
-    'Oppo F11',
-    'Oppo F9 Pro',
-    'Oppo F9',
-    'Oppo F7',
-    'Oppo F5',
-
-    'Oppo A6',
     'Oppo A5 Pro',
     'Oppo A5',
     'Oppo A3 Pro',
     'Oppo A3',
-    'Oppo A2 Pro',
-    'Oppo A1 Pro',
-    'Oppo A98',
     'Oppo A78',
     'Oppo A77s',
-    'Oppo A77',
-    'Oppo A76',
-    'Oppo A74',
-    'Oppo A73',
-    'Oppo A72',
-    'Oppo A57',
-    'Oppo A56',
-    'Oppo A55',
-    'Oppo A54',
-    'Oppo A53',
-    'Oppo A52',
-    'Oppo A31',
-    'Oppo A16',
-    'Oppo A15',
-    'Oppo A12',
-    'Oppo A9',
-    'Oppo A7',
-    'Oppo A5',
-    'Oppo A3s'
+    'Oppo A57'
   ],
-
-  // ===================================
-  // ONEPLUS
-  // ===================================
 
   OnePlus: [
     'OnePlus 15',
@@ -955,44 +807,19 @@ const phoneModelsByBrand = {
     'OnePlus 9 Pro',
     'OnePlus 9',
     'OnePlus 9R',
-    'OnePlus 9RT',
-    'OnePlus 8 Pro',
     'OnePlus 8T',
     'OnePlus 8',
-    'OnePlus 7T Pro',
-    'OnePlus 7T',
-    'OnePlus 7 Pro',
-    'OnePlus 7',
-    'OnePlus 6T',
-    'OnePlus 6',
-    'OnePlus 5T',
-    'OnePlus 5',
-    'OnePlus 3T',
-    'OnePlus 3',
-
     'OnePlus Nord 6',
     'OnePlus Nord 5',
     'OnePlus Nord 4',
     'OnePlus Nord 3',
     'OnePlus Nord 2T',
-    'OnePlus Nord 2',
     'OnePlus Nord CE5',
     'OnePlus Nord CE4',
     'OnePlus Nord CE4 Lite',
     'OnePlus Nord CE3',
-    'OnePlus Nord CE 3 Lite',
-    'OnePlus Nord CE 2',
-    'OnePlus Nord CE 2 Lite',
-    'OnePlus Nord CE',
-    'OnePlus Nord N30',
-    'OnePlus Nord N20',
-    'OnePlus Nord N10',
-    'OnePlus Nord N100'
+    'OnePlus Nord CE 3 Lite'
   ],
-
-  // ===================================
-  // POCO
-  // ===================================
 
   Poco: [
     'Poco F8 Ultra',
@@ -1004,13 +831,9 @@ const phoneModelsByBrand = {
     'Poco F6',
     'Poco F5 Pro',
     'Poco F5',
-    'Poco F4 GT',
     'Poco F4',
     'Poco F3 GT',
-    'Poco F3',
-    'Poco F2 Pro',
     'Poco F1',
-
     'Poco X8 Pro Max',
     'Poco X8 Pro',
     'Poco X7 Pro',
@@ -1020,40 +843,16 @@ const phoneModelsByBrand = {
     'Poco X5 Pro',
     'Poco X5',
     'Poco X4 Pro',
-    'Poco X4 GT',
     'Poco X3 Pro',
-    'Poco X3',
-    'Poco X2',
-
     'Poco M8',
     'Poco M7 Pro',
-    'Poco M7',
     'Poco M6 Pro',
     'Poco M6',
-    'Poco M5s',
     'Poco M5',
-    'Poco M4 Pro 5G',
-    'Poco M4 Pro',
-    'Poco M4 5G',
-    'Poco M3 Pro',
-    'Poco M3',
-    'Poco M2 Pro',
-    'Poco M2',
-
     'Poco C85',
     'Poco C75',
-    'Poco C65',
-    'Poco C55',
-    'Poco C51',
-    'Poco C50',
-    'Poco C40',
-    'Poco C31',
-    'Poco C3'
+    'Poco C65'
   ],
-
-  // ===================================
-  // NOTHING / CMF
-  // ===================================
 
   Nothing: [
     'Nothing Phone (4)',
@@ -1064,68 +863,31 @@ const phoneModelsByBrand = {
     'Nothing Phone (2a)',
     'Nothing Phone (2)',
     'Nothing Phone (1)',
-
     'CMF Phone 2 Pro',
     'CMF Phone 1'
   ],
-
-  // ===================================
-  // LAVA
-  // ===================================
 
   Lava: [
     'Lava Agni 4',
     'Lava Agni 3',
     'Lava Agni 2',
     'Lava Agni 5G',
-
     'Lava Blaze AMOLED 2',
     'Lava Blaze Curve 5G',
     'Lava Blaze X',
     'Lava Blaze 5G',
     'Lava Blaze 3',
     'Lava Blaze 2',
-    'Lava Blaze',
-
     'Lava Storm Play',
     'Lava Storm 5G',
-    'Lava Storm',
-
     'Lava Yuva 5G',
     'Lava Yuva 3',
     'Lava Yuva 2',
-    'Lava Yuva',
-
     'Lava O3',
-    'Lava O2',
-    'Lava Z4',
-    'Lava Z3',
-    'Lava Z2',
-    'Lava Z1',
-
-    'Lava Z6',
-    'Lava Z2 Max',
-    'Lava Z2s',
-
-    'Lava R5',
-    'Lava R3',
-    'Lava Z92',
-    'Lava Z81',
-    'Lava Z71',
-    'Lava Z62',
-    'Lava Z52',
-    'Lava Z41'
+    'Lava O2'
   ],
 
-  // ===================================
-  // MIVI
-  // ===================================
-
   Mivi: [],
-
-  // ===================================
-  // REDMI
-  // ===================================
 
   Redmi: [
     'Redmi Note 15 Pro+',
@@ -1146,56 +908,18 @@ const phoneModelsByBrand = {
     'Redmi Note 10 Pro Max',
     'Redmi Note 10 Pro',
     'Redmi Note 10',
-    'Redmi Note 9 Pro Max',
-    'Redmi Note 9 Pro',
-    'Redmi Note 9',
-    'Redmi Note 8 Pro',
-    'Redmi Note 8',
-    'Redmi Note 7 Pro',
-    'Redmi Note 7',
-    'Redmi Note 6 Pro',
-    'Redmi Note 5 Pro',
-    'Redmi Note 5',
-    'Redmi Note 4',
-    'Redmi Note 3',
-
     'Redmi 15',
     'Redmi 14C',
     'Redmi 13C',
     'Redmi 13',
     'Redmi 12 5G',
     'Redmi 12',
-    'Redmi 11 Prime',
     'Redmi 10 Prime',
     'Redmi 10',
-    'Redmi 9 Prime',
-    'Redmi 9 Power',
-    'Redmi 9',
-    'Redmi 8',
-    'Redmi 7',
-    'Redmi 6 Pro',
-    'Redmi 6',
-    'Redmi 5',
-    'Redmi 4',
-    'Redmi 3S',
-
     'Redmi A5',
     'Redmi A4',
-    'Redmi A3',
-    'Redmi A2+',
-    'Redmi A2',
-    'Redmi A1+',
-    'Redmi A1',
-
-    'Redmi Y3',
-    'Redmi Y2',
-    'Redmi Y1',
-    'Redmi Y1 Lite'
+    'Redmi A3'
   ],
-
-  // ===================================
-  // XIAOMI / MI
-  // ===================================
 
   Xiaomi: [
     'Xiaomi 17 Ultra',
@@ -1213,7 +937,6 @@ const phoneModelsByBrand = {
     'Xiaomi 11T Pro',
     'Xiaomi 11 Lite NE 5G',
     'Xiaomi 11i HyperCharge',
-    'Xiaomi 11i',
     'Mi 11 Ultra',
     'Mi 11X Pro',
     'Mi 11X',
@@ -1221,257 +944,359 @@ const phoneModelsByBrand = {
     'Mi 10T',
     'Mi 10',
     'Mi 10i',
-    'Mi 9',
-    'Mi 8',
-    'Mi 6',
-    'Mi 5',
-
-    'Xiaomi 14 Civi',
-    'Xiaomi 13 Lite',
-    'Xiaomi Civi 2',
-
     'Mi A3',
     'Mi A2',
-    'Mi A1',
-
-    'Mi Max 3',
-    'Mi Max 2',
-    'Mi Max',
-
-    'Mi Mix 3',
-    'Mi Mix 2',
-    'Mi Mix 2S'
+    'Mi A1'
   ]
-
 };
+// =========================================
+// DEVICE FINDER FUNCTIONALITY
+// =========================================
 
-// =====================================
-// CREATE / FIND DATALISTS
-// =====================================
+(() => {
+  const form = $('#deviceFinder');
+  const brandInput = $('#phoneBrand');
+  const modelInput = $('#phoneModel');
+  const brandMenu = $('#brandDropdown');
+  const modelMenu = $('#modelDropdown');
+  const brandClear = $('#brandClear');
+  const modelClear = $('#modelClear');
+  const message = $('#deviceMessage');
+  const recentWrap = $('#recentDevices');
+  const recentList = $('#recentDeviceList');
 
-function getOrCreateDatalist(id) {
-  let list = document.getElementById(id);
+  if (!form || !brandInput || !modelInput || !brandMenu || !modelMenu) return;
 
-  if (!list) {
-    list = document.createElement('datalist');
-    list.id = id;
-    document.body.appendChild(list);
+  const RECENT_KEY = 'free360_recent_devices';
+
+  let chosenBrand = '';
+  let brandActive = -1;
+  let modelActive = -1;
+
+  const norm = value => String(value || '').trim().toLocaleLowerCase();
+
+  function say(text, state = '') {
+    if (!message) return;
+    message.textContent = text;
+    message.dataset.state = state;
   }
 
-  return list;
-}
+  function hide(menu) {
+    menu.hidden = true;
+    menu.innerHTML = '';
+  }
 
-const phoneBrandOptions = getOrCreateDatalist(
-  'phoneBrandOptions'
-);
+  function show(menu) {
+    menu.hidden = false;
+  }
 
-const phoneModelOptions = getOrCreateDatalist(
-  'phoneModelOptions'
-);
+  function clearVisibility() {
+    if (brandClear) brandClear.hidden = !brandInput.value;
+    if (modelClear) modelClear.hidden = !modelInput.value;
+  }
 
-// =====================================
-// POPULATE BRAND SUGGESTIONS
-// =====================================
+  function draw(menu, values, select, emptyText, which) {
+    menu.replaceChildren();
 
-function updateBrandSuggestions() {
-  phoneBrandOptions.innerHTML = phoneBrands
-    .map(brand =>
-      `<option value="${escapeHTML(brand)}">`
-    )
-    .join('');
-}
+    if (!values.length) {
+      const empty = document.createElement('div');
+      empty.className = 'finder-empty';
+      empty.textContent = emptyText;
+      menu.append(empty);
+      show(menu);
+      return;
+    }
 
-// =====================================
-// FIND EXACT BRAND
-// =====================================
+    values.slice(0, 60).forEach(value => {
+      const option = document.createElement('button');
 
-function getSelectedBrand(value) {
-  const entered = String(value || '')
-    .trim()
-    .toLowerCase();
+      option.type = 'button';
+      option.className = 'finder-option';
+      option.setAttribute('role', 'option');
+      option.textContent = value;
 
-  if (!entered) return null;
+      option.addEventListener('mousedown', event => event.preventDefault());
+      option.addEventListener('click', () => select(value));
 
-  return phoneBrands.find(
-    brand => brand.toLowerCase() === entered
-  ) || null;
-}
+      menu.append(option);
+    });
 
-// =====================================
-// UPDATE MODEL SUGGESTIONS
-// =====================================
+    if (which === 'brand') brandActive = -1;
+    else modelActive = -1;
 
-function updateModelSuggestions(brand) {
-  const models = phoneModelsByBrand[brand] || [];
+    show(menu);
+  }
 
-  phoneModelOptions.innerHTML = models
-    .map(model =>
-      `<option value="${escapeHTML(model)}">`
-    )
-    .join('');
-}
+  function selectBrand(brand) {
+    chosenBrand = brand;
+    brandInput.value = brand;
+    modelInput.value = '';
+    modelInput.disabled = false;
 
-// =====================================
-// RESET MODEL FIELD
-// =====================================
-
-function resetModelField() {
-  if (!phoneModel) return;
-
-  phoneModel.value = '';
-  phoneModel.disabled = true;
-  phoneModel.placeholder = 'Select brand first';
-
-  phoneModelOptions.innerHTML = '';
-}
-
-// =====================================
-// ENABLE MODEL FIELD
-// =====================================
-
-function enableModelField(brand) {
-  if (!phoneModel) return;
-
-  updateModelSuggestions(brand);
-
-  phoneModel.disabled = false;
-
-  phoneModel.placeholder =
-    phoneModelsByBrand[brand]?.length
+    modelInput.placeholder = (phoneModelsByBrand[brand] || []).length
       ? 'Search your phone model'
       : 'Enter your phone model';
-}
 
-// =====================================
-// BRAND INPUT EVENTS
-// =====================================
+    hide(brandMenu);
+    hide(modelMenu);
+    clearVisibility();
 
-let previousBrand = '';
+    say(`Now search your ${brand} phone model.`);
+    modelInput.focus();
+  }
 
-function handleBrandInput() {
-  if (!phoneBrand || !phoneModel) return;
+  function searchBrands() {
+    const q = norm(brandInput.value);
 
-  const selectedBrand = getSelectedBrand(
-    phoneBrand.value
-  );
+    chosenBrand = '';
+    modelInput.value = '';
+    modelInput.disabled = true;
+    modelInput.placeholder = 'Select brand first';
 
-  if (!selectedBrand) {
-    previousBrand = '';
-    resetModelField();
+    hide(modelMenu);
 
-    if (deviceMessage) {
-      deviceMessage.textContent = '';
+    const matches = phoneBrands.filter(brand =>
+      norm(brand).includes(q)
+    );
+
+    draw(
+      brandMenu,
+      matches,
+      selectBrand,
+      'No matching brand found.',
+      'brand'
+    );
+
+    clearVisibility();
+  }
+
+  function searchModels() {
+    if (!chosenBrand) {
+      hide(modelMenu);
+      return;
     }
 
-    return;
+    const q = norm(modelInput.value);
+    const models = phoneModelsByBrand[chosenBrand] || [];
+
+    const matches = models.filter(model =>
+      norm(model).includes(q)
+    );
+
+    draw(
+      modelMenu,
+      matches,
+      value => {
+        modelInput.value = value;
+        hide(modelMenu);
+        clearVisibility();
+        say(`Selected device: ${chosenBrand} ${value}`);
+      },
+      models.length
+        ? 'No matching model found. You can enter the model manually.'
+        : 'No suggestions for this brand. Enter your model manually.',
+      'model'
+    );
   }
 
-  if (selectedBrand !== previousBrand) {
-    previousBrand = selectedBrand;
+  function keyboard(event, menu, select, which) {
+    const options = [...menu.querySelectorAll('.finder-option')];
 
-    resetModelField();
-    enableModelField(selectedBrand);
-  }
-}
-
-phoneBrand?.addEventListener(
-  'input',
-  handleBrandInput
-);
-
-phoneBrand?.addEventListener(
-  'change',
-  handleBrandInput
-);
-
-// =====================================
-// MODEL INPUT EVENTS
-// =====================================
-
-phoneModel?.addEventListener('input', () => {
-  if (deviceMessage) {
-    deviceMessage.textContent = '';
-  }
-});
-
-// =====================================
-// DEVICE FINDER SUBMISSION
-// =====================================
-
-deviceFinder?.addEventListener('submit', event => {
-  event.preventDefault();
-
-  const selectedBrand = getSelectedBrand(
-    phoneBrand?.value
-  );
-
-  const selectedModel = String(
-    phoneModel?.value || ''
-  ).trim();
-
-  if (!selectedBrand) {
-    if (deviceMessage) {
-      deviceMessage.textContent =
-        'Please select a valid phone brand from the suggestions.';
+    if (event.key === 'Escape') {
+      hide(menu);
+      return;
     }
 
-    phoneBrand?.focus();
-    return;
-  }
+    if (!options.length) return;
 
-  if (!selectedModel) {
-    if (deviceMessage) {
-      deviceMessage.textContent =
-        'Please enter or select your phone model.';
+    let active = which === 'brand' ? brandActive : modelActive;
+
+    if (event.key === 'ArrowDown') {
+      event.preventDefault();
+      active = Math.min(active + 1, options.length - 1);
+    } else if (event.key === 'ArrowUp') {
+      event.preventDefault();
+      active = Math.max(active - 1, 0);
+    } else if (event.key === 'Enter' && active >= 0) {
+      event.preventDefault();
+      select(options[active].textContent);
+      return;
+    } else {
+      return;
     }
 
-    phoneModel?.focus();
-    return;
+    options.forEach((element, index) => {
+      element.classList.toggle('active', index === active);
+
+      if (index === active) {
+        element.scrollIntoView({ block: 'nearest' });
+      }
+    });
+
+    if (which === 'brand') brandActive = active;
+    else modelActive = active;
   }
 
-  if (deviceMessage) {
-    deviceMessage.textContent =
-      `Selected device: ${selectedBrand} ${selectedModel}. Please confirm your phone model before ordering.`;
+  function recentRead() {
+    try {
+      const value = JSON.parse(localStorage.getItem(RECENT_KEY) || '[]');
+      return Array.isArray(value) ? value : [];
+    } catch {
+      return [];
+    }
   }
-});
 
-// =====================================
-// INITIALIZE DEVICE FINDER
-// =====================================
+  function renderRecent() {
+    if (!recentWrap || !recentList) return;
 
-function initializeDeviceFinder() {
-  if (!phoneBrand || !phoneModel) return;
+    const recent = recentRead();
 
-  phoneBrand.setAttribute(
-    'list',
-    'phoneBrandOptions'
-  );
+    recentList.replaceChildren();
+    recentWrap.hidden = !recent.length;
 
-  phoneModel.setAttribute(
-    'list',
-    'phoneModelOptions'
-  );
+    recent.forEach(device => {
+      const button = document.createElement('button');
 
-  phoneBrand.setAttribute(
-    'autocomplete',
-    'off'
-  );
+      button.type = 'button';
+      button.className = 'recent-device';
+      button.textContent = device;
 
-  phoneModel.setAttribute(
-    'autocomplete',
-    'off'
-  );
+      button.addEventListener('click', () => {
+        const brand = phoneBrands.find(item =>
+          device.startsWith(item + ' ')
+        );
 
-  updateBrandSuggestions();
+        if (!brand) return;
 
-  const initialBrand = getSelectedBrand(
-    phoneBrand.value
-  );
+        selectBrand(brand);
 
-  if (initialBrand) {
-    previousBrand = initialBrand;
-    enableModelField(initialBrand);
-  } else {
-    resetModelField();
+        modelInput.value = device.slice(brand.length).trim();
+
+        clearVisibility();
+        say(`Selected device: ${device}`);
+      });
+
+      recentList.append(button);
+    });
   }
-}
+
+  function saveRecent(device) {
+    const next = [
+      device,
+      ...recentRead().filter(item => item !== device)
+    ].slice(0, 6);
+
+    try {
+      localStorage.setItem(RECENT_KEY, JSON.stringify(next));
+    } catch {}
+
+    renderRecent();
+  }
+
+  brandInput.addEventListener('input', searchBrands);
+  brandInput.addEventListener('focus', searchBrands);
+
+  brandInput.addEventListener('keydown', event => {
+    keyboard(event, brandMenu, selectBrand, 'brand');
+  });
+
+  modelInput.addEventListener('input', () => {
+    searchModels();
+    clearVisibility();
+  });
+
+  modelInput.addEventListener('focus', () => {
+    if (chosenBrand) searchModels();
+  });
+
+  modelInput.addEventListener('keydown', event => {
+    keyboard(
+      event,
+      modelMenu,
+      value => {
+        modelInput.value = value;
+        hide(modelMenu);
+        clearVisibility();
+      },
+      'model'
+    );
+  });
+
+  brandClear?.addEventListener('click', () => {
+    brandInput.value = '';
+    modelInput.value = '';
+    chosenBrand = '';
+
+    modelInput.disabled = true;
+    modelInput.placeholder = 'Select brand first';
+
+    hide(brandMenu);
+    hide(modelMenu);
+
+    clearVisibility();
+    say('');
+
+    brandInput.focus();
+  });
+
+  modelClear?.addEventListener('click', () => {
+    modelInput.value = '';
+
+    hide(modelMenu);
+    clearVisibility();
+
+    modelInput.focus();
+  });
+
+  form.addEventListener('submit', event => {
+    event.preventDefault();
+
+    if (!chosenBrand || norm(brandInput.value) !== norm(chosenBrand)) {
+      say('Please select a phone brand from the suggestions.', 'error');
+      brandInput.focus();
+      return;
+    }
+
+    const model = modelInput.value.trim();
+
+    if (!model) {
+      say('Please select or enter your phone model.', 'error');
+      modelInput.focus();
+      return;
+    }
+
+    const device = `${chosenBrand} ${model}`;
+
+    saveRecent(device);
+
+    hide(brandMenu);
+    hide(modelMenu);
+
+    say(
+      `Selected device: ${device}. Please confirm exact compatibility before ordering.`,
+      'success'
+    );
+
+    $('#shop')?.scrollIntoView({ behavior: 'smooth' });
+  });
+
+  document.addEventListener('click', event => {
+    if (!form.contains(event.target)) {
+      hide(brandMenu);
+      hide(modelMenu);
+    }
+  });
+
+  modelInput.disabled = true;
+  modelInput.placeholder = 'Select brand first';
+
+  hide(brandMenu);
+  hide(modelMenu);
+
+  clearVisibility();
+  renderRecent();
+})();
+
+
+// Initial cart render
+renderCart();
