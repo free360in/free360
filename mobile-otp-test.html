@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 
-<title>FREE360 - Mobile OTP Test</title>
+<title>FREE360 Account Testing</title>
 
 <style>
 * {
@@ -14,57 +14,98 @@
 
 body {
   margin: 0;
-  min-height: 100vh;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: #f4f8f8;
+  padding: 24px;
   font-family: Arial, sans-serif;
-  padding: 20px;
+  background: #f3f7f7;
+  color: #17232b;
 }
 
-.card {
+.container {
+  max-width: 480px;
+  margin: 30px auto;
   background: white;
-  padding: 32px;
-  border-radius: 20px;
-  width: 100%;
-  max-width: 420px;
+  padding: 28px;
+  border-radius: 24px;
   box-shadow: 0 15px 45px rgba(0,0,0,.08);
+}
+
+.logo {
   text-align: center;
-}
-
-h1 {
+  font-size: 32px;
+  font-weight: 800;
   color: #073b4c;
-  margin-bottom: 10px;
 }
 
-h1 span {
+.logo span {
   color: #0f9d9a;
 }
 
-p {
-  color: #667085;
+h2 {
+  text-align: center;
+  margin-bottom: 10px;
+}
+
+.subtitle {
+  text-align: center;
+  color: #77838b;
   line-height: 1.6;
+}
+
+label {
+  display: block;
+  font-size: 14px;
+  font-weight: 700;
+  margin-top: 16px;
+  margin-bottom: 8px;
+}
+
+input {
+  width: 100%;
+  padding: 14px;
+  border: 1px solid #dce5e7;
+  border-radius: 10px;
+  font-size: 16px;
 }
 
 button {
   width: 100%;
-  border: none;
-  padding: 16px;
-  border-radius: 12px;
+  padding: 15px;
+  border: 0;
+  border-radius: 10px;
+  margin-top: 12px;
   background: #073b4c;
   color: white;
-  font-size: 16px;
-  font-weight: bold;
+  font-size: 15px;
+  font-weight: 700;
   cursor: pointer;
 }
 
+button:disabled {
+  opacity: .5;
+  cursor: not-allowed;
+}
+
+.secondary {
+  background: #0f9d9a;
+}
+
+.danger {
+  background: #b42318;
+}
+
+hr {
+  border: 0;
+  border-top: 1px solid #e5ebed;
+  margin: 28px 0;
+}
+
 #result {
+  display: none;
+  padding: 16px;
+  border-radius: 12px;
   margin-top: 20px;
-  padding: 15px;
-  border-radius: 10px;
+  line-height: 1.6;
   overflow-wrap: anywhere;
-  font-size: 14px;
 }
 
 .success {
@@ -77,7 +118,7 @@ button {
   color: #991b1b;
 }
 
-.loading {
+.info {
   background: #e0f2fe;
   color: #075985;
 }
@@ -86,22 +127,94 @@ button {
 
 <body>
 
-<div class="card">
+<div class="container">
 
-  <h1>FREE<span>360</span></h1>
+  <div class="logo">FREE<span>360</span></div>
 
-  <h2>Mobile OTP Test</h2>
+  <h2>Customer Account Testing</h2>
 
-  <p>
-    Test mobile number verification using MSG91
-    and the FREE360 authentication backend.
+  <p class="subtitle">
+    Private mobile signup, login and session testing.
   </p>
 
-  <button id="verifyButton" type="button">
+  <label for="fullName">Full Name</label>
+
+  <input
+    id="fullName"
+    type="text"
+    autocomplete="name"
+    maxlength="100"
+    placeholder="Enter full name"
+  >
+
+  <label for="phone">Mobile Number</label>
+
+  <input
+    id="phone"
+    type="tel"
+    inputmode="numeric"
+    autocomplete="tel-national"
+    maxlength="10"
+    placeholder="10-digit mobile number"
+  >
+
+  <label for="password">Password</label>
+
+  <input
+    id="password"
+    type="password"
+    minlength="8"
+    maxlength="128"
+    placeholder="Enter test account password"
+  >
+
+  <hr>
+
+  <h3>1. Mobile Signup</h3>
+
+  <button id="verifyBtn">
     Verify Mobile Number
   </button>
 
-  <div id="result" role="status"></div>
+  <button
+    id="registerBtn"
+    class="secondary"
+    disabled
+  >
+    Create Customer Account
+  </button>
+
+  <hr>
+
+  <h3>2. Customer Login</h3>
+
+  <button id="passwordLoginBtn">
+    Login with Mobile + Password
+  </button>
+
+  <button
+    id="otpLoginBtn"
+    class="secondary"
+  >
+    Login with Mobile OTP
+  </button>
+
+  <hr>
+
+  <h3>3. Session Testing</h3>
+
+  <button id="sessionBtn">
+    Check Login Session
+  </button>
+
+  <button
+    id="logoutBtn"
+    class="danger"
+  >
+    Logout
+  </button>
+
+  <div id="result" role="status" aria-live="polite"></div>
 
 </div>
 
@@ -110,71 +223,426 @@ button {
 <script>
 "use strict";
 
-const button = document.getElementById("verifyButton");
-const result = document.getElementById("result");
+const $ = id => document.getElementById(id);
 
-function showResult(message, type) {
-  result.textContent = message;
-  result.className = type;
+let verificationToken = null;
+let verifiedPhone = null;
+let expiryTimer = null;
+let busy = false;
+
+function showResult(message, type = "info") {
+
+  const box = $("result");
+
+  box.style.display = "block";
+  box.className = type;
+  box.textContent = message;
+
 }
 
-button.addEventListener("click", function () {
+function clearVerification() {
 
-  if (typeof window.openMobileOTP !== "function") {
-    showResult("Mobile OTP script not loaded.", "error");
-    return;
+  verificationToken = null;
+  verifiedPhone = null;
+
+  clearTimeout(expiryTimer);
+
+  $("registerBtn").disabled = true;
+  $("phone").readOnly = false;
+
+}
+
+function setBusy(value) {
+
+  busy = value;
+
+  [
+    "verifyBtn",
+    "passwordLoginBtn",
+    "otpLoginBtn",
+    "sessionBtn",
+    "logoutBtn"
+  ].forEach(id => {
+
+    $(id).disabled = value;
+
+  });
+
+  $("registerBtn").disabled =
+    value || !verificationToken;
+
+}
+
+async function api(path, body, method = "POST") {
+
+  const options = {
+
+    method,
+    credentials: "same-origin",
+    cache: "no-store"
+
+  };
+
+  if (method !== "GET") {
+
+    options.headers = {
+      "Content-Type": "application/json"
+    };
+
+    options.body = JSON.stringify(body || {});
+
   }
 
-  showResult("Opening OTP verification...", "loading");
+  const response = await fetch(path, options);
+
+  let result;
 
   try {
 
-    window.openMobileOTP(
+    result = await response.json();
 
-      function (data) {
+  } catch {
 
-        if (
-          data.success === true &&
-          data.verified === true
-        ) {
+    throw new Error(
+      "Invalid server response. Check deployment and test protection."
+    );
 
-          showResult(
-            "SUCCESS! Mobile OTP verified by FREE360 backend.",
-            "success"
-          );
+  }
 
-        } else {
+  if (!response.ok || result.success !== true) {
 
-          showResult(
-            "Backend verification failed.",
-            "error"
-          );
+    throw new Error(
+      result.error || "Request failed."
+    );
 
-        }
+  }
 
-      },
+  return result;
 
-      function (error) {
+}
+
+// ========================================
+// MOBILE SIGNUP VERIFICATION
+// ========================================
+
+$("verifyBtn").addEventListener("click", () => {
+
+  if (busy) return;
+
+  clearVerification();
+
+  if (typeof window.openMobileSignupOTP !== "function") {
+
+    showResult("Mobile OTP script unavailable.", "error");
+    return;
+
+  }
+
+  showResult("Opening mobile verification...");
+
+  window.openMobileSignupOTP(
+
+    data => {
+
+      verifiedPhone = data.phone;
+      verificationToken = data.verificationToken;
+
+      $("phone").value = verifiedPhone;
+      $("phone").readOnly = true;
+      $("registerBtn").disabled = false;
+
+      expiryTimer = setTimeout(() => {
+
+        clearVerification();
 
         showResult(
-          error || "OTP verification failed.",
+          "Verification expired. Please verify again.",
           "error"
         );
 
-      }
+      }, 600000);
 
+      showResult(
+        "SUCCESS! Mobile number verified. Enter name and password, then create account.",
+        "success"
+      );
+
+    },
+
+    error => {
+
+      clearVerification();
+      showResult(String(error), "error");
+
+    }
+
+  );
+
+});
+
+// ========================================
+// CREATE MOBILE ACCOUNT
+// ========================================
+
+$("registerBtn").addEventListener("click", async () => {
+
+  if (busy) return;
+
+  if (!verificationToken || !verifiedPhone) {
+
+    showResult("Verify mobile number first.", "error");
+    return;
+
+  }
+
+  const fullName = $("fullName").value.trim();
+  const password = $("password").value;
+
+  if (fullName.length < 2 || password.length < 8) {
+
+    showResult(
+      "Enter a valid name and password of at least 8 characters.",
+      "error"
+    );
+
+    return;
+
+  }
+
+  setBusy(true);
+
+  try {
+
+    await api("/api/auth/register-mobile", {
+
+      fullName,
+      phone: verifiedPhone,
+      password,
+      verificationToken
+
+    });
+
+    clearVerification();
+
+    $("password").value = "";
+
+    showResult(
+      "SUCCESS! Mobile customer account created. You can now test login.",
+      "success"
     );
 
   } catch (error) {
 
-    showResult(
-      "Unable to open OTP verification.",
-      "error"
-    );
+    showResult(error.message, "error");
+
+  } finally {
+
+    setBusy(false);
 
   }
 
 });
+
+// ========================================
+// MOBILE PASSWORD LOGIN
+// ========================================
+
+$("passwordLoginBtn").addEventListener("click", async () => {
+
+  if (busy) return;
+
+  const phone = $("phone").value.trim();
+  const password = $("password").value;
+
+  if (!/^[6-9]\d{9}$/.test(phone) || !password) {
+
+    showResult(
+      "Enter mobile number and password.",
+      "error"
+    );
+
+    return;
+
+  }
+
+  setBusy(true);
+
+  try {
+
+    const result = await api(
+
+      "/api/auth/login-mobile",
+
+      { phone, password }
+
+    );
+
+    clearVerification();
+
+    showResult(
+      "SUCCESS! Password login completed. Welcome " +
+      result.user.fullName,
+      "success"
+    );
+
+  } catch (error) {
+
+    showResult(error.message, "error");
+
+  } finally {
+
+    $("password").value = "";
+    setBusy(false);
+
+  }
+
+});
+
+// ========================================
+// MOBILE OTP LOGIN
+// ========================================
+
+$("otpLoginBtn").addEventListener("click", () => {
+
+  if (busy) return;
+
+  clearVerification();
+
+  if (typeof window.openMobileLoginOTP !== "function") {
+
+    showResult("Mobile OTP script unavailable.", "error");
+    return;
+
+  }
+
+  window.openMobileLoginOTP(
+
+    async data => {
+
+      setBusy(true);
+
+      try {
+
+        const result = await api(
+
+          "/api/auth/login-mobile-otp",
+
+          {
+            phone: data.phone,
+            verificationToken: data.verificationToken
+          }
+
+        );
+
+        $("phone").value = data.phone;
+
+        showResult(
+          "SUCCESS! OTP login completed. Welcome " +
+          result.user.fullName,
+          "success"
+        );
+
+      } catch (error) {
+
+        showResult(error.message, "error");
+
+      } finally {
+
+        setBusy(false);
+
+      }
+
+    },
+
+    error => {
+
+      showResult(String(error), "error");
+
+    }
+
+  );
+
+});
+
+// ========================================
+// CHECK CUSTOMER SESSION
+// ========================================
+
+$("sessionBtn").addEventListener("click", async () => {
+
+  if (busy) return;
+
+  setBusy(true);
+
+  try {
+
+    const result = await api(
+
+      "/api/auth/me",
+      null,
+      "GET"
+
+    );
+
+    if (result.authenticated !== true) {
+
+      throw new Error("No active login session.");
+
+    }
+
+    showResult(
+      "SUCCESS! Active session found for " +
+      result.user.fullName,
+      "success"
+    );
+
+  } catch (error) {
+
+    showResult(error.message, "error");
+
+  } finally {
+
+    setBusy(false);
+
+  }
+
+});
+
+// ========================================
+// LOGOUT
+// ========================================
+
+$("logoutBtn").addEventListener("click", async () => {
+
+  if (busy) return;
+
+  setBusy(true);
+
+  try {
+
+    await api("/api/auth/logout", {});
+
+    clearVerification();
+
+    $("password").value = "";
+
+    showResult(
+      "SUCCESS! Customer logged out.",
+      "success"
+    );
+
+  } catch (error) {
+
+    showResult(error.message, "error");
+
+  } finally {
+
+    setBusy(false);
+
+  }
+
+});
+
 </script>
 
 </body>
