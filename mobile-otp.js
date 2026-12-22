@@ -9,7 +9,8 @@
 
   const WIDGET_ID = "366c766c7153393035393232";
 
-  const WIDGET_TOKEN = "YOUR_WIDGET_TOKEN";
+  // Paste your MSG91 CLIENT-SIDE widget token here
+  const WIDGET_TOKEN = "PASTE_CLIENT_WIDGET_TOKEN_HERE";
 
   const SCRIPT_URLS = [
     "https://verify.msg91.com/otp-provider.js",
@@ -98,16 +99,23 @@
 
     }
 
+    // VALIDATE PURPOSE
+
     if (!["signup", "login"].includes(purpose)) {
       fail("Invalid verification purpose.");
       return;
     }
 
+    // VALIDATE WIDGET CONFIGURATION
+
     if (
-      !WIDGET_TOKEN ||
-      WIDGET_TOKEN === "YOUR_WIDGET_TOKEN"
+      !WIDGET_TOKEN.trim() ||
+      WIDGET_TOKEN === "YOUR_WIDGET_TOKEN" ||
+      WIDGET_TOKEN === "PASTE_CLIENT_WIDGET_TOKEN_HERE"
     ) {
-      fail("Mobile OTP is not configured yet.");
+      fail(
+        "MSG91 client-side widget token is missing."
+      );
       return;
     }
 
@@ -117,7 +125,7 @@
 
       widgetId: WIDGET_ID,
 
-      tokenAuth: WIDGET_TOKEN,
+      tokenAuth: WIDGET_TOKEN.trim(),
 
       exposeMethods: false,
 
@@ -150,6 +158,8 @@
 
               credentials: "same-origin",
 
+              cache: "no-store",
+
               headers: {
                 "Content-Type": "application/json"
               },
@@ -162,7 +172,21 @@
             }
           );
 
-          const result = await response.json();
+          let result;
+
+          try {
+
+            result = await response.json();
+
+          } catch {
+
+            throw new Error(
+              "Invalid backend response. Please check deployment."
+            );
+
+          }
+
+          // VALIDATE BACKEND RESPONSE
 
           if (
             !response.ok ||
@@ -180,9 +204,9 @@
             );
           }
 
-          // VERIFIED CUSTOMER DETAILS
-
           widgetLoading = false;
+
+          // RETURN VERIFIED CUSTOMER DETAILS
 
           if (typeof onVerified === "function") {
 
@@ -224,7 +248,7 @@
     };
 
     // ========================================
-    // INITIALIZE WIDGET
+    // INITIALIZE MSG91 WIDGET
     // ========================================
 
     try {
