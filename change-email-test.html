@@ -1,230 +1,152 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-
 <meta charset="UTF-8">
-
-<meta name="viewport"
-content="width=device-width, initial-scale=1">
-
-<meta name="robots"
-content="noindex, nofollow">
-
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
 <title>FREE360 | Change Email Testing</title>
 
 <style>
-
-* {
-  box-sizing: border-box;
+*{box-sizing:border-box}
+body{
+  margin:0;
+  padding:24px 16px;
+  background:#f1f6f7;
+  color:#17232b;
+  font-family:Arial,sans-serif;
 }
-
-body {
-  margin: 0;
-  padding: 24px 16px;
-  background: #f1f6f7;
-  color: #17232b;
-  font-family: Arial, sans-serif;
+.container{max-width:650px;margin:auto}
+.header{text-align:center;margin-bottom:25px}
+.logo{
+  font-size:36px;
+  font-weight:800;
+  color:#073b4c;
+  letter-spacing:-2px;
 }
-
-.container {
-  max-width: 650px;
-  margin: auto;
+.logo span{color:#0f9d9a}
+.tagline{
+  font-size:10px;
+  font-weight:bold;
+  letter-spacing:3px;
+  color:#718087;
+  margin-top:5px;
 }
-
-.header {
-  text-align: center;
-  margin-bottom: 30px;
+.badge{
+  display:inline-block;
+  margin-top:18px;
+  padding:8px 14px;
+  border-radius:30px;
+  background:#e0f2f1;
+  color:#087c7a;
+  font-size:11px;
+  font-weight:bold;
 }
-
-.logo {
-  font-size: 36px;
-  font-weight: 800;
-  color: #073b4c;
-  letter-spacing: -2px;
+h1{font-size:25px;color:#073b4c}
+.header p,.description{
+  color:#718087;
+  font-size:13px;
+  line-height:1.7;
 }
-
-.logo span {
-  color: #0f9d9a;
+.card{
+  background:#fff;
+  padding:24px;
+  border-radius:18px;
+  border:1px solid #e5ebed;
+  margin-bottom:18px;
+  box-shadow:0 10px 30px rgba(7,59,76,.05);
 }
-
-.tagline {
-  font-size: 10px;
-  font-weight: bold;
-  letter-spacing: 3px;
-  color: #718087;
-  margin-top: 5px;
+.card h2{
+  margin:0 0 10px;
+  color:#073b4c;
+  font-size:19px;
 }
-
-.badge {
-  display: inline-block;
-  margin-top: 18px;
-  padding: 8px 14px;
-  border-radius: 30px;
-  background: #e0f2f1;
-  color: #087c7a;
-  font-size: 11px;
-  font-weight: bold;
+label{
+  display:block;
+  margin:16px 0 8px;
+  font-size:13px;
+  font-weight:bold;
 }
-
-h1 {
-  font-size: 25px;
-  color: #073b4c;
+input{
+  width:100%;
+  padding:14px;
+  border:1px solid #d8e2e5;
+  border-radius:10px;
+  font-size:16px;
+  outline:none;
+  color:#17232b;
 }
-
-.header p {
-  font-size: 14px;
-  line-height: 1.6;
-  color: #718087;
+input:focus{
+  border-color:#0f9d9a;
+  box-shadow:0 0 0 3px rgba(15,157,154,.1);
 }
-
-.card {
-  background: white;
-  padding: 24px;
-  border-radius: 18px;
-  border: 1px solid #e5ebed;
-  margin-bottom: 18px;
-  box-shadow: 0 10px 30px rgba(7,59,76,.05);
+input:read-only{background:#f1f6f7}
+button{
+  width:100%;
+  padding:14px;
+  margin-top:14px;
+  border:0;
+  border-radius:10px;
+  background:#073b4c;
+  color:white;
+  font-size:14px;
+  font-weight:bold;
+  cursor:pointer;
 }
-
-.card h2 {
-  margin: 0 0 10px;
-  color: #073b4c;
-  font-size: 19px;
+button:active{opacity:.8}
+button:disabled{opacity:.45;cursor:not-allowed}
+.teal{background:#0f9d9a}
+.danger{background:#b42318}
+.secondary{background:#eaf1f3;color:#073b4c}
+.message{
+  display:none;
+  margin-top:16px;
+  padding:14px;
+  border-radius:10px;
+  font-size:13px;
+  line-height:1.7;
+  overflow-wrap:anywhere;
+  white-space:pre-wrap;
 }
-
-.description {
-  color: #718087;
-  font-size: 13px;
-  line-height: 1.6;
-  margin-bottom: 20px;
+.success{
+  display:block;
+  background:#e7f8ef;
+  color:#087443;
+  border:1px solid #bce8cf;
 }
-
-label {
-  display: block;
-  margin: 16px 0 8px;
-  font-size: 13px;
-  font-weight: bold;
+.error{
+  display:block;
+  background:#fff0ef;
+  color:#b42318;
+  border:1px solid #f5c6c2;
 }
-
-input {
-  width: 100%;
-  padding: 14px;
-  border: 1px solid #d8e2e5;
-  border-radius: 10px;
-  font-size: 16px;
-  background: white;
-  color: #17232b;
-  outline: none;
+.info{
+  display:block;
+  background:#edf5fa;
+  color:#245878;
+  border:1px solid #d3e5ef;
 }
-
-input:focus {
-  border-color: #0f9d9a;
-  box-shadow: 0 0 0 3px rgba(15,157,154,.1);
+.warning{
+  padding:15px;
+  margin-bottom:18px;
+  border-radius:10px;
+  background:#fff7e6;
+  color:#875b13;
+  font-size:13px;
+  line-height:1.7;
 }
-
-input:read-only {
-  background: #f1f6f7;
+.footer{
+  text-align:center;
+  padding:20px;
+  color:#718087;
+  font-size:12px;
+  line-height:1.8;
 }
-
-button {
-  width: 100%;
-  padding: 14px;
-  margin-top: 14px;
-  border: none;
-  border-radius: 10px;
-  background: #073b4c;
-  color: white;
-  font-size: 14px;
-  font-weight: bold;
-  cursor: pointer;
+#systemStatus{margin-bottom:18px}
+@media(max-width:480px){
+  .card{padding:19px}
+  h1{font-size:22px}
 }
-
-button:hover {
-  opacity: .92;
-}
-
-button:disabled {
-  opacity: .45;
-  cursor: not-allowed;
-}
-
-button.teal {
-  background: #0f9d9a;
-}
-
-button.danger {
-  background: #b42318;
-}
-
-button.secondary {
-  background: #eaf1f3;
-  color: #073b4c;
-}
-
-.message {
-  display: none;
-  margin-top: 16px;
-  padding: 14px;
-  border-radius: 10px;
-  font-size: 13px;
-  line-height: 1.7;
-  overflow-wrap: anywhere;
-  white-space: pre-wrap;
-}
-
-.message.success {
-  display: block;
-  background: #e7f8ef;
-  color: #087443;
-  border: 1px solid #bce8cf;
-}
-
-.message.error {
-  display: block;
-  background: #fff0ef;
-  color: #b42318;
-  border: 1px solid #f5c6c2;
-}
-
-.message.info {
-  display: block;
-  background: #edf5fa;
-  color: #245878;
-  border: 1px solid #d3e5ef;
-}
-
-.warning {
-  padding: 15px;
-  margin-bottom: 18px;
-  border-radius: 10px;
-  background: #fff7e6;
-  color: #875b13;
-  font-size: 13px;
-  line-height: 1.7;
-}
-
-.footer {
-  text-align: center;
-  padding: 20px;
-  color: #718087;
-  font-size: 12px;
-  line-height: 1.8;
-}
-
-@media (max-width: 480px) {
-
-  .card {
-    padding: 19px;
-  }
-
-  h1 {
-    font-size: 22px;
-  }
-
-}
-
 </style>
-
 </head>
 
 <body>
@@ -232,677 +154,693 @@ button.secondary {
 <main class="container">
 
 <header class="header">
-
-  <div class="logo">
-    FREE<span>360</span>
-  </div>
-
-  <div class="tagline">
-    STYLE YOUR DEVICE
-  </div>
-
-  <div class="badge">
-    PRIVATE SECURITY TESTING
-  </div>
-
+  <div class="logo">FREE<span>360</span></div>
+  <div class="tagline">STYLE YOUR DEVICE</div>
+  <div class="badge">PRIVATE SECURITY TESTING</div>
   <h1>Change Email Address</h1>
-
-  <p>
-    FREE360 Customer Account System V1
-    <br>
-    Secure email change and verification testing.
-  </p>
-
+  <p>FREE360 Customer Account System V1<br>
+  Secure email change and verification testing.</p>
 </header>
 
-<div class="warning">
+<div id="systemStatus" class="message error" role="status">
+  JavaScript not initialized.
+</div>
 
+<div class="warning">
   Use dedicated test accounts and email addresses
   you control. Never share your password,
   OTP or verification token.
-
 </div>
 
-<!-- CUSTOMER LOGIN -->
-
 <section class="card">
-
   <h2>1. Customer Login</h2>
-
   <p class="description">
     Log in to your existing test account.
   </p>
 
-  <label for="loginEmail">
-    Registered Email Address
-  </label>
+  <label for="loginEmail">Registered Email Address</label>
+  <input id="loginEmail" type="email"
+    autocomplete="username" maxlength="254"
+    placeholder="Enter registered email">
 
-  <input
-    id="loginEmail"
-    type="email"
-    autocomplete="username"
-    placeholder="Enter registered email"
-    maxlength="254"
-  >
+  <label for="loginPassword">Password</label>
+  <input id="loginPassword" type="password"
+    autocomplete="current-password" maxlength="128"
+    placeholder="Enter password">
 
-  <label for="loginPassword">
-    Password
-  </label>
+  <button type="button" id="loginButton">Login</button>
 
-  <input
-    id="loginPassword"
-    type="password"
-    autocomplete="current-password"
-    placeholder="Enter password"
-    maxlength="128"
-  >
-
-  <button id="loginButton">
-    Login
-  </button>
-
-  <div
-    id="loginMessage"
-    class="message"
-    role="status"
-    aria-live="polite"
-  ></div>
-
+  <div id="loginMessage" class="message"
+    role="status" aria-live="polite"></div>
 </section>
 
-<!-- SESSION CHECK -->
-
 <section class="card">
-
   <h2>2. Session Check</h2>
-
   <p class="description">
-    Verify the current customer session
-    and registered email address.
+    Verify your current customer session.
   </p>
 
-  <button
-    id="sessionButton"
-    class="teal"
-  >
+  <button type="button" id="sessionButton" class="teal">
     Check Session
   </button>
 
-  <button
-    id="logoutButton"
-    class="secondary"
-  >
+  <button type="button" id="logoutButton" class="secondary">
     Logout Current Device
   </button>
 
-  <div
-    id="sessionMessage"
-    class="message"
-    role="status"
-    aria-live="polite"
-  ></div>
-
+  <div id="sessionMessage" class="message"
+    role="status" aria-live="polite"></div>
 </section>
 
-<!-- SEND EMAIL OTP -->
-
 <section class="card">
-
   <h2>3. Send New Email OTP</h2>
-
   <p class="description">
-    The verification code will be delivered
-    only to the new email address.
+    OTP will be delivered only to the new email address.
   </p>
 
-  <label for="newEmail">
-    New Email Address
-  </label>
+  <label for="newEmail">New Email Address</label>
+  <input id="newEmail" type="email"
+    autocomplete="off" maxlength="254"
+    placeholder="Enter new email address">
 
-  <input
-    id="newEmail"
-    type="email"
-    autocomplete="off"
-    placeholder="Enter new email address"
-    maxlength="254"
-  >
+  <label for="currentPassword">Current Password</label>
+  <input id="currentPassword" type="password"
+    autocomplete="current-password" maxlength="128"
+    placeholder="Enter current password">
 
-  <label for="currentPassword">
-    Current Password
-  </label>
-
-  <input
-    id="currentPassword"
-    type="password"
-    autocomplete="current-password"
-    placeholder="Enter current password"
-    maxlength="128"
-  >
-
-  <button
-    id="sendButton"
-    class="teal"
-  >
+  <button type="button" id="sendButton" class="teal">
     Send Email OTP
   </button>
 
-  <div
-    id="sendMessage"
-    class="message"
-    role="status"
-    aria-live="polite"
-  ></div>
-
+  <div id="sendMessage" class="message"
+    role="status" aria-live="polite"></div>
 </section>
 
-<!-- VERIFY EMAIL OTP -->
-
 <section class="card">
-
   <h2>4. Verify New Email OTP</h2>
-
   <p class="description">
-    Enter the six-digit verification code
-    received at your new email address.
+    Enter the six-digit code received at your new email.
   </p>
 
-  <label for="otp">
-    Email Verification Code
-  </label>
+  <label for="otp">Email Verification Code</label>
+  <input id="otp" type="text"
+    inputmode="numeric" autocomplete="one-time-code"
+    maxlength="6" placeholder="Enter 6-digit OTP">
 
-  <input
-    id="otp"
-    type="text"
-    inputmode="numeric"
-    autocomplete="one-time-code"
-    placeholder="Enter 6-digit OTP"
-    maxlength="6"
-  >
-
-  <button
-    id="verifyButton"
-    class="teal"
-  >
+  <button type="button" id="verifyButton" class="teal">
     Verify Email OTP
   </button>
 
-  <div
-    id="verifyMessage"
-    class="message"
-    role="status"
-    aria-live="polite"
-  ></div>
-
+  <div id="verifyMessage" class="message"
+    role="status" aria-live="polite"></div>
 </section>
 
-<!-- CHANGE EMAIL ADDRESS -->
-
 <section class="card">
-
   <h2>5. Confirm Email Change</h2>
-
   <p class="description">
-    Confirm your current password to complete
-    the email change. All existing login
-    sessions will be revoked.
+    Confirm your current password.
+    All existing login sessions will be revoked.
   </p>
 
-  <label for="confirmPassword">
-    Current Password
-  </label>
+  <label for="confirmPassword">Current Password</label>
+  <input id="confirmPassword" type="password"
+    autocomplete="current-password" maxlength="128"
+    placeholder="Confirm current password">
 
-  <input
-    id="confirmPassword"
-    type="password"
-    autocomplete="current-password"
-    placeholder="Confirm current password"
-    maxlength="128"
-  >
-
-  <button
-    id="changeButton"
-    class="danger"
-  >
+  <button type="button" id="changeButton" class="danger">
     Confirm Email Change
   </button>
 
-  <button
-    id="resetButton"
-    class="secondary"
-  >
+  <button type="button" id="resetButton" class="secondary">
     Reset Email Verification
   </button>
 
-  <div
-    id="changeMessage"
-    class="message"
-    role="status"
-    aria-live="polite"
-  ></div>
-
+  <div id="changeMessage" class="message"
+    role="status" aria-live="polite"></div>
 </section>
 
 <footer class="footer">
-
-  FREE360 Customer Account System V1
-  <br>
+  FREE360 Customer Account System V1<br>
   Private Functional Testing Environment
-
 </footer>
 
 </main>
 
 <script>
-
+(function(){
 "use strict";
 
-// ============================================
-// ELEMENTS
-// ============================================
-
-const $ = id => document.getElementById(id);
+const $ = function(id){
+  return document.getElementById(id);
+};
 
 const loginEmail = $("loginEmail");
 const loginPassword = $("loginPassword");
-
 const newEmail = $("newEmail");
 const currentPassword = $("currentPassword");
-
-const otp = $("otp");
 const confirmPassword = $("confirmPassword");
+const otp = $("otp");
 
-const loginButton = $("loginButton");
-const sessionButton = $("sessionButton");
-const logoutButton = $("logoutButton");
-const sendButton = $("sendButton");
-const verifyButton = $("verifyButton");
-const changeButton = $("changeButton");
-const resetButton = $("resetButton");
+const buttons = Array.from(
+  document.querySelectorAll("button")
+);
 
-const buttons = [
-  loginButton,
-  sessionButton,
-  logoutButton,
-  sendButton,
-  verifyButton,
-  changeButton,
-  resetButton
-];
-
-// ============================================
-// TEMPORARY VERIFICATION STATE
-// ============================================
-
+let busy = false;
 let challengeId = "";
 let challengeEmail = "";
 let verificationToken = "";
 let verifiedEmail = "";
-
 let otpExpiresAt = 0;
 let verificationExpiresAt = 0;
 let resendAvailableAt = 0;
 
-let busy = false;
-
-// ============================================
-// HELPERS
-// ============================================
-
-function normalizeEmail(value) {
-  return String(value || "")
-    .trim()
-    .toLowerCase();
-}
-
-function validEmail(value) {
-  return (
-    value.length <= 254 &&
-    /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)
-  );
-}
-
-function validPassword(value) {
-  return (
-    typeof value === "string" &&
-    value.length >= 8 &&
-    value.length <= 128
-  );
-}
-
-function showMessage(id, message, type = "info") {
-
+function show(id,message,type){
   const element = $(id);
-
-  element.className = "message " + type;
-
+  element.className = "message " + (type || "info");
   element.textContent = message;
 }
 
-function hideMessage(id) {
-
-  const element = $(id);
-
-  element.className = "message";
-
-  element.textContent = "";
+function hide(id){
+  $(id).className = "message";
+  $(id).textContent = "";
 }
 
-function setBusy(value) {
-
-  busy = value;
-
-  updateButtons();
+function emailValue(value){
+  return String(value || "").trim().toLowerCase();
 }
 
-function updateButtons() {
+function validEmail(value){
+  return value.length <= 254 &&
+    /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
+}
 
-  buttons.forEach(button => {
+function validPassword(value){
+  return typeof value === "string" &&
+    value.length >= 8 &&
+    value.length <= 128;
+}
+
+function updateButtons(){
+  buttons.forEach(function(button){
     button.disabled = busy;
   });
 
   const seconds = Math.max(
     0,
-    Math.ceil(
-      (resendAvailableAt - Date.now()) / 1000
-    )
+    Math.ceil((resendAvailableAt-Date.now())/1000)
   );
 
-  if (seconds > 0) {
+  $("sendButton").disabled = busy || seconds > 0;
 
-    sendButton.disabled = true;
-
-    sendButton.textContent =
-      "Resend OTP in " + seconds + "s";
-
-  } else {
-
-    sendButton.textContent = "Send Email OTP";
-
-  }
-
+  $("sendButton").textContent = seconds > 0
+    ? "Resend OTP in " + seconds + "s"
+    : "Send Email OTP";
 }
 
-function clearVerification() {
-
-  challengeId = "";
-  challengeEmail = "";
-
-  verificationToken = "";
-  verifiedEmail = "";
-
-  otpExpiresAt = 0;
-  verificationExpiresAt = 0;
-
-  newEmail.readOnly = false;
-
-  otp.value = "";
-  currentPassword.value = "";
-  confirmPassword.value = "";
-
-  hideMessage("verifyMessage");
+function setBusy(value){
+  busy = value;
+  updateButtons();
 }
 
-function clearPasswords() {
-
+function clearPasswords(){
   loginPassword.value = "";
   currentPassword.value = "";
   confirmPassword.value = "";
 }
 
-// ============================================
-// SECURE API REQUEST
-// ============================================
+function clearVerification(){
+  challengeId = "";
+  challengeEmail = "";
+  verificationToken = "";
+  verifiedEmail = "";
+  otpExpiresAt = 0;
+  verificationExpiresAt = 0;
+  newEmail.readOnly = false;
+  otp.value = "";
+  currentPassword.value = "";
+  confirmPassword.value = "";
+  hide("verifyMessage");
+}
 
-async function api(path, body) {
-
+async function api(path,body){
   const options = {
-
-    method: body === undefined
-      ? "GET"
-      : "POST",
-
-    credentials: "same-origin",
-
-    cache: "no-store",
-
-    headers: {
-      "Accept": "application/json"
+    method:body === undefined ? "GET" : "POST",
+    credentials:"same-origin",
+    cache:"no-store",
+    headers:{
+      "Accept":"application/json"
     }
-
   };
 
-  if (body !== undefined) {
-
-    options.headers["Content-Type"] =
-      "application/json";
-
+  if(body !== undefined){
+    options.headers["Content-Type"] = "application/json";
     options.body = JSON.stringify(body);
-
   }
 
-  const response = await fetch(
-    path,
-    options
-  );
+  const response = await fetch(path,options);
 
   let result;
 
-  try {
-
+  try{
     result = await response.json();
-
-  } catch {
-
+  }catch(error){
     throw new Error(
-      "Invalid server response."
+      "Invalid server response. HTTP " + response.status
     );
-
   }
 
-  if (
-    !response.ok ||
-    result.success !== true
-  ) {
-
+  if(!response.ok || !result || result.success !== true){
     const error = new Error(
-      result.error ||
-      result.message ||
+      (result && (result.error || result.message)) ||
       "Request failed."
     );
-
     error.httpStatus = response.status;
-
     throw error;
-
   }
 
   return result;
 }
 
-// ============================================
+function bind(id,handler){
+  $(id).addEventListener("click",async function(){
+    if(busy) return;
+
+    try{
+      await handler();
+    }catch(error){
+      clearPasswords();
+      setBusy(false);
+
+      show(
+        "systemStatus",
+        "Unexpected page error. Please reload the page.",
+        "error"
+      );
+    }
+  });
+}
+
 // CUSTOMER LOGIN
-// ============================================
 
-loginButton.addEventListener(
-  "click",
-  async () => {
+bind("loginButton",async function(){
 
-    if (busy) return;
+  const email = emailValue(loginEmail.value);
+  const password = loginPassword.value;
 
-    const email = normalizeEmail(
-      loginEmail.value
-    );
+  if(!validEmail(email)){
+    show("loginMessage",
+      "Please enter a valid email address.","error");
+    return;
+  }
 
-    const password = loginPassword.value;
+  if(!validPassword(password)){
+    show("loginMessage",
+      "Please enter your password.","error");
+    return;
+  }
 
-    if (!validEmail(email)) {
+  setBusy(true);
+  show("loginMessage","Logging in...");
 
-      showMessage(
-        "loginMessage",
-        "Please enter a valid email address.",
-        "error"
-      );
+  try{
+    const result = await api("/api/auth/login",{
+      email:email,
+      password:password
+    });
 
-      return;
+    clearVerification();
 
-    }
+    const name = result.user && result.user.fullName
+      ? result.user.fullName : "customer";
 
-    if (!validPassword(password)) {
+    show("loginMessage",
+      "SUCCESS! Login completed. Welcome " + name + ".",
+      "success");
 
-      showMessage(
-        "loginMessage",
-        "Please enter your password.",
-        "error"
-      );
+    show("sessionMessage",
+      "Login completed. Check session to verify.");
 
-      return;
+  }catch(error){
+    show("loginMessage",error.message,"error");
+  }finally{
+    clearPasswords();
+    setBusy(false);
+  }
+});
 
-    }
+// CHECK SESSION
 
-    setBusy(true);
+bind("sessionButton",async function(){
 
-    showMessage(
-      "loginMessage",
-      "Logging in..."
-    );
+  setBusy(true);
+  show("sessionMessage","Checking current session...");
 
-    try {
+  try{
+    const result = await api("/api/auth/me");
 
-      const result = await api(
-        "/api/auth/login",
-        {
-          email,
-          password
-        }
-      );
-
+    if(result.authenticated !== true){
       clearVerification();
-
-      showMessage(
-        "loginMessage",
-        "SUCCESS! Login completed. Welcome " +
-        (result.user?.fullName || "customer") +
-        ".",
-        "success"
-      );
-
-      showMessage(
-        "sessionMessage",
-        "Login completed. Check session to verify."
-      );
-
-    } catch (error) {
-
-      showMessage(
-        "loginMessage",
-        error.message,
-        "error"
-      );
-
-    } finally {
-
-      clearPasswords();
-
-      setBusy(false);
-
+      throw new Error("Please log in first.");
     }
 
-  }
-);
+    const user = result.user || {};
 
-// ============================================
-// CHECK CURRENT SESSION
-// ============================================
+    show("sessionMessage",
+      "SUCCESS! Active session found." +
+      "\nName: " + (user.fullName || "Not provided") +
+      "\nEmail: " + (user.email || "Not registered") +
+      "\nEmail verified: " +
+      (user.emailVerified ? "Yes" : "No"),
+      "success");
 
-sessionButton.addEventListener(
-  "click",
-  async () => {
+  }catch(error){
 
-    if (busy) return;
-
-    setBusy(true);
-
-    showMessage(
-      "sessionMessage",
-      "Checking current session..."
-    );
-
-    try {
-
-      const result = await api(
-        "/api/auth/me"
-      );
-
-      if (result.authenticated !== true) {
-
-        clearVerification();
-
-        throw new Error(
-          "Please log in first."
-        );
-
-      }
-
-      const user = result.user || {};
-
-      showMessage(
-        "sessionMessage",
-        "SUCCESS! Active session found." +
-        "\nName: " +
-        (user.fullName || "Not provided") +
-        "\nEmail: " +
-        (user.email || "Not registered") +
-        "\nEmail verified: " +
-        (
-          user.emailVerified
-            ? "Yes"
-            : "No"
-        ),
-        "success"
-      );
-
-    } catch (error) {
-
-      if (error.httpStatus === 401) {
-        clearVerification();
-      }
-
-      showMessage(
-        "sessionMessage",
-        error.message,
-        "error"
-      );
-
-    } finally {
-
-      setBusy(false);
-
+    if(error.httpStatus === 401){
+      clearVerification();
     }
 
-  }
-);
+    show("sessionMessage",error.message,"error");
 
-// ============================================
+  }finally{
+    setBusy(false);
+  }
+});
+
 // LOGOUT CURRENT DEVICE
-// ============================================
 
-logoutButton.addEventListener(
-  "click",
-  async () => {
+bind("logoutButton",async function(){
 
-    if (busy) return;
+  setBusy(true);
 
-    setBusy(true);
+  try{
+    await api("/api/auth/logout",{});
 
-    try {
+    clearVerification();
+    clearPasswords();
 
-      await api(
-        "/api/auth/logout",
-        {}
+    show("sessionMessage",
+      "SUCCESS! Current device logged out.","success");
+
+  }catch(error){
+    show("sessionMessage",error.message,"error");
+  }finally{
+    setBusy(false);
+  }
+});
+
+// SEND NEW EMAIL OTP
+
+bind("sendButton",async function(){
+
+  if(Date.now() < resendAvailableAt) return;
+
+  const email = emailValue(newEmail.value);
+  const password = currentPassword.value;
+
+  if(!validEmail(email)){
+    show("sendMessage",
+      "Please enter a valid new email address.","error");
+    return;
+  }
+
+  if(!validPassword(password)){
+    show("sendMessage",
+      "Please enter your current password.","error");
+    return;
+  }
+
+  clearVerification();
+  setBusy(true);
+
+  show("sendMessage","Sending verification code...");
+
+  try{
+    const result = await api(
+      "/api/auth/send-change-email-otp",
+      {
+        newEmail:email,
+        currentPassword:password
+      }
+    );
+
+    if(
+      result.channel !== "email" ||
+      result.purpose !== "change_email" ||
+      !/^[a-f0-9-]{36}$/i.test(result.challengeId || "")
+    ){
+      throw new Error("Unexpected verification response.");
+    }
+
+    challengeId = result.challengeId;
+    challengeEmail = email;
+
+    otpExpiresAt = Date.now() +
+      Number(result.expiresIn || 300)*1000;
+
+    resendAvailableAt = Date.now() +
+      Number(result.resendAfter || 60)*1000;
+
+    newEmail.value = email;
+
+    show("sendMessage",
+      "SUCCESS! OTP sent to " + email +
+      ".\nOTP expires in 5 minutes.",
+      "success");
+
+  }catch(error){
+    show("sendMessage",error.message,"error");
+  }finally{
+    currentPassword.value = "";
+    setBusy(false);
+  }
+});
+
+// VERIFY NEW EMAIL OTP
+
+bind("verifyButton",async function(){
+
+  const email = emailValue(newEmail.value);
+  const code = otp.value.trim();
+
+  if(!challengeId){
+    show("verifyMessage",
+      "Please request an email OTP first.","error");
+    return;
+  }
+
+  if(email !== challengeEmail){
+    show("verifyMessage",
+      "Email address changed. Request a new OTP.","error");
+    return;
+  }
+
+  if(Date.now() >= otpExpiresAt){
+    clearVerification();
+    show("verifyMessage",
+      "OTP expired. Please request a new OTP.","error");
+    return;
+  }
+
+  if(!/^\d{6}$/.test(code)){
+    show("verifyMessage",
+      "Please enter a valid 6-digit OTP.","error");
+    return;
+  }
+
+  setBusy(true);
+  show("verifyMessage","Verifying email OTP...");
+
+  try{
+    const result = await api(
+      "/api/auth/verify-change-email-otp",
+      {
+        newEmail:email,
+        otp:code,
+        challengeId:challengeId
+      }
+    );
+
+    if(
+      result.verified !== true ||
+      result.channel !== "email" ||
+      result.purpose !== "change_email" ||
+      result.newEmail !== email ||
+      !/^[a-f0-9]{64}$/.test(result.verificationToken || "")
+    ){
+      throw new Error("Unexpected verification response.");
+    }
+
+    verificationToken = result.verificationToken;
+    verifiedEmail = email;
+
+    verificationExpiresAt = Date.now() +
+      Number(result.expiresIn || 600)*1000;
+
+    challengeId = "";
+    otp.value = "";
+    newEmail.readOnly = true;
+
+    show("verifyMessage",
+      "SUCCESS! New email verified." +
+      "\nVerification valid for 10 minutes." +
+      "\nProceed to Confirm Email Change.",
+      "success");
+
+  }catch(error){
+    show("verifyMessage",error.message,"error");
+  }finally{
+    setBusy(false);
+  }
+});
+
+// CONFIRM EMAIL CHANGE
+
+bind("changeButton",async function(){
+
+  const password = confirmPassword.value;
+
+  if(!verificationToken || !verifiedEmail){
+    show("changeMessage",
+      "Please verify your new email first.","error");
+    return;
+  }
+
+  if(Date.now() >= verificationExpiresAt){
+    clearVerification();
+    show("changeMessage",
+      "Verification expired. Request a new OTP.","error");
+    return;
+  }
+
+  if(!validPassword(password)){
+    show("changeMessage",
+      "Please enter your current password.","error");
+    return;
+  }
+
+  const confirmed = window.confirm(
+    "Change your account email to " +
+    verifiedEmail +
+    "?\n\nAll login sessions will be revoked."
+  );
+
+  if(!confirmed){
+    confirmPassword.value = "";
+    show("changeMessage","Email change cancelled.");
+    return;
+  }
+
+  setBusy(true);
+  show("changeMessage","Updating email address...");
+
+  try{
+    const result = await api(
+      "/api/auth/change-email",
+      {
+        newEmail:verifiedEmail,
+        currentPassword:password,
+        verificationToken:verificationToken
+      }
+    );
+
+    if(
+      result.email !== verifiedEmail ||
+      result.emailVerified !== true ||
+      result.authenticated !== false
+    ){
+      throw new Error(
+        "Unexpected response. Check your account before retrying."
       );
+    }
 
+    const updatedEmail = result.email;
+
+    const notification =
+      result.securityNotificationStatus || "unknown";
+
+    const revoked = Number(result.sessionsRevoked || 0);
+
+    clearVerification();
+    clearPasswords();
+
+    newEmail.value = "";
+    loginEmail.value = updatedEmail;
+
+    show("changeMessage",
+      (result.emailAdded
+        ? "SUCCESS! Email added."
+        : "SUCCESS! Email changed.") +
+      "\nNew email: " + updatedEmail +
+      "\nSessions revoked: " + revoked +
+      "\nSecurity notification: " + notification +
+      "\nPlease log in again.",
+      "success");
+
+    show("sessionMessage",
+      "Email updated. Check session before logging in again.");
+
+  }catch(error){
+
+    if(error.httpStatus === 401){
       clearVerification();
-      clearPasswords();
+    }
 
-      showMessage(
-        "session
+    show("changeMessage",error.message,"error");
+
+  }finally{
+    confirmPassword.value = "";
+    setBusy(false);
+  }
+});
+
+// RESET VERIFICATION
+
+bind("resetButton",function(){
+
+  clearVerification();
+  newEmail.value = "";
+
+  hide("sendMessage");
+
+  show("changeMessage",
+    "Local verification reset. Request a new OTP.");
+
+  updateButtons();
+});
+
+// INPUT VALIDATION
+
+otp.addEventListener("input",function(){
+  otp.value = otp.value.replace(/\D/g,"").slice(0,6);
+});
+
+newEmail.addEventListener("input",function(){
+
+  if(
+    challengeEmail &&
+    emailValue(newEmail.value) !== challengeEmail
+  ){
+    clearVerification();
+
+    show("sendMessage",
+      "Email changed. Please request a new OTP.");
+  }
+});
+
+// INITIALIZE TESTING PAGE
+
+setInterval(updateButtons,1000);
+
+updateButtons();
+
+show(
+  "systemStatus",
+  "SYSTEM READY - JavaScript initialized successfully.",
+  "success"
+);
+
+})();
+</script>
+
+</body>
+</html>
