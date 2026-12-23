@@ -17,23 +17,31 @@ export async function onRequestPost({ request, env }) {
 
   try {
 
+    // ========================================
     // DATABASE CONFIGURATION
+    // ========================================
 
     if (!env.DB) {
       return json({
+        success: false,
         error: "Account service unavailable."
       }, 503);
     }
 
+    // ========================================
     // REQUEST SECURITY
+    // ========================================
 
     if (!isSameOrigin(request)) {
       return json({
+        success: false,
         error: "Invalid request origin."
       }, 403);
     }
 
+    // ========================================
     // READ CURRENT SESSION
+    // ========================================
 
     const sessionToken = readSessionCookie(request);
 
@@ -45,11 +53,11 @@ export async function onRequestPost({ request, env }) {
       }, 401);
     }
 
-    // HASH SESSION TOKEN
-
     const tokenHash = await hashToken(sessionToken);
 
+    // ========================================
     // VALIDATE CURRENT SESSION
+    // ========================================
 
     const session = await env.DB.prepare(`
       SELECT
@@ -71,9 +79,8 @@ export async function onRequestPost({ request, env }) {
       AND users.account_status = 'active'
 
       LIMIT 1
-    `).bind(tokenHash).first();
 
-    // INVALID SESSION
+    `).bind(tokenHash).first();
 
     if (!session) {
 
@@ -88,78 +95,209 @@ export async function onRequestPost({ request, env }) {
         "Set-Cookie": clearSessionCookie()
 
       });
+
     }
 
-    // REVOKE ALL CUSTOMER SESSIONS
-    // AND RECORD SECURITY EVENT
+    // ========================================
+    // GENERATE UNIQUE SECURITY EVENT
+    // ========================================
+
+    const eventId = generateId();
+
+    // ========================================
+    // ATOMIC SESSION REVOCATION
+    // ========================================
 
     const results = await env.DB.batch([
 
+      // VALIDATE SESSION AND RECORD EVENT
+
       env.DB.prepare(`
+
         INSERT INTO user_security_logs (
           id,
           user_id,
           event_type
         )
-        SELECT ?, user_id, 'logout_all_devices'
+
+        SELECT
+          ?,
+          user_sessions.user_id,
+          'logout_all_devices'
+
         FROM user_sessions
-        WHERE id = ?
-        AND token_hash = ?
-        AND revoked_at IS NULL
-        AND datetime(expires_at) > datetime('now')
-        AND EXISTS (
-          SELECT 1 FROM users
-          WHERE users.id = user_sessions.user_id
-          AND users.account_status = 'active'
-        )
+
+        INNER JOIN users
+          ON users.id = user_sessions.user_id
+
+        WHERE user_sessions.id = ?
+
+        AND user_sessions.token_hash = ?
+
+        AND user_sessions.user_id = ?
+
+        AND user_sessions.revoked_at IS NULL
+
+        AND datetime(user_sessions.expires_at)
+            > datetime('now')
+
+        AND users.account_status = 'active'
+
       `).bind(
-        generateId(),
+        eventId,
         session.id,
-        tokenHash
+        tokenHash,
+        session.user_id
       ),
 
+      // REVOKE ALL EXISTING CUSTOMER SESSIONS
+
       env.DB.prepare(`
+
         UPDATE user_sessions
+
         SET revoked_at = CURRENT_TIMESTAMP
 
         WHERE user_id = ?
+
         AND revoked_at IS NULL
 
         AND EXISTS (
+
           SELECT 1
-          FROM user_sessions AS current_session
-          INNER JOIN users
-            ON users.id = current_session.user_id
-          WHERE current_session.id = ?
-          AND current_session.token_hash = ?
-          AND current_session.user_id = ?
-          AND current_session.revoked_at IS NULL
-          AND datetime(current_session.expires_at)
-              > datetime('now')
-          AND users.account_status = 'active'
+
+          FROM user_security_logs
+
+          WHERE id = ?
+
+          AND user_id = ?
+
+          AND event_type = 'logout_all_devices'
+
         )
+
       `).bind(
         session.user_id,
-        session.id,
-        tokenHash,
+        eventId,
+        session.user_id
+      ),
+
+      // INVALIDATE SESSION-BOUND OTP CHALLENGES
+
+      env.DB.prepare(`
+
+        UPDATE otp_verifications
+
+        SET consumed_at = CURRENT_TIMESTAMP
+
+        WHERE user_id = ?
+
+        AND session_id IS NOT NULL
+
+        AND consumed_at IS NULL
+
+        AND EXISTS (
+
+          SELECT 1
+
+          FROM user_security_logs
+
+          WHERE id = ?
+
+          AND user_id = ?
+
+          AND event_type = 'logout_all_devices'
+
+        )
+
+      `).bind(
+        session.user_id,
+        eventId,
+        session.user_id
+      ),
+
+      // INVALIDATE SESSION-BOUND VERIFICATION TOKENS
+
+      env.DB.prepare(`
+
+        UPDATE auth_verification_tokens
+
+        SET consumed_at = CURRENT_TIMESTAMP
+
+        WHERE user_id = ?
+
+        AND session_id IS NOT NULL
+
+        AND consumed_at IS NULL
+
+        AND EXISTS (
+
+          SELECT 1
+
+          FROM user_security_logs
+
+          WHERE id = ?
+
+          AND user_id = ?
+
+          AND event_type = 'logout_all_devices'
+
+        )
+
+      `).bind(
+        session.user_id,
+        eventId,
         session.user_id
       )
 
     ]);
 
+    // ========================================
+    // VERIFY AUTHORIZATION
+    // ========================================
+
     if (results[0].meta.changes !== 1) {
 
       return json({
+
         success: false,
         authenticated: false,
         error: "Session expired. Please log in again."
+
       }, 401, {
+
         "Set-Cookie": clearSessionCookie()
+
       });
 
     }
 
+    // ========================================
+    // VERIFY SESSION REVOCATION
+    // ========================================
+
+    const sessionsRevoked =
+      Number(results[1].meta.changes || 0);
+
+    if (sessionsRevoked < 1) {
+
+      return json({
+
+        success: false,
+        authenticated: false,
+        error: "No active session was found."
+
+      }, 401, {
+
+        "Set-Cookie": clearSessionCookie()
+
+      });
+
+    }
+
+    // ========================================
     // CLEAR CURRENT SESSION COOKIE
+    // ========================================
 
     return json({
 
@@ -167,8 +305,7 @@ export async function onRequestPost({ request, env }) {
 
       authenticated: false,
 
-      sessionsRevoked:
-        results[1].meta.changes,
+      sessionsRevoked,
 
       message:
         "You have been logged out from all devices."
@@ -194,11 +331,15 @@ export async function onRequestPost({ request, env }) {
 
 }
 
+// ============================================
 // BLOCK GET REQUESTS
+// ============================================
 
 export function onRequestGet() {
 
   return json({
+
+    success: false,
 
     error: "Method not allowed."
 
@@ -209,3 +350,7 @@ export function onRequestGet() {
   });
 
 }
+
+// ============================================
+// END OF FREE360 LOGOUT ALL DEVICES API
+// ============================================
