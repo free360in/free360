@@ -1,23 +1,25 @@
-Dono APIs review ho gayi hain. Ab implementation shuru karte hain.
+Error ka exact reason mil gaya. my-orders.js mein JavaScript code ke saath meri explanation bhi paste ho gayi hai. Isi wajah se Cloudflare build fail hua hai.
 
-File 1/2 — my-orders.js
-
-Updates: Session security, customer order isolation, pagination, payment summary, secure error logging aur consistent API responses.
+Fix — my-orders.js
 
 GitHub: [Edit my-orders.js](https://github.com/free360in/free360/edit/main/functions/api/auth/my-orders.js?utm_source=chatgpt.com)
 
-Commit message: Improve customer order history API and session security
+Commit message: Fix my-orders JavaScript build error
 
-Purana complete code remove karke neeche wala code paste karo, commit karo aur deployment check karke D bhejo.
+1. Existing file ka poora content delete karo.
 
-Note: COD collection aur refund ki actual amounts database mein verify hone tak unhe automatically assume nahi karenge. Existing payment fields compatible rakhe hain. Runtime testing abhi pending hai.
 
-Complete replacement code
+2. Neeche code box ke Copy button se sirf code copy karo.
 
-// ============================================
-// FREE360 CUSTOMER ACCOUNT SYSTEM V1
-// MY ORDERS API
-// ============================================
+
+3. GitHub mein paste karke commit karo.
+
+
+4. Deployment successful hone ke baad D bhejo.
+
+
+
+Ye complete replacement file hai. Database mein koi changes required nahi hain. Payment summary compatibility preserve ki hai; actual COD collection aur refund verification abhi pending hai.
 
 import {
   json,
@@ -28,10 +30,6 @@ import {
 
 const DEFAULT_LIMIT = 10;
 const MAX_LIMIT = 50;
-
-// ============================================
-// SESSION SECURITY
-// ============================================
 
 const SESSION_CHECK = `
   EXISTS (
@@ -52,9 +50,7 @@ const SESSION_CHECK = `
 async function getCustomer(request, env) {
   const sessionToken = readSessionCookie(request);
 
-  if (!sessionToken) {
-    return null;
-  }
+  if (!sessionToken) return null;
 
   const tokenHash = await hashToken(sessionToken);
 
@@ -73,9 +69,7 @@ async function getCustomer(request, env) {
     LIMIT 1
   `).bind(tokenHash).first();
 
-  if (!user) {
-    return null;
-  }
+  if (!user) return null;
 
   return {
     id: user.id,
@@ -113,10 +107,6 @@ function unauthorized() {
   });
 }
 
-// ============================================
-// ORDER STATUS LABELS
-// ============================================
-
 function getOrderStatusLabel(status) {
   const labels = {
     awaiting_payment: "Awaiting Payment",
@@ -135,10 +125,6 @@ function getOrderStatusLabel(status) {
     ? labels[status]
     : "Status Unavailable";
 }
-
-// ============================================
-// PAYMENT STATUS LABELS
-// ============================================
 
 function getPaymentStatusLabel(status, mode) {
   if (status === "paid") {
@@ -172,10 +158,6 @@ function getPaymentModeLabel(mode) {
   return "Payment Method Unavailable";
 }
 
-// ============================================
-// PAYMENT SUMMARY
-// ============================================
-
 function formatPayment(order) {
   const totalPaise = Number(
     order.subtotal_paise || 0
@@ -192,47 +174,28 @@ function formatPayment(order) {
   const paymentSuccessful =
     order.payment_status === "paid";
 
-  const refunded =
-    order.payment_status === "refunded";
-
-  const partiallyRefunded =
-    order.payment_status === "partially_refunded";
-
   const onlinePaidPaise = paymentSuccessful
     ? advancePaise
     : null;
 
   return {
     currency: "INR",
-
     totalPaise,
-
     advancePaise,
-
     paidPaise: onlinePaidPaise,
-
     onlinePaidPaise,
-
     balancePaise,
-
     paymentSuccessful,
-
-    refunded,
-
-    partiallyRefunded,
-
+    refunded:
+      order.payment_status === "refunded",
+    partiallyRefunded:
+      order.payment_status === "partially_refunded",
     codApplicable:
       order.payment_mode === "advance",
-
     codCollectionVerified: false,
-
     refundAmountPaise: null
   };
 }
-
-// ============================================
-// FORMAT ORDER ITEM
-// ============================================
 
 function formatItem(item) {
   const quantity = Number(item.quantity);
@@ -243,61 +206,37 @@ function formatItem(item) {
 
   return {
     id: item.id,
-
     productName: item.product_name,
-
     quantity,
-
     unitPricePaise,
-
-    totalPaise:
-      quantity * unitPricePaise
+    totalPaise: quantity * unitPricePaise
   };
 }
-
-// ============================================
-// FORMAT ORDER
-// ============================================
 
 function formatOrder(order, items) {
   return {
     orderId: order.id,
-
     createdAt: order.created_at,
-
     orderStatus: order.order_status,
-
     orderStatusLabel:
       getOrderStatusLabel(order.order_status),
-
     paymentStatus: order.payment_status,
-
     paymentStatusLabel:
       getPaymentStatusLabel(
         order.payment_status,
         order.payment_mode
       ),
-
     paymentMode: order.payment_mode,
-
     paymentModeLabel:
       getPaymentModeLabel(order.payment_mode),
-
-    paymentSummary:
-      formatPayment(order),
-
+    paymentSummary: formatPayment(order),
     items,
-
     totalItems: items.reduce(
       (total, item) => total + item.quantity,
       0
     )
   };
 }
-
-// ============================================
-// PAGINATION
-// ============================================
 
 function readPagination(request) {
   const url = new URL(request.url);
@@ -334,35 +273,20 @@ function readPagination(request) {
   };
 }
 
-function formatPagination(
-  page,
-  limit,
-  totalOrders
-) {
+function formatPagination(page, limit, totalOrders) {
   const totalPages = Math.ceil(
     totalOrders / limit
   );
 
   return {
     page,
-
     limit,
-
     totalOrders,
-
     totalPages,
-
-    hasNextPage:
-      page < totalPages,
-
-    hasPreviousPage:
-      page > 1
+    hasNextPage: page < totalPages,
+    hasPreviousPage: page > 1
   };
 }
-
-// ============================================
-// GET CUSTOMER ORDERS
-// ============================================
 
 export async function onRequestGet({
   request,
@@ -403,10 +327,6 @@ export async function onRequestGet({
     } = pagination;
 
     const bindings = sessionBindings(user);
-
-    // ========================================
-    // RETRIEVE CUSTOMER ORDERS
-    // ========================================
 
     const results = await env.DB.batch([
 
@@ -452,10 +372,6 @@ export async function onRequestGet({
     const orders =
       results[1].results || [];
 
-    // ========================================
-    // EMPTY ORDER HISTORY
-    // ========================================
-
     if (orders.length === 0) {
 
       if (
@@ -466,11 +382,8 @@ export async function onRequestGet({
 
       return json({
         success: true,
-
         authenticated: true,
-
         orders: [],
-
         pagination: formatPagination(
           page,
           limit,
@@ -478,10 +391,6 @@ export async function onRequestGet({
         )
       });
     }
-
-    // ========================================
-    // RETRIEVE PURCHASED ITEMS
-    // ========================================
 
     const orderIds = orders.map(
       order => order.id
@@ -513,10 +422,6 @@ export async function onRequestGet({
       ...bindings
     ).all();
 
-    // ========================================
-    // GROUP ORDER ITEMS
-    // ========================================
-
     const itemsByOrder = new Map();
 
     for (
@@ -536,19 +441,11 @@ export async function onRequestGet({
         .push(formatItem(item));
     }
 
-    // ========================================
-    // FINAL SESSION VALIDATION
-    // ========================================
-
     if (
       !await isSessionActive(env, user)
     ) {
       return unauthorized();
     }
-
-    // ========================================
-    // FORMAT ORDER HISTORY
-    // ========================================
 
     const formattedOrders = orders.map(
       order => formatOrder(
@@ -557,17 +454,10 @@ export async function onRequestGet({
       )
     );
 
-    // ========================================
-    // SUCCESS RESPONSE
-    // ========================================
-
     return json({
       success: true,
-
       authenticated: true,
-
       orders: formattedOrders,
-
       pagination: formatPagination(
         page,
         limit,
@@ -582,16 +472,11 @@ export async function onRequestGet({
 
     return json({
       success: false,
-
       error:
         "Unable to retrieve orders. Please try again."
     }, 500);
   }
 }
-
-// ============================================
-// UNSUPPORTED METHODS
-// ============================================
 
 function methodNotAllowed() {
   return json({
