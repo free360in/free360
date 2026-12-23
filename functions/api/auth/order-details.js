@@ -1,4 +1,5 @@
-// FREE360 ORDER DETAILS API
+// FREE360 - ORDER DETAILS AND TRACKING API
+// File: functions/api/auth/order-details.js
 // Runtime testing pending.
 // Invoice, COD collection and refund amounts
 // require separate verified database records.
