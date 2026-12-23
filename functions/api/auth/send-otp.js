@@ -1,5 +1,7 @@
 // ============================================
 // FREE360 - SEND EMAIL OTP API
+// WITH TEMPORARY CONFIGURATION DIAGNOSTICS
+// File: functions/api/auth/send-otp.js
 // ============================================
 
 import {
@@ -24,6 +26,16 @@ export async function onRequestPost({ request, env }) {
       !env.RESEND_API_KEY ||
       !env.OTP_SECRET
     ) {
+
+      // TEMPORARY CONFIGURATION DIAGNOSTICS
+      // LOG ONLY AVAILABILITY, NEVER SECRET VALUES
+
+      console.error("FREE360 OTP CONFIG CHECK", {
+        DB: Boolean(env.DB),
+        RESEND_API_KEY: Boolean(env.RESEND_API_KEY),
+        OTP_SECRET: Boolean(env.OTP_SECRET)
+      });
+
       return json({
         error: "Verification service unavailable."
       }, 503);
