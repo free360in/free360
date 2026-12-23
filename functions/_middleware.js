@@ -34,6 +34,11 @@ export async function onRequest(context) {
     "/change-password-test",
     "/change-password-test.html",
 
+    // LOGOUT ALL DEVICES TESTING
+
+    "/logout-all-test",
+    "/logout-all-test.html",
+
     // GENERAL OTP TESTING
 
     "/otp-test",
