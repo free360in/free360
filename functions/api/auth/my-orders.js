@@ -1,26 +1,3 @@
-Error ka exact reason mil gaya. my-orders.js mein JavaScript code ke saath meri explanation bhi paste ho gayi hai. Isi wajah se Cloudflare build fail hua hai.
-
-Fix — my-orders.js
-
-GitHub: [Edit my-orders.js](https://github.com/free360in/free360/edit/main/functions/api/auth/my-orders.js?utm_source=chatgpt.com)
-
-Commit message: Fix my-orders JavaScript build error
-
-1. Existing file ka poora content delete karo.
-
-
-2. Neeche code box ke Copy button se sirf code copy karo.
-
-
-3. GitHub mein paste karke commit karo.
-
-
-4. Deployment successful hone ke baad D bhejo.
-
-
-
-Ye complete replacement file hai. Database mein koi changes required nahi hain. Payment summary compatibility preserve ki hai; actual COD collection aur refund verification abhi pending hai.
-
 import {
   json,
   hashToken,
