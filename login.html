@@ -12,7 +12,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
 <style>
-:root {
+:root{
   --bg:#080e1c;
   --panel:#101a2b;
   --input:#0b1424;
@@ -25,10 +25,10 @@
   --red:#fb7185;
 }
 
-* {box-sizing:border-box}
-[hidden] {display:none!important}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
 
-body {
+body{
   margin:0;
   min-height:100vh;
   background:radial-gradient(ellipse at 15% 30%,#102a40 0%,transparent 45%),var(--bg);
@@ -36,12 +36,12 @@ body {
   font-family:Manrope,Arial,sans-serif;
 }
 
-button,input {font:inherit}
-button,a {-webkit-tap-highlight-color:transparent}
-button {cursor:pointer}
-a {color:var(--cyan);text-decoration:none}
+button,input{font:inherit}
+button,a{-webkit-tap-highlight-color:transparent}
+button{cursor:pointer}
+a{color:var(--cyan);text-decoration:none}
 
-.header {
+.header{
   min-height:82px;
   padding:18px 5%;
   display:flex;
@@ -52,23 +52,23 @@ a {color:var(--cyan);text-decoration:none}
   border-bottom:1px solid var(--border);
 }
 
-.logo {
-  color:white;
+.logo{
+  color:#fff;
   font-size:32px;
   font-weight:800;
   letter-spacing:-1.5px;
 }
 
-.logo span {color:var(--orange)}
+.logo span{color:var(--orange)}
 
-.logo small {
+.logo small{
   display:block;
   font-size:9px;
   letter-spacing:2px;
   color:var(--muted);
 }
 
-.back-store {
+.back-store{
   color:var(--text);
   font-size:13px;
   font-weight:700;
@@ -78,7 +78,7 @@ a {color:var(--cyan);text-decoration:none}
   border-radius:12px;
 }
 
-.layout {
+.layout{
   max-width:1180px;
   margin:auto;
   padding:55px 30px;
@@ -88,37 +88,37 @@ a {color:var(--cyan);text-decoration:none}
   gap:65px;
 }
 
-.intro {padding:25px 0}
+.intro{padding:25px 0}
 
-.eyebrow {
+.eyebrow{
   font-size:11px;
   color:var(--cyan);
   font-weight:800;
   letter-spacing:2.5px;
 }
 
-.intro h1 {
+.intro h1{
   font-size:clamp(36px,5vw,62px);
   line-height:1.15;
   letter-spacing:-2px;
   margin:20px 0;
 }
 
-.intro h1 span {color:var(--cyan)}
+.intro h1 span{color:var(--cyan)}
 
-.intro p {
+.intro p{
   color:var(--muted);
   line-height:1.9;
   font-size:15px;
 }
 
-.benefits {
+.benefits{
   margin-top:30px;
   display:grid;
   gap:12px;
 }
 
-.benefit {
+.benefit{
   display:flex;
   align-items:center;
   gap:14px;
@@ -128,7 +128,7 @@ a {color:var(--cyan);text-decoration:none}
   border-radius:14px;
 }
 
-.benefit-icon {
+.benefit-icon{
   width:44px;
   height:44px;
   display:grid;
@@ -139,19 +139,19 @@ a {color:var(--cyan);text-decoration:none}
   flex-shrink:0;
 }
 
-.benefit strong {
+.benefit strong{
   display:block;
   font-size:14px;
 }
 
-.benefit small {
+.benefit small{
   display:block;
   color:var(--muted);
   margin-top:5px;
   font-size:12px;
 }
 
-.auth-card {
+.auth-card{
   padding:30px;
   background:var(--panel);
   border:1px solid var(--border);
@@ -160,20 +160,20 @@ a {color:var(--cyan);text-decoration:none}
   min-width:0;
 }
 
-.auth-card h2 {
+.auth-card h2{
   margin:0 0 8px;
   font-size:27px;
   letter-spacing:-.8px;
 }
 
-.subtitle {
+.subtitle{
   margin:0 0 24px;
   color:var(--muted);
   font-size:13px;
   line-height:1.7;
 }
 
-.tabs {
+.tabs{
   display:grid;
   grid-template-columns:1fr 1fr;
   gap:6px;
@@ -184,7 +184,7 @@ a {color:var(--cyan);text-decoration:none}
   margin-bottom:24px;
 }
 
-.tab {
+.tab{
   padding:12px;
   border:0;
   border-radius:9px;
@@ -194,19 +194,19 @@ a {color:var(--cyan);text-decoration:none}
   font-size:14px;
 }
 
-.tab.active {
+.tab.active{
   background:var(--cyan);
   color:#07131d;
 }
 
-.methods {
+.methods{
   display:grid;
   grid-template-columns:1fr 1fr;
   gap:10px;
   margin-bottom:24px;
 }
 
-.method {
+.method{
   min-height:46px;
   padding:10px;
   border:1px solid var(--border);
@@ -217,22 +217,22 @@ a {color:var(--cyan);text-decoration:none}
   font-weight:700;
 }
 
-.method.active {
+.method.active{
   border-color:var(--cyan);
   color:var(--cyan);
   background:#102b3b;
 }
 
-.field {margin-bottom:18px}
+.field{margin-bottom:18px}
 
-.field label {
+.field label{
   display:block;
   font-size:13px;
   font-weight:700;
   margin-bottom:9px;
 }
 
-.field input {
+.field input{
   width:100%;
   min-height:52px;
   border:1px solid var(--border);
@@ -244,20 +244,20 @@ a {color:var(--cyan);text-decoration:none}
   font-size:14px;
 }
 
-.field input::placeholder {color:#71839a}
+.field input::placeholder{color:#71839a}
 
-.field input:focus {
+.field input:focus{
   border-color:var(--cyan);
   box-shadow:0 0 0 3px #22d3ee12;
 }
 
 .field input:disabled,
-.field input:read-only {opacity:.7}
+.field input:read-only{opacity:.7}
 
-.password-wrap {position:relative}
-.password-wrap input {padding-right:68px}
+.password-wrap{position:relative}
+.password-wrap input{padding-right:68px}
 
-.password-toggle {
+.password-toggle{
   position:absolute;
   top:0;
   right:4px;
@@ -270,7 +270,7 @@ a {color:var(--cyan);text-decoration:none}
   font-weight:800;
 }
 
-.phone-wrap {
+.phone-wrap{
   display:flex;
   border:1px solid var(--border);
   background:var(--input);
@@ -278,9 +278,9 @@ a {color:var(--cyan);text-decoration:none}
   overflow:hidden;
 }
 
-.phone-wrap:focus-within {border-color:var(--cyan)}
+.phone-wrap:focus-within{border-color:var(--cyan)}
 
-.phone-prefix {
+.phone-prefix{
   display:flex;
   align-items:center;
   padding:0 15px;
@@ -290,13 +290,13 @@ a {color:var(--cyan);text-decoration:none}
   border-right:1px solid var(--border);
 }
 
-.phone-wrap input {
+.phone-wrap input{
   border:0;
   border-radius:0;
   min-width:0;
 }
 
-.btn {
+.btn{
   display:flex;
   align-items:center;
   justify-content:center;
@@ -312,20 +312,20 @@ a {color:var(--cyan);text-decoration:none}
   transition:.2s;
 }
 
-.btn.primary {
+.btn.primary{
   color:#07131d;
   background:var(--cyan);
   border-color:var(--cyan);
 }
 
-.btn:hover:not(:disabled) {filter:brightness(1.1)}
+.btn:hover:not(:disabled){filter:brightness(1.1)}
 
-button:disabled {
+button:disabled{
   opacity:.45;
   cursor:not-allowed;
 }
 
-.text-button {
+.text-button{
   padding:0;
   border:0;
   background:transparent;
@@ -334,13 +334,13 @@ button:disabled {
   font-weight:800;
 }
 
-.forgot-row {
+.forgot-row{
   display:flex;
   justify-content:flex-end;
   margin:-3px 0 20px;
 }
 
-.message {
+.message{
   padding:13px 15px;
   border-radius:12px;
   margin-bottom:20px;
@@ -352,19 +352,19 @@ button:disabled {
   overflow-wrap:anywhere;
 }
 
-.message.error {
+.message.error{
   background:#301a25;
   border-color:#663344;
   color:#fecdd3;
 }
 
-.message.success {
+.message.success{
   background:#102e27;
   border-color:#225b49;
   color:#a7f3d0;
 }
 
-.checkout-notice {
+.checkout-notice{
   display:flex;
   align-items:center;
   gap:12px;
@@ -378,15 +378,15 @@ button:disabled {
   line-height:1.7;
 }
 
-.checkout-notice strong {
+.checkout-notice strong{
   display:block;
   color:var(--orange);
   font-size:14px;
 }
 
-.checkout-icon {font-size:24px}
+.checkout-icon{font-size:24px}
 
-.otp-box {
+.otp-box{
   padding:17px;
   background:var(--input);
   border:1px solid var(--border);
@@ -394,14 +394,14 @@ button:disabled {
   margin:18px 0;
 }
 
-.otp-box p {
+.otp-box p{
   color:var(--muted);
   font-size:12px;
   line-height:1.7;
   margin-top:0;
 }
 
-.otp-actions {
+.otp-actions{
   display:flex;
   justify-content:space-between;
   gap:12px;
@@ -409,7 +409,7 @@ button:disabled {
   margin-top:15px;
 }
 
-.verified {
+.verified{
   color:var(--green);
   background:#10352c;
   border:1px solid #225b49;
@@ -420,7 +420,7 @@ button:disabled {
   margin:18px 0;
 }
 
-.divider {
+.divider{
   display:flex;
   align-items:center;
   gap:12px;
@@ -430,20 +430,20 @@ button:disabled {
 }
 
 .divider::before,
-.divider::after {
+.divider::after{
   content:"";
   height:1px;
   background:var(--border);
   flex:1;
 }
 
-.social-grid {
+.social-grid{
   display:grid;
   grid-template-columns:1fr 1fr;
   gap:10px;
 }
 
-.social-btn {
+.social-btn{
   min-height:47px;
   display:flex;
   align-items:center;
@@ -457,19 +457,19 @@ button:disabled {
   font-weight:700;
 }
 
-.social-btn:disabled {opacity:.65}
+.social-btn:disabled{opacity:.65}
 
-.social-icon {
+.social-icon{
   font-size:19px;
   font-weight:800;
 }
 
-.google {color:#4285f4}
-.facebook {color:#1877f2}
-.instagram {color:#e1306c}
-.whatsapp {color:#25d366}
+.google{color:#4285f4}
+.facebook{color:#1877f2}
+.instagram{color:#e1306c}
+.whatsapp{color:#25d366}
 
-.small-note {
+.small-note{
   color:var(--muted);
   font-size:11px;
   text-align:center;
@@ -477,7 +477,7 @@ button:disabled {
   margin-top:15px;
 }
 
-.consent {
+.consent{
   display:flex;
   align-items:flex-start;
   gap:10px;
@@ -487,7 +487,7 @@ button:disabled {
   line-height:1.7;
 }
 
-.consent input {
+.consent input{
   width:17px;
   height:17px;
   accent-color:var(--cyan);
@@ -495,7 +495,7 @@ button:disabled {
   margin-top:3px;
 }
 
-.footer {
+.footer{
   padding:25px 5%;
   border-top:1px solid var(--border);
   color:var(--muted);
@@ -504,12 +504,12 @@ button:disabled {
   line-height:2;
 }
 
-.loading-screen {
+.loading-screen{
   padding:40px 20px;
   text-align:center;
 }
 
-.spinner {
+.spinner{
   width:32px;
   height:32px;
   margin:0 auto 18px;
@@ -519,61 +519,61 @@ button:disabled {
   animation:spin .8s linear infinite;
 }
 
-@keyframes spin {
-  to {transform:rotate(360deg)}
+@keyframes spin{
+  to{transform:rotate(360deg)}
 }
 
-@media(max-width:900px) {
-  .layout {
+@media(max-width:900px){
+  .layout{
     grid-template-columns:1fr 420px;
     gap:25px;
     padding:30px 20px;
   }
 
-  .auth-card {padding:24px}
-  .intro h1 {font-size:40px}
+  .auth-card{padding:24px}
+  .intro h1{font-size:40px}
 }
 
-@media(max-width:700px) {
-  .header {
+@media(max-width:700px){
+  .header{
     padding:15px 5%;
     min-height:70px;
   }
 
-  .logo {font-size:27px}
+  .logo{font-size:27px}
 
-  .back-store {
+  .back-store{
     padding:10px 13px;
     font-size:12px;
   }
 
-  .layout {
+  .layout{
     display:flex;
     flex-direction:column;
     gap:22px;
     padding:25px 16px;
   }
 
-  .intro {
+  .intro{
     width:100%;
     padding:5px 8px;
     text-align:center;
   }
 
-  .intro h1 {
+  .intro h1{
     font-size:32px;
     letter-spacing:-1px;
     margin:12px 0;
   }
 
-  .intro p {
+  .intro p{
     font-size:13px;
     margin-bottom:0;
   }
 
-  .benefits {display:none}
+  .benefits{display:none}
 
-  .auth-card {
+  .auth-card{
     width:100%;
     max-width:480px;
     padding:22px;
@@ -581,8 +581,8 @@ button:disabled {
   }
 }
 
-@media(prefers-reduced-motion:reduce) {
-  *,*::before,*::after {
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{
     scroll-behavior:auto!important;
     transition:none!important;
     animation:none!important;
@@ -594,7 +594,6 @@ button:disabled {
 <body>
 
 <header class="header">
-
   <a class="logo" href="/index.html">
     FREE<span>360</span>
     <small>STYLE YOUR DEVICE</small>
@@ -603,13 +602,11 @@ button:disabled {
   <a class="back-store" href="/index.html">
     ← Back to Store
   </a>
-
 </header>
 
 <main class="layout">
 
 <section class="intro">
-
   <div class="eyebrow">WELCOME TO FREE360</div>
 
   <h1>
@@ -623,7 +620,6 @@ button:disabled {
   </p>
 
   <div class="benefits">
-
     <div class="benefit">
       <div class="benefit-icon">📦</div>
       <div>
@@ -647,529 +643,429 @@ button:disabled {
         <small>Manage your password and active sessions.</small>
       </div>
     </div>
-
   </div>
-
 </section>
 
 <section class="auth-card">
 
-  <noscript>
-    <div class="message error">
-      Please enable JavaScript to securely access your FREE360 account.
-    </div>
-  </noscript>
+<noscript>
+  <div class="message error">
+    Please enable JavaScript to securely access your FREE360 account.
+  </div>
+</noscript>
 
-  <div id="loadingScreen" class="loading-screen">
-    <div class="spinner"></div>
-    <p>Checking your account...</p>
+<div id="loadingScreen" class="loading-screen">
+  <div class="spinner"></div>
+  <p>Checking your account...</p>
+</div>
+
+<div id="authContent" hidden>
+
+<div id="checkoutNotice" class="checkout-notice" hidden>
+  <span class="checkout-icon">🛒</span>
+  <div>
+    <strong>Continue Your Checkout</strong>
+    Sign in or create an account to complete your order.
+    Your cart will remain saved in this browser.
+  </div>
+</div>
+
+<h2 id="authTitle">Welcome Back</h2>
+
+<p id="authSubtitle" class="subtitle">
+  Sign in to your FREE360 customer account.
+</p>
+
+<div id="authTabs" class="tabs">
+  <button id="loginTab" class="tab active" type="button">Login</button>
+  <button id="signupTab" class="tab" type="button">Create Account</button>
+</div>
+
+<div id="authMethods" class="methods">
+  <button id="emailMethod" class="method active" type="button">
+    ✉ Email Address
+  </button>
+
+  <button id="mobileMethod" class="method" type="button">
+    ☎ Mobile Number
+  </button>
+</div>
+
+<div id="messageBox" class="message" role="status" aria-live="polite" hidden></div>
+
+<form id="loginForm" method="post">
+
+<div id="loginEmailField" class="field">
+  <label for="loginEmail">Email Address</label>
+  <input
+    id="loginEmail"
+    type="email"
+    autocomplete="email"
+    maxlength="254"
+    placeholder="Enter registered email"
+    required>
+</div>
+
+<div id="loginMobileField" class="field" hidden>
+  <label for="loginMobile">Mobile Number</label>
+
+  <div class="phone-wrap">
+    <span class="phone-prefix">+91</span>
+    <input
+      id="loginMobile"
+      type="tel"
+      inputmode="numeric"
+      autocomplete="tel-national"
+      maxlength="10"
+      pattern="[6-9][0-9]{9}"
+      placeholder="Enter mobile number"
+      disabled>
+  </div>
+</div>
+
+<div class="field">
+  <label for="loginPassword">Password</label>
+
+  <div class="password-wrap">
+    <input
+      id="loginPassword"
+      type="password"
+      autocomplete="current-password"
+      minlength="8"
+      maxlength="128"
+      placeholder="Enter your password"
+      required>
+
+    <button
+      class="password-toggle"
+      data-password="loginPassword"
+      type="button">Show</button>
+  </div>
+</div>
+
+<div class="forgot-row">
+  <button id="forgotButton" class="text-button" type="button">
+    Forgot Password?
+  </button>
+</div>
+
+<button id="loginButton" class="btn primary" type="submit">
+  Login to FREE360 →
+</button>
+
+</form>
+
+<form id="signupForm" method="post" hidden>
+
+<div id="mobileSignupNotice" class="message" hidden>
+  Mobile OTP registration is temporarily unavailable.
+  Please create your account using email.
+  Existing mobile customers can sign in using their password.
+</div>
+
+<fieldset id="signupFields" style="border:0;padding:0;margin:0;min-width:0">
+
+<div class="field">
+  <label for="signupName">Full Name</label>
+  <input
+    id="signupName"
+    type="text"
+    autocomplete="name"
+    minlength="2"
+    maxlength="100"
+    placeholder="Enter your full name"
+    required>
+</div>
+
+<div class="field">
+  <label for="signupEmail">Email Address</label>
+  <input
+    id="signupEmail"
+    type="email"
+    autocomplete="email"
+    maxlength="254"
+    placeholder="Enter email address"
+    required>
+</div>
+
+<button id="sendSignupOTP" class="btn" type="button">
+  Send Verification Code
+</button>
+
+<div id="signupOTPBox" class="otp-box" hidden>
+  <p>Enter the six-digit verification code sent to your email.</p>
+
+  <div class="field">
+    <label for="signupOTP">Verification Code</label>
+    <input
+      id="signupOTP"
+      type="text"
+      inputmode="numeric"
+      autocomplete="one-time-code"
+      maxlength="6"
+      pattern="[0-9]{6}"
+      placeholder="Enter 6-digit OTP">
   </div>
 
-  <div id="authContent" hidden>
-
-    <div id="checkoutNotice" class="checkout-notice" hidden>
-
-      <span class="checkout-icon">🛒</span>
-
-      <div>
-        <strong>Continue Your Checkout</strong>
-        Sign in or create an account to complete your order.
-        Your cart will remain saved in this browser.
-      </div>
-
-    </div>
-
-    <h2 id="authTitle">Welcome Back</h2>
-
-    <p id="authSubtitle" class="subtitle">
-      Sign in to your FREE360 customer account.
-    </p>
-
-    <div id="authTabs" class="tabs">
-
-      <button id="loginTab" class="tab active" type="button">
-        Login
-      </button>
-
-      <button id="signupTab" class="tab" type="button">
-        Create Account
-      </button>
-
-    </div>
-
-    <div id="authMethods" class="methods">
-
-      <button id="emailMethod" class="method active" type="button">
-        ✉ Email Address
-      </button>
-
-      <button id="mobileMethod" class="method" type="button">
-        ☎ Mobile Number
-      </button>
-
-    </div>
-
-    <div id="messageBox" class="message" role="status" aria-live="polite" hidden></div>
-
-    <form id="loginForm" method="post">
-
-      <div id="loginEmailField" class="field">
-
-        <label for="loginEmail">Email Address</label>
-
-        <input
-          id="loginEmail"
-          type="email"
-          autocomplete="email"
-          maxlength="254"
-          placeholder="Enter registered email"
-          required>
-
-      </div>
-
-      <div id="loginMobileField" class="field" hidden>
-
-        <label for="loginMobile">Mobile Number</label>
-
-        <div class="phone-wrap">
-
-          <span class="phone-prefix">+91</span>
-
-          <input
-            id="loginMobile"
-            type="tel"
-            inputmode="numeric"
-            autocomplete="tel-national"
-            maxlength="10"
-            pattern="[6-9][0-9]{9}"
-            placeholder="Enter mobile number"
-            disabled>
-
-        </div>
-
-      </div>
-
-      <div class="field">
-
-        <label for="loginPassword">Password</label>
-
-        <div class="password-wrap">
-
-          <input
-            id="loginPassword"
-            type="password"
-            autocomplete="current-password"
-            minlength="8"
-            maxlength="128"
-            placeholder="Enter your password"
-            required>
-
-          <button
-            class="password-toggle"
-            data-password="loginPassword"
-            type="button">Show</button>
-
-        </div>
-
-      </div>
-
-      <div class="forgot-row">
-
-        <button id="forgotButton" class="text-button" type="button">
-          Forgot Password?
-        </button>
-
-      </div>
-
-      <button id="loginButton" class="btn primary" type="submit">
-        Login to FREE360 →
-      </button>
-
-    </form>
-
-    <form id="signupForm" method="post" hidden>
-
-      <div id="mobileSignupNotice" class="message" hidden>
-        Mobile OTP registration is temporarily unavailable.
-        Please create your account using email.
-        Existing mobile customers can sign in using their password.
-      </div>
-
-      <fieldset id="signupFields" style="border:0;padding:0;margin:0;min-width:0">
-
-        <div class="field">
-
-          <label for="signupName">Full Name</label>
-
-          <input
-            id="signupName"
-            type="text"
-            autocomplete="name"
-            minlength="2"
-            maxlength="100"
-            placeholder="Enter your full name"
-            required>
-
-        </div>
-
-        <div class="field">
-
-          <label for="signupEmail">Email Address</label>
-
-          <input
-            id="signupEmail"
-            type="email"
-            autocomplete="email"
-            maxlength="254"
-            placeholder="Enter email address"
-            required>
-
-        </div>
-
-        <button id="sendSignupOTP" class="btn" type="button">
-          Send Verification Code
-        </button>
-
-        <div id="signupOTPBox" class="otp-box" hidden>
-
-          <p>Enter the six-digit verification code sent to your email.</p>
-
-          <div class="field">
-
-            <label for="signupOTP">Verification Code</label>
-
-            <input
-              id="signupOTP"
-              type="text"
-              inputmode="numeric"
-              autocomplete="one-time-code"
-              maxlength="6"
-              pattern="[0-9]{6}"
-              placeholder="Enter 6-digit OTP">
-
-          </div>
-
-          <button id="verifySignupOTP" class="btn primary" type="button">
-            Verify Email
-          </button>
-
-          <div class="otp-actions">
-
-            <button id="changeSignupEmail" class="text-button" type="button">
-              Change Email
-            </button>
-
-            <button id="resendSignupOTP" class="text-button" type="button">
-              Resend OTP
-            </button>
-
-          </div>
-
-        </div>
-
-        <div id="signupVerified" class="verified" hidden>
-          ✓ Email address verified
-          <br>
-          <button id="editVerifiedSignupEmail" class="text-button" type="button">
-            Change Email
-          </button>
-        </div>
-
-        <div class="field">
-
-          <label for="signupPassword">Create Password</label>
-
-          <div class="password-wrap">
-
-            <input
-              id="signupPassword"
-              type="password"
-              autocomplete="new-password"
-              minlength="8"
-              maxlength="128"
-              placeholder="Minimum 8 characters"
-              required>
-
-            <button
-              class="password-toggle"
-              data-password="signupPassword"
-              type="button">Show</button>
-
-          </div>
-
-        </div>
-
-        <div class="field">
-
-          <label for="signupConfirmPassword">Confirm Password</label>
-
-          <div class="password-wrap">
-
-            <input
-              id="signupConfirmPassword"
-              type="password"
-              autocomplete="new-password"
-              minlength="8"
-              maxlength="128"
-              placeholder="Re-enter password"
-              required>
-
-            <button
-              class="password-toggle"
-              data-password="signupConfirmPassword"
-              type="button">Show</button>
-
-          </div>
-
-        </div>
-
-        <label class="consent">
-
-          <input id="privacyConsent" type="checkbox" required>
-
-          <span>
-            I have read the
-            <a href="/privacy-policy.html" target="_blank" rel="noopener noreferrer">
-              Privacy Policy
-            </a>
-            and understand how my account information is used.
-          </span>
-
-        </label>
-
-        <button id="signupButton" class="btn primary" type="submit" disabled>
-          Create FREE360 Account →
-        </button>
-
-      </fieldset>
-
-    </form>
-
-    <form id="recoveryForm" method="post" hidden>
-
-      <div class="message">
-        Reset your password using your verified email address.
-        Mobile and WhatsApp password recovery are not available yet.
-      </div>
-
-      <div class="field">
-
-        <label for="recoveryEmail">Registered Email Address</label>
-
-        <input
-          id="recoveryEmail"
-          type="email"
-          autocomplete="email"
-          maxlength="254"
-          placeholder="Enter registered email"
-          required>
-
-      </div>
-
-      <button id="sendRecoveryOTP" class="btn" type="button">
-        Send Password Reset Code
-      </button>
-
-      <div id="recoveryOTPBox" class="otp-box" hidden>
-
-        <p>
-          If an eligible account exists, a verification code will be sent.
-        </p>
-
-        <div class="field">
-
-          <label for="recoveryOTP">Verification Code</label>
-
-          <input
-            id="recoveryOTP"
-            type="text"
-            inputmode="numeric"
-            autocomplete="one-time-code"
-            maxlength="6"
-            pattern="[0-9]{6}"
-            placeholder="Enter 6-digit OTP">
-
-        </div>
-
-        <button id="verifyRecoveryOTP" class="btn primary" type="button">
-          Verify Reset Code
-        </button>
-
-        <div class="otp-actions">
-
-          <button id="changeRecoveryEmail" class="text-button" type="button">
-            Change Email
-          </button>
-
-          <button id="resendRecoveryOTP" class="text-button" type="button">
-            Resend OTP
-          </button>
-
-        </div>
-
-      </div>
-
-      <div id="recoveryVerified" class="verified" hidden>
-        ✓ Verification completed
-        <br>
-        <button id="editVerifiedRecoveryEmail" class="text-button" type="button">
-          Change Email
-        </button>
-      </div>
-
-      <div id="newPasswordFields" hidden>
-
-        <div class="field">
-
-          <label for="resetPassword">New Password</label>
-
-          <div class="password-wrap">
-
-            <input
-              id="resetPassword"
-              type="password"
-              autocomplete="new-password"
-              minlength="8"
-              maxlength="128"
-              placeholder="Enter new password"
-              disabled
-              required>
-
-            <button
-              class="password-toggle"
-              data-password="resetPassword"
-              type="button">Show</button>
-
-          </div>
-
-        </div>
-
-        <div class="field">
-
-          <label for="resetConfirmPassword">Confirm New Password</label>
-
-          <div class="password-wrap">
-
-            <input
-              id="resetConfirmPassword"
-              type="password"
-              autocomplete="new-password"
-              minlength="8"
-              maxlength="128"
-              placeholder="Confirm new password"
-              disabled
-              required>
-
-            <button
-              class="password-toggle"
-              data-password="resetConfirmPassword"
-              type="button">Show</button>
-
-          </div>
-
-        </div>
-
-        <button id="resetButton" class="btn primary" type="submit" disabled>
-          Reset Password
-        </button>
-
-      </div>
-
-      <br>
-
-      <button id="backToLogin" class="btn" type="button">
-        ← Back to Login
-      </button>
-
-    </form>
-
-    <div id="socialSection">
-
-      <div class="divider">MORE SIGN-IN OPTIONS</div>
-
-      <div class="social-grid">
-
-        <button class="social-btn" type="button" disabled>
-          <span class="social-icon google">G</span>
-          Google
-        </button>
-
-        <button class="social-btn" type="button" disabled>
-          <span class="social-icon facebook">f</span>
-          Facebook
-        </button>
-
-        <button class="social-btn" type="button" disabled>
-          <span class="social-icon instagram">◎</span>
-          Instagram
-        </button>
-
-        <button class="social-btn" type="button" disabled>
-          <span class="social-icon whatsapp">◉</span>
-          WhatsApp
-        </button>
-
-      </div>
-
-      <p class="small-note">
-        Additional sign-in options are coming soon.
-      </p>
-
-    </div>
-
-    <p class="small-note">
-      Need help?
-      <a href="/contact.html">Contact FREE360 Support</a>
-    </p>
-
+  <button id="verifySignupOTP" class="btn primary" type="button">
+    Verify Email
+  </button>
+
+  <div class="otp-actions">
+    <button id="changeSignupEmail" class="text-button" type="button">
+      Change Email
+    </button>
+
+    <button id="resendSignupOTP" class="text-button" type="button">
+      Resend OTP
+    </button>
   </div>
+</div>
 
+<div id="signupVerified" class="verified" hidden>
+  ✓ Email address verified
+  <br>
+  <button id="editVerifiedSignupEmail" class="text-button" type="button">
+    Change Email
+  </button>
+</div>
+
+<div class="field">
+  <label for="signupPassword">Create Password</label>
+
+  <div class="password-wrap">
+    <input
+      id="signupPassword"
+      type="password"
+      autocomplete="new-password"
+      minlength="8"
+      maxlength="128"
+      placeholder="Minimum 8 characters"
+      required>
+
+    <button
+      class="password-toggle"
+      data-password="signupPassword"
+      type="button">Show</button>
+  </div>
+</div>
+
+<div class="field">
+  <label for="signupConfirmPassword">Confirm Password</label>
+
+  <div class="password-wrap">
+    <input
+      id="signupConfirmPassword"
+      type="password"
+      autocomplete="new-password"
+      minlength="8"
+      maxlength="128"
+      placeholder="Re-enter password"
+      required>
+
+    <button
+      class="password-toggle"
+      data-password="signupConfirmPassword"
+      type="button">Show</button>
+  </div>
+</div>
+
+<label class="consent">
+  <input id="privacyConsent" type="checkbox" required>
+  <span>
+    I have read the
+    <a href="/privacy-policy.html" target="_blank" rel="noopener noreferrer">
+      Privacy Policy
+    </a>
+    and understand how my account information is used.
+  </span>
+</label>
+
+<button id="signupButton" class="btn primary" type="submit" disabled>
+  Create FREE360 Account →
+</button>
+
+</fieldset>
+</form>
+
+<form id="recoveryForm" method="post" hidden>
+
+<div class="message">
+  Reset your password using your verified email address.
+  Mobile and WhatsApp password recovery are not available yet.
+</div>
+
+<div class="field">
+  <label for="recoveryEmail">Registered Email Address</label>
+  <input
+    id="recoveryEmail"
+    type="email"
+    autocomplete="email"
+    maxlength="254"
+    placeholder="Enter registered email"
+    required>
+</div>
+
+<button id="sendRecoveryOTP" class="btn" type="button">
+  Send Password Reset Code
+</button>
+
+<div id="recoveryOTPBox" class="otp-box" hidden>
+
+<p>
+  If an eligible account exists, a verification code will be sent.
+</p>
+
+<div class="field">
+  <label for="recoveryOTP">Verification Code</label>
+  <input
+    id="recoveryOTP"
+    type="text"
+    inputmode="numeric"
+    autocomplete="one-time-code"
+    maxlength="6"
+    pattern="[0-9]{6}"
+    placeholder="Enter 6-digit OTP">
+</div>
+
+<button id="verifyRecoveryOTP" class="btn primary" type="button">
+  Verify Reset Code
+</button>
+
+<div class="otp-actions">
+  <button id="changeRecoveryEmail" class="text-button" type="button">
+    Change Email
+  </button>
+
+  <button id="resendRecoveryOTP" class="text-button" type="button">
+    Resend OTP
+  </button>
+</div>
+
+</div>
+
+<div id="recoveryVerified" class="verified" hidden>
+  ✓ Verification completed
+  <br>
+  <button id="editVerifiedRecoveryEmail" class="text-button" type="button">
+    Change Email
+  </button>
+</div>
+
+<div id="newPasswordFields" hidden>
+
+<div class="field">
+  <label for="resetPassword">New Password</label>
+
+  <div class="password-wrap">
+    <input
+      id="resetPassword"
+      type="password"
+      autocomplete="new-password"
+      minlength="8"
+      maxlength="128"
+      placeholder="Enter new password"
+      disabled
+      required>
+
+    <button
+      class="password-toggle"
+      data-password="resetPassword"
+      type="button">Show</button>
+  </div>
+</div>
+
+<div class="field">
+  <label for="resetConfirmPassword">Confirm New Password</label>
+
+  <div class="password-wrap">
+    <input
+      id="resetConfirmPassword"
+      type="password"
+      autocomplete="new-password"
+      minlength="8"
+      maxlength="128"
+      placeholder="Confirm new password"
+      disabled
+      required>
+
+    <button
+      class="password-toggle"
+      data-password="resetConfirmPassword"
+      type="button">Show</button>
+  </div>
+</div>
+
+<button id="resetButton" class="btn primary" type="submit" disabled>
+  Reset Password
+</button>
+
+</div>
+
+<br>
+
+<button id="backToLogin" class="btn" type="button">
+  ← Back to Login
+</button>
+
+</form>
+
+<div id="socialSection">
+
+<div class="divider">MORE SIGN-IN OPTIONS</div>
+
+<div class="social-grid">
+  <button class="social-btn" type="button" disabled>
+    <span class="social-icon google">G</span>
+    Google
+  </button>
+
+  <button class="social-btn" type="button" disabled>
+    <span class="social-icon facebook">f</span>
+    Facebook
+  </button>
+
+  <button class="social-btn" type="button" disabled>
+    <span class="social-icon instagram">◎</span>
+    Instagram
+  </button>
+
+  <button class="social-btn" type="button" disabled>
+    <span class="social-icon whatsapp">◉</span>
+    WhatsApp
+  </button>
+</div>
+
+<p class="small-note">
+  Additional sign-in options are coming soon.
+</p>
+
+</div>
+
+<p class="small-note">
+  Need help?
+  <a href="/contact.html">Contact FREE360 Support</a>
+</p>
+
+</div>
 </section>
-
 </main>
 
 <footer class="footer">
-  © FREE360 — STYLE YOUR DEVICE<br>
-  <a href="/privacy-policy.html">Privacy Policy</a>
-  &nbsp;·&nbsp;
-  <a href="/contact.html">Contact Support</a>
+© FREE360 — STYLE YOUR DEVICE<br>
+<a href="/privacy-policy.html">Privacy Policy</a>
+&nbsp;·&nbsp;
+<a href="/contact.html">Contact Support</a>
 </footer>
 
 <script>
 'use strict';
 
-// =========================================
-// FREE360 AUTHENTICATION & CHECKOUT RETURN
-// =========================================
-//
-// Integration contract:
-// /login.html?next=checkout
-// returns authenticated customers to
-// /index.html?checkout=1
-//
-// Normal login returns to /dashboard.html.
-//
-// Only fixed local destinations are permitted.
-// Homepage must handle checkout=1 and verify
-// the customer session before opening checkout.
-//
-// Cart storage is not modified by this page.
-//
-// Mobile OTP signup and social providers remain
-// disabled until their integrations are ready.
-//
-// Privacy acknowledgement remains UI-only.
-// Browser, API and checkout integration tests
-// are pending. Not yet production-verified.
-// =========================================
-
 const $ = id => document.getElementById(id);
 
 const API = '/api/auth/';
 
-const params = new URLSearchParams(
-  window.location.search
-);
+const params = new URLSearchParams(window.location.search);
 
 const checkoutIntent =
   params.getAll('next').length === 1 &&
@@ -1184,8 +1080,8 @@ let method = 'email';
 let busy = false;
 let redirecting = false;
 
-function newState() {
-  return {
+function newState(){
+  return{
     email:'',
     challengeId:'',
     token:'',
@@ -1197,51 +1093,52 @@ function newState() {
 const signupState = newState();
 const recoveryState = newState();
 
-function normalizeEmail(value) {
+function normalizeEmail(value){
   return String(value || '').trim().toLowerCase();
 }
 
-function validEmail(value) {
+function validEmail(value){
   return value.length <= 254 &&
     /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
 }
 
-function validPhone(value) {
+function validPhone(value){
   return /^[6-9]\d{9}$/.test(value);
 }
 
-function validPassword(value) {
+function validPassword(value){
   return typeof value === 'string' &&
     value.length >= 8 &&
     value.length <= 128;
 }
 
-function validToken(value) {
+function validToken(value){
   return typeof value === 'string' &&
     /^[a-f0-9]{64}$/.test(value);
 }
 
-function tokenActive(state) {
+function tokenActive(state){
   return validToken(state.token) &&
     Date.now() < state.expiresAt;
 }
 
-function showMessage(text,type = '') {
+function showMessage(text,type=''){
   const box = $('messageBox');
-
   box.textContent = text;
   box.className = 'message' + (type ? ' ' + type : '');
   box.hidden = false;
 }
 
-function clearMessage() {
+function clearMessage(){
   $('messageBox').hidden = true;
   $('messageBox').textContent = '';
 }
 
-function resetPasswordVisibility() {
-  document.querySelectorAll('[data-password]').forEach(button => {
+function resetPasswordVisibility(){
+  document.querySelectorAll('[data-password]').forEach(button=>{
     const input = $(button.dataset.password);
+
+    if(!input) return;
 
     input.type = 'password';
     button.textContent = 'Show';
@@ -1249,115 +1146,79 @@ function resetPasswordVisibility() {
   });
 }
 
-document.querySelectorAll('[data-password]').forEach(button => {
-
+document.querySelectorAll('[data-password]').forEach(button=>{
   button.setAttribute('aria-pressed','false');
 
-  button.addEventListener('click',() => {
-
-    if (busy || redirecting) return;
+  button.addEventListener('click',()=>{
+    if(busy || redirecting) return;
 
     const input = $(button.dataset.password);
-    const visible = input.type === 'password';
+    if(!input) return;
 
-    input.type = visible ? 'text' : 'password';
+    const show = input.type === 'password';
 
-    button.textContent = visible ? 'Hide' : 'Show';
-
-    button.setAttribute(
-      'aria-pressed',
-      String(visible)
-    );
-
+    input.type = show ? 'text' : 'password';
+    button.textContent = show ? 'Hide' : 'Show';
+    button.setAttribute('aria-pressed',String(show));
   });
-
 });
 
-$('loginMobile').addEventListener('input',event => {
-
+$('loginMobile').addEventListener('input',event=>{
   event.target.value =
     event.target.value.replace(/\D/g,'').slice(0,10);
-
 });
 
-['signupOTP','recoveryOTP'].forEach(id => {
-
-  $(id).addEventListener('input',event => {
-
+['signupOTP','recoveryOTP'].forEach(id=>{
+  $(id).addEventListener('input',event=>{
     event.target.value =
       event.target.value.replace(/\D/g,'').slice(0,6);
-
   });
-
 });
 
-// =========================================
-// SECURE AUTH API
-// =========================================
-
-async function api(path,body) {
-
+async function api(path,body){
   const controller = new AbortController();
 
   const timeout = setTimeout(
-    () => controller.abort(),
+    ()=>controller.abort(),
     20000
   );
 
-  try {
-
+  try{
     const response = await fetch(API + path,{
-
       method:body === undefined ? 'GET' : 'POST',
-
       credentials:'same-origin',
-
       cache:'no-store',
-
-      redirect:'error',
-
       signal:controller.signal,
-
       headers:{
         Accept:'application/json',
-
         ...(body !== undefined
           ? {'Content-Type':'application/json'}
           : {})
       },
-
       ...(body !== undefined
         ? {body:JSON.stringify(body)}
         : {})
-
     });
 
     let data;
 
-    try {
-
+    try{
       data = await response.json();
-
-    } catch {
-
+    }catch{
       throw new Error(
         'Unexpected server response. Please try again.'
       );
-
     }
 
-    if (
+    if(
       !data ||
       typeof data !== 'object' ||
       Array.isArray(data)
-    ) {
-
+    ){
       throw new Error('Invalid server response.');
-
     }
 
-    if (!response.ok || data.success === false) {
-
+    if(!response.ok || data.success === false){
       const error = new Error(
         typeof data.error === 'string'
           ? data.error
@@ -1365,35 +1226,26 @@ async function api(path,body) {
       );
 
       error.status = response.status;
-
       throw error;
-
     }
 
     return data;
 
-  } catch (error) {
-
-    if (error.name === 'AbortError') {
-
+  }catch(error){
+    if(error.name === 'AbortError'){
       throw new Error(
         'Request timed out. Please try again.'
       );
-
     }
 
     throw error;
 
-  } finally {
-
+  }finally{
     clearTimeout(timeout);
-
   }
-
 }
 
-function authenticatedSession(session) {
-
+function authenticatedSession(session){
   return Boolean(
     session &&
     session.authenticated !== false &&
@@ -1401,16 +1253,10 @@ function authenticatedSession(session) {
     typeof session.user.id === 'string' &&
     session.user.id
   );
-
 }
 
-// =========================================
-// SAFE POST-LOGIN REDIRECT
-// =========================================
-
-function redirectAfterLogin() {
-
-  if (redirecting) return;
+function redirectAfterLogin(){
+  if(redirecting) return;
 
   redirecting = true;
 
@@ -1433,32 +1279,22 @@ function redirectAfterLogin() {
   setBusy(true);
 
   window.location.replace(returnDestination);
-
 }
 
-async function confirmLoginSession() {
-
+async function confirmLoginSession(){
   const session = await api('me');
 
-  if (!authenticatedSession(session)) {
-
+  if(!authenticatedSession(session)){
     throw new Error(
       'Login session could not be confirmed. Please sign in again.'
     );
-
   }
 
   redirectAfterLogin();
-
 }
 
-// =========================================
-// BUSY STATE
-// =========================================
-
-function setBusy(value) {
-
-  busy = value || redirecting;
+function setBusy(value){
+  busy = Boolean(value || redirecting);
 
   [
     'loginTab',
@@ -1472,16 +1308,13 @@ function setBusy(value) {
     'changeRecoveryEmail',
     'editVerifiedSignupEmail',
     'editVerifiedRecoveryEmail'
-  ].forEach(id => {
-
-    $(id).disabled = busy;
-
+  ].forEach(id=>{
+    const element = $(id);
+    if(element) element.disabled = busy;
   });
 
-  document.querySelectorAll('[data-password]').forEach(button => {
-
+  document.querySelectorAll('[data-password]').forEach(button=>{
     button.disabled = busy;
-
   });
 
   [
@@ -1495,10 +1328,9 @@ function setBusy(value) {
     'recoveryOTP',
     'resetPassword',
     'resetConfirmPassword'
-  ].forEach(id => {
-
-    $(id).readOnly = busy;
-
+  ].forEach(id=>{
+    const element = $(id);
+    if(element) element.readOnly = busy;
   });
 
   $('signupEmail').readOnly =
@@ -1510,42 +1342,31 @@ function setBusy(value) {
   $('privacyConsent').disabled = busy;
 
   refreshControls();
-
 }
 
-async function runAction(action) {
-
-  if (busy || redirecting) return;
+async function runAction(action){
+  if(busy || redirecting) return;
 
   clearMessage();
   setBusy(true);
 
-  try {
-
+  try{
     await action();
-
-  } catch (error) {
-
+  }catch(error){
     showMessage(
-      error.message ||
-      'Something went wrong. Please try again.',
+      error && error.message
+        ? error.message
+        : 'Something went wrong. Please try again.',
       'error'
     );
-
-  } finally {
-
-    setBusy(false);
-
+  }finally{
+    if(!redirecting){
+      setBusy(false);
+    }
   }
-
 }
 
-// =========================================
-// CLEAR VERIFICATION STATE
-// =========================================
-
-function clearSignupState() {
-
+function clearSignupState(){
   Object.assign(signupState,newState());
 
   $('signupEmail').readOnly = busy;
@@ -1553,12 +1374,16 @@ function clearSignupState() {
   $('signupOTPBox').hidden = true;
   $('signupVerified').hidden = true;
 
-  refreshControls();
+  $('sendSignupOTP').textContent =
+    'Send Verification Code';
 
+  $('verifySignupOTP').textContent =
+    'Verify Email';
+
+  refreshControls();
 }
 
-function clearRecoveryState() {
-
+function clearRecoveryState(){
   Object.assign(recoveryState,newState());
 
   $('recoveryEmail').readOnly = busy;
@@ -1574,31 +1399,29 @@ function clearRecoveryState() {
   $('resetPassword').value = '';
   $('resetConfirmPassword').value = '';
 
-  refreshControls();
+  $('sendRecoveryOTP').textContent =
+    'Send Password Reset Code';
 
+  $('verifyRecoveryOTP').textContent =
+    'Verify Reset Code';
+
+  refreshControls();
 }
 
-// =========================================
-// LOGIN, SIGNUP & RECOVERY MODES
-// =========================================
+function setMode(nextMode){
+  if(busy || redirecting) return;
 
-function setMode(nextMode) {
-
-  if (busy || redirecting) return;
-
-  if (!['login','signup','recovery'].includes(nextMode)) {
+  if(!['login','signup','recovery'].includes(nextMode)){
     return;
   }
 
-  if (mode !== nextMode) {
-
+  if(mode !== nextMode){
     $('loginPassword').value = '';
     $('signupPassword').value = '';
     $('signupConfirmPassword').value = '';
 
     clearSignupState();
     clearRecoveryState();
-
   }
 
   mode = nextMode;
@@ -1634,41 +1457,33 @@ function setMode(nextMode) {
     String(mode === 'signup')
   );
 
-  if (mode === 'login') {
-
+  if(mode === 'login'){
     $('authTitle').textContent = 'Welcome Back';
 
     $('authSubtitle').textContent = checkoutIntent
       ? 'Sign in to securely continue your order.'
       : 'Sign in to your FREE360 customer account.';
-
   }
 
-  if (mode === 'signup') {
-
+  if(mode === 'signup'){
     $('authTitle').textContent = 'Create Your Account';
 
     $('authSubtitle').textContent = checkoutIntent
       ? 'Create your account to continue your checkout.'
       : 'Join FREE360 and manage your shopping experience.';
-
   }
 
-  if (mode === 'recovery') {
-
+  if(mode === 'recovery'){
     $('authTitle').textContent = 'Reset Password';
 
     $('authSubtitle').textContent =
       'Securely recover access to your FREE360 account.';
-
   }
 
   updateMethod();
-
 }
 
-function updateMethod() {
-
+function updateMethod(){
   const emailSelected = method === 'email';
 
   $('emailMethod').classList.toggle(
@@ -1708,19 +1523,16 @@ function updateMethod() {
   $('signupFields').disabled = mobileSignup;
 
   refreshControls();
-
 }
 
-function setMethod(nextMethod) {
+function setMethod(nextMethod){
+  if(busy || redirecting) return;
 
-  if (busy || redirecting) return;
-
-  if (!['email','mobile'].includes(nextMethod)) {
+  if(!['email','mobile'].includes(nextMethod)){
     return;
   }
 
-  if (method !== nextMethod) {
-
+  if(method !== nextMethod){
     clearSignupState();
 
     $('loginPassword').value = '';
@@ -1728,56 +1540,47 @@ function setMethod(nextMethod) {
     $('signupConfirmPassword').value = '';
 
     resetPasswordVisibility();
-
   }
 
   method = nextMethod;
 
   clearMessage();
   updateMethod();
-
 }
 
-$('loginTab').addEventListener('click',() => {
+$('loginTab').addEventListener('click',()=>{
   setMode('login');
 });
 
-$('signupTab').addEventListener('click',() => {
+$('signupTab').addEventListener('click',()=>{
   setMode('signup');
 });
 
-$('emailMethod').addEventListener('click',() => {
+$('emailMethod').addEventListener('click',()=>{
   setMethod('email');
 });
 
-$('mobileMethod').addEventListener('click',() => {
+$('mobileMethod').addEventListener('click',()=>{
   setMethod('mobile');
 });
 
-$('forgotButton').addEventListener('click',() => {
-
-  if (busy || redirecting) return;
+$('forgotButton').addEventListener('click',()=>{
+  if(busy || redirecting) return;
 
   const email = normalizeEmail($('loginEmail').value);
 
   setMode('recovery');
 
-  if (validEmail(email)) {
+  if(validEmail(email)){
     $('recoveryEmail').value = email;
   }
-
 });
 
-$('backToLogin').addEventListener('click',() => {
+$('backToLogin').addEventListener('click',()=>{
   setMode('login');
 });
 
-// =========================================
-// OTP CONTROLS
-// =========================================
-
-function refreshControls() {
-
+function refreshControls(){
   const now = Date.now();
 
   const signupVerified = tokenActive(signupState);
@@ -1796,7 +1599,9 @@ function refreshControls() {
   $('sendSignupOTP').disabled =
     busy ||
     Boolean(signupState.challengeId) ||
-    signupVerified;
+    signupVerified ||
+    mode !== 'signup' ||
+    method !== 'email';
 
   $('verifySignupOTP').disabled =
     busy ||
@@ -1822,7 +1627,8 @@ function refreshControls() {
   $('sendRecoveryOTP').disabled =
     busy ||
     Boolean(recoveryState.challengeId) ||
-    recoveryVerified;
+    recoveryVerified ||
+    mode !== 'recovery';
 
   $('verifyRecoveryOTP').disabled =
     busy ||
@@ -1843,201 +1649,181 @@ function refreshControls() {
   $('resetButton').disabled =
     busy ||
     !recoveryVerified;
-
 }
 
-setInterval(() => {
+setInterval(()=>{
+  if(redirecting) return;
 
-  if (redirecting) return;
-
-  if (
+  if(
     signupState.token &&
     Date.now() >= signupState.expiresAt &&
     !busy
-  ) {
-
+  ){
     clearSignupState();
 
-    if (mode === 'signup') {
-
+    if(mode === 'signup'){
       showMessage(
         'Email verification expired. Please verify again.',
         'error'
       );
-
     }
-
   }
 
-  if (
+  if(
     recoveryState.token &&
     Date.now() >= recoveryState.expiresAt &&
     !busy
-  ) {
-
+  ){
     clearRecoveryState();
 
-    if (mode === 'recovery') {
-
+    if(mode === 'recovery'){
       showMessage(
         'Password reset verification expired. Please request a new code.',
         'error'
       );
-
     }
-
   }
 
   refreshControls();
-
 },1000);
 
-// =========================================
-// EMAIL AND MOBILE PASSWORD LOGIN
-// =========================================
-
-$('loginForm').addEventListener('submit',event => {
-
+$('loginForm').addEventListener('submit',event=>{
   event.preventDefault();
 
-  if (mode !== 'login') return;
+  if(mode !== 'login') return;
 
-  runAction(async () => {
-
+  runAction(async()=>{
     const password = $('loginPassword').value;
 
-    if (!validPassword(password)) {
-
+    if(!validPassword(password)){
       throw new Error(
         'Please enter your account password.'
       );
-
     }
 
     let endpoint;
     let body;
 
-    if (method === 'email') {
-
+    if(method === 'email'){
       const email = normalizeEmail(
         $('loginEmail').value
       );
 
-      if (!validEmail(email)) {
-
+      if(!validEmail(email)){
         throw new Error(
           'Please enter a valid email address.'
         );
-
       }
 
       endpoint = 'login';
       body = {email,password};
 
-    } else {
-
+    }else{
       const phone = $('loginMobile').value.trim();
 
-      if (!validPhone(phone)) {
-
+      if(!validPhone(phone)){
         throw new Error(
           'Please enter a valid 10-digit mobile number.'
         );
-
       }
 
       endpoint = 'login-mobile';
       body = {phone,password};
-
     }
 
     $('loginButton').textContent = 'Signing in...';
 
-    try {
-
+    try{
       await api(endpoint,body);
-
       await confirmLoginSession();
-
-    } finally {
-
+    }finally{
       $('loginPassword').value = '';
-
       resetPasswordVisibility();
 
-      if (!redirecting) {
-
+      if(!redirecting){
         $('loginButton').textContent = checkoutIntent
           ? 'Login & Continue Checkout →'
           : 'Login to FREE360 →';
-
       }
-
     }
-
   });
-
 });
 
-// =========================================
-// EMAIL SIGNUP OTP
-// =========================================
+async function sendSignupCode(resend=false){
+  if(
+    busy ||
+    redirecting ||
+    mode !== 'signup' ||
+    method !== 'email'
+  ){
+    return;
+  }
 
-async function sendSignupCode(resend = false) {
+  const email = normalizeEmail(
+    $('signupEmail').value
+  );
 
-  if (mode !== 'signup' || method !== 'email') return;
-
-  await runAction(async () => {
-
-    if (resend && Date.now() < signupState.resendAt) {
-
-      throw new Error(
-        'Please wait before requesting another code.'
-      );
-
-    }
-
-    const email = normalizeEmail(
-      $('signupEmail').value
+  if(!validEmail(email)){
+    showMessage(
+      'Please enter a valid email address.',
+      'error'
     );
 
-    if (!validEmail(email)) {
+    $('signupEmail').focus();
+    return;
+  }
 
-      throw new Error(
-        'Please enter a valid email address.'
-      );
+  if(resend && Date.now() < signupState.resendAt){
+    showMessage(
+      'Please wait before requesting another code.',
+      'error'
+    );
+    return;
+  }
 
-    }
+  if(
+    resend &&
+    signupState.email &&
+    email !== signupState.email
+  ){
+    showMessage(
+      'Email address changed. Please start verification again.',
+      'error'
+    );
+    return;
+  }
 
-    if (resend && email !== signupState.email) {
+  clearMessage();
 
-      throw new Error(
-        'Email address changed. Start verification again.'
-      );
+  const button = resend
+    ? $('resendSignupOTP')
+    : $('sendSignupOTP');
 
-    }
+  const originalText = button.textContent;
 
+  setBusy(true);
+
+  button.textContent = resend
+    ? 'Sending again...'
+    : 'Sending code...';
+
+  try{
     const data = await api('send-otp',{
-
       email,
-
       purpose:'signup'
-
     });
 
-    if (
+    if(
       typeof data.challengeId !== 'string' ||
-      !data.challengeId
-    ) {
-
+      !data.challengeId.trim()
+    ){
       throw new Error(
         'Verification challenge was not returned.'
       );
-
     }
 
     signupState.email = email;
-    signupState.challengeId = data.challengeId;
+    signupState.challengeId = data.challengeId.trim();
     signupState.token = '';
     signupState.expiresAt = 0;
     signupState.resendAt = Date.now() + 60000;
@@ -2050,27 +1836,45 @@ async function sendSignupCode(resend = false) {
     $('signupVerified').hidden = true;
 
     showMessage(
-      'Verification code requested. Please check your email.',
+      'Verification code sent. Please check your email.',
       'success'
     );
 
-    $('signupOTP').focus();
+  }catch(error){
+    showMessage(
+      error && error.message
+        ? error.message
+        : 'Unable to send verification code. Please try again.',
+      'error'
+    );
 
-  });
+  }finally{
+    setBusy(false);
 
+    if(!signupState.challengeId){
+      button.textContent = originalText;
+    }
+
+    refreshControls();
+  }
+
+  if(signupState.challengeId){
+    requestAnimationFrame(()=>{
+      $('signupOTP').focus();
+    });
+  }
 }
 
-$('sendSignupOTP').addEventListener('click',() => {
-  sendSignupCode(false);
+$('sendSignupOTP').addEventListener('click',()=>{
+  void sendSignupCode(false);
 });
 
-$('resendSignupOTP').addEventListener('click',() => {
-  sendSignupCode(true);
+$('resendSignupOTP').addEventListener('click',()=>{
+  void sendSignupCode(true);
 });
 
-function changeSignupEmail() {
-
-  if (busy || redirecting) return;
+function changeSignupEmail(){
+  if(busy || redirecting) return;
 
   clearSignupState();
   clearMessage();
@@ -2078,8 +1882,8 @@ function changeSignupEmail() {
   $('signupPassword').value = '';
   $('signupConfirmPassword').value = '';
 
+  $('signupEmail').readOnly = false;
   $('signupEmail').focus();
-
 }
 
 $('changeSignupEmail').addEventListener(
@@ -2092,75 +1896,78 @@ $('editVerifiedSignupEmail').addEventListener(
   changeSignupEmail
 );
 
-$('verifySignupOTP').addEventListener('click',() => {
+$('verifySignupOTP').addEventListener('click',()=>{
+  if(
+    busy ||
+    redirecting ||
+    mode !== 'signup' ||
+    method !== 'email'
+  ){
+    return;
+  }
 
-  if (mode !== 'signup' || method !== 'email') return;
-
-  runAction(async () => {
-
+  runAction(async()=>{
     const otp = $('signupOTP').value.trim();
 
-    if (!/^\d{6}$/.test(otp)) {
-
+    if(!/^\d{6}$/.test(otp)){
       throw new Error(
         'Enter the six-digit verification code.'
       );
-
     }
 
-    if (!signupState.challengeId || !signupState.email) {
-
+    if(
+      !signupState.challengeId ||
+      !signupState.email
+    ){
       throw new Error(
         'Please request a verification code first.'
       );
-
     }
 
-    const data = await api('verify-otp',{
+    $('verifySignupOTP').textContent =
+      'Verifying...';
 
-      email:signupState.email,
+    try{
+      const data = await api('verify-otp',{
+        email:signupState.email,
+        otp,
+        challengeId:signupState.challengeId,
+        purpose:'signup'
+      });
 
-      otp,
+      if(!validToken(data.verificationToken)){
+        throw new Error(
+          'Email verification could not be confirmed.'
+        );
+      }
 
-      challengeId:signupState.challengeId,
+      signupState.token =
+        data.verificationToken.toLowerCase();
 
-      purpose:'signup'
+      signupState.expiresAt =
+        Date.now() + 600000;
 
-    });
+      $('signupOTP').value = '';
+      $('signupOTPBox').hidden = true;
+      $('signupVerified').hidden = false;
 
-    if (!validToken(data.verificationToken)) {
-
-      throw new Error(
-        'Email verification could not be confirmed.'
+      showMessage(
+        'Email verified. You can now create your account.',
+        'success'
       );
 
+    }finally{
+      $('verifySignupOTP').textContent =
+        'Verify Email';
     }
-
-    signupState.token = data.verificationToken;
-
-    signupState.expiresAt = Date.now() + 600000;
-
-    $('signupOTP').value = '';
-    $('signupOTPBox').hidden = true;
-    $('signupVerified').hidden = false;
-
-    showMessage(
-      'Email verified. You can now create your account.',
-      'success'
-    );
-
-    $('signupPassword').focus();
-
+  }).then(()=>{
+    if(tokenActive(signupState)){
+      $('signupPassword').focus();
+    }
   });
-
 });
 
-// =========================================
-// EMAIL ACCOUNT REGISTRATION
-// =========================================
-
-function showCreatedAccountLogin(email) {
-
+function showCreatedAccountLogin(email){
   setBusy(false);
 
   setMode('login');
@@ -2176,17 +1983,16 @@ function showCreatedAccountLogin(email) {
   );
 
   $('loginPassword').focus();
-
 }
 
-$('signupForm').addEventListener('submit',event => {
-
+$('signupForm').addEventListener('submit',event=>{
   event.preventDefault();
 
-  if (mode !== 'signup' || method !== 'email') return;
+  if(mode !== 'signup' || method !== 'email'){
+    return;
+  }
 
-  runAction(async () => {
-
+  runAction(async()=>{
     const fullName = $('signupName').value
       .trim()
       .replace(/\s+/g,' ');
@@ -2200,195 +2006,160 @@ $('signupForm').addEventListener('submit',event => {
     const confirmPassword =
       $('signupConfirmPassword').value;
 
-    if (
+    if(
       fullName.length < 2 ||
       fullName.length > 100 ||
       /[<>\x00-\x1f\x7f]/.test(fullName)
-    ) {
-
+    ){
       throw new Error(
         'Please enter a valid full name.'
       );
-
     }
 
-    if (
+    if(
       !validEmail(email) ||
       email !== signupState.email ||
       !tokenActive(signupState)
-    ) {
-
+    ){
       throw new Error(
         'Please complete email verification.'
       );
-
     }
 
-    if (!validPassword(password)) {
-
+    if(!validPassword(password)){
       throw new Error(
         'Password must contain 8 to 128 characters.'
       );
-
     }
 
-    if (password !== confirmPassword) {
-
+    if(password !== confirmPassword){
       throw new Error('Passwords do not match.');
-
     }
 
-    if (!$('privacyConsent').checked) {
-
+    if(!$('privacyConsent').checked){
       throw new Error(
         'Please read and acknowledge the Privacy Policy.'
       );
-
     }
 
     $('signupButton').textContent =
       'Creating your account...';
 
-    try {
-
+    try{
       await api('register',{
-
         fullName,
-
         email,
-
         password,
-
         verificationToken:signupState.token
-
       });
 
-      clearSignupState();
+      const session = await api('me').catch(()=>null);
 
-      $('signupForm').reset();
-
-      showMessage(
-        'Account created. Signing you in...',
-        'success'
-      );
-
-      try {
-
-        const session = await api('me');
-
-        if (authenticatedSession(session)) {
-
-          redirectAfterLogin();
-
-          return;
-
-        }
-
-      } catch (error) {
-
-        if (error.status !== 401) {
-
-          showCreatedAccountLogin(email);
-
-          return;
-
-        }
-
+      if(authenticatedSession(session)){
+        redirectAfterLogin();
+        return;
       }
 
-      try {
-
+      try{
         await api('login',{email,password});
-
         await confirmLoginSession();
-
-      } catch {
-
+        return;
+      }catch{
         showCreatedAccountLogin(email);
-
       }
 
-    } finally {
-
+    }finally{
       $('signupPassword').value = '';
       $('signupConfirmPassword').value = '';
 
       resetPasswordVisibility();
 
-      if (!redirecting) {
-
+      if(!redirecting){
         $('signupButton').textContent = checkoutIntent
           ? 'Create Account & Continue →'
           : 'Create FREE360 Account →';
-
       }
-
     }
-
   });
-
 });
 
-// =========================================
-// PASSWORD RECOVERY OTP
-// =========================================
+async function sendRecoveryCode(resend=false){
+  if(
+    busy ||
+    redirecting ||
+    mode !== 'recovery'
+  ){
+    return;
+  }
 
-async function sendRecoveryCode(resend = false) {
+  const email = normalizeEmail(
+    $('recoveryEmail').value
+  );
 
-  if (mode !== 'recovery') return;
-
-  await runAction(async () => {
-
-    if (resend && Date.now() < recoveryState.resendAt) {
-
-      throw new Error(
-        'Please wait before requesting another code.'
-      );
-
-    }
-
-    const email = normalizeEmail(
-      $('recoveryEmail').value
+  if(!validEmail(email)){
+    showMessage(
+      'Please enter a valid email address.',
+      'error'
     );
+    return;
+  }
 
-    if (!validEmail(email)) {
+  if(resend && Date.now() < recoveryState.resendAt){
+    showMessage(
+      'Please wait before requesting another code.',
+      'error'
+    );
+    return;
+  }
 
-      throw new Error(
-        'Please enter a valid email address.'
-      );
+  if(
+    resend &&
+    recoveryState.email &&
+    email !== recoveryState.email
+  ){
+    showMessage(
+      'Email address changed. Start verification again.',
+      'error'
+    );
+    return;
+  }
 
-    }
+  clearMessage();
 
-    if (resend && email !== recoveryState.email) {
+  const button = resend
+    ? $('resendRecoveryOTP')
+    : $('sendRecoveryOTP');
 
-      throw new Error(
-        'Email address changed. Start verification again.'
-      );
+  const originalText = button.textContent;
 
-    }
+  setBusy(true);
 
+  button.textContent = resend
+    ? 'Sending again...'
+    : 'Sending code...';
+
+  try{
     const data = await api('forgot-password',{
-
       email
-
     });
 
-    if (
+    if(
       typeof data.challengeId !== 'string' ||
-      !data.challengeId
-    ) {
-
+      !data.challengeId.trim()
+    ){
       throw new Error(
         'Unable to start password recovery.'
       );
-
     }
 
     recoveryState.email = email;
-    recoveryState.challengeId = data.challengeId;
+    recoveryState.challengeId =
+      data.challengeId.trim();
+
     recoveryState.token = '';
     recoveryState.expiresAt = 0;
-    recoveryState.resendAt = Date.now() + 60000;
+    recoveryState.resendAt =
+      Date.now() + 60000;
 
     $('recoveryEmail').value = email;
     $('recoveryEmail').readOnly = true;
@@ -2406,29 +2177,47 @@ async function sendRecoveryCode(resend = false) {
       'success'
     );
 
-    $('recoveryOTP').focus();
+  }catch(error){
+    showMessage(
+      error && error.message
+        ? error.message
+        : 'Unable to request password reset code.',
+      'error'
+    );
 
-  });
+  }finally{
+    setBusy(false);
 
+    if(!recoveryState.challengeId){
+      button.textContent = originalText;
+    }
+
+    refreshControls();
+  }
+
+  if(recoveryState.challengeId){
+    requestAnimationFrame(()=>{
+      $('recoveryOTP').focus();
+    });
+  }
 }
 
-$('sendRecoveryOTP').addEventListener('click',() => {
-  sendRecoveryCode(false);
+$('sendRecoveryOTP').addEventListener('click',()=>{
+  void sendRecoveryCode(false);
 });
 
-$('resendRecoveryOTP').addEventListener('click',() => {
-  sendRecoveryCode(true);
+$('resendRecoveryOTP').addEventListener('click',()=>{
+  void sendRecoveryCode(true);
 });
 
-function changeRecoveryEmail() {
-
-  if (busy || redirecting) return;
+function changeRecoveryEmail(){
+  if(busy || redirecting) return;
 
   clearRecoveryState();
   clearMessage();
 
+  $('recoveryEmail').readOnly = false;
   $('recoveryEmail').focus();
-
 }
 
 $('changeRecoveryEmail').addEventListener(
@@ -2441,133 +2230,124 @@ $('editVerifiedRecoveryEmail').addEventListener(
   changeRecoveryEmail
 );
 
-$('verifyRecoveryOTP').addEventListener('click',() => {
+$('verifyRecoveryOTP').addEventListener('click',()=>{
+  if(
+    busy ||
+    redirecting ||
+    mode !== 'recovery'
+  ){
+    return;
+  }
 
-  if (mode !== 'recovery') return;
-
-  runAction(async () => {
-
+  runAction(async()=>{
     const otp = $('recoveryOTP').value.trim();
 
-    if (!/^\d{6}$/.test(otp)) {
-
+    if(!/^\d{6}$/.test(otp)){
       throw new Error(
         'Enter the six-digit verification code.'
       );
-
     }
 
-    if (!recoveryState.challengeId || !recoveryState.email) {
-
+    if(
+      !recoveryState.challengeId ||
+      !recoveryState.email
+    ){
       throw new Error(
         'Please request a password reset code first.'
       );
-
     }
 
-    const data = await api('verify-otp',{
+    $('verifyRecoveryOTP').textContent =
+      'Verifying...';
 
-      email:recoveryState.email,
+    try{
+      const data = await api('verify-otp',{
+        email:recoveryState.email,
+        otp,
+        challengeId:recoveryState.challengeId,
+        purpose:'forgot_password'
+      });
 
-      otp,
+      if(!validToken(data.verificationToken)){
+        throw new Error(
+          'Password reset verification could not be confirmed.'
+        );
+      }
 
-      challengeId:recoveryState.challengeId,
+      recoveryState.token =
+        data.verificationToken.toLowerCase();
 
-      purpose:'forgot_password'
+      recoveryState.expiresAt =
+        Date.now() + 600000;
 
-    });
+      $('recoveryOTP').value = '';
 
-    if (!validToken(data.verificationToken)) {
+      $('recoveryOTPBox').hidden = true;
+      $('recoveryVerified').hidden = false;
+      $('newPasswordFields').hidden = false;
 
-      throw new Error(
-        'Password reset verification could not be confirmed.'
+      $('resetPassword').disabled = false;
+      $('resetConfirmPassword').disabled = false;
+
+      showMessage(
+        'Verification successful. Create your new password.',
+        'success'
       );
 
+    }finally{
+      $('verifyRecoveryOTP').textContent =
+        'Verify Reset Code';
     }
-
-    recoveryState.token = data.verificationToken;
-
-    recoveryState.expiresAt = Date.now() + 600000;
-
-    $('recoveryOTP').value = '';
-
-    $('recoveryOTPBox').hidden = true;
-    $('recoveryVerified').hidden = false;
-    $('newPasswordFields').hidden = false;
-
-    $('resetPassword').disabled = false;
-    $('resetConfirmPassword').disabled = false;
-
-    showMessage(
-      'Verification successful. Create your new password.',
-      'success'
-    );
-
-    $('resetPassword').focus();
-
+  }).then(()=>{
+    if(tokenActive(recoveryState)){
+      $('resetPassword').focus();
+    }
   });
-
 });
 
-// =========================================
-// RESET PASSWORD
-// =========================================
-
-$('recoveryForm').addEventListener('submit',event => {
-
+$('recoveryForm').addEventListener('submit',event=>{
   event.preventDefault();
 
-  if (mode !== 'recovery') return;
+  if(mode !== 'recovery') return;
 
-  runAction(async () => {
-
+  runAction(async()=>{
     const email = normalizeEmail(
       $('recoveryEmail').value
     );
 
-    const newPassword = $('resetPassword').value;
+    const newPassword =
+      $('resetPassword').value;
 
     const confirmPassword =
       $('resetConfirmPassword').value;
 
-    if (
+    if(
       !tokenActive(recoveryState) ||
       email !== recoveryState.email
-    ) {
-
+    ){
       throw new Error(
         'Please complete password reset verification.'
       );
-
     }
 
-    if (!validPassword(newPassword)) {
-
+    if(!validPassword(newPassword)){
       throw new Error(
         'Password must contain 8 to 128 characters.'
       );
-
     }
 
-    if (newPassword !== confirmPassword) {
-
+    if(newPassword !== confirmPassword){
       throw new Error('Passwords do not match.');
-
     }
 
     $('resetButton').textContent =
       'Updating password...';
 
-    try {
-
+    try{
       await api('reset-password',{
-
         email,
-
         newPassword,
-
         verificationToken:recoveryState.token
-
       });
 
       clearRecoveryState();
@@ -2590,34 +2370,25 @@ $('recoveryForm').addEventListener('submit',event => {
 
       $('loginPassword').focus();
 
-    } finally {
-
+    }finally{
       $('resetPassword').value = '';
       $('resetConfirmPassword').value = '';
 
       resetPasswordVisibility();
 
-      $('resetButton').textContent = 'Reset Password';
-
+      $('resetButton').textContent =
+        'Reset Password';
     }
-
   });
-
 });
 
-// =========================================
-// INITIALIZE CUSTOMER AUTHENTICATION
-// =========================================
-
-async function initialize() {
-
+async function initialize(){
   $('loadingScreen').hidden = false;
   $('authContent').hidden = true;
 
   $('checkoutNotice').hidden = !checkoutIntent;
 
-  if (checkoutIntent) {
-
+  if(checkoutIntent){
     $('authSubtitle').textContent =
       'Sign in to securely continue your order.';
 
@@ -2626,65 +2397,81 @@ async function initialize() {
 
     $('signupButton').textContent =
       'Create Account & Continue →';
-
   }
 
   let sessionCheckFailed = false;
 
-  try {
-
+  try{
     const session = await api('me');
 
-    if (authenticatedSession(session)) {
-
+    if(authenticatedSession(session)){
       redirectAfterLogin();
-
       return;
-
     }
 
-  } catch (error) {
-
-    if (error.status !== 401) {
-
+  }catch(error){
+    if(error.status !== 401){
       sessionCheckFailed = true;
-
     }
-
   }
 
   $('loadingScreen').hidden = true;
   $('authContent').hidden = false;
 
-  setMode('login');
+  mode = 'login';
+  method = 'email';
 
-  if (sessionCheckFailed) {
+  $('loginForm').hidden = false;
+  $('signupForm').hidden = true;
+  $('recoveryForm').hidden = true;
 
+  $('authTabs').hidden = false;
+  $('authMethods').hidden = false;
+  $('socialSection').hidden = false;
+
+  $('loginTab').classList.add('active');
+  $('signupTab').classList.remove('active');
+
+  $('emailMethod').classList.add('active');
+  $('mobileMethod').classList.remove('active');
+
+  $('loginEmailField').hidden = false;
+  $('loginMobileField').hidden = true;
+
+  $('loginEmail').disabled = false;
+  $('loginEmail').required = true;
+
+  $('loginMobile').disabled = true;
+  $('loginMobile').required = false;
+
+  $('mobileSignupNotice').hidden = true;
+  $('signupFields').hidden = false;
+  $('signupFields').disabled = false;
+
+  $('authTitle').textContent =
+    'Welcome Back';
+
+  $('authSubtitle').textContent = checkoutIntent
+    ? 'Sign in to securely continue your order.'
+    : 'Sign in to your FREE360 customer account.';
+
+  refreshControls();
+
+  if(sessionCheckFailed){
     showMessage(
       'Unable to check your existing session. You can try signing in.',
       'error'
     );
-
   }
-
 }
 
-// =========================================
-// BROWSER HISTORY SECURITY
-// =========================================
-
-window.addEventListener('pageshow',event => {
-
-  if (event.persisted) {
-
+window.addEventListener('pageshow',event=>{
+  if(event.persisted){
     window.location.reload();
-
   }
-
 });
 
-window.addEventListener('pagehide',() => {
-
+window.addEventListener('pagehide',()=>{
   [
     'loginPassword',
     'signupPassword',
@@ -2693,21 +2480,23 @@ window.addEventListener('pagehide',() => {
     'resetConfirmPassword',
     'signupOTP',
     'recoveryOTP'
-  ].forEach(id => {
-
-    $(id).value = '';
-
+  ].forEach(id=>{
+    const input = $(id);
+    if(input) input.value = '';
   });
 
   resetPasswordVisibility();
-
 });
 
-initialize();
+initialize().catch(()=>{
+  $('loadingScreen').hidden = true;
+  $('authContent').hidden = false;
 
-// =========================================
-// END OF FREE360 LOGIN & SIGNUP
-// =========================================
+  showMessage(
+    'Unable to initialize account login. Please refresh and try again.',
+    'error'
+  );
+});
 </script>
 
 </body>
