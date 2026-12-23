@@ -1866,7 +1866,7 @@ function setPayButtonBusy(busy, label) {
 
 }
 
-function openCheckout() {
+async function openCheckout() {
 
   if (!cart.length || cartSubtotal() <= 0) {
 
@@ -1877,7 +1877,7 @@ function openCheckout() {
     return;
   }
 
-  if (!checkoutModal) return;
+  try {   const response = await fetch('/api/auth/me', {     method: 'GET',     credentials: 'same-origin',     cache: 'no-store',     headers: {       Accept: 'application/json'     }   });    const session = await response.json().catch(() => ({}));    const loggedIn =     response.ok &&     session.authenticated !== false &&     session.user;    if (!loggedIn) {     window.location.href = '/login.html?next=checkout';     return;   }  } catch {   setCheckoutMessage(     'Login check failed. Please try again.',     'error'   );   return; }  if (!checkoutModal) return;
 
   closeCart();
 
