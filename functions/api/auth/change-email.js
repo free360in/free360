@@ -1,7 +1,6 @@
 // ============================================
 // FREE360 CUSTOMER ACCOUNT SYSTEM V1
 // SECURE CHANGE EMAIL API
-// File: functions/api/auth/change-email.js
 // ============================================
 
 import {
@@ -11,19 +10,22 @@ import {
   verifyPassword,
   normalizeEmail,
   isValidEmail,
+  isValidPassword,
   readSessionCookie,
   clearSessionCookie,
-  isSameOrigin
+  isSameOrigin,
+  sendEmail
 } from "./auth-utils.js";
 
 export async function onRequestPost({ request, env }) {
 
   try {
 
-    // DATABASE CONFIGURATION
+    // REQUIRED CONFIGURATION
 
     if (!env.DB) {
       return json({
+        success: false,
         error: "Email change service unavailable."
       }, 503);
     }
@@ -32,6 +34,7 @@ export async function onRequestPost({ request, env }) {
 
     if (!isSameOrigin(request)) {
       return json({
+        success: false,
         error: "Invalid request origin."
       }, 403);
     }
@@ -42,11 +45,12 @@ export async function onRequestPost({ request, env }) {
 
     if (!sessionToken) {
       return json({
+        success: false,
         error: "Please log in first."
       }, 401);
     }
 
-    const tokenHash = await hashToken(sessionToken);
+    const sessionHash = await hashToken(sessionToken);
 
     // VALIDATE CUSTOMER SESSION
 
@@ -54,6 +58,7 @@ export async function onRequestPost({ request, env }) {
       SELECT
         users.id,
         users.email,
+        users.email_verified,
         users.password_hash,
         user_sessions.id AS session_id
 
@@ -69,10 +74,11 @@ export async function onRequestPost({ request, env }) {
       AND users.account_status = 'active'
 
       LIMIT 1
-    `).bind(tokenHash).first();
+    `).bind(sessionHash).first();
 
     if (!user) {
       return json({
+        success: false,
         error: "Session expired. Please log in again."
       }, 401, {
         "Set-Cookie": clearSessionCookie()
@@ -87,12 +93,12 @@ export async function onRequestPost({ request, env }) {
       body = await request.json();
     } catch {
       return json({
+        success: false,
         error: "Invalid request."
       }, 400);
     }
 
     const newEmail = normalizeEmail(body?.newEmail);
-
     const currentPassword = body?.currentPassword;
 
     const verificationToken = String(
@@ -103,30 +109,30 @@ export async function onRequestPost({ request, env }) {
 
     if (!isValidEmail(newEmail)) {
       return json({
+        success: false,
         error: "Please enter a valid new email address."
       }, 400);
     }
 
     if (newEmail === user.email) {
       return json({
+        success: false,
         error: "New email must be different from your current email."
       }, 400);
     }
 
-    // REQUIRE CURRENT PASSWORD
+    // REQUIRE IDENTITY VERIFICATION
 
     if (!user.password_hash) {
       return json({
+        success: false,
         error: "Additional identity verification is required."
       }, 400);
     }
 
-    if (
-      typeof currentPassword !== "string" ||
-      currentPassword.length < 8 ||
-      currentPassword.length > 128
-    ) {
+    if (!isValidPassword(currentPassword)) {
       return json({
+        success: false,
         error: "Please enter your current password."
       }, 400);
     }
@@ -135,6 +141,7 @@ export async function onRequestPost({ request, env }) {
 
     if (!/^[a-f0-9]{64}$/.test(verificationToken)) {
       return json({
+        success: false,
         error: "Please verify your new email address first."
       }, 400);
     }
@@ -143,7 +150,7 @@ export async function onRequestPost({ request, env }) {
       verificationToken
     );
 
-    // ATOMIC ATTEMPT LIMIT
+    // ATOMIC PASSWORD ATTEMPT LIMIT
 
     const attempt = await env.DB.prepare(`
       INSERT INTO user_security_logs (
@@ -151,6 +158,7 @@ export async function onRequestPost({ request, env }) {
         user_id,
         event_type
       )
+
       SELECT ?, ?, 'email_change_attempt'
 
       WHERE (
@@ -162,15 +170,38 @@ export async function onRequestPost({ request, env }) {
           'now', '-15 minutes'
         )
       ) < 5
+
+      AND EXISTS (
+        SELECT 1
+        FROM user_sessions
+        INNER JOIN users
+          ON users.id = user_sessions.user_id
+
+        WHERE user_sessions.id = ?
+        AND user_sessions.user_id = ?
+        AND user_sessions.token_hash = ?
+        AND user_sessions.revoked_at IS NULL
+        AND datetime(user_sessions.expires_at)
+            > datetime('now')
+        AND users.account_status = 'active'
+        AND users.password_hash = ?
+        AND users.email IS ?
+      )
     `).bind(
       generateId(),
       user.id,
-      user.id
+      user.id,
+      user.session_id,
+      user.id,
+      sessionHash,
+      user.password_hash,
+      user.email
     ).run();
 
     if (attempt.meta.changes !== 1) {
       return json({
-        error: "Too many attempts. Please try again later."
+        success: false,
+        error: "Too many attempts or session changed. Please try again later."
       }, 429, {
         "Retry-After": "900"
       });
@@ -185,12 +216,12 @@ export async function onRequestPost({ request, env }) {
 
     if (!passwordValid) {
       return json({
+        success: false,
         error: "Current password is incorrect."
       }, 400);
     }
 
-    // VERIFY NEW EMAIL TOKEN
-    // TOKEN MUST BELONG TO CURRENT USER AND SESSION
+    // VALIDATE SESSION-BOUND VERIFICATION TOKEN
 
     const verification = await env.DB.prepare(`
       SELECT id
@@ -216,6 +247,7 @@ export async function onRequestPost({ request, env }) {
 
     if (!verification) {
       return json({
+        success: false,
         error: "Email verification expired or invalid."
       }, 400);
     }
@@ -235,43 +267,55 @@ export async function onRequestPost({ request, env }) {
 
     if (existingUser) {
       return json({
+        success: false,
         error: "This email address cannot be used."
       }, 409);
     }
+
+    // UNIQUE SECURITY EVENT MARKER
+
+    const eventId = generateId();
+
+    const eventType = user.email
+      ? "email_changed"
+      : "email_added";
 
     // ATOMIC EMAIL CHANGE
 
     const results = await env.DB.batch([
 
-      // UPDATE VERIFIED EMAIL
+      // AUTHORIZE EMAIL CHANGE
 
       env.DB.prepare(`
-        UPDATE users
+        INSERT INTO user_security_logs (
+          id,
+          user_id,
+          event_type
+        )
 
-        SET email = ?,
-            email_verified = 1,
-            updated_at = CURRENT_TIMESTAMP
+        SELECT ?, users.id, ?
 
-        WHERE id = ?
-        AND email IS ?
-        AND password_hash = ?
-        AND account_status = 'active'
+        FROM users
+
+        INNER JOIN user_sessions
+          ON user_sessions.user_id = users.id
+
+        WHERE users.id = ?
+        AND users.email IS ?
+        AND users.password_hash = ?
+        AND users.account_status = 'active'
+
+        AND user_sessions.id = ?
+        AND user_sessions.token_hash = ?
+        AND user_sessions.revoked_at IS NULL
+        AND datetime(user_sessions.expires_at)
+            > datetime('now')
 
         AND NOT EXISTS (
           SELECT 1
           FROM users AS other_user
           WHERE other_user.email = ?
           AND other_user.id != ?
-        )
-
-        AND EXISTS (
-          SELECT 1
-          FROM user_sessions
-          WHERE id = ?
-          AND user_id = ?
-          AND token_hash = ?
-          AND revoked_at IS NULL
-          AND datetime(expires_at) > datetime('now')
         )
 
         AND EXISTS (
@@ -288,15 +332,15 @@ export async function onRequestPost({ request, env }) {
           AND datetime(expires_at) > datetime('now')
         )
       `).bind(
-        newEmail,
+        eventId,
+        eventType,
         user.id,
         user.email,
         user.password_hash,
+        user.session_id,
+        sessionHash,
         newEmail,
         user.id,
-        user.session_id,
-        user.id,
-        tokenHash,
         verification.id,
         verificationHash,
         newEmail,
@@ -304,82 +348,143 @@ export async function onRequestPost({ request, env }) {
         user.session_id
       ),
 
-      // CONSUME EMAIL CHANGE TOKEN
+      // UPDATE VERIFIED EMAIL
 
       env.DB.prepare(`
-        UPDATE auth_verification_tokens
-        SET consumed_at = CURRENT_TIMESTAMP
+        UPDATE users
+
+        SET email = ?,
+            email_verified = 1,
+            updated_at = CURRENT_TIMESTAMP
 
         WHERE id = ?
-        AND token_hash = ?
-        AND consumed_at IS NULL
-
-        AND changes() = 1
-      `).bind(
-        verification.id,
-        verificationHash
-      ),
-
-      // INVALIDATE OLD AND NEW EMAIL TOKENS
-
-      env.DB.prepare(`
-        UPDATE auth_verification_tokens
-        SET consumed_at = CURRENT_TIMESTAMP
-
-        WHERE channel = 'email'
-        AND destination IN (?, ?)
-        AND consumed_at IS NULL
 
         AND EXISTS (
           SELECT 1
-          FROM auth_verification_tokens AS used_token
-          INNER JOIN users
-            ON users.id = used_token.user_id
-          WHERE used_token.id = ?
-          AND used_token.consumed_at IS NOT NULL
-          AND users.id = ?
-          AND users.email = ?
+          FROM user_security_logs
+          WHERE id = ?
+          AND user_id = ?
+          AND event_type = ?
         )
       `).bind(
-        user.email,
         newEmail,
-        verification.id,
         user.id,
-        newEmail
+        eventId,
+        user.id,
+        eventType
       ),
 
-      // INVALIDATE OLD EMAIL OTP CODES
+      // INVALIDATE VERIFICATION TOKENS
+
+      env.DB.prepare(`
+        UPDATE auth_verification_tokens
+
+        SET consumed_at = CURRENT_TIMESTAMP
+
+        WHERE consumed_at IS NULL
+
+        AND (
+          (
+            user_id = ?
+            AND (
+              session_id IS NOT NULL
+              OR purpose = 'forgot_password'
+              OR purpose = 'change_email'
+            )
+          )
+          OR (
+            user_id IS NULL
+            AND channel = 'email'
+            AND destination IN (?, ?)
+          )
+        )
+
+        AND EXISTS (
+          SELECT 1
+          FROM user_security_logs
+          WHERE id = ?
+          AND user_id = ?
+          AND event_type = ?
+        )
+      `).bind(
+        user.id,
+        user.email,
+        newEmail,
+        eventId,
+        user.id,
+        eventType
+      ),
+
+      // INVALIDATE OTP CHALLENGES
 
       env.DB.prepare(`
         UPDATE otp_verifications
+
         SET consumed_at = CURRENT_TIMESTAMP
 
-        WHERE channel = 'email'
-        AND destination IN (?, ?)
+        WHERE consumed_at IS NULL
+
+        AND (
+          (
+            user_id = ?
+            AND (
+              session_id IS NOT NULL
+              OR purpose = 'forgot_password'
+              OR purpose = 'change_email'
+            )
+          )
+          OR (
+            user_id IS NULL
+            AND channel = 'email'
+            AND destination IN (?, ?)
+          )
+        )
+
+        AND EXISTS (
+          SELECT 1
+          FROM user_security_logs
+          WHERE id = ?
+          AND user_id = ?
+          AND event_type = ?
+        )
+      `).bind(
+        user.id,
+        user.email,
+        newEmail,
+        eventId,
+        user.id,
+        eventType
+      ),
+
+      // INVALIDATE LEGACY PASSWORD RESET TOKENS
+
+      env.DB.prepare(`
+        UPDATE password_resets
+
+        SET consumed_at = CURRENT_TIMESTAMP
+
+        WHERE user_id = ?
         AND consumed_at IS NULL
 
         AND EXISTS (
           SELECT 1
-          FROM auth_verification_tokens AS used_token
-          INNER JOIN users
-            ON users.id = used_token.user_id
-          WHERE used_token.id = ?
-          AND used_token.consumed_at IS NOT NULL
-          AND users.id = ?
-          AND users.email = ?
+          FROM user_security_logs
+          WHERE id = ?
+          AND user_id = ?
+          AND event_type = ?
         )
       `).bind(
-        user.email,
-        newEmail,
-        verification.id,
         user.id,
-        newEmail
+        eventId,
+        user.id,
+        eventType
       ),
 
       // REVOKE ALL CUSTOMER SESSIONS
 
       env.DB.prepare(`
         UPDATE user_sessions
+
         SET revoked_at = CURRENT_TIMESTAMP
 
         WHERE user_id = ?
@@ -387,48 +492,16 @@ export async function onRequestPost({ request, env }) {
 
         AND EXISTS (
           SELECT 1
-          FROM auth_verification_tokens AS used_token
-          INNER JOIN users
-            ON users.id = used_token.user_id
-          WHERE used_token.id = ?
-          AND used_token.consumed_at IS NOT NULL
-          AND users.id = ?
-          AND users.email = ?
+          FROM user_security_logs
+          WHERE id = ?
+          AND user_id = ?
+          AND event_type = ?
         )
       `).bind(
         user.id,
-        verification.id,
+        eventId,
         user.id,
-        newEmail
-      ),
-
-      // RECORD SECURITY EVENT
-
-      env.DB.prepare(`
-        INSERT INTO user_security_logs (
-          id,
-          user_id,
-          event_type
-        )
-
-        SELECT ?, ?, 'email_changed'
-
-        WHERE EXISTS (
-          SELECT 1
-          FROM auth_verification_tokens AS used_token
-          INNER JOIN users
-            ON users.id = used_token.user_id
-          WHERE used_token.id = ?
-          AND used_token.consumed_at IS NOT NULL
-          AND users.id = ?
-          AND users.email = ?
-        )
-      `).bind(
-        generateId(),
-        user.id,
-        verification.id,
-        user.id,
-        newEmail
+        eventType
       )
 
     ]);
@@ -440,8 +513,107 @@ export async function onRequestPost({ request, env }) {
       results[1].meta.changes !== 1
     ) {
       return json({
+        success: false,
         error: "Email could not be changed. Please verify again."
       }, 409);
+    }
+
+    // SECURITY NOTIFICATION TO OLD VERIFIED EMAIL
+
+    let securityNotificationStatus = "not_applicable";
+
+    if (
+      user.email &&
+      Number(user.email_verified) === 1
+    ) {
+
+      securityNotificationStatus = "failed";
+
+      try {
+
+        await sendEmail(
+          env,
+          user.email,
+          "FREE360 Account Security Alert",
+          `
+            <div style="font-family:Arial,sans-serif;line-height:1.7;color:#17232b">
+
+              <h2 style="color:#073B4C">
+                FREE360 Security Alert
+              </h2>
+
+              <p>
+                Your FREE360 account email address
+                has been changed successfully.
+              </p>
+
+              <p>
+                For your security, all active
+                login sessions have been revoked.
+              </p>
+
+              <p>
+                If you did not authorize this change,
+                please contact our support team
+                immediately.
+              </p>
+
+              <p>
+                Support: support@free360.in
+              </p>
+
+              <p>
+                FREE360 Account Security Team
+              </p>
+
+            </div>
+          `,
+          "Your FREE360 account email address has been changed. All active login sessions have been revoked. If you did not authorize this change, contact support@free360.in immediately."
+        );
+
+        securityNotificationStatus = "sent";
+
+      } catch {
+
+        securityNotificationStatus = "failed";
+
+      }
+
+    }
+
+    // RECORD NOTIFICATION RESULT
+
+    if (
+      securityNotificationStatus !== "not_applicable"
+    ) {
+
+      try {
+
+        await env.DB.prepare(`
+          INSERT INTO user_security_logs (
+            id,
+            user_id,
+            event_type
+          )
+
+          SELECT ?, id, ?
+          FROM users
+          WHERE id = ?
+        `).bind(
+          generateId(),
+          securityNotificationStatus === "sent"
+            ? "email_change_notification_sent"
+            : "email_change_notification_failed",
+          user.id
+        ).run();
+
+      } catch {
+
+        // Notification logging must not
+        // reverse a completed email change.
+
+      }
+
     }
 
     // SUCCESS RESPONSE
@@ -456,8 +628,17 @@ export async function onRequestPost({ request, env }) {
 
       emailVerified: true,
 
-      message:
-        "Email changed successfully. Please log in with your new email address."
+      emailAdded: !user.email,
+
+      sessionsRevoked: Number(
+        results[5].meta.changes || 0
+      ),
+
+      securityNotificationStatus,
+
+      message: user.email
+        ? "Email changed successfully. Please log in again."
+        : "Email added successfully. Please log in again."
 
     }, 200, {
 
@@ -485,6 +666,8 @@ export async function onRequestPost({ request, env }) {
 export function onRequestGet() {
 
   return json({
+
+    success: false,
 
     error: "Method not allowed."
 
