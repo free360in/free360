@@ -1,0 +1,1465 @@
+Step 3 — Create profile-test.html
+
+Is file se hum Customer Profile System ki functional testing karenge.
+
+File name: profile-test.html
+
+👉 [Create New File on GitHub](https://github.com/free360in/free360/new/main?utm_source=chatgpt.com)
+
+Commit message: Add FREE360 secure customer profile testing page
+
+Is testing page mein customer login, profile details, name update, invalid name rejection, protected fields testing, session verification aur logout available honge.
+
+Important: Abhi page ko browser mein open mat karna. Iske baad _middleware.js update karke private testing protection add karenge. Existing backend APIs aur database unchanged rahenge. Code ki live functional testing abhi pending hai.
+
+Commit aur deployment successful hone par D bhejo.
+
+Complete code — profile-test.html
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>FREE360 | Customer Profile Testing</title>
+
+<style>
+:root{
+  --primary:#073b4c;
+  --accent:#0f9d9a;
+  --muted:#718087;
+  --line:#e5ebed;
+  --danger:#b42318;
+}
+
+*{box-sizing:border-box}
+
+body{
+  margin:0;
+  padding:24px 16px;
+  background:#f1f6f7;
+  color:#17232b;
+  font-family:Arial,sans-serif;
+}
+
+.container{
+  max-width:680px;
+  margin:auto;
+}
+
+.header{
+  text-align:center;
+  margin-bottom:25px;
+}
+
+.logo{
+  font-size:38px;
+  font-weight:800;
+  letter-spacing:-2px;
+  color:var(--primary);
+}
+
+.logo span{
+  color:var(--accent);
+}
+
+.tagline{
+  margin-top:5px;
+  font-size:10px;
+  font-weight:bold;
+  letter-spacing:3px;
+  color:var(--muted);
+}
+
+.badge{
+  display:inline-block;
+  margin-top:18px;
+  padding:9px 16px;
+  border-radius:30px;
+  background:#e0f2f1;
+  color:#087c7a;
+  font-size:11px;
+  font-weight:bold;
+}
+
+h1{
+  color:var(--primary);
+  font-size:26px;
+}
+
+.description{
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.7;
+}
+
+.card{
+  background:white;
+  padding:24px;
+  border:1px solid var(--line);
+  border-radius:18px;
+  margin-bottom:18px;
+  box-shadow:0 10px 30px rgba(7,59,76,.05);
+}
+
+.card h2{
+  margin:0 0 12px;
+  color:var(--primary);
+  font-size:19px;
+}
+
+label{
+  display:block;
+  margin:16px 0 8px;
+  font-size:13px;
+  font-weight:bold;
+}
+
+input{
+  width:100%;
+  padding:14px;
+  border:1px solid #d8e2e5;
+  border-radius:10px;
+  font-size:16px;
+  color:#17232b;
+  outline:none;
+}
+
+input:focus{
+  border-color:var(--accent);
+  box-shadow:0 0 0 3px rgba(15,157,154,.1);
+}
+
+button{
+  width:100%;
+  padding:14px;
+  margin-top:14px;
+  border:0;
+  border-radius:10px;
+  background:var(--primary);
+  color:white;
+  font-size:14px;
+  font-weight:bold;
+  cursor:pointer;
+}
+
+button:disabled{
+  opacity:.45;
+  cursor:not-allowed;
+}
+
+.teal{
+  background:var(--accent);
+}
+
+.secondary{
+  background:#eaf1f3;
+  color:var(--primary);
+}
+
+.danger{
+  background:var(--danger);
+}
+
+.message{
+  display:none;
+  margin-top:15px;
+  padding:14px;
+  border-radius:10px;
+  font-size:13px;
+  line-height:1.7;
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
+}
+
+.success{
+  display:block;
+  background:#e7f8ef;
+  color:#087443;
+  border:1px solid #bce8cf;
+}
+
+.error{
+  display:block;
+  background:#fff0ef;
+  color:var(--danger);
+  border:1px solid #f5c6c2;
+}
+
+.info{
+  display:block;
+  background:#edf5fa;
+  color:#245878;
+  border:1px solid #d3e5ef;
+}
+
+.warning{
+  background:#fff7e6;
+  color:#875b13;
+  border-radius:10px;
+  padding:15px;
+  margin-bottom:18px;
+  font-size:13px;
+  line-height:1.7;
+}
+
+.profile{
+  margin-top:18px;
+  border:1px solid var(--line);
+  border-radius:12px;
+  overflow:hidden;
+}
+
+.profile[hidden]{
+  display:none;
+}
+
+.profile-row{
+  padding:14px;
+  border-bottom:1px solid var(--line);
+}
+
+.profile-row:last-child{
+  border-bottom:0;
+}
+
+.profile-label{
+  display:block;
+  color:var(--muted);
+  font-size:11px;
+  font-weight:bold;
+  text-transform:uppercase;
+  letter-spacing:.5px;
+  margin-bottom:7px;
+}
+
+.profile-value{
+  display:block;
+  font-size:14px;
+  font-weight:bold;
+  overflow-wrap:anywhere;
+}
+
+.verified{
+  color:#087443;
+}
+
+.unverified{
+  color:#875b13;
+}
+
+.footer{
+  text-align:center;
+  padding:20px;
+  color:var(--muted);
+  font-size:12px;
+  line-height:1.8;
+}
+
+#systemStatus{
+  margin-bottom:18px;
+}
+
+@media(max-width:480px){
+  .card{padding:19px}
+  h1{font-size:22px}
+}
+</style>
+</head>
+
+<body>
+
+<main class="container">
+
+<header class="header">
+
+  <div class="logo">FREE<span>360</span></div>
+
+  <div class="tagline">STYLE YOUR DEVICE</div>
+
+  <div class="badge">PRIVATE PROFILE TESTING</div>
+
+  <h1>Customer Profile System</h1>
+
+  <p class="description">
+    FREE360 Customer Account System V1<br>
+    My Profile — Functional & Security Testing
+  </p>
+
+</header>
+
+<div id="systemStatus" class="message error" role="status">
+  JavaScript not initialized.
+</div>
+
+<div class="warning">
+  Use dedicated test accounts only.
+  Never share passwords, OTPs or session tokens.
+  Profile updates affect the currently logged-in account.
+</div>
+
+<!-- CUSTOMER LOGIN -->
+
+<section class="card">
+
+  <h2>1. Customer Login</h2>
+
+  <p class="description">
+    Log in using your currently registered FREE360 email.
+  </p>
+
+  <label for="loginEmail">Registered Email Address</label>
+
+  <input
+    id="loginEmail"
+    type="email"
+    autocomplete="username"
+    maxlength="254"
+    placeholder="Enter registered email"
+  >
+
+  <label for="loginPassword">Password</label>
+
+  <input
+    id="loginPassword"
+    type="password"
+    autocomplete="current-password"
+    maxlength="128"
+    placeholder="Enter password"
+  >
+
+  <button id="loginButton" type="button">
+    Login
+  </button>
+
+  <div id="loginMessage" class="message" role="status"></div>
+
+</section>
+
+<!-- CUSTOMER PROFILE -->
+
+<section class="card">
+
+  <h2>2. Customer Profile</h2>
+
+  <p class="description">
+    Retrieve customer information from the secure profile API.
+  </p>
+
+  <button id="profileButton" class="teal" type="button">
+    Load My Profile
+  </button>
+
+  <div id="profileMessage" class="message" role="status"></div>
+
+  <div id="profileDetails" class="profile" hidden>
+
+    <div class="profile-row">
+      <span class="profile-label">Customer ID</span>
+      <span id="profileId" class="profile-value">—</span>
+    </div>
+
+    <div class="profile-row">
+      <span class="profile-label">Full Name</span>
+      <span id="profileName" class="profile-value">—</span>
+    </div>
+
+    <div class="profile-row">
+      <span class="profile-label">Registered Email</span>
+      <span id="profileEmail" class="profile-value">—</span>
+    </div>
+
+    <div class="profile-row">
+      <span class="profile-label">Email Verification</span>
+      <span id="profileEmailVerified" class="profile-value">—</span>
+    </div>
+
+    <div class="profile-row">
+      <span class="profile-label">Registered Mobile</span>
+      <span id="profilePhone" class="profile-value">—</span>
+    </div>
+
+    <div class="profile-row">
+      <span class="profile-label">Mobile Verification</span>
+      <span id="profilePhoneVerified" class="profile-value">—</span>
+    </div>
+
+    <div class="profile-row">
+      <span class="profile-label">Account Status</span>
+      <span id="profileStatus" class="profile-value">—</span>
+    </div>
+
+    <div class="profile-row">
+      <span class="profile-label">Member Since</span>
+      <span id="profileCreated" class="profile-value">—</span>
+    </div>
+
+    <div class="profile-row">
+      <span class="profile-label">Last Updated</span>
+      <span id="profileUpdated" class="profile-value">—</span>
+    </div>
+
+    <div class="profile-row">
+      <span class="profile-label">Session Expires</span>
+      <span id="profileSession" class="profile-value">—</span>
+    </div>
+
+  </div>
+
+</section>
+
+<!-- EDIT CUSTOMER NAME -->
+
+<section class="card">
+
+  <h2>3. Edit Full Name</h2>
+
+  <p class="description">
+    Update your customer name without changing your
+    registered email or mobile number.
+  </p>
+
+  <label for="fullName">New Full Name</label>
+
+  <input
+    id="fullName"
+    type="text"
+    autocomplete="off"
+    maxlength="100"
+    placeholder="Enter full name"
+  >
+
+  <button id="updateButton" class="teal" type="button">
+    Save Profile
+  </button>
+
+  <div id="updateMessage" class="message" role="status"></div>
+
+</section>
+
+<!-- BACKEND SECURITY TESTS -->
+
+<section class="card">
+
+  <h2>4. Profile Validation Tests</h2>
+
+  <p class="description">
+    Test backend name validation and protected-field rejection.
+    These requests are expected to be rejected.
+  </p>
+
+  <button id="emptyNameButton" class="secondary" type="button">
+    Test Empty Name
+  </button>
+
+  <button id="shortNameButton" class="secondary" type="button">
+    Test Short Name
+  </button>
+
+  <button id="longNameButton" class="secondary" type="button">
+    Test Name Over 100 Characters
+  </button>
+
+  <button id="invalidNameButton" class="secondary" type="button">
+    Test Invalid Name Characters
+  </button>
+
+  <button id="protectedFieldsButton" class="secondary" type="button">
+    Test Protected Fields
+  </button>
+
+  <div id="securityMessage" class="message" role="status"></div>
+
+</section>
+
+<!-- SESSION MANAGEMENT -->
+
+<section class="card">
+
+  <h2>5. Session Management</h2>
+
+  <p class="description">
+    Verify the current session or log out to test
+    unauthorized profile access.
+  </p>
+
+  <button id="sessionButton" class="teal" type="button">
+    Check Session
+  </button>
+
+  <button id="logoutButton" class="danger" type="button">
+    Logout Current Device
+  </button>
+
+  <div id="sessionMessage" class="message" role="status"></div>
+
+</section>
+
+<footer class="footer">
+  FREE360 Customer Account System V1<br>
+  Private Customer Profile Testing
+</footer>
+
+</main>
+
+<script>
+(function(){
+
+"use strict";
+
+const $ = id => document.getElementById(id);
+
+const buttons = Array.from(
+  document.querySelectorAll("button")
+);
+
+let busy = false;
+let currentUser = null;
+
+// ============================================
+// MESSAGE HELPERS
+// ============================================
+
+function show(id,message,type){
+
+  const element = $(id);
+
+  element.className =
+    "message " + (type || "info");
+
+  element.textContent = message;
+
+}
+
+function hide(id){
+
+  $(id).className = "message";
+  $(id).textContent = "";
+
+}
+
+function setBusy(value){
+
+  busy = value;
+
+  buttons.forEach(button => {
+    button.disabled = value;
+  });
+
+}
+
+function clearProfile(){
+
+  currentUser = null;
+
+  $("profileDetails").hidden = true;
+  $("fullName").value = "";
+
+  [
+    "profileId",
+    "profileName",
+    "profileEmail",
+    "profileEmailVerified",
+    "profilePhone",
+    "profilePhoneVerified",
+    "profileStatus",
+    "profileCreated",
+    "profileUpdated",
+    "profileSession"
+  ].forEach(id => {
+
+    $(id).textContent = "—";
+    $(id).className = "profile-value";
+
+  });
+
+  hide("profileMessage");
+  hide("updateMessage");
+  hide("securityMessage");
+
+}
+
+// ============================================
+// API RESPONSE HANDLING
+// ============================================
+
+async function api(path,body){
+
+  const options = {
+
+    method:body === undefined
+      ? "GET"
+      : "POST",
+
+    credentials:"same-origin",
+
+    cache:"no-store",
+
+    headers:{
+      "Accept":"application/json"
+    }
+
+  };
+
+  if(body !== undefined){
+
+    options.headers["Content-Type"] =
+      "application/json";
+
+    options.body = JSON.stringify(body);
+
+  }
+
+  let response;
+
+  try{
+
+    response = await fetch(path,options);
+
+  }catch{
+
+    throw new Error(
+      "Network request failed.\nAPI: " + path
+    );
+
+  }
+
+  let result;
+
+  try{
+
+    result = await response.json();
+
+  }catch{
+
+    const error = new Error(
+
+      "Invalid server response." +
+
+      "\nHTTP Status: " + response.status +
+
+      "\nAPI: " + path
+
+    );
+
+    error.httpStatus = response.status;
+
+    throw error;
+
+  }
+
+  if(
+    !response.ok ||
+    !result ||
+    result.success !== true
+  ){
+
+    const message =
+      result && typeof result.error === "string"
+        ? result.error
+        : result && typeof result.message === "string"
+          ? result.message
+          : "Unexpected API response.";
+
+    const error = new Error(
+
+      message +
+
+      "\nHTTP Status: " + response.status +
+
+      "\nAPI: " + path
+
+    );
+
+    error.httpStatus = response.status;
+    error.serverMessage = message;
+
+    throw error;
+
+  }
+
+  return result;
+
+}
+
+// ============================================
+// EVENT MANAGEMENT
+// ============================================
+
+function bind(id,messageId,handler){
+
+  $(id).addEventListener("click",async function(){
+
+    if(busy) return;
+
+    setBusy(true);
+
+    try{
+
+      await handler();
+
+    }catch(error){
+
+      if(error.httpStatus === 401){
+
+        clearProfile();
+
+      }
+
+      show(
+        messageId,
+        error.message || "Unexpected page error.",
+        "error"
+      );
+
+    }finally{
+
+      $("loginPassword").value = "";
+
+      setBusy(false);
+
+    }
+
+  });
+
+}
+
+// ============================================
+// DATE FORMATTING
+// ============================================
+
+function formatDate(value){
+
+  if(!value) return "Not available";
+
+  let normalized = String(value);
+
+  if(
+    /^\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}$/
+      .test(normalized)
+  ){
+
+    normalized =
+      normalized.replace(" ","T") + "Z";
+
+  }
+
+  const date = new Date(normalized);
+
+  if(Number.isNaN(date.getTime())){
+
+    return String(value);
+
+  }
+
+  return date.toLocaleString("en-IN",{
+
+    day:"numeric",
+    month:"long",
+    year:"numeric",
+    hour:"2-digit",
+    minute:"2-digit",
+    timeZone:"Asia/Kolkata"
+
+  }) + " IST";
+
+}
+
+// ============================================
+// PROFILE DISPLAY
+// ============================================
+
+function setVerification(id,verified){
+
+  $(id).textContent =
+    verified === true
+      ? "Verified"
+      : "Not verified";
+
+  $(id).className =
+    "profile-value " +
+    (verified === true
+      ? "verified"
+      : "unverified");
+
+}
+
+function renderProfile(result){
+
+  if(
+    result.authenticated !== true ||
+    !result.user ||
+    !result.user.id
+  ){
+
+    clearProfile();
+
+    throw new Error(
+      "Invalid authenticated profile response."
+    );
+
+  }
+
+  const user = result.user;
+
+  currentUser = user;
+
+  $("profileId").textContent =
+    user.id;
+
+  $("profileName").textContent =
+    user.fullName || "Not provided";
+
+  $("profileEmail").textContent =
+    user.email || "Not registered";
+
+  $("profilePhone").textContent =
+    user.phone || "Not registered";
+
+  $("profileStatus").textContent =
+    user.accountStatus || "Unknown";
+
+  $("profileCreated").textContent =
+    formatDate(user.createdAt);
+
+  $("profileUpdated").textContent =
+    formatDate(user.updatedAt);
+
+  $("profileSession").textContent =
+    formatDate(
+      result.session &&
+      result.session.expiresAt
+    );
+
+  setVerification(
+    "profileEmailVerified",
+    user.emailVerified
+  );
+
+  setVerification(
+    "profilePhoneVerified",
+    user.phoneVerified
+  );
+
+  $("fullName").value =
+    user.fullName || "";
+
+  $("profileDetails").hidden = false;
+
+}
+
+// ============================================
+// CUSTOMER LOGIN
+// ============================================
+
+bind(
+  "loginButton",
+  "loginMessage",
+  async function(){
+
+    const email = $("loginEmail")
+      .value.trim().toLowerCase();
+
+    const password =
+      $("loginPassword").value;
+
+    if(
+      email.length > 254 ||
+      !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)
+    ){
+
+      throw new Error(
+        "Please enter a valid email address."
+      );
+
+    }
+
+    if(
+      password.length < 8 ||
+      password.length > 128
+    ){
+
+      throw new Error(
+        "Please enter a valid password."
+      );
+
+    }
+
+    clearProfile();
+
+    show("loginMessage","Logging in...");
+
+    const result = await api(
+      "/api/auth/login",
+      {email,password}
+    );
+
+    const name =
+      result.user && result.user.fullName
+        ? result.user.fullName
+        : "customer";
+
+    show(
+
+      "loginMessage",
+
+      "SUCCESS! Login completed. Welcome " +
+      name + ".",
+
+      "success"
+
+    );
+
+    show(
+
+      "sessionMessage",
+
+      "Login completed. Load your customer profile."
+
+    );
+
+  }
+);
+
+// ============================================
+// LOAD CUSTOMER PROFILE
+// ============================================
+
+bind(
+  "profileButton",
+  "profileMessage",
+  async function(){
+
+    clearProfile();
+
+    show(
+      "profileMessage",
+      "Loading customer profile..."
+    );
+
+    const result = await api(
+      "/api/auth/me"
+    );
+
+    renderProfile(result);
+
+    show(
+
+      "profileMessage",
+
+      "SUCCESS! Customer profile loaded.",
+
+      "success"
+
+    );
+
+  }
+);
+
+// ============================================
+// UPDATE CUSTOMER NAME
+// ============================================
+
+bind(
+  "updateButton",
+  "updateMessage",
+  async function(){
+
+    const fullName = $("fullName")
+      .value.trim().replace(/\s+/g," ");
+
+    if(
+      fullName.length < 2 ||
+      fullName.length > 100 ||
+      /[\u0000-\u001F\u007F<>]/.test(fullName)
+    ){
+
+      throw new Error(
+
+        "Please enter a valid full name " +
+        "between 2 and 100 characters."
+
+      );
+
+    }
+
+    const before = await api(
+      "/api/auth/me"
+    );
+
+    if(
+      before.authenticated !== true ||
+      !before.user ||
+      !before.user.id
+    ){
+
+      throw new Error(
+        "Please log in first."
+      );
+
+    }
+
+    show(
+      "updateMessage",
+      "Updating customer profile..."
+    );
+
+    const result = await api(
+
+      "/api/auth/update-profile",
+
+      {fullName}
+
+    );
+
+    if(
+      !result.user ||
+      result.user.id !== before.user.id ||
+      result.user.fullName !== fullName
+    ){
+
+      throw new Error(
+
+        "Unexpected profile update response. " +
+        "Reload your profile before retrying."
+
+      );
+
+    }
+
+    const refreshed = await api(
+      "/api/auth/me"
+    );
+
+    renderProfile(refreshed);
+
+    const after = refreshed.user;
+
+    if(
+      after.id !== before.user.id ||
+      after.fullName !== fullName ||
+      after.email !== before.user.email ||
+      after.phone !== before.user.phone ||
+      after.emailVerified !== before.user.emailVerified ||
+      after.phoneVerified !== before.user.phoneVerified
+    ){
+
+      throw new Error(
+
+        "Profile consistency check failed. " +
+        "Review the account before continuing."
+
+      );
+
+    }
+
+    show(
+
+      "updateMessage",
+
+      "SUCCESS! " +
+
+      (
+        before.user.fullName === fullName
+
+          ? "Your profile is already up to date."
+
+          : "Your profile has been updated successfully."
+      ) +
+
+      "\nFull Name: " + after.fullName +
+
+      "\nCustomer ID unchanged." +
+
+      "\nEmail and mobile details unchanged." +
+
+      "\nVerification status unchanged.",
+
+      "success"
+
+    );
+
+  }
+);
+
+// ============================================
+// BACKEND VALIDATION TEST HELPER
+// ============================================
+
+async function testRejection(
+  payload,
+  testName,
+  expectedMessage
+){
+
+  const before = await api(
+    "/api/auth/me"
+  );
+
+  if(
+    before.authenticated !== true ||
+    !before.user
+  ){
+
+    throw new Error(
+      "Please log in before running security tests."
+    );
+
+  }
+
+  show(
+
+    "securityMessage",
+
+    "Running " + testName + "..."
+
+  );
+
+  let rejected = false;
+
+  try{
+
+    await api(
+
+      "/api/auth/update-profile",
+
+      payload
+
+    );
+
+  }catch(error){
+
+    if(
+      error.httpStatus === 400 &&
+      error.serverMessage === expectedMessage
+    ){
+
+      rejected = true;
+
+    }else{
+
+      throw new Error(
+
+        "INCONCLUSIVE: " + testName +
+
+        "\n" + error.message
+
+      );
+
+    }
+
+  }
+
+  const after = await api(
+    "/api/auth/me"
+  );
+
+  renderProfile(after);
+
+  const fields = [
+
+    "id",
+    "fullName",
+    "email",
+    "phone",
+    "emailVerified",
+    "phoneVerified",
+    "accountStatus",
+    "createdAt",
+    "updatedAt"
+
+  ];
+
+  const unchanged = fields.every(
+
+    field =>
+      before.user[field] === after.user[field]
+
+  );
+
+  if(!rejected || !unchanged){
+
+    throw new Error(
+
+      "FAIL: " + testName +
+
+      "\nExpected rejection: " +
+      (rejected ? "Yes" : "No") +
+
+      "\nProfile unchanged: " +
+      (unchanged ? "Yes" : "No") +
+
+      "\nStop testing and review the backend."
+
+    );
+
+  }
+
+  show(
+
+    "securityMessage",
+
+    "SUCCESS! " + testName + " passed." +
+
+    "\nHTTP Status: 400" +
+
+    "\nServer Message: " + expectedMessage +
+
+    "\nCustomer profile remained unchanged.",
+
+    "success"
+
+  );
+
+}
+
+const invalidNameMessage =
+
+  "Please enter a valid full name " +
+  "between 2 and 100 characters.";
+
+// ============================================
+// EMPTY NAME TEST
+// ============================================
+
+bind(
+  "emptyNameButton",
+  "securityMessage",
+  async function(){
+
+    await testRejection(
+
+      {fullName:""},
+
+      "Empty name rejection",
+
+      invalidNameMessage
+
+    );
+
+  }
+);
+
+// ============================================
+// SHORT NAME TEST
+// ============================================
+
+bind(
+  "shortNameButton",
+  "securityMessage",
+  async function(){
+
+    await testRejection(
+
+      {fullName:"A"},
+
+      "Short name rejection",
+
+      invalidNameMessage
+
+    );
+
+  }
+);
+
+// ============================================
+// LONG NAME TEST
+// ============================================
+
+bind(
+  "longNameButton",
+  "securityMessage",
+  async function(){
+
+    await testRejection(
+
+      {fullName:"A".repeat(101)},
+
+      "Long name rejection",
+
+      invalidNameMessage
+
+    );
+
+  }
+);
+
+// ============================================
+// INVALID CHARACTERS TEST
+// ============================================
+
+bind(
+  "invalidNameButton",
+  "securityMessage",
+  async function(){
+
+    await testRejection(
+
+      {fullName:"Test<Name>"},
+
+      "Invalid name characters rejection",
+
+      invalidNameMessage
+
+    );
+
+  }
+);
+
+// ============================================
+// PROTECTED FIELDS TEST
+// ============================================
+
+bind(
+  "protectedFieldsButton",
+  "securityMessage",
+  async function(){
+
+    const result = await api(
+      "/api/auth/me"
+    );
+
+    if(
+      result.authenticated !== true ||
+      !result.user
+    ){
+
+      throw new Error(
+        "Please log in first."
+      );
+
+    }
+
+    await testRejection(
+
+      {
+        fullName:result.user.fullName,
+        email:result.user.email,
+        phone:result.user.phone,
+        emailVerified:result.user.emailVerified,
+        phoneVerified:result.user.phoneVerified,
+        accountStatus:result.user.accountStatus
+      },
+
+      "Protected fields rejection",
+
+      "Email and mobile number changes require separate verification."
+
+    );
+
+  }
+);
+
+// ============================================
+// SESSION CHECK
+// ============================================
+
+bind(
+  "sessionButton",
+  "sessionMessage",
+  async function(){
+
+    show(
+      "sessionMessage",
+      "Checking current session..."
+    );
+
+    const result = await api(
+      "/api/auth/me"
+    );
+
+    if(result.authenticated !== true){
+
+      clearProfile();
+
+      throw new Error(
+        "Please log in first."
+      );
+
+    }
+
+    renderProfile(result);
+
+    show(
+
+      "sessionMessage",
+
+      "SUCCESS! Active session found." +
+
+      "\nCustomer: " + result.user.fullName +
+
+      "\nEmail: " +
+      (result.user.email || "Not registered") +
+
+      "\nAccount Status: " +
+      result.user.accountStatus,
+
+      "success"
+
+    );
+
+  }
+);
+
+// ============================================
+// LOGOUT
+// ============================================
+
+bind(
+  "logoutButton",
+  "sessionMessage",
+  async function(){
+
+    show(
+      "sessionMessage",
+      "Logging out..."
+    );
+
+    await api(
+      "/api/auth/logout",
+      {}
+    );
+
+    clearProfile();
+
+    hide("loginMessage");
+
+    show(
+
+      "sessionMessage",
+
+      "SUCCESS! Current device logged out." +
+
+      "\nLoad My Profile to test unauthorized access.",
+
+      "success"
+
+    );
+
+  }
+);
+
+// ============================================
+// INITIALIZE PAGE
+// ============================================
+
+clearProfile();
+
+setBusy(false);
+
+show(
+
+  "systemStatus",
+
+  "SYSTEM READY - Customer profile testing initialized.",
+
+  "success"
+
+);
+
+})();
+</script>
+
+</body>
+</html>
