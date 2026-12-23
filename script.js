@@ -1,8 +1,18 @@
+File 3/3 — script.js Complete Code
+
+GitHub: [Edit script.js](https://github.com/free360in/free360/edit/main/script.js?utm_source=chatgpt.com)
+
+Commit message: Implement FREE360 universal search and neon UI functionality
+
+Purana code poora select karke neeche wala code paste karna. Download karne ki zarurat nahi hai.
+
+Recovered database ke 19 brands preserve kiye hain. Boltt aur Mivi ke model lists original recovered database mein empty hain. Latest GitHub database comparison aur functional testing pending hai.
+
 'use strict';
 
 // =========================================
-// FREE360 - COMPLETE WEBSITE JAVASCRIPT
-// PART 1/2
+// FREE360 — NEON PREMIUM UI REDESIGN V1
+// COMPLETE WEBSITE JAVASCRIPT
 // =========================================
 
 const $ = (selector, root = document) =>
@@ -12,11 +22,13 @@ const $$ = (selector, root = document) =>
   [...root.querySelectorAll(selector)];
 
 const CART_KEY = 'free360_cart';
+const RECENT_KEY = 'free360_recent_devices';
 const MAX_QTY = 5;
 
 const money = value =>
   `₹${Number(value || 0).toLocaleString('en-IN')}`;
 
+let selectedDevice = '';
 
 // =========================================
 // HTML SECURITY
@@ -32,9 +44,8 @@ function escapeHTML(value) {
   }[char]));
 }
 
-
 // =========================================
-// CART DATA
+// CART STORAGE
 // =========================================
 
 function readCart() {
@@ -86,69 +97,15 @@ function saveCart() {
       CART_KEY,
       JSON.stringify(cart)
     );
-  } catch (error) {
-    console.error('FREE360: Cart could not be saved.', error);
-  }
+  } catch {}
 }
 
-
 // =========================================
-// CART OPEN / CLOSE - FIXED
-// =========================================
-
-function openCart() {
-  const drawer = $('#cartDrawer');
-  const backdrop = $('#backdrop');
-
-  if (!drawer || !backdrop) {
-    console.error(
-      'FREE360: Cart drawer or backdrop element missing.'
-    );
-    return;
-  }
-
-  drawer.classList.add('open');
-  backdrop.classList.add('show');
-
-  document.body.style.overflow = 'hidden';
-
-  drawer.setAttribute('aria-hidden', 'false');
-}
-
-function closeCart() {
-  const drawer = $('#cartDrawer');
-  const backdrop = $('#backdrop');
-
-  drawer?.classList.remove('open');
-  backdrop?.classList.remove('show');
-
-  drawer?.setAttribute('aria-hidden', 'true');
-
-  document.body.style.overflow = '';
-}
-
-
-// Cart buttons
-
-$('#cartOpen')?.addEventListener('click', event => {
-  event.preventDefault();
-  renderCart();
-  openCart();
-});
-
-$('#cartClose')?.addEventListener('click', event => {
-  event.preventDefault();
-  closeCart();
-});
-
-$('#backdrop')?.addEventListener('click', closeCart);
-
-
-// =========================================
-// CART RENDER
+// CART RENDERING
 // =========================================
 
 function renderCart() {
+
   const count = $('#cartCount');
   const total = $('#cartTotal');
   const items = $('#cartItems');
@@ -161,144 +118,288 @@ function renderCart() {
     total.textContent = money(cartSubtotal());
   }
 
-  if (!items) {
-    saveCart();
-    return;
+  if (items) {
+
+    items.innerHTML = cart.length
+      ? cart.map((item, index) => `
+
+        <div class="cart-row">
+
+          <div>
+
+            <strong>${escapeHTML(item.name)}</strong>
+
+            <p>
+              ${money(item.price)} × ${item.qty}
+            </p>
+
+            <div class="quantity-controls">
+
+              <button
+                type="button"
+                data-minus="${index}"
+                aria-label="Decrease quantity">
+                −
+              </button>
+
+              <span>${item.qty}</span>
+
+              <button
+                type="button"
+                data-plus="${index}"
+                aria-label="Increase quantity">
+                +
+              </button>
+
+            </div>
+
+          </div>
+
+          <div>
+
+            <strong>
+              ${money(item.price * item.qty)}
+            </strong>
+
+            <br><br>
+
+            <button
+              type="button"
+              class="remove-btn"
+              data-remove="${index}">
+              Remove
+            </button>
+
+          </div>
+
+        </div>
+
+      `).join('')
+
+      : '<p class="cart-empty">Your cart is currently empty.</p>';
   }
-
-  if (!cart.length) {
-    items.innerHTML = `
-      <p class="empty">
-        Your bag is waiting for something good.
-      </p>
-    `;
-
-    saveCart();
-    return;
-  }
-
-  items.innerHTML = cart.map((item, index) => `
-    <div class="cart-item">
-      <div>
-        <h4>${escapeHTML(item.name)}</h4>
-        <p>
-          ${money(item.price)} × ${item.qty}
-        </p>
-      </div>
-
-      <div>
-        <strong>
-          ${money(item.price * item.qty)}
-        </strong>
-
-        <button
-          type="button"
-          data-remove="${index}"
-          aria-label="Remove ${escapeHTML(item.name)}">
-          Remove
-        </button>
-      </div>
-    </div>
-  `).join('');
 
   saveCart();
 }
 
+// =========================================
+// CART DRAWER
+// =========================================
+
+function syncBodyScroll() {
+
+  const cartOpen =
+    $('#cartDrawer')?.classList.contains('open');
+
+  const claimOpen =
+    $('#claimModal') &&
+    !$('#claimModal').hidden;
+
+  const checkoutOpen =
+    $('#checkoutModal') &&
+    !$('#checkoutModal').hidden;
+
+  document.body.style.overflow =
+    cartOpen || claimOpen || checkoutOpen
+      ? 'hidden'
+      : '';
+}
+
+function openCart() {
+
+  const drawer = $('#cartDrawer');
+  const backdrop = $('#backdrop');
+
+  if (!drawer) return;
+
+  drawer.classList.add('open');
+  drawer.setAttribute('aria-hidden', 'false');
+
+  backdrop?.classList.add('show');
+
+  syncBodyScroll();
+}
+
+function closeCart() {
+
+  $('#cartDrawer')?.classList.remove('open');
+
+  $('#cartDrawer')?.setAttribute(
+    'aria-hidden',
+    'true'
+  );
+
+  $('#backdrop')?.classList.remove('show');
+
+  syncBodyScroll();
+}
+
+$('#cartOpen')?.addEventListener(
+  'click',
+  openCart
+);
+
+$('#cartClose')?.addEventListener(
+  'click',
+  closeCart
+);
+
+$('#backdrop')?.addEventListener(
+  'click',
+  closeCart
+);
 
 // =========================================
-// ADD TO CART / REMOVE
+// ADD TO CART
 // =========================================
 
 document.addEventListener('click', event => {
 
-  const addButton = event.target.closest(
-    '.add-btn, [data-add-to-cart]'
+  const button = event.target.closest('.add-btn');
+
+  if (!button) return;
+
+  const name = button.dataset.name;
+  const price = Number(button.dataset.price);
+
+  if (
+    !name ||
+    !Number.isFinite(price) ||
+    price < 0
+  ) return;
+
+  const existing = cart.find(
+    item => item.name === name
   );
 
-  if (addButton) {
-    event.preventDefault();
+  if (existing) {
 
-    const name = String(
-      addButton.dataset.name || ''
-    ).trim();
+    if (existing.qty >= MAX_QTY) {
 
-    const price = Number(
-      addButton.dataset.price
-    );
-
-    if (
-      !name ||
-      !Number.isFinite(price) ||
-      price < 0
-    ) {
       alert(
-        'Product details missing. Please refresh the page.'
+        'Maximum 5 of this item can be added.'
       );
+
       return;
     }
 
-    const existing = cart.find(
-      item => item.name === name
-    );
+    existing.qty += 1;
 
-    if (existing) {
-      if (existing.qty >= MAX_QTY) {
-        alert('Maximum 5 of this item can be added.');
-        return;
-      }
+  } else {
 
-      existing.qty += 1;
+    cart.push({
+      name,
+      price,
+      qty: 1
+    });
 
-    } else {
-      cart.push({
-        name,
-        price,
-        qty: 1
-      });
-    }
-
-    renderCart();
-    openCart();
-
-    return;
   }
 
-  const removeButton = event.target.closest(
-    '[data-remove]'
-  );
-
-  if (removeButton) {
-    const index = Number(
-      removeButton.dataset.remove
-    );
-
-    if (
-      Number.isInteger(index) &&
-      index >= 0 &&
-      index < cart.length
-    ) {
-      cart.splice(index, 1);
-      renderCart();
-    }
-  }
+  renderCart();
+  openCart();
 
 });
 
+// =========================================
+// CART QUANTITY AND REMOVE
+// =========================================
+
+$('#cartItems')?.addEventListener(
+  'click',
+  event => {
+
+    const button = event.target.closest(
+      '[data-remove],[data-plus],[data-minus]'
+    );
+
+    if (!button) return;
+
+    const index = Number(
+      button.dataset.remove ??
+      button.dataset.plus ??
+      button.dataset.minus
+    );
+
+    if (
+      !Number.isInteger(index) ||
+      !cart[index]
+    ) return;
+
+    if (button.hasAttribute('data-remove')) {
+
+      cart.splice(index, 1);
+
+    } else if (
+      button.hasAttribute('data-plus')
+    ) {
+
+      cart[index].qty = Math.min(
+        MAX_QTY,
+        cart[index].qty + 1
+      );
+
+    } else {
+
+      cart[index].qty = Math.max(
+        1,
+        cart[index].qty - 1
+      );
+
+    }
+
+    renderCart();
+
+  }
+);
 
 // =========================================
 // MOBILE NAVIGATION
 // =========================================
 
-$('#menuBtn')?.addEventListener('click', () => {
-  $('#nav')?.classList.toggle('show');
+const menuButton = $('#menuBtn');
+const navigation = $('#nav');
+
+function closeNavigation() {
+
+  navigation?.classList.remove('show');
+
+  menuButton?.setAttribute(
+    'aria-expanded',
+    'false'
+  );
+}
+
+menuButton?.addEventListener('click', () => {
+
+  if (!navigation) return;
+
+  const opened =
+    navigation.classList.toggle('show');
+
+  menuButton.setAttribute(
+    'aria-expanded',
+    String(opened)
+  );
+
 });
 
-$('#nav')?.addEventListener('click', event => {
+navigation?.addEventListener('click', event => {
+
   if (event.target.closest('a')) {
-    $('#nav')?.classList.remove('show');
+    closeNavigation();
   }
+
 });
 
+document.addEventListener('click', event => {
+
+  if (
+    !event.target.closest('.header')
+  ) {
+    closeNavigation();
+  }
+
+});
 
 // =========================================
 // PRODUCT FILTERS
@@ -308,18 +409,22 @@ $$('.filter').forEach(button => {
 
   button.addEventListener('click', () => {
 
+    const category = button.dataset.filter;
+
     $$('.filter').forEach(item => {
+
       item.classList.toggle(
         'active',
         item === button
       );
+
     });
 
     $$('.product').forEach(product => {
 
       product.hidden =
-        button.dataset.filter !== 'all' &&
-        product.dataset.category !== button.dataset.filter;
+        category !== 'all' &&
+        product.dataset.category !== category;
 
     });
 
@@ -327,769 +432,9 @@ $$('.filter').forEach(button => {
 
 });
 
-
 // =========================================
-// CHECKOUT MODAL
+// PHONE DATABASE
 // =========================================
-
-const checkoutModal = $('#checkoutModal');
-const checkoutForm = $('#checkoutForm');
-const checkoutButton = $('#payNow');
-const checkoutMessage = $('#checkoutMessage');
-
-function setCheckoutMessage(
-  message,
-  type = 'info'
-) {
-  if (!checkoutMessage) return;
-
-  checkoutMessage.textContent = message;
-  checkoutMessage.dataset.state = type;
-}
-
-function setPayButtonBusy(busy, label) {
-  if (!checkoutButton) return;
-
-  checkoutButton.disabled = busy;
-
-  checkoutButton.textContent =
-    label ||
-    (
-      busy
-        ? 'Please wait…'
-        : 'Pay advance & place order →'
-    );
-}
-
-function openCheckout() {
-
-  if (!cart.length || cartSubtotal() <= 0) {
-    alert(
-      'Please add a mobile case to your bag before checkout.'
-    );
-    return;
-  }
-
-  if (!checkoutModal) {
-    alert(
-      'Checkout window is unavailable. Please refresh the page.'
-    );
-    return;
-  }
-
-  closeCart();
-
-  checkoutModal.hidden = false;
-
-  checkoutModal.removeAttribute('hidden');
-
-  checkoutModal.setAttribute(
-    'aria-hidden',
-    'false'
-  );
-
-  checkoutModal.classList.add('open', 'active', 'show');
-
-  checkoutModal.style.display = 'flex';
-
-  document.body.style.overflow = 'hidden';
-
-  setCheckoutMessage(
-    'Your remaining product balance is payable at delivery (COD).'
-  );
-}
-
-function closeCheckout() {
-
-  if (!checkoutModal) return;
-
-  checkoutModal.hidden = true;
-
-  checkoutModal.setAttribute(
-    'aria-hidden',
-    'true'
-  );
-
-  checkoutModal.classList.remove(
-    'open',
-    'active',
-    'show'
-  );
-
-  checkoutModal.style.display = 'none';
-
-  document.body.style.overflow = '';
-}
-
-
-// Checkout click
-
-document.addEventListener('click', event => {
-
-  if (event.target.closest('#checkout')) {
-    event.preventDefault();
-    openCheckout();
-  }
-
-  if (event.target.closest('#checkoutClose')) {
-    event.preventDefault();
-    closeCheckout();
-  }
-
-});
-
-checkoutModal?.addEventListener('click', event => {
-
-  if (event.target === checkoutModal) {
-    closeCheckout();
-  }
-
-});
-
-
-// =========================================
-// RAZORPAY PAYMENT
-// =========================================
-
-checkoutForm?.addEventListener(
-  'submit',
-  async event => {
-
-    event.preventDefault();
-
-    if (!cart.length) {
-      setCheckoutMessage(
-        'Your bag is empty. Add a case before continuing.',
-        'error'
-      );
-      return;
-    }
-
-    if (!window.Razorpay) {
-      setCheckoutMessage(
-        'Secure payment could not load. Check your internet connection and refresh the page.',
-        'error'
-      );
-      return;
-    }
-
-    const form = new FormData(checkoutForm);
-
-    // HTML field names ke according address collect karna
-
-    const houseFlat = String(
-      form.get('houseFlat') || ''
-    ).trim();
-
-    const area = String(
-      form.get('area') || ''
-    ).trim();
-
-    const landmark = String(
-      form.get('landmark') || ''
-    ).trim();
-
-    const customer = {
-
-      name: String(
-        form.get('name') || ''
-      ).trim(),
-
-      email: String(
-        form.get('email') || ''
-      ).trim(),
-
-      phone: String(
-        form.get('phone') || ''
-      ).replace(/\D/g, ''),
-
-      phoneModel: String(
-        form.get('phoneModel') || ''
-      ).trim(),
-
-      houseFlat,
-      area,
-      landmark,
-
-      address: [
-        houseFlat,
-        area,
-        landmark
-      ].filter(Boolean).join(', '),
-
-      city: String(
-        form.get('city') || ''
-      ).trim(),
-
-      state: String(
-        form.get('state') || ''
-      ).trim(),
-
-      pincode: String(
-        form.get('pincode') || ''
-      ).trim()
-
-    };
-
-    const items = cart.map(item => ({
-      name: item.name,
-      qty: item.qty
-    }));
-
-    const advance = String(
-      form.get('advance') || ''
-    );
-
-    setPayButtonBusy(
-      true,
-      'Creating secure payment…'
-    );
-
-    setCheckoutMessage(
-      'Connecting securely to Razorpay. Please do not close this window.'
-    );
-
-    try {
-
-      const response = await fetch(
-        '/api/payment/create-order',
-        {
-          method: 'POST',
-
-          headers: {
-            'Content-Type': 'application/json'
-          },
-
-          body: JSON.stringify({
-            customer,
-            items,
-            advance
-          })
-        }
-      );
-
-      const data = await response
-        .json()
-        .catch(() => ({}));
-
-      if (!response.ok) {
-        throw new Error(
-          data.error ||
-          'Checkout could not start. Please try again.'
-        );
-      }
-
-      if (
-        !data.keyId ||
-        !data.razorpayOrderId ||
-        !data.orderId ||
-        !Number.isInteger(Number(data.amount))
-      ) {
-        throw new Error(
-          'Payment service returned incomplete details. Please contact support.'
-        );
-      }
-
-      const options = {
-
-        key: data.keyId,
-
-        amount: Number(data.amount),
-
-        currency: data.currency || 'INR',
-
-        name: 'FREE360',
-
-        description:
-          'Advance payment — remaining balance COD',
-
-        order_id: data.razorpayOrderId,
-
-        prefill: {
-          name: customer.name,
-          email: customer.email,
-          contact: customer.phone
-        },
-
-        notes: {
-          free360_order_id: data.orderId
-        },
-
-        theme: {
-          color: '#073B4C'
-        },
-
-        modal: {
-
-          ondismiss: () => {
-
-            setCheckoutMessage(
-              'Payment was not completed. Your order is not confirmed. You can try again.'
-            );
-
-            setPayButtonBusy(false);
-
-          }
-
-        },
-
-        handler: async paymentResponse => {
-
-          setPayButtonBusy(
-            true,
-            'Verifying payment…'
-          );
-
-          setCheckoutMessage(
-            'Payment received by the gateway. Verifying it securely…'
-          );
-
-          try {
-
-            const verifyResponse = await fetch(
-              '/api/payment/verify',
-              {
-                method: 'POST',
-
-                headers: {
-                  'Content-Type': 'application/json'
-                },
-
-                body: JSON.stringify({
-                  ...paymentResponse,
-                  orderId: data.orderId
-                })
-              }
-            );
-
-            const verification = await verifyResponse
-              .json()
-              .catch(() => ({}));
-
-            if (
-              !verifyResponse.ok ||
-              !verification.success
-            ) {
-              throw new Error(
-                verification.error ||
-                'Payment verification could not be completed. Please contact support before paying again.'
-              );
-            }
-
-            setCheckoutMessage(
-              verification.message ||
-              'Your advance payment is verified.',
-              'success'
-            );
-
-            // Cart clear only after verified payment
-
-            cart = [];
-
-            renderCart();
-
-            checkoutForm.reset();
-
-            setPayButtonBusy(
-              false,
-              'Payment verified'
-            );
-
-            showThankYouPage(
-              verification,
-              data
-            );
-
-          } catch (error) {
-
-            setCheckoutMessage(
-              error.message ||
-              'Payment status is being checked. Please contact support before retrying.',
-              'error'
-            );
-
-            setPayButtonBusy(false);
-
-          }
-
-        }
-
-      };
-
-      const razorpayCheckout =
-        new window.Razorpay(options);
-
-      razorpayCheckout.on(
-        'payment.failed',
-        failure => {
-
-          setCheckoutMessage(
-            failure?.error?.description ||
-            'Payment failed. Please try again.',
-            'error'
-          );
-
-          setPayButtonBusy(false);
-
-        }
-      );
-
-      razorpayCheckout.open();
-
-    } catch (error) {
-
-      setCheckoutMessage(
-        error.message ||
-        'Something went wrong. Please try again.',
-        'error'
-      );
-
-      setPayButtonBusy(false);
-
-    }
-
-  }
-);
-
-
-// =========================================
-// THANK YOU PAGE
-// =========================================
-
-function showThankYouPage(verification, orderData) {
-
-  const page = $('#thankYouPage');
-
-  if (!page) {
-    closeCheckout();
-    return;
-  }
-
-  const orderId =
-    verification.orderId ||
-    orderData.orderId ||
-    '';
-
-  const status =
-    verification.status ||
-    'Payment verified';
-
-  const paymentMode =
-    verification.paymentMode ||
-    'Advance payment + COD';
-
-  const total =
-    verification.total ||
-    orderData.total ||
-    '';
-
-  const paid =
-    verification.paid ||
-    orderData.amount ||
-    '';
-
-  const balance =
-    verification.balance ||
-    '';
-
-  if ($('#thankYouOrderId')) {
-    $('#thankYouOrderId').textContent = orderId;
-  }
-
-  if ($('#thankYouStatus')) {
-    $('#thankYouStatus').textContent = status;
-  }
-
-  if ($('#thankYouPaymentMode')) {
-    $('#thankYouPaymentMode').textContent = paymentMode;
-  }
-
-  if ($('#thankYouTotal')) {
-    $('#thankYouTotal').textContent =
-      total === '' ? '—' : money(total);
-  }
-
-  if ($('#thankYouPaid')) {
-    $('#thankYouPaid').textContent =
-      paid === '' ? '—' : money(paid);
-  }
-
-  if ($('#thankYouBalance')) {
-    $('#thankYouBalance').textContent =
-      balance === '' ? '—' : money(balance);
-  }
-
-  if ($('#thankYouMessage')) {
-    $('#thankYouMessage').textContent =
-      verification.message ||
-      'Thank you for shopping with FREE360.';
-  }
-
-  closeCheckout();
-
-  page.hidden = false;
-
-  page.scrollIntoView({
-    behavior: 'smooth',
-    block: 'start'
-  });
-
-}
-
-
-// =========================================
-// PART 1 ENDS HERE
-// PART 2 WILL CONTINUE
-// =========================================
-// =========================================
-// FREE360 CLAIM POPUP
-// =========================================
-
-const claimModal = $('#claimModal');
-
-function openClaim() {
-  if (!claimModal) return;
-
-  claimModal.hidden = false;
-
-  claimModal.setAttribute('aria-hidden', 'false');
-
-  document.body.style.overflow = 'hidden';
-
-  $('#claimForm input[name="claimName"]')?.focus();
-}
-
-function closeClaim() {
-  if (!claimModal) return;
-
-  claimModal.hidden = true;
-
-  claimModal.setAttribute('aria-hidden', 'true');
-
-  document.body.style.overflow = '';
-}
-
-
-// Open claim popup
-
-$('#freeSkinOpen')?.addEventListener('click', () => {
-
-  try {
-    sessionStorage.setItem(
-      'free360_claim_popup_seen',
-      '1'
-    );
-  } catch {}
-
-  openClaim();
-
-});
-
-
-// Close claim popup
-
-$('#claimClose')?.addEventListener('click', () => {
-
-  try {
-    sessionStorage.setItem(
-      'free360_claim_popup_seen',
-      '1'
-    );
-  } catch {}
-
-  closeClaim();
-
-});
-
-
-// Automatic popup
-
-if (claimModal && $('#freeSkinOpen')) {
-
-  let popupAlreadySeen = false;
-
-  try {
-    popupAlreadySeen =
-      sessionStorage.getItem(
-        'free360_claim_popup_seen'
-      ) === '1';
-  } catch {}
-
-  if (!popupAlreadySeen) {
-
-    window.setTimeout(() => {
-
-      let stillUnseen = false;
-
-      try {
-        stillUnseen =
-          sessionStorage.getItem(
-            'free360_claim_popup_seen'
-          ) !== '1';
-      } catch {
-        stillUnseen = true;
-      }
-
-      if (stillUnseen) {
-
-        try {
-          sessionStorage.setItem(
-            'free360_claim_popup_seen',
-            '1'
-          );
-        } catch {}
-
-        openClaim();
-
-      }
-
-    }, 2200);
-
-  }
-
-}
-
-
-// Close popup by clicking outside
-
-claimModal?.addEventListener('click', event => {
-
-  if (event.target === claimModal) {
-    closeClaim();
-  }
-
-});
-
-
-// =========================================
-// CLAIM FORM SUBMISSION
-// =========================================
-
-$('#claimForm')?.addEventListener(
-  'submit',
-  async event => {
-
-    event.preventDefault();
-
-    const formElement = event.currentTarget;
-
-    const form = new FormData(formElement);
-
-    const status = $('#claimStatus');
-
-    const submit = $(
-      'button[type="submit"]',
-      formElement
-    );
-
-    if (submit) {
-      submit.disabled = true;
-    }
-
-    if (status) {
-      status.textContent = 'Submitting your claim…';
-    }
-
-    try {
-
-      const response = await fetch('/api/claim', {
-
-        method: 'POST',
-
-        headers: {
-          'Content-Type': 'application/json'
-        },
-
-        body: JSON.stringify({
-
-          name: String(
-            form.get('claimName') || ''
-          ).trim(),
-
-          email: String(
-            form.get('claimEmail') || ''
-          ).trim(),
-
-          privacyConsent:
-            form.get('privacyConsent') === 'on',
-
-          marketingConsent:
-            form.get('marketingConsent') === 'on'
-
-        })
-
-      });
-
-      const result = await response
-        .json()
-        .catch(() => ({}));
-
-      if (!response.ok) {
-        throw new Error(
-          result.error ||
-          'Could not submit your claim. Please try again.'
-        );
-      }
-
-      if (status) {
-        status.textContent =
-          'Thank you! Your free skin claim request has been received.';
-      }
-
-      formElement.reset();
-
-    } catch (error) {
-
-      if (status) {
-
-        status.textContent =
-          error.message === 'Failed to fetch'
-            ? 'Claim registration is currently unavailable. Please try again later.'
-            : (
-              error.message ||
-              'Could not submit your claim.'
-            );
-
-      }
-
-    } finally {
-
-      if (submit) {
-        submit.disabled = false;
-      }
-
-    }
-
-  }
-);
-
-
-// =========================================
-// DEVICE FINDER DATABASE
-// =========================================
-
-const phoneBrands = [
-  'Apple',
-  'Samsung',
-  'Motorola',
-  'Vivo',
-  'Realme',
-  'HMD',
-  'Infinix',
-  'Google',
-  'Boltt',
-  'Tecno',
-  'AI+',
-  'Oppo',
-  'OnePlus',
-  'Poco',
-  'Nothing',
-  'Lava',
-  'Mivi',
-  'Redmi',
-  'Xiaomi'
-];
-
 
 const phoneModelsByBrand = {
 
@@ -1179,212 +524,47 @@ const phoneModelsByBrand = {
     'Galaxy F34'
   ],
 
-  Motorola: [
-    'Motorola Edge 70',
-    'Motorola Edge 60 Pro',
-    'Motorola Edge 60 Fusion',
-    'Motorola Edge 50 Pro',
-    'Motorola Edge 50 Fusion',
-    'Motorola Edge 40 Neo',
-    'Motorola Razr 60 Ultra',
-    'Motorola Razr 50',
-    'Moto G96',
-    'Moto G86',
-    'Moto G85',
-    'Moto G75',
-    'Moto G73',
-    'Moto G64',
-    'Moto G54',
-    'Moto G45',
-    'Moto G34',
-    'Moto G84',
-    'Moto G82',
-    'Moto G72',
-    'Moto G62',
-    'Moto G52',
-    'Moto G42',
-    'Moto G32',
-    'Moto G22',
-    'Moto G10',
-    'Moto E40',
-    'Moto E32'
+  Nothing: [
+    'Nothing Phone (4)',
+    'Nothing Phone (3)',
+    'Nothing Phone (3a) Pro',
+    'Nothing Phone (3a)',
+    'Nothing Phone (2a) Plus',
+    'Nothing Phone (2a)',
+    'Nothing Phone (2)',
+    'Nothing Phone (1)',
+    'CMF Phone 2 Pro',
+    'CMF Phone 1'
   ],
 
-  Vivo: [
-    'Vivo X300 Pro',
-    'Vivo X300',
-    'Vivo X200 Pro',
-    'Vivo X200',
-    'Vivo X100 Pro',
-    'Vivo X100',
-    'Vivo X90 Pro',
-    'Vivo X90',
-    'Vivo V60',
-    'Vivo V50',
-    'Vivo V40 Pro',
-    'Vivo V40',
-    'Vivo V30 Pro',
-    'Vivo V30',
-    'Vivo V29',
-    'Vivo V27',
-    'Vivo V25',
-    'Vivo V23',
-    'Vivo T4',
-    'Vivo T3 Ultra',
-    'Vivo T3 Pro',
-    'Vivo T3',
-    'Vivo T2 Pro',
-    'Vivo Y400',
-    'Vivo Y300',
-    'Vivo Y200',
-    'Vivo Y100',
-    'Vivo Y56',
-    'Vivo Y36',
-    'Vivo Y35',
-    'Vivo Y27',
-    'Vivo Y22',
-    'Vivo Y21'
-  ],
-
-  Realme: [
-    'Realme GT 8 Pro',
-    'Realme GT 7 Pro',
-    'Realme GT 7',
-    'Realme GT 6',
-    'Realme GT 6T',
-    'Realme 16 Pro+',
-    'Realme 16 Pro',
-    'Realme 15 Pro',
-    'Realme 14 Pro+',
-    'Realme 14 Pro',
-    'Realme 13 Pro+',
-    'Realme 13 Pro',
-    'Realme 12 Pro+',
-    'Realme 12 Pro',
-    'Realme 11 Pro+',
-    'Realme 11 Pro',
-    'Realme 10 Pro+',
-    'Realme 9 Pro+',
-    'Realme P4 Pro',
-    'Realme P3 Pro',
-    'Realme P1 Pro',
-    'Realme Narzo 80 Pro',
-    'Realme Narzo 70 Pro',
-    'Realme Narzo 60 Pro',
-    'Realme Narzo 50',
-    'Realme C75',
-    'Realme C67',
-    'Realme C65',
-    'Realme C55',
-    'Realme C53'
-  ],
-
-  HMD: [
-    'HMD Skyline',
-    'HMD Fusion',
-    'HMD Crest Max',
-    'HMD Crest',
-    'HMD Pulse Pro',
-    'HMD Pulse',
-    'Nokia X30',
-    'Nokia X20',
-    'Nokia X10',
-    'Nokia XR21',
-    'Nokia G60',
-    'Nokia G42',
-    'Nokia G21',
-    'Nokia G20',
-    'Nokia G11',
-    'Nokia G10',
-    'Nokia 8.3 5G',
-    'Nokia 8.1',
-    'Nokia 7.2',
-    'Nokia 6.1 Plus',
-    'Nokia 5.4',
-    'Nokia 3.4',
-    'Nokia 2.4'
-  ],
-
-  Infinix: [
-    'Infinix GT 30 Pro',
-    'Infinix GT 30',
-    'Infinix GT 20 Pro',
-    'Infinix GT 10 Pro',
-    'Infinix Note 50 Pro+',
-    'Infinix Note 50 Pro',
-    'Infinix Note 50',
-    'Infinix Note 40 Pro',
-    'Infinix Note 40',
-    'Infinix Note 30 Pro',
-    'Infinix Note 30',
-    'Infinix Zero 40',
-    'Infinix Zero 30',
-    'Infinix Hot 60 Pro+',
-    'Infinix Hot 60 Pro',
-    'Infinix Hot 50 Pro+',
-    'Infinix Hot 50',
-    'Infinix Hot 40 Pro',
-    'Infinix Hot 30',
-    'Infinix Smart 10',
-    'Infinix Smart 9',
-    'Infinix Smart 8'
-  ],
-
-  Google: [
-    'Pixel 10 Pro Fold',
-    'Pixel 10 Pro XL',
-    'Pixel 10 Pro',
-    'Pixel 10',
-    'Pixel 9 Pro Fold',
-    'Pixel 9 Pro XL',
-    'Pixel 9 Pro',
-    'Pixel 9',
-    'Pixel 9a',
-    'Pixel 8 Pro',
-    'Pixel 8',
-    'Pixel 8a',
-    'Pixel 7 Pro',
-    'Pixel 7',
-    'Pixel 7a',
-    'Pixel 6 Pro',
-    'Pixel 6',
-    'Pixel 6a',
-    'Pixel 5',
-    'Pixel 4a'
-  ],
-
-  Boltt: [],
-
-  Tecno: [
-    'Tecno Phantom V Fold2',
-    'Tecno Phantom V Flip2',
-    'Tecno Phantom V Fold',
-    'Tecno Phantom V Flip',
-    'Tecno Camon 40 Pro',
-    'Tecno Camon 40',
-    'Tecno Camon 30 Pro',
-    'Tecno Camon 30',
-    'Tecno Camon 20 Pro',
-    'Tecno Camon 20',
-    'Tecno Pova 7 Pro',
-    'Tecno Pova 7',
-    'Tecno Pova 6 Pro',
-    'Tecno Pova 6',
-    'Tecno Pova 5 Pro',
-    'Tecno Pova 5',
-    'Tecno Spark 30 Pro',
-    'Tecno Spark 30',
-    'Tecno Spark 20 Pro',
-    'Tecno Spark 20',
-    'Tecno Spark 10 Pro',
-    'Tecno Spark 10',
-    'Tecno Pop 9',
-    'Tecno Pop 8'
-  ],
-
-  'AI+': [
-    'AI+ Nova 5G',
-    'AI+ Nova 4G'
+  OnePlus: [
+    'OnePlus 15',
+    'OnePlus 15R',
+    'OnePlus 13',
+    'OnePlus 13R',
+    'OnePlus 13s',
+    'OnePlus 12',
+    'OnePlus 12R',
+    'OnePlus 11',
+    'OnePlus 11R',
+    'OnePlus 10 Pro',
+    'OnePlus 10T',
+    'OnePlus 10R',
+    'OnePlus 9 Pro',
+    'OnePlus 9',
+    'OnePlus 9R',
+    'OnePlus 8T',
+    'OnePlus 8',
+    'OnePlus Nord 6',
+    'OnePlus Nord 5',
+    'OnePlus Nord 4',
+    'OnePlus Nord 3',
+    'OnePlus Nord 2T',
+    'OnePlus Nord CE5',
+    'OnePlus Nord CE4',
+    'OnePlus Nord CE4 Lite',
+    'OnePlus Nord CE3',
+    'OnePlus Nord CE 3 Lite'
   ],
 
   Oppo: [
@@ -1421,34 +601,146 @@ const phoneModelsByBrand = {
     'Oppo A57'
   ],
 
-  OnePlus: [
-    'OnePlus 15',
-    'OnePlus 15R',
-    'OnePlus 13',
-    'OnePlus 13R',
-    'OnePlus 13s',
-    'OnePlus 12',
-    'OnePlus 12R',
-    'OnePlus 11',
-    'OnePlus 11R',
-    'OnePlus 10 Pro',
-    'OnePlus 10T',
-    'OnePlus 10R',
-    'OnePlus 9 Pro',
-    'OnePlus 9',
-    'OnePlus 9R',
-    'OnePlus 8T',
-    'OnePlus 8',
-    'OnePlus Nord 6',
-    'OnePlus Nord 5',
-    'OnePlus Nord 4',
-    'OnePlus Nord 3',
-    'OnePlus Nord 2T',
-    'OnePlus Nord CE5',
-    'OnePlus Nord CE4',
-    'OnePlus Nord CE4 Lite',
-    'OnePlus Nord CE3',
-    'OnePlus Nord CE 3 Lite'
+  Vivo: [
+    'Vivo X300 Pro',
+    'Vivo X300',
+    'Vivo X200 Pro',
+    'Vivo X200',
+    'Vivo X200 FE',
+    'Vivo X100 Pro',
+    'Vivo X100',
+    'Vivo X90 Pro',
+    'Vivo X90',
+    'Vivo V60',
+    'Vivo V60e',
+    'Vivo V50',
+    'Vivo V50e',
+    'Vivo V40 Pro',
+    'Vivo V40',
+    'Vivo V40e',
+    'Vivo V30 Pro',
+    'Vivo V30',
+    'Vivo V29 Pro',
+    'Vivo V29',
+    'Vivo V27 Pro',
+    'Vivo V27',
+    'Vivo T4 Ultra',
+    'Vivo T4',
+    'Vivo T4x',
+    'Vivo T3 Ultra',
+    'Vivo T3 Pro',
+    'Vivo T3',
+    'Vivo T3x',
+    'Vivo Y400',
+    'Vivo Y300',
+    'Vivo Y200',
+    'Vivo Y100',
+    'Vivo Y56',
+    'Vivo Y36',
+    'Vivo Y28',
+    'Vivo Y27',
+    'Vivo Y21'
+  ],
+
+  Motorola: [
+    'Motorola Edge 70',
+    'Motorola Edge 60 Pro',
+    'Motorola Edge 60 Fusion',
+    'Motorola Edge 50 Pro',
+    'Motorola Edge 50 Fusion',
+    'Motorola Edge 40 Neo',
+    'Motorola Razr 60 Ultra',
+    'Motorola Razr 50',
+    'Moto G96',
+    'Moto G86',
+    'Moto G85',
+    'Moto G75',
+    'Moto G73',
+    'Moto G64',
+    'Moto G54',
+    'Moto G45',
+    'Moto G34',
+    'Moto G84',
+    'Moto G82',
+    'Moto G72',
+    'Moto G62',
+    'Moto G52',
+    'Moto G42',
+    'Moto G32',
+    'Moto G31',
+    'Moto G22',
+    'Moto G14',
+    'Moto G13',
+    'Moto E13'
+  ],
+
+  Realme: [
+    'Realme GT 8 Pro',
+    'Realme GT 7 Pro',
+    'Realme GT 7',
+    'Realme GT 7T',
+    'Realme GT 6',
+    'Realme GT 6T',
+    'Realme 15 Pro',
+    'Realme 15',
+    'Realme 14 Pro+',
+    'Realme 14 Pro',
+    'Realme 14x',
+    'Realme 13 Pro+',
+    'Realme 13 Pro',
+    'Realme 13+',
+    'Realme 13',
+    'Realme 12 Pro+',
+    'Realme 12 Pro',
+    'Realme 12+',
+    'Realme 12',
+    'Realme 11 Pro+',
+    'Realme 11 Pro',
+    'Realme 11',
+    'Realme 10 Pro+',
+    'Realme 10 Pro',
+    'Realme 10',
+    'Realme Narzo 80 Pro',
+    'Realme Narzo 80x',
+    'Realme Narzo 70 Pro',
+    'Realme Narzo 70',
+    'Realme Narzo 60 Pro',
+    'Realme Narzo 60',
+    'Realme P4 Pro',
+    'Realme P4',
+    'Realme P3 Pro',
+    'Realme P3',
+    'Realme P2 Pro',
+    'Realme P1 Pro',
+    'Realme P1',
+    'Realme C75',
+    'Realme C65',
+    'Realme C63',
+    'Realme C55',
+    'Realme C53'
+  ],
+
+  Google: [
+    'Pixel 10 Pro Fold',
+    'Pixel 10 Pro XL',
+    'Pixel 10 Pro',
+    'Pixel 10',
+    'Pixel 9 Pro Fold',
+    'Pixel 9 Pro XL',
+    'Pixel 9 Pro',
+    'Pixel 9',
+    'Pixel 9a',
+    'Pixel 8 Pro',
+    'Pixel 8',
+    'Pixel 8a',
+    'Pixel 7 Pro',
+    'Pixel 7',
+    'Pixel 7a',
+    'Pixel 6 Pro',
+    'Pixel 6',
+    'Pixel 6a',
+    'Pixel 5',
+    'Pixel 4a'
   ],
 
   Poco: [
@@ -1483,41 +775,6 @@ const phoneModelsByBrand = {
     'Poco C75',
     'Poco C65'
   ],
-
-  Nothing: [
-    'Nothing Phone (4)',
-    'Nothing Phone (3)',
-    'Nothing Phone (3a) Pro',
-    'Nothing Phone (3a)',
-    'Nothing Phone (2a) Plus',
-    'Nothing Phone (2a)',
-    'Nothing Phone (2)',
-    'Nothing Phone (1)',
-    'CMF Phone 2 Pro',
-    'CMF Phone 1'
-  ],
-
-  Lava: [
-    'Lava Agni 4',
-    'Lava Agni 3',
-    'Lava Agni 2',
-    'Lava Agni 5G',
-    'Lava Blaze AMOLED 2',
-    'Lava Blaze Curve 5G',
-    'Lava Blaze X',
-    'Lava Blaze 5G',
-    'Lava Blaze 3',
-    'Lava Blaze 2',
-    'Lava Storm Play',
-    'Lava Storm 5G',
-    'Lava Yuva 5G',
-    'Lava Yuva 3',
-    'Lava Yuva 2',
-    'Lava O3',
-    'Lava O2'
-  ],
-
-  Mivi: [],
 
   Redmi: [
     'Redmi Note 15 Pro+',
@@ -1577,794 +834,2068 @@ const phoneModelsByBrand = {
     'Mi A3',
     'Mi A2',
     'Mi A1'
-  ]
+  ],
+
+  HMD: [
+    'HMD Skyline',
+    'HMD Fusion',
+    'HMD Crest Max',
+    'HMD Crest',
+    'HMD Pulse Pro',
+    'HMD Pulse+',
+    'HMD Pulse',
+    'HMD Vibe',
+    'HMD Arc'
+  ],
+
+  Infinix: [
+    'Infinix GT 30 Pro',
+    'Infinix GT 20 Pro',
+    'Infinix GT 10 Pro',
+    'Infinix Note 50 Pro+',
+    'Infinix Note 50 Pro',
+    'Infinix Note 50',
+    'Infinix Note 40 Pro+',
+    'Infinix Note 40 Pro',
+    'Infinix Note 40',
+    'Infinix Note 30 Pro',
+    'Infinix Note 30',
+    'Infinix Zero 40',
+    'Infinix Zero 30',
+    'Infinix Hot 60 Pro+',
+    'Infinix Hot 60 Pro',
+    'Infinix Hot 50 Pro+',
+    'Infinix Hot 50',
+    'Infinix Hot 40 Pro',
+    'Infinix Hot 30',
+    'Infinix Smart 10',
+    'Infinix Smart 9',
+    'Infinix Smart 8'
+  ],
+
+  Tecno: [
+    'Tecno Phantom V Fold2',
+    'Tecno Phantom V Flip2',
+    'Tecno Phantom V Fold',
+    'Tecno Phantom V Flip',
+    'Tecno Camon 40 Pro',
+    'Tecno Camon 40',
+    'Tecno Camon 30 Pro',
+    'Tecno Camon 30',
+    'Tecno Camon 20 Pro',
+    'Tecno Camon 20',
+    'Tecno Pova 7 Pro',
+    'Tecno Pova 7',
+    'Tecno Pova 6 Pro',
+    'Tecno Pova 6',
+    'Tecno Pova 5 Pro',
+    'Tecno Pova 5',
+    'Tecno Spark 30 Pro',
+    'Tecno Spark 30',
+    'Tecno Spark 20 Pro',
+    'Tecno Spark 20',
+    'Tecno Spark 10 Pro',
+    'Tecno Spark 10',
+    'Tecno Pop 9',
+    'Tecno Pop 8'
+  ],
+
+  Lava: [
+    'Lava Agni 4',
+    'Lava Agni 3',
+    'Lava Agni 2',
+    'Lava Agni 5G',
+    'Lava Blaze AMOLED 2',
+    'Lava Blaze Curve 5G',
+    'Lava Blaze X',
+    'Lava Blaze 5G',
+    'Lava Blaze 3',
+    'Lava Blaze 2',
+    'Lava Storm Play',
+    'Lava Storm 5G',
+    'Lava Yuva 5G',
+    'Lava Yuva 3',
+    'Lava Yuva 2',
+    'Lava O3',
+    'Lava O2'
+  ],
+
+  'AI+': [
+    'AI+ Nova 5G',
+    'AI+ Nova 4G'
+  ],
+
+  Boltt: [],
+
+  Mivi: []
 
 };
 
+// =========================================
+// UNIVERSAL SEARCH DATABASE
+// =========================================
+
+const phoneBrands =
+  Object.keys(phoneModelsByBrand);
+
+const searchInput = $('#universalSearch');
+const searchDropdown = $('#searchDropdown');
+const searchResults = $('#searchResults');
+const searchClear = $('#searchClear');
+
+const normalize = value =>
+  String(value || '')
+    .toLowerCase()
+    .replace(/[^a-z0-9+]/g, '');
+
+const searchEntries = phoneBrands.flatMap(
+  brand => [
+
+    {
+      brand,
+      label: brand,
+      type: 'Brand'
+    },
+
+    ...phoneModelsByBrand[brand].map(
+      model => ({
+        brand,
+        label: model,
+        type: 'Model'
+      })
+    )
+
+  ]
+);
+
+const productEntries = $$('.product').map(
+  element => ({
+    label:
+      element.querySelector('h3')?.textContent || '',
+    type: 'Product',
+    element
+  })
+);
 
 // =========================================
-// ADVANCED DEVICE FINDER
+// SEARCH HELPERS
 // =========================================
 
-(() => {
+function makeButton(label, callback) {
 
-  const form = $('#deviceFinder');
+  const button =
+    document.createElement('button');
 
-  const brandInput = $('#phoneBrand');
+  button.type = 'button';
+  button.textContent = label;
 
-  const modelInput = $('#phoneModel');
+  button.addEventListener(
+    'click',
+    callback
+  );
 
-  const brandMenu = $('#brandDropdown');
+  return button;
+}
 
-  const modelMenu = $('#modelDropdown');
-
-  const brandClear = $('#brandClear');
-
-  const modelClear = $('#modelClear');
+function setDeviceMessage(text, state = '') {
 
   const message = $('#deviceMessage');
 
-  const recentWrap = $('#recentDevices');
+  if (!message) return;
 
-  const recentList = $('#recentDeviceList');
+  message.textContent = text;
+  message.dataset.state = state;
+}
 
+function hideSearch() {
+
+  if (searchDropdown) {
+    searchDropdown.hidden = true;
+  }
+
+  searchInput?.setAttribute(
+    'aria-expanded',
+    'false'
+  );
+}
+
+// =========================================
+// RECENTLY SEARCHED DEVICES
+// =========================================
+
+function readRecentDevices() {
+
+  try {
+
+    const saved = JSON.parse(
+      localStorage.getItem(RECENT_KEY) || '[]'
+    );
+
+    return Array.isArray(saved)
+      ? saved.filter(
+          item => typeof item === 'string'
+        ).slice(0, 6)
+      : [];
+
+  } catch {
+    return [];
+  }
+}
+
+function saveRecentDevice(device) {
+
+  const recent = [
+    device,
+    ...readRecentDevices().filter(
+      item => item !== device
+    )
+  ].slice(0, 6);
+
+  try {
+
+    localStorage.setItem(
+      RECENT_KEY,
+      JSON.stringify(recent)
+    );
+
+  } catch {}
+
+}
+
+function renderRecentDevices() {
+
+  const wrapper = $('#recentDevices');
+  const list = $('#recentDeviceList');
+
+  if (!wrapper || !list) return;
+
+  list.replaceChildren();
+
+  const recent = readRecentDevices();
+
+  wrapper.hidden = !recent.length;
+
+  recent.forEach(device => {
+
+    list.append(
+      makeButton(device, () => {
+        chooseDevice('', device);
+      })
+    );
+
+  });
+
+}
+
+// =========================================
+// SELECT PHONE MODEL
+// =========================================
+
+function chooseDevice(brand, model) {
+
+  selectedDevice =
+    brand &&
+    !normalize(model).startsWith(normalize(brand))
+      ? `${brand} ${model}`
+      : model;
+
+  if (searchInput) {
+    searchInput.value = selectedDevice;
+  }
+
+  if (searchClear) {
+    searchClear.hidden = false;
+  }
+
+  saveRecentDevice(selectedDevice);
+
+  const selected = $('#selectedDevice');
+  const name = $('#selectedDeviceName');
+
+  if (selected) {
+    selected.hidden = false;
+  }
+
+  if (name) {
+
+    name.textContent =
+      selectedDevice +
+      ' — compatibility not yet verified';
+
+  }
+
+  setDeviceMessage(
+    `Selected device: ${selectedDevice}. Please confirm case compatibility before ordering.`,
+    'success'
+  );
+
+  hideSearch();
+
+  $('#shop')?.scrollIntoView({
+    behavior: 'smooth'
+  });
+
+}
+
+// =========================================
+// BRAND MODEL COLLECTION
+// =========================================
+
+function showBrand(brand) {
+
+  hideSearch();
+
+  const panel = $('#modelCollection');
+  const grid = $('#modelGrid');
+  const title = $('#selectedBrandTitle');
+
+  if (!panel || !grid) return;
+
+  panel.hidden = false;
+
+  if (title) {
+    title.textContent = `${brand} Models`;
+  }
+
+  grid.replaceChildren();
+
+  $$('.brand-card').forEach(button => {
+
+    button.classList.toggle(
+      'active',
+      button.dataset.brand === brand
+    );
+
+  });
+
+  const models =
+    phoneModelsByBrand[brand] || [];
+
+  models.forEach(model => {
+
+    const button = makeButton(
+      model,
+      () => chooseDevice(brand, model)
+    );
+
+    button.className = 'model-card';
+
+    grid.append(button);
+
+  });
+
+  if (!models.length) {
+
+    const message =
+      document.createElement('p');
+
+    message.textContent =
+      'No models listed for this brand yet. Contact support for availability.';
+
+    grid.append(message);
+
+  }
+
+  panel.scrollIntoView({
+    behavior: 'smooth',
+    block: 'nearest'
+  });
+
+}
+
+// =========================================
+// UNIVERSAL LIVE SEARCH
+// =========================================
+
+function renderSearch() {
 
   if (
-    !form ||
-    !brandInput ||
-    !modelInput ||
-    !brandMenu ||
-    !modelMenu
-  ) {
-    return;
-  }
+    !searchInput ||
+    !searchResults ||
+    !searchDropdown
+  ) return;
 
+  const query =
+    normalize(searchInput.value);
 
-  const RECENT_KEY = 'free360_recent_devices';
+  searchResults.replaceChildren();
 
-  let chosenBrand = '';
+  const allEntries = [
+    ...searchEntries,
+    ...productEntries
+  ];
 
-  let brandActive = -1;
+  const matches = query
 
-  let modelActive = -1;
+    ? allEntries.filter(entry =>
 
+        normalize(entry.label).includes(query) ||
 
-  const norm = value =>
-    String(value || '')
-      .trim()
-      .toLocaleLowerCase();
+        normalize(
+          `${entry.brand || ''} ${entry.label}`
+        ).includes(query)
 
+      )
 
-  // Show message
+    : searchEntries.filter(
+        entry => entry.type === 'Brand'
+      );
 
-  function say(text, state = '') {
+  matches.sort((a, b) => {
 
-    if (!message) return;
+    const score = entry => {
 
-    message.textContent = text;
+      const label = normalize(entry.label);
 
-    message.dataset.state = state;
+      if (label === query) return 0;
+      if (label.startsWith(query)) return 1;
 
-  }
+      return 2;
+    };
 
+    return score(a) - score(b);
 
-  // Hide dropdown
+  });
 
-  function hide(menu) {
+  matches.slice(0, 100).forEach(entry => {
 
-    menu.hidden = true;
+    const button = makeButton(
+      entry.label,
+      () => {
 
-    menu.innerHTML = '';
+        if (entry.type === 'Brand') {
 
-  }
+          showBrand(entry.brand);
 
+        } else if (entry.type === 'Model') {
 
-  // Show dropdown
+          chooseDevice(
+            entry.brand,
+            entry.label
+          );
 
-  function show(menu) {
+        } else {
 
-    menu.hidden = false;
+          hideSearch();
 
-  }
+          $('.filter[data-filter="all"]')?.click();
 
+          entry.element?.scrollIntoView({
+            behavior: 'smooth',
+            block: 'center'
+          });
 
-  // Clear buttons visibility
+        }
 
-  function clearVisibility() {
-
-    if (brandClear) {
-      brandClear.hidden = !brandInput.value;
-    }
-
-    if (modelClear) {
-      modelClear.hidden = !modelInput.value;
-    }
-
-  }
-
-
-  // Draw dropdown options
-
-  function draw(
-    menu,
-    values,
-    select,
-    emptyText,
-    which
-  ) {
-
-    menu.replaceChildren();
-
-    if (!values.length) {
-
-      const empty = document.createElement('div');
-
-      empty.className = 'finder-empty';
-
-      empty.textContent = emptyText;
-
-      menu.append(empty);
-
-      show(menu);
-
-      return;
-
-    }
-
-
-    values.slice(0, 60).forEach(value => {
-
-      const option = document.createElement('button');
-
-      option.type = 'button';
-
-      option.className = 'finder-option';
-
-      option.setAttribute('role', 'option');
-
-      option.textContent = value;
-
-
-      option.addEventListener('mousedown', event => {
-        event.preventDefault();
-      });
-
-
-      option.addEventListener('click', () => {
-        select(value);
-      });
-
-
-      menu.append(option);
-
-    });
-
-
-    if (which === 'brand') {
-      brandActive = -1;
-    } else {
-      modelActive = -1;
-    }
-
-    show(menu);
-
-  }
-
-
-  // Select brand
-
-  function selectBrand(brand) {
-
-    chosenBrand = brand;
-
-    brandInput.value = brand;
-
-    modelInput.value = '';
-
-    modelInput.disabled = false;
-
-
-    modelInput.placeholder =
-      (phoneModelsByBrand[brand] || []).length
-        ? 'Search your phone model'
-        : 'Enter your phone model';
-
-
-    hide(brandMenu);
-
-    hide(modelMenu);
-
-    clearVisibility();
-
-
-    say(
-      `Now search your ${brand} phone model.`
+      }
     );
 
-    modelInput.focus();
+    button.className = 'search-result';
+
+    const label =
+      document.createElement('span');
+
+    const strong =
+      document.createElement('strong');
+
+    strong.textContent = entry.label;
+
+    const small =
+      document.createElement('small');
+
+    small.textContent =
+      entry.type === 'Model'
+        ? `${entry.brand} · Phone Model`
+        : entry.type;
+
+    label.append(strong, small);
+
+    button.replaceChildren(label);
+
+    searchResults.append(button);
+
+  });
+
+  if (!matches.length) {
+
+    const empty =
+      document.createElement('div');
+
+    empty.className = 'search-empty';
+
+    empty.textContent =
+      'No matching brand, model or product found.';
+
+    searchResults.append(empty);
 
   }
 
+  renderRecentDevices();
 
-  // Search brands
+  if (query && $('#recentDevices')) {
 
-  function searchBrands() {
-
-    const q = norm(brandInput.value);
-
-    chosenBrand = '';
-
-    modelInput.value = '';
-
-    modelInput.disabled = true;
-
-    modelInput.placeholder = 'Select brand first';
-
-    hide(modelMenu);
-
-
-    const matches = phoneBrands.filter(brand =>
-      norm(brand).includes(q)
-    );
-
-
-    draw(
-      brandMenu,
-      matches,
-      selectBrand,
-      'No matching brand found.',
-      'brand'
-    );
-
-
-    clearVisibility();
+    $('#recentDevices').hidden = true;
 
   }
 
+  searchDropdown.hidden = false;
 
-  // Search models
+  searchInput.setAttribute(
+    'aria-expanded',
+    'true'
+  );
 
-  function searchModels() {
+  if (searchClear) {
 
-    if (!chosenBrand) {
-
-      hide(modelMenu);
-
-      return;
-
-    }
-
-
-    const q = norm(modelInput.value);
-
-    const models =
-      phoneModelsByBrand[chosenBrand] || [];
-
-
-    const matches = models.filter(model =>
-      norm(model).includes(q)
-    );
-
-
-    draw(
-      modelMenu,
-      matches,
-
-      value => {
-
-        modelInput.value = value;
-
-        hide(modelMenu);
-
-        clearVisibility();
-
-        say(
-          `Selected device: ${chosenBrand} ${value}`
-        );
-
-      },
-
-      models.length
-        ? 'No matching model found. You can enter the model manually.'
-        : 'No suggestions for this brand. Enter your model manually.',
-
-      'model'
-    );
+    searchClear.hidden =
+      !searchInput.value;
 
   }
 
+}
 
-  // Keyboard navigation
+// =========================================
+// SEARCH EVENTS
+// =========================================
 
-  function keyboard(
-    event,
-    menu,
-    select,
-    which
-  ) {
+searchInput?.addEventListener(
+  'input',
+  renderSearch
+);
 
-    const options = [
-      ...menu.querySelectorAll('.finder-option')
-    ];
+searchInput?.addEventListener(
+  'focus',
+  renderSearch
+);
 
+$('#deviceFinder')?.addEventListener(
+  'submit',
+  event => {
+
+    event.preventDefault();
+
+    searchResults
+      ?.querySelector('button')
+      ?.click();
+
+  }
+);
+
+searchInput?.addEventListener(
+  'keydown',
+  event => {
 
     if (event.key === 'Escape') {
 
-      hide(menu);
-
-      return;
+      hideSearch();
 
     }
-
-
-    if (!options.length) return;
-
-
-    let active =
-      which === 'brand'
-        ? brandActive
-        : modelActive;
-
 
     if (event.key === 'ArrowDown') {
 
       event.preventDefault();
 
-      active = Math.min(
-        active + 1,
-        options.length - 1
-      );
+      searchResults
+        ?.querySelector('button')
+        ?.focus();
 
-    } else if (event.key === 'ArrowUp') {
+    }
+
+  }
+);
+
+searchDropdown?.addEventListener(
+  'keydown',
+  event => {
+
+    const buttons =
+      $$('button', searchDropdown);
+
+    const index =
+      buttons.indexOf(document.activeElement);
+
+    if (event.key === 'ArrowDown') {
 
       event.preventDefault();
 
-      active = Math.max(
-        active - 1,
-        0
-      );
+      buttons[
+        Math.min(index + 1, buttons.length - 1)
+      ]?.focus();
 
-    } else if (
-      event.key === 'Enter' &&
-      active >= 0
+    }
+
+    if (event.key === 'ArrowUp') {
+
+      event.preventDefault();
+
+      if (index <= 0) {
+
+        searchInput?.focus();
+
+      } else {
+
+        buttons[index - 1]?.focus();
+
+      }
+
+    }
+
+    if (event.key === 'Escape') {
+
+      searchInput?.focus();
+      hideSearch();
+
+    }
+
+  }
+);
+
+searchClear?.addEventListener(
+  'click',
+  () => {
+
+    if (!searchInput) return;
+
+    searchInput.value = '';
+    searchInput.focus();
+
+    renderSearch();
+
+  }
+);
+
+document.addEventListener(
+  'click',
+  event => {
+
+    if (
+      !event.target.closest('.universal-search')
     ) {
 
-      event.preventDefault();
-
-      select(options[active].textContent);
-
-      return;
-
-    } else {
-
-      return;
-
-    }
-
-
-    options.forEach((element, index) => {
-
-      element.classList.toggle(
-        'active',
-        index === active
-      );
-
-
-      if (index === active) {
-
-        element.scrollIntoView({
-          block: 'nearest'
-        });
-
-      }
-
-    });
-
-
-    if (which === 'brand') {
-
-      brandActive = active;
-
-    } else {
-
-      modelActive = active;
+      hideSearch();
 
     }
 
   }
-
-
-  // Read recent devices
-
-  function recentRead() {
-
-    try {
-
-      const value = JSON.parse(
-        localStorage.getItem(RECENT_KEY) || '[]'
-      );
-
-      return Array.isArray(value)
-        ? value
-        : [];
-
-    } catch {
-
-      return [];
-
-    }
-
-  }
-
-
-  // Render recent devices
-
-  function renderRecent() {
-
-    if (!recentWrap || !recentList) return;
-
-
-    const recent = recentRead();
-
-    recentList.replaceChildren();
-
-    recentWrap.hidden = !recent.length;
-
-
-    recent.forEach(device => {
-
-      const button = document.createElement('button');
-
-      button.type = 'button';
-
-      button.className = 'recent-device';
-
-      button.textContent = device;
-
-
-      button.addEventListener('click', () => {
-
-        const brand = phoneBrands.find(item =>
-          device.startsWith(item + ' ')
-        );
-
-
-        if (!brand) return;
-
-
-        selectBrand(brand);
-
-
-        modelInput.value =
-          device.slice(brand.length).trim();
-
-
-        clearVisibility();
-
-
-        say(`Selected device: ${device}`);
-
-      });
-
-
-      recentList.append(button);
-
-    });
-
-  }
-
-
-  // Save recent device
-
-  function saveRecent(device) {
-
-    const next = [
-
-      device,
-
-      ...recentRead().filter(
-        item => item !== device
-      )
-
-    ].slice(0, 6);
-
-
-    try {
-
-      localStorage.setItem(
-        RECENT_KEY,
-        JSON.stringify(next)
-      );
-
-    } catch {}
-
-
-    renderRecent();
-
-  }
-
-
-  // =======================================
-  // BRAND INPUT EVENTS
-  // =======================================
-
-  brandInput.addEventListener(
-    'input',
-    searchBrands
-  );
-
-  brandInput.addEventListener(
-    'focus',
-    searchBrands
-  );
-
-  brandInput.addEventListener(
-    'keydown',
-    event => {
-
-      keyboard(
-        event,
-        brandMenu,
-        selectBrand,
-        'brand'
-      );
-
-    }
-  );
-
-
-  // =======================================
-  // MODEL INPUT EVENTS
-  // =======================================
-
-  modelInput.addEventListener(
-    'input',
-    () => {
-
-      searchModels();
-
-      clearVisibility();
-
-    }
-  );
-
-
-  modelInput.addEventListener(
-    'focus',
-    () => {
-
-      if (chosenBrand) {
-        searchModels();
-      }
-
-    }
-  );
-
-
-  modelInput.addEventListener(
-    'keydown',
-    event => {
-
-      keyboard(
-        event,
-        modelMenu,
-
-        value => {
-
-          modelInput.value = value;
-
-          hide(modelMenu);
-
-          clearVisibility();
-
-        },
-
-        'model'
-      );
-
-    }
-  );
-
-
-  // =======================================
-  // CLEAR BRAND
-  // =======================================
-
-  brandClear?.addEventListener(
-    'click',
-    () => {
-
-      brandInput.value = '';
-
-      modelInput.value = '';
-
-      chosenBrand = '';
-
-      modelInput.disabled = true;
-
-      modelInput.placeholder = 'Select brand first';
-
-
-      hide(brandMenu);
-
-      hide(modelMenu);
-
-      clearVisibility();
-
-      say('');
-
-      brandInput.focus();
-
-    }
-  );
-
-
-  // =======================================
-  // CLEAR MODEL
-  // =======================================
-
-  modelClear?.addEventListener(
-    'click',
-    () => {
-
-      modelInput.value = '';
-
-      hide(modelMenu);
-
-      clearVisibility();
-
-      modelInput.focus();
-
-    }
-  );
-
-
-  // =======================================
-  // DEVICE FINDER SUBMIT
-  // =======================================
-
-  form.addEventListener(
-    'submit',
-    event => {
-
-      event.preventDefault();
-
-
-      if (
-        !chosenBrand ||
-        norm(brandInput.value) !== norm(chosenBrand)
-      ) {
-
-        say(
-          'Please select a phone brand from the suggestions.',
-          'error'
-        );
-
-        brandInput.focus();
-
-        return;
-
-      }
-
-
-      const model = modelInput.value.trim();
-
-
-      if (!model) {
-
-        say(
-          'Please select or enter your phone model.',
-          'error'
-        );
-
-        modelInput.focus();
-
-        return;
-
-      }
-
-
-      const device = `${chosenBrand} ${model}`;
-
-
-      saveRecent(device);
-
-
-      hide(brandMenu);
-
-      hide(modelMenu);
-
-
-      say(
-        `Selected device: ${device}. Please confirm exact compatibility before ordering.`,
-        'success'
-      );
-
-
-      $('#shop')?.scrollIntoView({
-        behavior: 'smooth'
-      });
-
-    }
-  );
-
-
-  // =======================================
-  // CLOSE DROPDOWNS ON OUTSIDE CLICK
-  // =======================================
-
-  document.addEventListener(
-    'click',
-    event => {
-
-      if (!form.contains(event.target)) {
-
-        hide(brandMenu);
-
-        hide(modelMenu);
-
-      }
-
-    }
-  );
-
-
-  // =======================================
-  // INITIAL STATE
-  // =======================================
-
-  modelInput.disabled = true;
-
-  modelInput.placeholder = 'Select brand first';
-
-  hide(brandMenu);
-
-  hide(modelMenu);
-
-  clearVisibility();
-
-  renderRecent();
-
-})();
-
+);
 
 // =========================================
-// KEYBOARD ESCAPE
+// BRAND CAROUSEL
 // =========================================
 
-document.addEventListener('keydown', event => {
+$$('.brand-card').forEach(button => {
 
-  if (event.key !== 'Escape') return;
+  button.addEventListener(
+    'click',
+    () => {
 
+      showBrand(button.dataset.brand);
 
-  if (claimModal && !claimModal.hidden) {
-
-    closeClaim();
-
-  }
-
-
-  if (checkoutModal && !checkoutModal.hidden) {
-
-    closeCheckout();
-
-  }
-
-
-  closeCart();
+    }
+  );
 
 });
 
+$('#brandPrev')?.addEventListener(
+  'click',
+  () => {
+
+    $('#brandCarousel')?.scrollBy({
+      left: -300,
+      behavior: 'smooth'
+    });
+
+  }
+);
+
+$('#brandNext')?.addEventListener(
+  'click',
+  () => {
+
+    $('#brandCarousel')?.scrollBy({
+      left: 300,
+      behavior: 'smooth'
+    });
+
+  }
+);
+
+$('#closeModels')?.addEventListener(
+  'click',
+  () => {
+
+    if ($('#modelCollection')) {
+
+      $('#modelCollection').hidden = true;
+
+    }
+
+    $$('.brand-card').forEach(button => {
+
+      button.classList.remove('active');
+
+    });
+
+  }
+);
+
+$('#changeDevice')?.addEventListener(
+  'click',
+  () => {
+
+    selectedDevice = '';
+
+    if ($('#selectedDevice')) {
+
+      $('#selectedDevice').hidden = true;
+
+    }
+
+    if (searchInput) {
+
+      searchInput.value = '';
+
+      searchInput.scrollIntoView({
+        behavior: 'smooth',
+        block: 'center'
+      });
+
+      searchInput.focus();
+
+    }
+
+    setDeviceMessage('');
+
+    renderSearch();
+
+  }
+);
 
 // =========================================
-// INITIAL CART RENDER
+// FREE SKIN CLAIM POPUP
+// =========================================
+
+const claimModal = $('#claimModal');
+const claimForm = $('#claimForm');
+
+function openClaim() {
+
+  if (!claimModal) return;
+
+  claimModal.hidden = false;
+
+  claimModal.setAttribute(
+    'aria-hidden',
+    'false'
+  );
+
+  syncBodyScroll();
+
+  $('#claimName')?.focus();
+
+}
+
+function closeClaim() {
+
+  if (!claimModal) return;
+
+  claimModal.hidden = true;
+
+  claimModal.setAttribute(
+    'aria-hidden',
+    'true'
+  );
+
+  syncBodyScroll();
+
+}
+
+function markClaimSeen() {
+
+  try {
+
+    sessionStorage.setItem(
+      'free360_claim_popup_seen',
+      '1'
+    );
+
+  } catch {}
+
+}
+
+$('#freeSkinOpen')?.addEventListener(
+  'click',
+  () => {
+
+    markClaimSeen();
+    openClaim();
+
+  }
+);
+
+$('#claimClose')?.addEventListener(
+  'click',
+  () => {
+
+    markClaimSeen();
+    closeClaim();
+
+  }
+);
+
+claimModal?.addEventListener(
+  'click',
+  event => {
+
+    if (event.target === claimModal) {
+
+      closeClaim();
+
+    }
+
+  }
+);
+
+// =========================================
+// AUTOMATIC POPUP
+// =========================================
+
+if (claimModal) {
+
+  let popupSeen = false;
+
+  try {
+
+    popupSeen =
+      sessionStorage.getItem(
+        'free360_claim_popup_seen'
+      ) === '1';
+
+  } catch {}
+
+  if (!popupSeen) {
+
+    window.setTimeout(() => {
+
+      let seen = false;
+
+      try {
+
+        seen =
+          sessionStorage.getItem(
+            'free360_claim_popup_seen'
+          ) === '1';
+
+      } catch {}
+
+      const cartOpened =
+        $('#cartDrawer')
+          ?.classList.contains('open');
+
+      const checkoutOpened =
+        $('#checkoutModal') &&
+        !$('#checkoutModal').hidden;
+
+      const searching =
+        document.activeElement === searchInput;
+
+      if (
+        !seen &&
+        !cartOpened &&
+        !checkoutOpened &&
+        !searching
+      ) {
+
+        markClaimSeen();
+        openClaim();
+
+      }
+
+    }, 2200);
+
+  }
+
+}
+
+// =========================================
+// CLAIM FORM SUBMISSION
+// =========================================
+
+claimForm?.addEventListener(
+  'submit',
+  async event => {
+
+    event.preventDefault();
+
+    const form =
+      new FormData(claimForm);
+
+    const status = $('#claimStatus');
+
+    const submit =
+      $('button[type="submit"]', claimForm);
+
+    if (submit?.disabled) return;
+
+    if (submit) {
+      submit.disabled = true;
+    }
+
+    if (status) {
+
+      status.textContent =
+        'Submitting your claim...';
+
+      status.dataset.state = '';
+
+    }
+
+    try {
+
+      const response = await fetch(
+        '/api/claim',
+        {
+
+          method: 'POST',
+
+          headers: {
+            'Content-Type': 'application/json'
+          },
+
+          body: JSON.stringify({
+
+            name: String(
+              form.get('name') ||
+              form.get('claimName') ||
+              ''
+            ).trim(),
+
+            email: String(
+              form.get('email') ||
+              form.get('claimEmail') ||
+              ''
+            ).trim(),
+
+            privacyConsent:
+              form.get('privacyConsent') === 'on',
+
+            marketingConsent:
+              form.get('marketingConsent') === 'on'
+
+          })
+
+        }
+      );
+
+      const result =
+        await response.json().catch(() => ({}));
+
+      if (!response.ok) {
+
+        throw new Error(
+          result.error ||
+          'Could not submit your claim.'
+        );
+
+      }
+
+      if (status) {
+
+        status.textContent =
+          'Thank you! Your free skin claim request has been received.';
+
+        status.dataset.state = 'success';
+
+      }
+
+      claimForm.reset();
+
+    } catch (error) {
+
+      if (status) {
+
+        status.textContent =
+          error.message ||
+          'Please try again.';
+
+        status.dataset.state = 'error';
+
+      }
+
+    } finally {
+
+      if (submit) {
+
+        submit.disabled = false;
+
+      }
+
+    }
+
+  }
+);
+
+// =========================================
+// CHECKOUT MODAL
+// =========================================
+
+const checkoutModal = $('#checkoutModal');
+const checkoutForm = $('#checkoutForm');
+const checkoutButton = $('#payNow');
+const checkoutMessage = $('#checkoutMessage');
+
+let paymentBusy = false;
+let verificationPending = false;
+
+function setCheckoutMessage(
+  message,
+  state = 'info'
+) {
+
+  if (!checkoutMessage) return;
+
+  checkoutMessage.textContent = message;
+  checkoutMessage.dataset.state = state;
+
+}
+
+function setPayButtonBusy(busy, label) {
+
+  paymentBusy = busy;
+
+  if (!checkoutButton) return;
+
+  checkoutButton.disabled =
+    busy || verificationPending;
+
+  checkoutButton.textContent =
+    label ||
+    (busy
+      ? 'Please wait...'
+      : 'Continue to Payment →');
+
+}
+
+function openCheckout() {
+
+  if (!cart.length || cartSubtotal() <= 0) {
+
+    alert(
+      'Please add a mobile case before checkout.'
+    );
+
+    return;
+  }
+
+  if (!checkoutModal) return;
+
+  closeCart();
+
+  checkoutModal.hidden = false;
+
+  checkoutModal.setAttribute(
+    'aria-hidden',
+    'false'
+  );
+
+  if (!verificationPending) {
+
+    setCheckoutMessage('');
+
+  }
+
+  syncBodyScroll();
+
+}
+
+function closeCheckout(force = false) {
+
+  if (
+    paymentBusy &&
+    !force
+  ) return;
+
+  if (!checkoutModal) return;
+
+  checkoutModal.hidden = true;
+
+  checkoutModal.setAttribute(
+    'aria-hidden',
+    'true'
+  );
+
+  syncBodyScroll();
+
+}
+
+$('#checkout')?.addEventListener(
+  'click',
+  openCheckout
+);
+
+$('#checkoutClose')?.addEventListener(
+  'click',
+  () => closeCheckout()
+);
+
+checkoutModal?.addEventListener(
+  'click',
+  event => {
+
+    if (event.target === checkoutModal) {
+
+      closeCheckout();
+
+    }
+
+  }
+);
+
+// =========================================
+// EMAIL SUGGESTIONS
+// =========================================
+
+const emailInput =
+  $('#checkoutForm input[name="email"]');
+
+emailInput?.addEventListener(
+  'input',
+  () => {
+
+    const list = $('#emailSuggestions');
+
+    if (!list) return;
+
+    list.replaceChildren();
+
+    const prefix =
+      emailInput.value.split('@')[0];
+
+    if (!prefix) return;
+
+    [
+      'gmail.com',
+      'outlook.com',
+      'yahoo.com',
+      'hotmail.com'
+    ].forEach(domain => {
+
+      const option =
+        document.createElement('option');
+
+      option.value =
+        `${prefix}@${domain}`;
+
+      list.append(option);
+
+    });
+
+  }
+);
+
+// =========================================
+// INDIA STATE AND CITY SUGGESTIONS
+// =========================================
+
+const cityMap = {
+
+  'Andhra Pradesh': [
+    'Visakhapatnam',
+    'Vijayawada',
+    'Guntur',
+    'Tirupati',
+    'Nellore',
+    'Kurnool'
+  ],
+
+  'Arunachal Pradesh': [
+    'Itanagar',
+    'Naharlagun',
+    'Pasighat'
+  ],
+
+  'Assam': [
+    'Guwahati',
+    'Silchar',
+    'Dibrugarh',
+    'Jorhat',
+    'Tezpur'
+  ],
+
+  'Bihar': [
+    'Patna',
+    'Gaya',
+    'Bhagalpur',
+    'Muzaffarpur',
+    'Darbhanga'
+  ],
+
+  'Chhattisgarh': [
+    'Raipur',
+    'Bilaspur',
+    'Durg',
+    'Bhilai'
+  ],
+
+  'Goa': [
+    'Panaji',
+    'Margao',
+    'Mapusa',
+    'Vasco da Gama'
+  ],
+
+  'Gujarat': [
+    'Ahmedabad',
+    'Surat',
+    'Vadodara',
+    'Rajkot',
+    'Gandhinagar',
+    'Bhavnagar'
+  ],
+
+  'Haryana': [
+    'Gurugram',
+    'Faridabad',
+    'Panipat',
+    'Ambala',
+    'Karnal',
+    'Hisar'
+  ],
+
+  'Himachal Pradesh': [
+    'Shimla',
+    'Solan',
+    'Mandi',
+    'Dharamshala'
+  ],
+
+  'Jharkhand': [
+    'Ranchi',
+    'Jamshedpur',
+    'Dhanbad',
+    'Bokaro',
+    'Deoghar'
+  ],
+
+  'Karnataka': [
+    'Bengaluru',
+    'Mysuru',
+    'Mangaluru',
+    'Hubballi',
+    'Dharwad',
+    'Belagavi',
+    'Kalaburagi',
+    'Shivamogga',
+    'Tumakuru',
+    'Udupi',
+    'Ballari',
+    'Davanagere'
+  ],
+
+  'Kerala': [
+    'Kochi',
+    'Thiruvananthapuram',
+    'Kozhikode',
+    'Thrissur',
+    'Kannur',
+    'Kollam',
+    'Palakkad',
+    'Alappuzha'
+  ],
+
+  'Madhya Pradesh': [
+    'Bhopal',
+    'Indore',
+    'Jabalpur',
+    'Gwalior',
+    'Ujjain',
+    'Sagar'
+  ],
+
+  'Maharashtra': [
+    'Mumbai',
+    'Pune',
+    'Nagpur',
+    'Nashik',
+    'Thane',
+    'Navi Mumbai',
+    'Solapur',
+    'Kolhapur',
+    'Amravati',
+    'Chhatrapati Sambhajinagar'
+  ],
+
+  'Manipur': [
+    'Imphal',
+    'Thoubal'
+  ],
+
+  'Meghalaya': [
+    'Shillong',
+    'Tura'
+  ],
+
+  'Mizoram': [
+    'Aizawl',
+    'Lunglei'
+  ],
+
+  'Nagaland': [
+    'Kohima',
+    'Dimapur'
+  ],
+
+  'Odisha': [
+    'Bhubaneswar',
+    'Cuttack',
+    'Rourkela',
+    'Puri',
+    'Sambalpur'
+  ],
+
+  'Punjab': [
+    'Ludhiana',
+    'Amritsar',
+    'Jalandhar',
+    'Patiala',
+    'Bathinda',
+    'Mohali'
+  ],
+
+  'Rajasthan': [
+    'Jaipur',
+    'Jodhpur',
+    'Udaipur',
+    'Kota',
+    'Ajmer',
+    'Bikaner',
+    'Alwar'
+  ],
+
+  'Sikkim': [
+    'Gangtok',
+    'Namchi'
+  ],
+
+  'Tamil Nadu': [
+    'Chennai',
+    'Coimbatore',
+    'Madurai',
+    'Tiruchirappalli',
+    'Salem',
+    'Tiruppur',
+    'Erode',
+    'Vellore',
+    'Tirunelveli',
+    'Hosur'
+  ],
+
+  'Telangana': [
+    'Hyderabad',
+    'Warangal',
+    'Karimnagar',
+    'Nizamabad',
+    'Khammam',
+    'Secunderabad'
+  ],
+
+  'Tripura': [
+    'Agartala',
+    'Udaipur'
+  ],
+
+  'Uttar Pradesh': [
+    'Lucknow',
+    'Noida',
+    'Greater Noida',
+    'Kanpur',
+    'Agra',
+    'Varanasi',
+    'Ghaziabad',
+    'Meerut',
+    'Prayagraj',
+    'Bareilly',
+    'Aligarh',
+    'Gorakhpur'
+  ],
+
+  'Uttarakhand': [
+    'Dehradun',
+    'Haridwar',
+    'Haldwani',
+    'Rishikesh',
+    'Roorkee'
+  ],
+
+  'West Bengal': [
+    'Kolkata',
+    'Howrah',
+    'Siliguri',
+    'Durgapur',
+    'Asansol',
+    'Bardhaman'
+  ],
+
+  'Delhi': [
+    'New Delhi',
+    'Delhi'
+  ],
+
+  'Chandigarh': [
+    'Chandigarh'
+  ],
+
+  'Jammu and Kashmir': [
+    'Jammu',
+    'Srinagar',
+    'Anantnag',
+    'Baramulla'
+  ],
+
+  'Ladakh': [
+    'Leh',
+    'Kargil'
+  ],
+
+  'Puducherry': [
+    'Puducherry',
+    'Karaikal',
+    'Mahe',
+    'Yanam'
+  ],
+
+  'Lakshadweep': [
+    'Kavaratti',
+    'Agatti'
+  ],
+
+  'Andaman and Nicobar Islands': [
+    'Sri Vijaya Puram',
+    'Diglipur'
+  ],
+
+  'Dadra and Nagar Haveli and Daman and Diu': [
+    'Silvassa',
+    'Daman',
+    'Diu'
+  ]
+
+};
+
+const stateInput =
+  $('#checkoutForm input[name="state"]');
+
+const cityInput =
+  $('#checkoutForm input[name="city"]');
+
+function updateCitySuggestions() {
+
+  const list = $('#citySuggestions');
+
+  if (!list || !stateInput) return;
+
+  list.replaceChildren();
+
+  const state = Object.keys(cityMap).find(
+    name =>
+      normalize(name) ===
+      normalize(stateInput.value)
+  );
+
+  const cities = cityMap[state] || [];
+
+  cities.forEach(city => {
+
+    const option =
+      document.createElement('option');
+
+    option.value = city;
+
+    list.append(option);
+
+  });
+
+}
+
+stateInput?.addEventListener(
+  'input',
+  updateCitySuggestions
+);
+
+stateInput?.addEventListener(
+  'change',
+  () => {
+
+    if (cityInput) {
+      cityInput.value = '';
+    }
+
+    updateCitySuggestions();
+
+  }
+);
+
+// =========================================
+// PHONE AND PIN CODE INPUT
+// =========================================
+
+const phoneInput =
+  $('#checkoutForm input[name="phone"]');
+
+phoneInput?.addEventListener(
+  'input',
+  () => {
+
+    phoneInput.value =
+      phoneInput.value
+        .replace(/\D/g, '')
+        .slice(0, 10);
+
+  }
+);
+
+const pincodeInput =
+  $('#checkoutForm input[name="pincode"]');
+
+pincodeInput?.addEventListener(
+  'input',
+  () => {
+
+    pincodeInput.value =
+      pincodeInput.value
+        .replace(/\D/g, '')
+        .slice(0, 6);
+
+  }
+);
+
+// =========================================
+// PAYMENT SUCCESS PAGE
+// =========================================
+
+function showThankYou(
+  verification,
+  orderData,
+  advance,
+  subtotal
+) {
+
+  const page = $('#thankYouPage');
+
+  if (!page) return;
+
+  const totalPaise = Number(
+    verification.totalPaise ??
+    orderData.totalPaise ??
+    subtotal * 100
+  );
+
+  const paidPaise = Number(
+    verification.paidPaise ??
+    orderData.amount
+  );
+
+  const balancePaise = Number(
+    verification.balancePaise ??
+    Math.max(0, totalPaise - paidPaise)
+  );
+
+  const fullPayment =
+    verification.paymentMode === 'full' ||
+    advance === 'full';
+
+  const values = {
+
+    thankYouOrderId:
+      verification.orderId ||
+      orderData.orderId,
+
+    thankYouStatus:
+      'Confirmed',
+
+    thankYouPaymentMode:
+      fullPayment
+        ? 'Full Payment'
+        : 'Advance + COD',
+
+    thankYouTotal:
+      money(totalPaise / 100),
+
+    thankYouPaid:
+      money(paidPaise / 100),
+
+    thankYouBalance:
+      money(balancePaise / 100),
+
+    thankYouMessage:
+      fullPayment
+
+        ? 'Thank you for shopping with FREE360. Your full payment has been verified.'
+
+        : 'Your advance payment has been verified. The remaining balance is payable on delivery.'
+
+  };
+
+  Object.entries(values).forEach(
+    ([id, value]) => {
+
+      const element = $('#' + id);
+
+      if (element) {
+
+        element.textContent = value;
+
+      }
+
+    }
+  );
+
+  closeCheckout(true);
+  closeCart();
+  closeClaim();
+
+  $$('main > section').forEach(section => {
+
+    section.hidden = section !== page;
+
+  });
+
+  page.hidden = false;
+
+  window.scrollTo({
+    top: 0,
+    behavior: 'smooth'
+  });
+
+}
+
+// =========================================
+// RAZORPAY CHECKOUT
+// =========================================
+
+checkoutForm?.addEventListener(
+  'submit',
+  async event => {
+
+    event.preventDefault();
+
+    if (
+      paymentBusy ||
+      verificationPending
+    ) return;
+
+    if (!cart.length || cartSubtotal() <= 0) {
+
+      setCheckoutMessage(
+        'Your cart is empty.',
+        'error'
+      );
+
+      return;
+
+    }
+
+    if (!window.Razorpay) {
+
+      setCheckoutMessage(
+        'Secure payment could not load. Please refresh the page.',
+        'error'
+      );
+
+      return;
+
+    }
+
+    const form =
+      new FormData(checkoutForm);
+
+    const get = name =>
+      String(form.get(name) || '').trim();
+
+    const customer = {
+
+      name: get('name'),
+
+      email: get('email'),
+
+      phone: get('phone').replace(/\D/g, ''),
+
+      phoneModel:
+        selectedDevice || 'Not provided',
+
+      houseFlat: get('houseFlat'),
+
+      area: get('area'),
+
+      landmark: get('landmark'),
+
+      address: [
+        get('houseFlat'),
+        get('area'),
+        get('landmark')
+      ].filter(Boolean).join(', '),
+
+      city: get('city'),
+
+      state: get('state'),
+
+      pincode: get('pincode')
+
+    };
+
+    const advance = get('advance');
+
+    if (
+      !['30', 'full'].includes(advance)
+    ) {
+
+      setCheckoutMessage(
+        'Please select a valid payment option.',
+        'error'
+      );
+
+      return;
+
+    }
+
+    if (
+      !/^[6-9]\d{9}$/.test(customer.phone)
+    ) {
+
+      setCheckoutMessage(
+        'Please enter a valid mobile number.',
+        'error'
+      );
+
+      return;
+
+    }
+
+    if (
+      !/^[1-9]\d{5}$/.test(customer.pincode)
+    ) {
+
+      setCheckoutMessage(
+        'Please enter a valid PIN code.',
+        'error'
+      );
+
+      return;
+
+    }
+
+    const items = cart.map(item => ({
+
+      name: item.name,
+
+      qty: item.qty
+
+    }));
+
+    const subtotal = cartSubtotal();
+
+    setPayButtonBusy(
+      true,
+      'Creating secure payment...'
+    );
+
+    setCheckoutMessage(
+      'Connecting securely to Razorpay.'
+    );
+
+    try {
+
+      const response = await fetch(
+        '/api/payment/create-order',
+        {
+
+          method: 'POST',
+
+          headers: {
+            'Content-Type': 'application/json'
+          },
+
+          body: JSON.stringify({
+
+            customer,
+
+            items,
+
+            advance,
+
+            paymentOption: advance
+
+          })
+
+        }
+      );
+
+      const data =
+        await response.json().catch(() => ({}));
+
+      if (!response.ok) {
+
+        throw new Error(
+          data.error ||
+          'Checkout could not start.'
+        );
+
+      }
+
+      if (
+        !data.keyId ||
+        !data.razorpayOrderId ||
+        !data.orderId ||
+        !Number.isInteger(Number(data.amount)) ||
+        Number(data.amount) <= 0
+      ) {
+
+        throw new Error(
+          'The payment service returned incomplete details.'
+        );
+
+      }
+
+      const options = {
+
+        key: data.keyId,
+
+        amount: Number(data.amount),
+
+        currency: data.currency || 'INR',
+
+        name: 'FREE360',
+
+        description:
+          advance === 'full'
+
+            ? 'Full Payment'
+
+            : '₹30 Advance + Balance COD',
+
+        order_id: data.razorpayOrderId,
+
+        prefill: {
+
+          name: customer.name,
+
+          email: customer.email,
+
+          contact: customer.phone
+
+        },
+
+        notes: {
+
+          free360_order_id: data.orderId
+
+        },
+
+        theme: {
+
+          color: '#FF7900'
+
+        },
+
+        modal: {
+
+          ondismiss: () => {
+
+            if (verificationPending) return;
+
+            setCheckoutMessage(
+              'Payment was not completed. Your order is not confirmed.'
+            );
+
+            setPayButtonBusy(false);
+
+          }
+
+        },
+
+        handler: async paymentResponse => {
+
+          verificationPending = true;
+
+          setPayButtonBusy(
+            true,
+            'Verifying payment...'
+          );
+
+          setCheckoutMessage(
+            'Verifying your payment securely.'
+          );
+
+          try {
+
+            const verifyResponse = await fetch(
+              '/api/payment/verify',
+              {
+
+                method: 'POST',
+
+                headers: {
+                  'Content-Type': 'application/json'
+                },
+
+                body: JSON.stringify({
+
+                  ...paymentResponse,
+
+                  orderId: data.orderId
+
+                })
+
+              }
+            );
+
+            const verification =
+              await verifyResponse
+                .json()
+                .catch(() => ({}));
+
+            if (
+              !verifyResponse.ok ||
+              !verification.success
+            ) {
+
+              throw new Error(
+                verification.error ||
+                'Payment verification could not be completed.'
+              );
+
+            }
+
+            verificationPending = false;
+
+            cart = [];
+
+            renderCart();
+
+            checkoutForm.reset();
+
+            setPayButtonBusy(false);
+
+            showThankYou(
+              verification,
+              data,
+              advance,
+              subtotal
+            );
+
+          } catch (error) {
+
+            setCheckoutMessage(
+
+              `${error.message} Order reference: ${data.orderId}. Contact orders@free360.in before paying again.`,
+
+              'error'
+
+            );
+
+            setPayButtonBusy(
+              false,
+              'Verification Pending'
+            );
+
+          }
+
+        }
+
+      };
+
+      const razorpayCheckout =
+        new window.Razorpay(options);
+
+      razorpayCheckout.on(
+        'payment.failed',
+        failure => {
+
+          setCheckoutMessage(
+
+            failure?.error?.description ||
+
+            'Payment failed. No order confirmation was issued.',
+
+            'error'
+
+          );
+
+        }
+      );
+
+      razorpayCheckout.open();
+
+    } catch (error) {
+
+      setCheckoutMessage(
+
+        error.message ||
+        'Something went wrong. Please try again.',
+
+        'error'
+
+      );
+
+      setPayButtonBusy(false);
+
+    }
+
+  }
+);
+
+// =========================================
+// ESCAPE KEY
+// =========================================
+
+document.addEventListener(
+  'keydown',
+  event => {
+
+    if (event.key !== 'Escape') return;
+
+    hideSearch();
+
+    closeNavigation();
+
+    if (claimModal && !claimModal.hidden) {
+
+      closeClaim();
+
+      return;
+
+    }
+
+    if (
+      checkoutModal &&
+      !checkoutModal.hidden
+    ) {
+
+      closeCheckout();
+
+      return;
+
+    }
+
+    closeCart();
+
+  }
+);
+
+// =========================================
+// INITIALIZE WEBSITE
 // =========================================
 
 renderCart();
 
+renderRecentDevices();
+
+updateCitySuggestions();
+
+hideSearch();
+
+syncBodyScroll();
 
 // =========================================
-// FREE360 JAVASCRIPT INITIALIZED
+// END OF FREE360 COMPLETE JAVASCRIPT
 // =========================================
-
-console.log('FREE360 website JavaScript loaded successfully.');
