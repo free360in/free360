@@ -1877,7 +1877,7 @@ async function openCheckout() {
     return;
   }
 
-  try {   const response = await fetch('/api/auth/me', {     method: 'GET',     credentials: 'same-origin',     cache: 'no-store',     headers: {       Accept: 'application/json'     }   });    const session = await response.json().catch(() => ({}));    const loggedIn =     response.ok &&     session.authenticated !== false &&     session.user;    if (!loggedIn) {     window.location.href = '/login.html?next=checkout';     return;   }  } catch {   setCheckoutMessage(     'Login check failed. Please try again.',     'error'   );   return; }  if (!checkoutModal) return;
+  try {   const response = await fetch('/api/auth/me', {     method: 'GET',     credentials: 'same-origin',     cache: 'no-store',     headers: {       Accept: 'application/json'     }   });    const session = await response.json().catch(() => ({}));    const loggedIn =     response.ok &&     session.authenticated !== false &&     session.user;    if (!loggedIn) {     window.location.href = '/login.html?next=checkout';     return;   }  } catch {   setCheckoutMessage(     'Login check failed. Please try again.',     'error'   );   return; }  const user = session.user;  const nameInput =   $('#checkoutForm input[name="name"]');  const emailInput =   $('#checkoutForm input[name="email"]');  const phoneInput =   $('#checkoutForm input[name="phone"]');  if (nameInput) {   nameInput.value =     user.fullName ||     user.name ||     ''; }  if (emailInput) {   emailInput.value =     user.email ||     ''; }  if (phoneInput) {   phoneInput.value =     String(user.phone || '')       .replace(/^(\+91|91)/, '')       .replace(/\D/g, '')       .slice(-10); }  if (!checkoutModal) return;
 
   closeCart();
 
