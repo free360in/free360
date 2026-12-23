@@ -3,6 +3,10 @@
 // NOTIFICATION PREFERENCES API
 // ============================================
 
+// Delivery providers are not activated yet.
+// WhatsApp-specific verification is pending.
+// Runtime testing is required before production.
+
 import {
   json,
   generateId,
@@ -12,19 +16,41 @@ import {
   isSameOrigin
 } from "./auth-utils.js";
 
+const SESSION_CHECK = `
+  EXISTS (
+    SELECT 1
+    FROM user_sessions
+    INNER JOIN users
+      ON users.id = user_sessions.user_id
+    WHERE user_sessions.id = ?
+    AND user_sessions.user_id = ?
+    AND user_sessions.token_hash = ?
+    AND user_sessions.revoked_at IS NULL
+    AND datetime(user_sessions.expires_at)
+        > datetime('now')
+    AND users.account_status = 'active'
+  )
+`;
+
+const DELIVERY_AVAILABILITY = {
+  email: false,
+  sms: false,
+  whatsapp: false,
+  push: false
+};
+
 // ============================================
 // CUSTOMER SESSION VALIDATION
 // ============================================
 
 async function getCustomer(request, env) {
+  const token = readSessionCookie(request);
 
-  const sessionToken = readSessionCookie(request);
-
-  if (!sessionToken) {
+  if (!token) {
     return null;
   }
 
-  const tokenHash = await hashToken(sessionToken);
+  const tokenHash = await hashToken(token);
 
   const user = await env.DB.prepare(`
     SELECT
@@ -34,20 +60,15 @@ async function getCustomer(request, env) {
       users.email_verified,
       users.phone_verified,
       user_sessions.id AS session_id
-
     FROM user_sessions
-
     INNER JOIN users
       ON users.id = user_sessions.user_id
-
     WHERE user_sessions.token_hash = ?
     AND user_sessions.revoked_at IS NULL
     AND datetime(user_sessions.expires_at)
         > datetime('now')
     AND users.account_status = 'active'
-
     LIMIT 1
-
   `).bind(tokenHash).first();
 
   if (!user) {
@@ -58,7 +79,25 @@ async function getCustomer(request, env) {
     ...user,
     tokenHash
   };
+}
 
+function sessionBindings(user) {
+  return [
+    user.session_id,
+    user.id,
+    user.tokenHash
+  ];
+}
+
+async function isSessionActive(env, user) {
+  const result = await env.DB.prepare(`
+    SELECT 1 AS active
+    WHERE ${SESSION_CHECK}
+  `).bind(
+    ...sessionBindings(user)
+  ).first();
+
+  return Boolean(result?.active);
 }
 
 // ============================================
@@ -66,38 +105,72 @@ async function getCustomer(request, env) {
 // ============================================
 
 function unauthorized() {
-
   return json({
-
     success: false,
-
     authenticated: false,
-
     error: "Please log in again."
-
   }, 401, {
-
     "Set-Cookie": clearSessionCookie()
-
   });
+}
 
+// ============================================
+// FORMAT PREFERENCES
+// ============================================
+
+function formatPreferences(preferences) {
+  return {
+    emailEnabled:
+      preferences?.email_enabled === 1,
+
+    smsEnabled:
+      preferences?.sms_enabled === 1,
+
+    whatsappEnabled:
+      preferences?.whatsapp_enabled === 1,
+
+    updatedAt:
+      preferences?.updated_at || null
+  };
+}
+
+function getEligibility(user) {
+  return {
+    email:
+      Boolean(user.email) &&
+      user.email_verified === 1,
+
+    sms:
+      Boolean(user.phone) &&
+      user.phone_verified === 1,
+
+    // SMS verification does not establish
+    // WhatsApp-specific verification.
+
+    whatsapp: false
+  };
 }
 
 // ============================================
 // GET NOTIFICATION PREFERENCES
 // ============================================
 
-export async function onRequestGet({ request, env }) {
-
+export async function onRequestGet({
+  request,
+  env
+}) {
   try {
-
     if (!env.DB) {
       return json({
+        success: false,
         error: "Notification service unavailable."
       }, 503);
     }
 
-    const user = await getCustomer(request, env);
+    const user = await getCustomer(
+      request,
+      env
+    );
 
     if (!user) {
       return unauthorized();
@@ -109,124 +182,102 @@ export async function onRequestGet({ request, env }) {
         sms_enabled,
         whatsapp_enabled,
         updated_at
-
       FROM user_notification_preferences
-
       WHERE user_id = ?
-
+      AND ${SESSION_CHECK}
       LIMIT 1
+    `).bind(
+      user.id,
+      ...sessionBindings(user)
+    ).first();
 
-    `).bind(user.id).first();
+    const latestUser = await getCustomer(
+      request,
+      env
+    );
+
+    if (
+      !latestUser ||
+      latestUser.id !== user.id ||
+      latestUser.session_id !== user.session_id
+    ) {
+      return unauthorized();
+    }
 
     return json({
-
       success: true,
 
-      preferences: {
+      authenticated: true,
 
-        emailEnabled:
-          preferences?.email_enabled === 1,
+      preferences:
+        formatPreferences(preferences),
 
-        smsEnabled:
-          preferences?.sms_enabled === 1,
-
-        whatsappEnabled:
-          preferences?.whatsapp_enabled === 1,
-
-        updatedAt:
-          preferences?.updated_at || null
-
-      },
-
-      eligibility: {
-
-        email:
-          Boolean(user.email) &&
-          user.email_verified === 1,
-
-        sms:
-          Boolean(user.phone) &&
-          user.phone_verified === 1,
-
-        whatsapp:
-          Boolean(user.phone) &&
-          user.phone_verified === 1
-
-      },
+      eligibility:
+        getEligibility(latestUser),
 
       deliveryAvailability: {
+        ...DELIVERY_AVAILABILITY
+      },
 
-        email: false,
+      automaticChannelFallback: false,
 
-        sms: false,
-
-        whatsapp: false,
-
-        push: false
-
-      }
+      pushSupported: false
 
     });
 
   } catch {
+    console.error(
+      "FREE360_NOTIFICATION_PREFERENCES_GET_ERROR"
+    );
 
     return json({
-
       success: false,
-
-      error:
-        "Unable to retrieve notification preferences."
-
+      error: "Unable to retrieve notification preferences."
     }, 500);
-
   }
-
 }
 
 // ============================================
 // UPDATE NOTIFICATION PREFERENCES
 // ============================================
 
-export async function onRequestPost({ request, env }) {
-
+export async function onRequestPost({
+  request,
+  env
+}) {
   try {
-
     if (!env.DB) {
       return json({
+        success: false,
         error: "Notification service unavailable."
       }, 503);
     }
 
-    // REQUEST SECURITY
-
     if (!isSameOrigin(request)) {
       return json({
+        success: false,
         error: "Invalid request origin."
       }, 403);
     }
 
-    // CUSTOMER SESSION
-
-    const user = await getCustomer(request, env);
+    const user = await getCustomer(
+      request,
+      env
+    );
 
     if (!user) {
       return unauthorized();
     }
 
-    // READ REQUEST
-
     let body;
 
     try {
-
       body = await request.json();
-
     } catch {
-
       return json({
+        success: false,
         error: "Invalid request."
       }, 400);
-
     }
 
     if (
@@ -235,11 +286,27 @@ export async function onRequestPost({ request, env }) {
       Array.isArray(body)
     ) {
       return json({
+        success: false,
         error: "Invalid notification preferences."
       }, 400);
     }
 
-    // VALIDATE BOOLEAN SETTINGS
+    const allowedFields = new Set([
+      "emailEnabled",
+      "smsEnabled",
+      "whatsappEnabled"
+    ]);
+
+    if (
+      Object.keys(body).some(
+        key => !allowedFields.has(key)
+      )
+    ) {
+      return json({
+        success: false,
+        error: "Unsupported notification settings."
+      }, 400);
+    }
 
     if (
       typeof body.emailEnabled !== "boolean" ||
@@ -247,6 +314,7 @@ export async function onRequestPost({ request, env }) {
       typeof body.whatsappEnabled !== "boolean"
     ) {
       return json({
+        success: false,
         error: "Please provide valid notification settings."
       }, 400);
     }
@@ -257,193 +325,318 @@ export async function onRequestPost({ request, env }) {
 
     const whatsappEnabled = body.whatsappEnabled;
 
-    // EMAIL VERIFICATION REQUIRED
+    // ============================================
+    // INDEPENDENT CHANNEL VALIDATION
+    // ============================================
+
+    const eligibility = getEligibility(user);
 
     if (
       emailEnabled &&
-      (
-        !user.email ||
-        user.email_verified !== 1
-      )
+      !eligibility.email
     ) {
       return json({
+        success: false,
+        code: "EMAIL_VERIFICATION_REQUIRED",
         error: "Please verify your email address first."
       }, 400);
     }
 
-    // MOBILE VERIFICATION REQUIRED
-
     if (
-      (smsEnabled || whatsappEnabled) &&
-      (
-        !user.phone ||
-        user.phone_verified !== 1
-      )
+      smsEnabled &&
+      !eligibility.sms
     ) {
       return json({
+        success: false,
+        code: "MOBILE_VERIFICATION_REQUIRED",
         error: "Please verify your mobile number first."
       }, 400);
     }
 
-    // SAVE PREFERENCES
+    if (whatsappEnabled) {
+      return json({
+        success: false,
+        code: "WHATSAPP_VERIFICATION_UNAVAILABLE",
+        error: "WhatsApp-specific verification is not available yet."
+      }, 409);
+    }
 
-    const result = await env.DB.prepare(`
-      INSERT INTO user_notification_preferences (
+    // ============================================
+    // CURRENT PREFERENCES
+    // ============================================
 
-        user_id,
+    const current = await env.DB.prepare(`
+      SELECT
         email_enabled,
         sms_enabled,
         whatsapp_enabled,
         updated_at
-
-      )
-
-      SELECT ?, ?, ?, ?, CURRENT_TIMESTAMP
-
-      WHERE EXISTS (
-
-        SELECT 1
-
-        FROM user_sessions
-
-        INNER JOIN users
-          ON users.id = user_sessions.user_id
-
-        WHERE user_sessions.id = ?
-        AND user_sessions.user_id = ?
-        AND user_sessions.token_hash = ?
-        AND user_sessions.revoked_at IS NULL
-
-        AND datetime(user_sessions.expires_at)
-            > datetime('now')
-
-        AND users.account_status = 'active'
-
-        AND (
-          ? = 0 OR (
-            users.email IS NOT NULL
-            AND users.email_verified = 1
-          )
-        )
-
-        AND (
-          ? = 0 OR (
-            users.phone IS NOT NULL
-            AND users.phone_verified = 1
-          )
-        )
-
-      )
-
-      ON CONFLICT(user_id)
-
-      DO UPDATE SET
-
-        email_enabled = excluded.email_enabled,
-
-        sms_enabled = excluded.sms_enabled,
-
-        whatsapp_enabled = excluded.whatsapp_enabled,
-
-        updated_at = CURRENT_TIMESTAMP
-
+      FROM user_notification_preferences
+      WHERE user_id = ?
+      AND ${SESSION_CHECK}
+      LIMIT 1
     `).bind(
-
       user.id,
+      ...sessionBindings(user)
+    ).first();
 
-      emailEnabled ? 1 : 0,
-
-      smsEnabled ? 1 : 0,
-
-      whatsappEnabled ? 1 : 0,
-
-      user.session_id,
-
-      user.id,
-
-      user.tokenHash,
-
-      emailEnabled ? 1 : 0,
-
-      (smsEnabled || whatsappEnabled) ? 1 : 0
-
-    ).run();
-
-    if (result.meta.changes !== 1) {
-
-      return json({
-
-        error:
-          "Unable to update preferences. Please log in again."
-
-      }, 409);
-
+    if (!(await isSessionActive(env, user))) {
+      return unauthorized();
     }
 
-    // RECORD SECURITY ACTIVITY
+    const previous = formatPreferences(current);
 
-    try {
+    if (
+      current &&
+      previous.emailEnabled === emailEnabled &&
+      previous.smsEnabled === smsEnabled &&
+      previous.whatsappEnabled === whatsappEnabled
+    ) {
+      return json({
+        success: true,
+        authenticated: true,
+        changed: false,
+        message: "Notification preferences are already up to date.",
+        preferences: previous,
+        deliveryAvailability: {
+          ...DELIVERY_AVAILABILITY
+        },
+        automaticChannelFallback: false
+      });
+    }
 
-      await env.DB.prepare(`
-        INSERT INTO user_security_logs (
+    // ============================================
+    // SAVE PREFERENCES AND SECURITY ACTIVITY
+    // ============================================
 
-          id,
+    const updatedAt = new Date().toISOString();
+
+    const results = await env.DB.batch([
+
+      env.DB.prepare(`
+        INSERT INTO user_notification_preferences (
           user_id,
-          event_type
-
+          email_enabled,
+          sms_enabled,
+          whatsapp_enabled,
+          updated_at
         )
 
-        VALUES (
-          ?, ?, 'notification_preferences_updated'
+        SELECT ?, ?, ?, ?, ?
+
+        WHERE EXISTS (
+          SELECT 1
+          FROM user_sessions
+          INNER JOIN users
+            ON users.id = user_sessions.user_id
+          WHERE user_sessions.id = ?
+          AND user_sessions.user_id = ?
+          AND user_sessions.token_hash = ?
+          AND user_sessions.revoked_at IS NULL
+          AND datetime(user_sessions.expires_at)
+              > datetime('now')
+          AND users.account_status = 'active'
+
+          AND (
+            ? = 0 OR (
+              users.email IS NOT NULL
+              AND users.email_verified = 1
+              AND users.email = ?
+            )
+          )
+
+          AND (
+            ? = 0 OR (
+              users.phone IS NOT NULL
+              AND users.phone_verified = 1
+              AND users.phone = ?
+            )
+          )
         )
+
+        ON CONFLICT(user_id)
+
+        DO UPDATE SET
+          email_enabled = excluded.email_enabled,
+          sms_enabled = excluded.sms_enabled,
+          whatsapp_enabled = excluded.whatsapp_enabled,
+          updated_at = excluded.updated_at
+
+        WHERE
+          user_notification_preferences.email_enabled
+            <> excluded.email_enabled
+
+          OR user_notification_preferences.sms_enabled
+            <> excluded.sms_enabled
+
+          OR user_notification_preferences.whatsapp_enabled
+            <> excluded.whatsapp_enabled
 
       `).bind(
+        user.id,
+        emailEnabled ? 1 : 0,
+        smsEnabled ? 1 : 0,
+        0,
+        updatedAt,
 
+        ...sessionBindings(user),
+
+        emailEnabled ? 1 : 0,
+        user.email || null,
+
+        smsEnabled ? 1 : 0,
+        user.phone || null
+      ),
+
+      env.DB.prepare(`
+        INSERT INTO user_security_logs (
+          id,
+          user_id,
+          event_type,
+          created_at
+        )
+
+        SELECT ?, ?, ?, ?
+
+        WHERE changes() = 1
+        AND ${SESSION_CHECK}
+
+      `).bind(
         generateId(),
+        user.id,
+        "notification_preferences_updated",
+        updatedAt,
 
-        user.id
+        ...sessionBindings(user)
+      )
 
-      ).run();
+    ]);
 
-    } catch {
+    const changed = Number(
+      results[0]?.meta?.changes || 0
+    ) === 1;
 
-      // Preferences are already saved.
-      // Logging failure must not undo success.
+    // ============================================
+    // FINAL SESSION AND PREFERENCES CHECK
+    // ============================================
 
+    const latestUser = await getCustomer(
+      request,
+      env
+    );
+
+    if (
+      !latestUser ||
+      latestUser.id !== user.id ||
+      latestUser.session_id !== user.session_id
+    ) {
+      return unauthorized();
     }
 
+    const saved = await env.DB.prepare(`
+      SELECT
+        email_enabled,
+        sms_enabled,
+        whatsapp_enabled,
+        updated_at
+      FROM user_notification_preferences
+      WHERE user_id = ?
+      AND ${SESSION_CHECK}
+      LIMIT 1
+    `).bind(
+      user.id,
+      ...sessionBindings(user)
+    ).first();
+
+    if (!(await isSessionActive(env, user))) {
+      return unauthorized();
+    }
+
+    const preferences = formatPreferences(saved);
+
+    const latestEligibility =
+      getEligibility(latestUser);
+
+    if (
+      !saved ||
+      preferences.emailEnabled !== emailEnabled ||
+      preferences.smsEnabled !== smsEnabled ||
+      preferences.whatsappEnabled !== whatsappEnabled ||
+      (emailEnabled && !latestEligibility.email) ||
+      (smsEnabled && !latestEligibility.sms)
+    ) {
+      return json({
+        success: false,
+        error: "Preferences could not be safely updated. Please try again."
+      }, 409);
+    }
+
+    // ============================================
     // SUCCESS RESPONSE
+    // ============================================
 
     return json({
-
       success: true,
 
-      message:
-        "Notification preferences updated successfully.",
+      authenticated: true,
 
-      preferences: {
+      changed,
 
-        emailEnabled,
+      message: changed
+        ? "Notification preferences updated successfully."
+        : "Notification preferences are already up to date.",
 
-        smsEnabled,
+      preferences,
 
-        whatsappEnabled
+      eligibility: latestEligibility,
 
-      }
+      deliveryAvailability: {
+        ...DELIVERY_AVAILABILITY
+      },
+
+      automaticChannelFallback: false,
+
+      pushSupported: false
 
     });
 
   } catch {
+    console.error(
+      "FREE360_NOTIFICATION_PREFERENCES_UPDATE_ERROR"
+    );
 
     return json({
-
       success: false,
-
-      error:
-        "Unable to update notification preferences."
-
+      error: "Unable to update notification preferences."
     }, 500);
-
   }
-
 }
+
+// ============================================
+// BLOCK UNSUPPORTED METHODS
+// ============================================
+
+function methodNotAllowed() {
+  return json({
+    success: false,
+    error: "Method not allowed."
+  }, 405, {
+    "Allow": "GET, POST"
+  });
+}
+
+export function onRequestPut() {
+  return methodNotAllowed();
+}
+
+export function onRequestPatch() {
+  return methodNotAllowed();
+}
+
+export function onRequestDelete() {
+  return methodNotAllowed();
+}
+
+// ============================================
+// END OF NOTIFICATION PREFERENCES API
+// ============================================
