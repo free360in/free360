@@ -1,6 +1,6 @@
 // ============================================
 // FREE360 CUSTOMER ACCOUNT SYSTEM V1
-// VERIFY EMAIL CHANGE OTP API
+// SECURE VERIFY EMAIL CHANGE OTP API
 // ============================================
 
 import {
@@ -14,17 +14,18 @@ import {
   isValidEmail,
   readSessionCookie,
   clearSessionCookie,
-  isSameOrigin
+  isSameOrigin,
+  OTP_MAX_ATTEMPTS
 } from "./auth-utils.js";
 
 export async function onRequestPost({ request, env }) {
-
   try {
 
     // REQUIRED CONFIGURATION
 
     if (!env.DB || !env.OTP_SECRET) {
       return json({
+        success: false,
         error: "Email verification service unavailable."
       }, 503);
     }
@@ -33,6 +34,7 @@ export async function onRequestPost({ request, env }) {
 
     if (!isSameOrigin(request)) {
       return json({
+        success: false,
         error: "Invalid request origin."
       }, 403);
     }
@@ -43,6 +45,7 @@ export async function onRequestPost({ request, env }) {
 
     if (!sessionToken) {
       return json({
+        success: false,
         error: "Please log in first."
       }, 401);
     }
@@ -55,6 +58,7 @@ export async function onRequestPost({ request, env }) {
       SELECT
         users.id,
         users.email,
+        users.password_hash,
         user_sessions.id AS session_id
 
       FROM user_sessions
@@ -73,6 +77,7 @@ export async function onRequestPost({ request, env }) {
 
     if (!user) {
       return json({
+        success: false,
         error: "Session expired. Please log in again."
       }, 401, {
         "Set-Cookie": clearSessionCookie()
@@ -87,6 +92,7 @@ export async function onRequestPost({ request, env }) {
       body = await request.json();
     } catch {
       return json({
+        success: false,
         error: "Invalid request."
       }, 400);
     }
@@ -101,31 +107,46 @@ export async function onRequestPost({ request, env }) {
       body?.challengeId || ""
     ).trim();
 
-    // VALIDATE INPUT
+    // VALIDATE EMAIL ADDRESS
 
     if (!isValidEmail(newEmail)) {
       return json({
+        success: false,
         error: "Please enter a valid email address."
       }, 400);
     }
 
     if (newEmail === user.email) {
       return json({
+        success: false,
         error: "New email must be different from your current email."
       }, 400);
     }
 
+    if (!user.password_hash) {
+      return json({
+        success: false,
+        error: "Additional identity verification is required."
+      }, 400);
+    }
+
+    // VALIDATE OTP
+
     if (!/^\d{6}$/.test(otp)) {
       return json({
+        success: false,
         error: "Please enter a valid 6-digit OTP."
       }, 400);
     }
+
+    // VALIDATE CHALLENGE ID
 
     if (
       !/^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/i
         .test(challengeId)
     ) {
       return json({
+        success: false,
         error: "Invalid verification request."
       }, 400);
     }
@@ -145,13 +166,15 @@ export async function onRequestPost({ request, env }) {
       AND purpose = 'change_email'
       AND consumed_at IS NULL
       AND datetime(expires_at) > datetime('now')
-      AND attempts < 5
+      AND attempts < ?
 
       AND EXISTS (
         SELECT 1
         FROM user_sessions
+
         INNER JOIN users
           ON users.id = user_sessions.user_id
+
         WHERE user_sessions.id = ?
         AND user_sessions.user_id = ?
         AND user_sessions.token_hash = ?
@@ -159,6 +182,8 @@ export async function onRequestPost({ request, env }) {
         AND datetime(user_sessions.expires_at)
             > datetime('now')
         AND users.account_status = 'active'
+        AND users.password_hash = ?
+        AND users.email IS ?
       )
 
       RETURNING id, code_mac, attempts
@@ -168,13 +193,17 @@ export async function onRequestPost({ request, env }) {
       user.id,
       user.session_id,
       newEmail,
+      OTP_MAX_ATTEMPTS,
       user.session_id,
       user.id,
-      sessionHash
+      sessionHash,
+      user.password_hash,
+      user.email
     ).first();
 
     if (!challenge) {
       return json({
+        success: false,
         error: "OTP expired, invalid or maximum attempts reached."
       }, 400);
     }
@@ -200,11 +229,33 @@ export async function onRequestPost({ request, env }) {
 
         error: "Incorrect verification code.",
 
-        attemptsRemaining:
-          Math.max(0, 5 - challenge.attempts)
+        attemptsRemaining: Math.max(
+          0,
+          OTP_MAX_ATTEMPTS - challenge.attempts
+        )
 
       }, 400);
 
+    }
+
+    // CHECK EMAIL AVAILABILITY
+
+    const existingUser = await env.DB.prepare(`
+      SELECT id
+      FROM users
+      WHERE email = ?
+      AND id != ?
+      LIMIT 1
+    `).bind(
+      newEmail,
+      user.id
+    ).first();
+
+    if (existingUser) {
+      return json({
+        success: false,
+        error: "This email address cannot be used."
+      }, 409);
     }
 
     // GENERATE SECURE VERIFICATION TOKEN
@@ -245,6 +296,7 @@ export async function onRequestPost({ request, env }) {
         WHERE EXISTS (
           SELECT 1
           FROM otp_verifications
+
           WHERE id = ?
           AND user_id = ?
           AND session_id = ?
@@ -254,14 +306,16 @@ export async function onRequestPost({ request, env }) {
           AND code_mac = ?
           AND consumed_at IS NULL
           AND datetime(expires_at) > datetime('now')
-          AND attempts <= 5
+          AND attempts <= ?
         )
 
         AND EXISTS (
           SELECT 1
           FROM user_sessions
+
           INNER JOIN users
             ON users.id = user_sessions.user_id
+
           WHERE user_sessions.id = ?
           AND user_sessions.user_id = ?
           AND user_sessions.token_hash = ?
@@ -269,6 +323,15 @@ export async function onRequestPost({ request, env }) {
           AND datetime(user_sessions.expires_at)
               > datetime('now')
           AND users.account_status = 'active'
+          AND users.password_hash = ?
+          AND users.email IS ?
+        )
+
+        AND NOT EXISTS (
+          SELECT 1
+          FROM users
+          WHERE email = ?
+          AND id != ?
         )
 
       `).bind(
@@ -283,18 +346,28 @@ export async function onRequestPost({ request, env }) {
         user.session_id,
         newEmail,
         submittedMac,
+        OTP_MAX_ATTEMPTS,
         user.session_id,
         user.id,
-        sessionHash
+        sessionHash,
+        user.password_hash,
+        user.email,
+        newEmail,
+        user.id
       ),
 
       // CONSUME VERIFIED OTP
 
       env.DB.prepare(`
         UPDATE otp_verifications
+
         SET consumed_at = CURRENT_TIMESTAMP
 
         WHERE id = ?
+        AND user_id = ?
+        AND session_id = ?
+        AND channel = 'email'
+        AND purpose = 'change_email'
         AND consumed_at IS NULL
 
         AND EXISTS (
@@ -302,22 +375,29 @@ export async function onRequestPost({ request, env }) {
           FROM auth_verification_tokens
           WHERE id = ?
           AND token_hash = ?
+          AND user_id = ?
+          AND session_id = ?
         )
 
       `).bind(
         challengeId,
+        user.id,
+        user.session_id,
         verificationId,
-        verificationHash
+        verificationHash,
+        user.id,
+        user.session_id
       ),
 
       // INVALIDATE PREVIOUS EMAIL CHANGE TOKENS
 
       env.DB.prepare(`
         UPDATE auth_verification_tokens
+
         SET consumed_at = CURRENT_TIMESTAMP
 
         WHERE user_id = ?
-        AND session_id = ?
+        AND channel = 'email'
         AND purpose = 'change_email'
         AND id != ?
         AND consumed_at IS NULL
@@ -325,16 +405,21 @@ export async function onRequestPost({ request, env }) {
         AND EXISTS (
           SELECT 1
           FROM auth_verification_tokens
-          WHERE id = ?
-          AND token_hash = ?
+            AS new_token
+
+          WHERE new_token.id = ?
+          AND new_token.token_hash = ?
+          AND new_token.user_id = ?
+          AND new_token.session_id = ?
         )
 
       `).bind(
         user.id,
-        user.session_id,
         verificationId,
         verificationId,
-        verificationHash
+        verificationHash,
+        user.id,
+        user.session_id
       ),
 
       // RECORD SECURITY EVENT
@@ -353,13 +438,17 @@ export async function onRequestPost({ request, env }) {
           FROM auth_verification_tokens
           WHERE id = ?
           AND token_hash = ?
+          AND user_id = ?
+          AND session_id = ?
         )
 
       `).bind(
         generateId(),
         user.id,
         verificationId,
-        verificationHash
+        verificationHash,
+        user.id,
+        user.session_id
       )
 
     ]);
@@ -370,9 +459,16 @@ export async function onRequestPost({ request, env }) {
       results[0].meta.changes !== 1 ||
       results[1].meta.changes !== 1
     ) {
+
       return json({
-        error: "Verification failed. Please request a new OTP."
+
+        success: false,
+
+        error:
+          "Verification failed. Please request a new OTP."
+
       }, 409);
+
     }
 
     // SUCCESS RESPONSE
@@ -382,6 +478,10 @@ export async function onRequestPost({ request, env }) {
       success: true,
 
       verified: true,
+
+      channel: "email",
+
+      purpose: "change_email",
 
       newEmail,
 
@@ -414,6 +514,8 @@ export async function onRequestPost({ request, env }) {
 export function onRequestGet() {
 
   return json({
+
+    success: false,
 
     error: "Method not allowed."
 
