@@ -1,8 +1,7 @@
-// ============================================
-// FREE360 CUSTOMER ACCOUNT SYSTEM V1
-// ORDER DETAILS & TRACKING TIMELINE API
-// File: functions/api/auth/order-details.js
-// ============================================
+// FREE360 ORDER DETAILS API
+// Runtime testing pending.
+// Invoice, COD collection and refund amounts
+// require separate verified database records.
 
 import {
   json,
@@ -11,17 +10,26 @@ import {
   clearSessionCookie
 } from "./auth-utils.js";
 
-// ============================================
-// CUSTOMER SESSION VALIDATION
-// ============================================
+const SESSION_CHECK = `
+  EXISTS (
+    SELECT 1
+    FROM user_sessions
+    INNER JOIN users
+      ON users.id = user_sessions.user_id
+    WHERE user_sessions.id = ?
+    AND user_sessions.user_id = ?
+    AND user_sessions.token_hash = ?
+    AND user_sessions.revoked_at IS NULL
+    AND datetime(user_sessions.expires_at)
+        > datetime('now')
+    AND users.account_status = 'active'
+  )
+`;
 
 async function getCustomer(request, env) {
-
   const sessionToken = readSessionCookie(request);
 
-  if (!sessionToken) {
-    return null;
-  }
+  if (!sessionToken) return null;
 
   const tokenHash = await hashToken(sessionToken);
 
@@ -29,258 +37,146 @@ async function getCustomer(request, env) {
     SELECT
       users.id,
       user_sessions.id AS session_id
-
     FROM user_sessions
-
     INNER JOIN users
       ON users.id = user_sessions.user_id
-
     WHERE user_sessions.token_hash = ?
     AND user_sessions.revoked_at IS NULL
     AND datetime(user_sessions.expires_at)
         > datetime('now')
     AND users.account_status = 'active'
-
     LIMIT 1
-
   `).bind(tokenHash).first();
 
-  if (!user) {
-    return null;
-  }
+  if (!user) return null;
 
   return {
-    ...user,
+    id: user.id,
+    sessionId: user.session_id,
     tokenHash
   };
-
 }
 
-// ============================================
-// UNAUTHORIZED RESPONSE
-// ============================================
+function sessionBindings(user) {
+  return [
+    user.sessionId,
+    user.id,
+    user.tokenHash
+  ];
+}
+
+async function isSessionActive(env, user) {
+  const result = await env.DB.prepare(`
+    SELECT 1 AS active
+    WHERE ${SESSION_CHECK}
+  `).bind(
+    ...sessionBindings(user)
+  ).first();
+
+  return Boolean(result);
+}
 
 function unauthorized() {
-
   return json({
-
     success: false,
-
     authenticated: false,
-
     error: "Please log in to view order details."
-
   }, 401, {
-
     "Set-Cookie": clearSessionCookie()
-
   });
-
 }
 
-// ============================================
-// ORDER STATUS LABELS
-// ============================================
-
 function getOrderStatusLabel(status) {
-
   const labels = {
-
     awaiting_payment: "Awaiting Payment",
-
     confirmed: "Order Confirmed",
-
     processing: "Processing",
-
     packed: "Packed",
-
     shipped: "Shipped",
-
     out_for_delivery: "Out for Delivery",
-
     delivered: "Delivered",
-
     cancelled: "Cancelled",
-
     returned: "Returned",
-
     refunded: "Refunded"
-
   };
 
   return Object.hasOwn(labels, status)
     ? labels[status]
     : "Status Unavailable";
-
 }
 
-// ============================================
-// PAYMENT STATUS LABELS
-// ============================================
-
 function getPaymentStatusLabel(status, mode) {
-
   if (status === "paid") {
-
     return mode === "advance"
       ? "Advance Payment Successful"
       : "Payment Successful";
-
   }
 
   const labels = {
-
     created: "Payment Pending",
-
     pending: "Payment Pending",
-
     failed: "Payment Failed",
-
     refunded: "Payment Refunded",
-
     partially_refunded: "Partially Refunded"
-
   };
 
   return Object.hasOwn(labels, status)
     ? labels[status]
     : "Payment Status Unavailable";
-
 }
 
-// ============================================
-// TRACKING TIMELINE
-// ============================================
-
-function buildTimeline(order, history) {
-
-  const stages = [
-
-    {
-      status: "confirmed",
-      label: "Order Confirmed"
-    },
-
-    {
-      status: "processing",
-      label: "Processing"
-    },
-
-    {
-      status: "packed",
-      label: "Packed"
-    },
-
-    {
-      status: "shipped",
-      label: "Shipped"
-    },
-
-    {
-      status: "out_for_delivery",
-      label: "Out for Delivery"
-    },
-
-    {
-      status: "delivered",
-      label: "Delivered"
-    }
-
-  ];
-
-  const terminalStatuses = [
-
-    "cancelled",
-
-    "returned",
-
-    "refunded"
-
-  ];
-
-  const isTerminal = terminalStatuses.includes(
-    order.order_status
-  );
-
-  const currentIndex = stages.findIndex(
-    stage => stage.status === order.order_status
-  );
-
-  const timeline = stages.map((stage, index) => {
-
-    const event = history.find(
-      item => item.status === stage.status
-    );
-
-    const isCurrent =
-      order.order_status === stage.status;
-
-    const completed =
-      Boolean(event) ||
-      (
-        !isTerminal &&
-        currentIndex >= 0 &&
-        index <= currentIndex
-      );
-
-    return {
-
-      status: stage.status,
-
-      label: stage.label,
-
-      completed,
-
-      current: isCurrent,
-
-      pending: !completed && !isTerminal,
-
-      description: event?.description || null,
-
-      completedAt: event?.created_at || null
-
-    };
-
-  });
-
-  if (isTerminal) {
-
-    const event = history.find(
-      item => item.status === order.order_status
-    );
-
-    timeline.push({
-
-      status: order.order_status,
-
-      label: getOrderStatusLabel(
-        order.order_status
-      ),
-
-      completed: true,
-
-      current: true,
-
-      pending: false,
-
-      description: event?.description || null,
-
-      completedAt: event?.created_at || null
-
-    });
-
+function getPaymentModeLabel(mode) {
+  if (mode === "full") {
+    return "Full Online Payment";
   }
 
-  return timeline;
+  if (mode === "advance") {
+    return "Advance + Cash on Delivery";
+  }
 
+  return "Payment Method Unavailable";
 }
 
-// ============================================
-// FORMAT ORDER ITEMS
-// ============================================
+function formatPayment(order) {
+  const totalPaise = Number(
+    order.subtotal_paise || 0
+  );
+
+  const advancePaise = Number(
+    order.advance_paise || 0
+  );
+
+  const balancePaise = Number(
+    order.balance_paise || 0
+  );
+
+  const paymentSuccessful =
+    order.payment_status === "paid";
+
+  const onlinePaidPaise = paymentSuccessful
+    ? advancePaise
+    : null;
+
+  return {
+    currency: "INR",
+    totalPaise,
+    advancePaise,
+    paidPaise: onlinePaidPaise,
+    onlinePaidPaise,
+    balancePaise,
+    paymentSuccessful,
+    refunded:
+      order.payment_status === "refunded",
+    partiallyRefunded:
+      order.payment_status === "partially_refunded",
+    codApplicable:
+      order.payment_mode === "advance",
+    codCollectionVerified: false,
+    refundAmountPaise: null
+  };
+}
 
 function formatItem(item) {
-
   const quantity = Number(item.quantity);
 
   const unitPricePaise = Number(
@@ -288,347 +184,238 @@ function formatItem(item) {
   );
 
   return {
-
     id: item.id,
-
     productName: item.product_name,
-
     quantity,
-
     unitPricePaise,
-
     totalPaise: quantity * unitPricePaise
-
   };
-
 }
 
-// ============================================
-// GET COMPLETE ORDER DETAILS
-// ============================================
+function buildTimeline(order, history) {
+  const stages = [
+    "awaiting_payment",
+    "confirmed",
+    "processing",
+    "packed",
+    "shipped",
+    "out_for_delivery",
+    "delivered"
+  ];
 
-export async function onRequestGet({ request, env }) {
+  const terminalStatuses = [
+    "cancelled",
+    "returned",
+    "refunded"
+  ];
 
+  const currentStatus = order.order_status;
+
+  const isTerminal = terminalStatuses.includes(
+    currentStatus
+  );
+
+  const currentIndex = stages.indexOf(
+    currentStatus
+  );
+
+  const timeline = stages.map((status, index) => {
+    const event = history.find(
+      item => item.status === status
+    );
+
+    const current =
+      currentStatus === status;
+
+    const completed =
+      Boolean(event) ||
+      current ||
+      (
+        !isTerminal &&
+        currentIndex >= 0 &&
+        index < currentIndex
+      );
+
+    return {
+      status,
+      label: getOrderStatusLabel(status),
+      completed,
+      current,
+      pending: !completed && !isTerminal,
+      description: event?.description || null,
+      completedAt: event?.created_at || null,
+      inferred: completed && !event && !current
+    };
+  });
+
+  if (isTerminal) {
+    const event = history.find(
+      item => item.status === currentStatus
+    );
+
+    timeline.push({
+      status: currentStatus,
+      label: getOrderStatusLabel(currentStatus),
+      completed: true,
+      current: true,
+      pending: false,
+      description: event?.description || null,
+      completedAt: event?.created_at || null,
+      inferred: false
+    });
+  }
+
+  return timeline;
+}
+
+export async function onRequestGet({
+  request,
+  env
+}) {
   try {
-
-    // REQUIRED CONFIGURATION
-
     if (!env.DB) {
-
       return json({
-
+        success: false,
         error: "Order service unavailable."
-
       }, 503);
-
     }
 
-    // VALIDATE CUSTOMER SESSION
-
-    const user = await getCustomer(request, env);
+    const user = await getCustomer(
+      request,
+      env
+    );
 
     if (!user) {
-
       return unauthorized();
-
     }
-
-    // READ ORDER ID
 
     const url = new URL(request.url);
 
     const orderId = String(
-
       url.searchParams.get("orderId") || ""
-
     ).trim();
 
-    // VALIDATE ORDER ID
-
     if (
-
       !orderId ||
-
       orderId.length > 80 ||
-
       !/^[a-zA-Z0-9-]+$/.test(orderId)
-
     ) {
-
       return json({
-
+        success: false,
         error: "Please provide a valid Order ID."
-
       }, 400);
-
     }
 
-    // SESSION SECURITY CONDITION
-
-    const sessionCheck = `
-      EXISTS (
-
-        SELECT 1
-
-        FROM user_sessions
-
-        INNER JOIN users
-          ON users.id = user_sessions.user_id
-
-        WHERE user_sessions.id = ?
-        AND user_sessions.user_id = ?
-        AND user_sessions.token_hash = ?
-        AND user_sessions.revoked_at IS NULL
-
-        AND datetime(user_sessions.expires_at)
-            > datetime('now')
-
-        AND users.account_status = 'active'
-
-      )
-    `;
-
-    const sessionBindings = [
-
-      user.session_id,
-
-      user.id,
-
-      user.tokenHash
-
-    ];
-
-    // ========================================
-    // RETRIEVE ORDER DATA
-    // ========================================
+    const bindings = sessionBindings(user);
 
     const results = await env.DB.batch([
 
-      // CUSTOMER ORDER
-
       env.DB.prepare(`
         SELECT
-
           id,
-
           customer_name,
-
           email,
-
           phone,
-
           phone_model,
-
           address,
-
           house_flat,
-
           area,
-
           landmark,
-
           city,
-
           state,
-
           pincode,
-
           subtotal_paise,
-
           advance_paise,
-
           balance_paise,
-
           payment_mode,
-
           payment_status,
-
           order_status,
-
           created_at
-
         FROM orders
-
         WHERE id = ?
-
         AND user_id = ?
-
-        AND ${sessionCheck}
-
+        AND ${SESSION_CHECK}
         LIMIT 1
-
       `).bind(
-
         orderId,
-
         user.id,
-
-        ...sessionBindings
-
+        ...bindings
       ),
 
-      // ORDER ITEMS
-
       env.DB.prepare(`
         SELECT
-
           order_items.id,
-
           order_items.product_name,
-
           order_items.unit_price_paise,
-
           order_items.quantity
-
         FROM order_items
-
         INNER JOIN orders
           ON orders.id = order_items.order_id
-
         WHERE orders.id = ?
-
         AND orders.user_id = ?
-
-        AND ${sessionCheck}
-
+        AND ${SESSION_CHECK}
         ORDER BY order_items.id ASC
-
       `).bind(
-
         orderId,
-
         user.id,
-
-        ...sessionBindings
-
+        ...bindings
       ),
-
-      // ORDER STATUS HISTORY
 
       env.DB.prepare(`
         SELECT
-
           order_status_history.status,
-
           order_status_history.description,
-
           order_status_history.created_at
-
         FROM order_status_history
-
         INNER JOIN orders
           ON orders.id = order_status_history.order_id
-
         WHERE orders.id = ?
-
         AND orders.user_id = ?
-
-        AND ${sessionCheck}
-
+        AND ${SESSION_CHECK}
         ORDER BY
-
           order_status_history.created_at DESC,
-
           order_status_history.id DESC
-
         LIMIT 100
-
       `).bind(
-
         orderId,
-
         user.id,
-
-        ...sessionBindings
-
+        ...bindings
       )
 
     ]);
 
-    // ========================================
-    // VALIDATE ORDER OWNERSHIP
-    // ========================================
+    if (
+      !await isSessionActive(env, user)
+    ) {
+      return unauthorized();
+    }
 
     const order = results[0].results?.[0];
 
     if (!order) {
-
       return json({
-
         success: false,
-
         error: "Order not found."
-
       }, 404);
-
     }
 
-    // FORMAT PURCHASED PRODUCTS
-
     const items = (
-
       results[1].results || []
-
     ).map(formatItem);
 
-    // ORDER HISTORY
-
-    const history = results[2].results || [];
-
-    // ========================================
-    // PAYMENT SUMMARY
-    // ========================================
-
-    const totalPaise = Number(
-
-      order.subtotal_paise || 0
-
-    );
-
-    const advancePaise = Number(
-
-      order.advance_paise || 0
-
-    );
-
-    const balancePaise = Number(
-
-      order.balance_paise || 0
-
-    );
-
-    const paymentSuccessful =
-
-      order.payment_status === "paid";
-
-    const paidPaise = paymentSuccessful
-
-      ? advancePaise
-
-      : null;
-
-    // ========================================
-    // BUILD TRACKING TIMELINE
-    // ========================================
+    const history =
+      results[2].results || [];
 
     const timeline = buildTimeline(
-
       order,
-
       history
-
     );
 
-    // ========================================
-    // SUCCESS RESPONSE
-    // ========================================
-
     return json({
-
       success: true,
+      authenticated: true,
 
       order: {
-
         orderId: order.id,
 
         createdAt: order.created_at,
@@ -636,112 +423,61 @@ export async function onRequestGet({ request, env }) {
         orderStatus: order.order_status,
 
         orderStatusLabel:
-
           getOrderStatusLabel(
             order.order_status
           ),
 
-        paymentStatus: order.payment_status,
+        paymentStatus:
+          order.payment_status,
 
         paymentStatusLabel:
-
           getPaymentStatusLabel(
-
             order.payment_status,
-
             order.payment_mode
-
           ),
 
-        paymentMode: order.payment_mode,
+        paymentMode:
+          order.payment_mode,
 
         paymentModeLabel:
-
-          order.payment_mode === "full"
-
-            ? "Full Online Payment"
-
-            : order.payment_mode === "advance"
-
-              ? "Advance + Cash on Delivery"
-
-              : "Payment Method Unavailable",
-
-        // CUSTOMER DETAILS
+          getPaymentModeLabel(
+            order.payment_mode
+          ),
 
         customer: {
-
           fullName: order.customer_name,
-
           email: order.email,
-
           phone: order.phone,
-
           phoneModel: order.phone_model
-
         },
-
-        // DELIVERY ADDRESS
 
         deliveryAddress: {
-
           houseFlat: order.house_flat || "",
-
           area: order.area || "",
-
           landmark: order.landmark || "",
-
           city: order.city,
-
           state: order.state,
-
           pincode: order.pincode,
-
           fullAddress: order.address,
-
           country: "India"
-
         },
 
-        // PAYMENT SUMMARY
-
-        paymentSummary: {
-
-          currency: "INR",
-
-          totalPaise,
-
-          advancePaise,
-
-          paidPaise,
-
-          balancePaise,
-
-          paymentSuccessful
-
-        },
-
-        // PURCHASED PRODUCTS
+        paymentSummary:
+          formatPayment(order),
 
         items,
 
         totalItems: items.reduce(
-
           (total, item) =>
             total + item.quantity,
-
           0
-
         ),
 
-        // ORDER TRACKING
-
         tracking: {
-
-          currentStatus: order.order_status,
+          currentStatus:
+            order.order_status,
 
           currentStatusLabel:
-
             getOrderStatusLabel(
               order.order_status
             ),
@@ -749,7 +485,6 @@ export async function onRequestGet({ request, env }) {
           timeline,
 
           history: history.map(event => ({
-
             status: event.status,
 
             label: getOrderStatusLabel(
@@ -760,54 +495,50 @@ export async function onRequestGet({ request, env }) {
               event.description || null,
 
             createdAt: event.created_at
-
           }))
-
         },
 
-        // INVOICE STATUS
-
         invoice: {
-
           available: false,
-
           downloadUrl: null
-
         }
-
       }
-
     });
 
   } catch {
+    console.error(
+      "FREE360_ORDER_DETAILS_ERROR"
+    );
 
     return json({
-
       success: false,
-
       error:
         "Unable to retrieve order details. Please try again."
-
     }, 500);
-
   }
-
 }
 
-// ============================================
-// BLOCK UNSUPPORTED POST REQUESTS
-// ============================================
+function methodNotAllowed() {
+  return json({
+    success: false,
+    error: "Method not allowed."
+  }, 405, {
+    "Allow": "GET"
+  });
+}
 
 export function onRequestPost() {
+  return methodNotAllowed();
+}
 
-  return json({
+export function onRequestPut() {
+  return methodNotAllowed();
+}
 
-    error: "Method not allowed."
+export function onRequestPatch() {
+  return methodNotAllowed();
+}
 
-  }, 405, {
-
-    "Allow": "GET"
-
-  });
-
+export function onRequestDelete() {
+  return methodNotAllowed();
 }
