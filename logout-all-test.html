@@ -1,0 +1,812 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+  <meta charset="UTF-8">
+
+  <meta name="viewport"
+        content="width=device-width, initial-scale=1">
+
+  <meta name="robots"
+        content="noindex, nofollow">
+
+  <title>FREE360 | Logout All Devices Test</title>
+
+  <style>
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 25px 15px;
+      font-family: Arial, sans-serif;
+      background: #f3f7f8;
+      color: #17232b;
+    }
+
+    .container {
+      max-width: 650px;
+      margin: auto;
+    }
+
+    .header {
+      background: #073b4c;
+      color: white;
+      padding: 30px;
+      border-radius: 16px;
+      margin-bottom: 20px;
+    }
+
+    .logo {
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: -1px;
+    }
+
+    .logo span {
+      color: #50d5c5;
+    }
+
+    .badge {
+      display: inline-block;
+      background: #0f9d9a;
+      color: white;
+      padding: 7px 12px;
+      border-radius: 20px;
+      font-size: 11px;
+      font-weight: bold;
+      margin-top: 15px;
+    }
+
+    h1 {
+      font-size: 25px;
+      margin: 18px 0 10px;
+    }
+
+    h2 {
+      font-size: 20px;
+      margin: 0 0 15px;
+      color: #073b4c;
+    }
+
+    p {
+      font-size: 13px;
+      line-height: 1.7;
+    }
+
+    .card {
+      background: white;
+      padding: 25px;
+      border-radius: 14px;
+      border: 1px solid #dfe8eb;
+      margin-bottom: 18px;
+      box-shadow: 0 8px 25px rgba(7,59,76,.06);
+    }
+
+    label {
+      display: block;
+      margin-top: 15px;
+      margin-bottom: 7px;
+      font-size: 13px;
+      font-weight: bold;
+    }
+
+    input {
+      width: 100%;
+      padding: 14px;
+      border: 1px solid #d5e1e5;
+      border-radius: 8px;
+      font-size: 16px;
+      outline: none;
+    }
+
+    input:focus {
+      border-color: #0f9d9a;
+      box-shadow: 0 0 0 3px rgba(15,157,154,.12);
+    }
+
+    button {
+      width: 100%;
+      padding: 15px;
+      margin-top: 15px;
+      border: none;
+      border-radius: 8px;
+      background: #073b4c;
+      color: white;
+      font-size: 14px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    button:hover {
+      opacity: .9;
+    }
+
+    button:disabled {
+      opacity: .5;
+      cursor: not-allowed;
+    }
+
+    .secondary {
+      background: #0f9d9a;
+    }
+
+    .danger {
+      background: #c62828;
+    }
+
+    .message {
+      display: none;
+      margin-top: 15px;
+      padding: 14px;
+      border-radius: 8px;
+      font-size: 13px;
+      line-height: 1.6;
+      overflow-wrap: anywhere;
+    }
+
+    .message.success {
+      display: block;
+      color: #176b38;
+      background: #e8f7ee;
+      border: 1px solid #b8e3c8;
+    }
+
+    .message.error {
+      display: block;
+      color: #a61b1b;
+      background: #fff0f0;
+      border: 1px solid #f2bcbc;
+    }
+
+    .message.info {
+      display: block;
+      color: #073b4c;
+      background: #eaf5f7;
+      border: 1px solid #c6e2e8;
+    }
+
+    .warning {
+      padding: 14px;
+      border-radius: 8px;
+      background: #fff5e5;
+      color: #805500;
+      font-size: 12px;
+      line-height: 1.7;
+    }
+
+    .footer {
+      text-align: center;
+      color: #77838b;
+      font-size: 11px;
+      padding: 15px;
+    }
+
+    @media (max-width: 480px) {
+
+      .card {
+        padding: 20px;
+      }
+
+      .header {
+        padding: 23px;
+      }
+
+      h1 {
+        font-size: 22px;
+      }
+
+    }
+
+  </style>
+
+</head>
+
+<body>
+
+  <main class="container">
+
+    <header class="header">
+
+      <div class="logo">
+        FREE<span>360</span>
+      </div>
+
+      <div class="badge">
+        PRIVATE SECURITY TESTING
+      </div>
+
+      <h1>Logout All Devices</h1>
+
+      <p>
+        FREE360 Customer Account System v1
+        — 19-Feature Blueprint
+      </p>
+
+    </header>
+
+    <!-- CUSTOMER LOGIN -->
+
+    <section class="card">
+
+      <h2>1. Customer Login</h2>
+
+      <label for="email">
+        Registered Email Address
+      </label>
+
+      <input
+        type="email"
+        id="email"
+        autocomplete="username"
+        placeholder="Enter registered email"
+      >
+
+      <label for="password">
+        Password
+      </label>
+
+      <input
+        type="password"
+        id="password"
+        autocomplete="current-password"
+        placeholder="Enter customer password"
+      >
+
+      <button id="loginButton" type="button">
+        Login
+      </button>
+
+      <div
+        id="loginMessage"
+        class="message"
+        role="status"
+      ></div>
+
+    </section>
+
+    <!-- SESSION MANAGEMENT -->
+
+    <section class="card">
+
+      <h2>2. Session Check</h2>
+
+      <p>
+        Check whether this browser has an
+        active customer login session.
+      </p>
+
+      <button
+        id="sessionButton"
+        class="secondary"
+        type="button"
+      >
+        Check Session
+      </button>
+
+      <button
+        id="logoutButton"
+        type="button"
+      >
+        Logout Current Device
+      </button>
+
+      <div
+        id="sessionMessage"
+        class="message"
+        role="status"
+      ></div>
+
+    </section>
+
+    <!-- LOGOUT ALL DEVICES -->
+
+    <section class="card">
+
+      <h2>3. Logout All Devices</h2>
+
+      <div class="warning">
+
+        This action will revoke all existing
+        login sessions belonging to the current
+        customer account, including this browser.
+
+        <br><br>
+
+        Use a dedicated test account only.
+
+      </div>
+
+      <button
+        id="logoutAllButton"
+        class="danger"
+        type="button"
+      >
+        Logout All Devices
+      </button>
+
+      <div
+        id="logoutAllMessage"
+        class="message"
+        role="status"
+      ></div>
+
+    </section>
+
+    <footer class="footer">
+
+      FREE360 — Private Development Environment
+
+    </footer>
+
+  </main>
+
+  <script>
+
+    "use strict";
+
+    const $ = id =>
+      document.getElementById(id);
+
+    let busy = false;
+
+    // ========================================
+    // DISPLAY MESSAGE
+    // ========================================
+
+    function showMessage(id, text, type) {
+
+      const element = $(id);
+
+      element.textContent = text;
+
+      element.className =
+        "message " + type;
+
+    }
+
+    // ========================================
+    // BUTTON STATE
+    // ========================================
+
+    function setBusy(value) {
+
+      busy = value;
+
+      [
+        "loginButton",
+        "sessionButton",
+        "logoutButton",
+        "logoutAllButton"
+
+      ].forEach(id => {
+
+        $(id).disabled = value;
+
+      });
+
+    }
+
+    // ========================================
+    // SECURE API REQUEST
+    // ========================================
+
+    async function api(
+      path,
+      body,
+      method = "POST"
+    ) {
+
+      const options = {
+
+        method,
+
+        credentials: "same-origin",
+
+        cache: "no-store",
+
+        headers: {
+          "Accept": "application/json"
+        }
+
+      };
+
+      if (method !== "GET") {
+
+        options.headers["Content-Type"] =
+          "application/json";
+
+        options.body =
+          JSON.stringify(body || {});
+
+      }
+
+      const response = await fetch(
+        path,
+        options
+      );
+
+      let result;
+
+      try {
+
+        result = await response.json();
+
+      } catch {
+
+        throw new Error(
+          "Invalid server response."
+        );
+
+      }
+
+      if (
+        !response.ok ||
+        result.success !== true
+      ) {
+
+        throw new Error(
+
+          result.error ||
+          result.message ||
+          "Request failed."
+
+        );
+
+      }
+
+      return result;
+
+    }
+
+    // ========================================
+    // CUSTOMER LOGIN
+    // ========================================
+
+    $("loginButton").addEventListener(
+      "click",
+      async () => {
+
+        if (busy) return;
+
+        const email =
+          $("email").value.trim();
+
+        const password =
+          $("password").value;
+
+        if (!email || !password) {
+
+          showMessage(
+
+            "loginMessage",
+
+            "Please enter your email and password.",
+
+            "error"
+
+          );
+
+          return;
+
+        }
+
+        setBusy(true);
+
+        showMessage(
+          "loginMessage",
+          "Logging in...",
+          "info"
+        );
+
+        try {
+
+          const result = await api(
+
+            "/api/auth/login",
+
+            {
+              email,
+              password
+            }
+
+          );
+
+          showMessage(
+
+            "loginMessage",
+
+            "SUCCESS! Login completed. Welcome " +
+            (result.user?.fullName || "Customer") +
+            ".",
+
+            "success"
+
+          );
+
+          showMessage(
+
+            "sessionMessage",
+
+            "Login completed. Check session to verify.",
+
+            "info"
+
+          );
+
+        } catch (error) {
+
+          showMessage(
+
+            "loginMessage",
+
+            error.message,
+
+            "error"
+
+          );
+
+        } finally {
+
+          $("password").value = "";
+
+          setBusy(false);
+
+        }
+
+      }
+
+    );
+
+    // ========================================
+    // CHECK CURRENT SESSION
+    // ========================================
+
+    $("sessionButton").addEventListener(
+      "click",
+      async () => {
+
+        if (busy) return;
+
+        setBusy(true);
+
+        showMessage(
+
+          "sessionMessage",
+
+          "Checking session...",
+
+          "info"
+
+        );
+
+        try {
+
+          const result = await api(
+
+            "/api/auth/me",
+
+            null,
+
+            "GET"
+
+          );
+
+          if (result.authenticated !== true) {
+
+            throw new Error(
+              "Please log in first."
+            );
+
+          }
+
+          showMessage(
+
+            "sessionMessage",
+
+            "SUCCESS! Active session found for " +
+            (result.user?.fullName || "Customer") +
+            ".",
+
+            "success"
+
+          );
+
+        } catch (error) {
+
+          showMessage(
+
+            "sessionMessage",
+
+            error.message,
+
+            "error"
+
+          );
+
+        } finally {
+
+          setBusy(false);
+
+        }
+
+      }
+
+    );
+
+    // ========================================
+    // LOGOUT CURRENT DEVICE
+    // ========================================
+
+    $("logoutButton").addEventListener(
+      "click",
+      async () => {
+
+        if (busy) return;
+
+        setBusy(true);
+
+        try {
+
+          await api(
+
+            "/api/auth/logout",
+
+            {}
+
+          );
+
+          showMessage(
+
+            "sessionMessage",
+
+            "SUCCESS! Current device logged out.",
+
+            "success"
+
+          );
+
+        } catch (error) {
+
+          showMessage(
+
+            "sessionMessage",
+
+            error.message,
+
+            "error"
+
+          );
+
+        } finally {
+
+          setBusy(false);
+
+        }
+
+      }
+
+    );
+
+    // ========================================
+    // LOGOUT ALL DEVICES
+    // ========================================
+
+    $("logoutAllButton").addEventListener(
+      "click",
+      async () => {
+
+        if (busy) return;
+
+        const confirmed = window.confirm(
+
+          "Log out from all devices, including this browser?"
+
+        );
+
+        if (!confirmed) {
+
+          showMessage(
+
+            "logoutAllMessage",
+
+            "Logout cancelled.",
+
+            "info"
+
+          );
+
+          return;
+
+        }
+
+        setBusy(true);
+
+        showMessage(
+
+          "logoutAllMessage",
+
+          "Revoking all customer sessions...",
+
+          "info"
+
+        );
+
+        try {
+
+          const result = await api(
+
+            "/api/auth/logout-all",
+
+            {}
+
+          );
+
+          const sessionsRevoked =
+            Number(result.sessionsRevoked || 0);
+
+          if (
+            !Number.isInteger(sessionsRevoked) ||
+            sessionsRevoked < 1
+          ) {
+
+            throw new Error(
+
+              "Unexpected session revocation response."
+
+            );
+
+          }
+
+          showMessage(
+
+            "logoutAllMessage",
+
+            "SUCCESS! Logged out from all devices. " +
+            "Sessions revoked: " +
+            sessionsRevoked +
+            ".",
+
+            "success"
+
+          );
+
+          showMessage(
+
+            "sessionMessage",
+
+            "All sessions revoked. Check session to verify.",
+
+            "info"
+
+          );
+
+        } catch (error) {
+
+          showMessage(
+
+            "logoutAllMessage",
+
+            error.message,
+
+            "error"
+
+          );
+
+        } finally {
+
+          setBusy(false);
+
+        }
+
+      }
+
+    );
+
+  </script>
+
+</body>
+
+</html>
