@@ -5,6 +5,11 @@ import {
   isSameOrigin
 } from "../auth/auth-utils.js";
 
+// FREE360 — Mandatory Customer Authentication
+// Complete checkout API
+// Frontend login redirect and integration tests pending.
+// Payment reconciliation and idempotency pending.
+
 const SESSION_CHECK = `
   EXISTS (
     SELECT 1
@@ -15,16 +20,48 @@ const SESSION_CHECK = `
     AND user_sessions.user_id = ?
     AND user_sessions.token_hash = ?
     AND user_sessions.revoked_at IS NULL
-    AND datetime(user_sessions.expires_at)
-        > datetime('now')
+    AND datetime(user_sessions.expires_at) > datetime('now')
     AND users.account_status = 'active'
   )
 `;
 
-async function getCustomerSession(
-  request,
-  env
-) {
+const CATALOG = Object.freeze({
+  "Lavender Flow Case": 49900,
+  "Midnight Matte Case": 54900,
+  "Ocean Wave Case": 49900,
+  "Signature 360° Skin": 0
+});
+
+function json(data, status = 200, headers = {}) {
+  return new Response(JSON.stringify(data), {
+    status,
+    headers: {
+      "Content-Type": "application/json; charset=utf-8",
+      "Cache-Control": "no-store",
+      ...headers
+    }
+  });
+}
+
+function unauthorized() {
+  return json({
+    success: false,
+    authenticated: false,
+    code: "LOGIN_REQUIRED",
+    error: "Please log in to your FREE360 account before checkout."
+  }, 401, {
+    "Set-Cookie": clearSessionCookie()
+  });
+}
+
+function badRequest(error) {
+  return json({
+    success: false,
+    error
+  }, 400);
+}
+
+async function getCustomerSession(request, env) {
   const token = readSessionCookie(request);
 
   if (!token) return null;
@@ -40,8 +77,7 @@ async function getCustomerSession(
       ON users.id = user_sessions.user_id
     WHERE user_sessions.token_hash = ?
     AND user_sessions.revoked_at IS NULL
-    AND datetime(user_sessions.expires_at)
-        > datetime('now')
+    AND datetime(user_sessions.expires_at) > datetime('now')
     AND users.account_status = 'active'
     LIMIT 1
   `).bind(tokenHash).first();
@@ -55,55 +91,71 @@ async function getCustomerSession(
   };
 }
 
-function unauthorized() {
-  return json({
-    success: false,
-    authenticated: false,
-    error: "Your session has expired. Please log in again."
-  }, 401, {
-    "Set-Cookie": clearSessionCookie()
-  });
+async function isSessionActive(env, session) {
+  const active = await env.DB.prepare(`
+    SELECT 1 AS active
+    WHERE ${SESSION_CHECK}
+  `).bind(
+    session.sessionId,
+    session.userId,
+    session.tokenHash
+  ).first();
+
+  return Boolean(active);
 }
 
-export async function onRequestPost({
-  request,
-  env
-}) {
+export async function onRequestPost({ request, env }) {
   try {
+
+    // BACKEND CONFIGURATION
+
     if (
       !env.DB ||
       !env.RAZORPAY_KEY_ID ||
       !env.RAZORPAY_KEY_SECRET
     ) {
       return json({
+        success: false,
         error: "Payment backend is not configured yet."
       }, 503);
     }
 
+    // SAME ORIGIN PROTECTION
+
     if (!isSameOrigin(request)) {
       return json({
+        success: false,
         error: "Invalid request origin."
       }, 403);
     }
 
-    const sessionToken =
-      readSessionCookie(request);
+    // MANDATORY CUSTOMER LOGIN
 
-    const session =
-      await getCustomerSession(request, env);
+    const session = await getCustomerSession(
+      request,
+      env
+    );
 
-    if (sessionToken && !session) {
+    if (!session) {
       return unauthorized();
     }
+
+    // REQUEST VALIDATION
 
     let body;
 
     try {
       body = await request.json();
     } catch {
-      return json({
-        error: "Invalid checkout request."
-      }, 400);
+      return badRequest("Invalid checkout request.");
+    }
+
+    if (
+      !body ||
+      typeof body !== "object" ||
+      Array.isArray(body)
+    ) {
+      return badRequest("Invalid checkout request.");
     }
 
     const {
@@ -111,20 +163,22 @@ export async function onRequestPost({
       items,
       paymentOption,
       advance
-    } = body || {};
+    } = body;
 
     if (
       !customer ||
       typeof customer !== "object" ||
       Array.isArray(customer) ||
       !Array.isArray(items) ||
-      items.length === 0 ||
+      items.length < 1 ||
       items.length > 4
     ) {
-      return json({
-        error: "Missing or invalid checkout details."
-      }, 400);
+      return badRequest(
+        "Missing or invalid checkout details."
+      );
     }
+
+    // CUSTOMER DETAILS
 
     const required = [
       "name",
@@ -142,10 +196,15 @@ export async function onRequestPost({
         typeof customer[key] !== "string" ||
         !customer[key].trim()
       ) {
-        return json({
-          error: `Please enter ${key}.`
-        }, 400);
+        return badRequest(`Please enter ${key}.`);
       }
+    }
+
+    if (
+      customer.landmark != null &&
+      typeof customer.landmark !== "string"
+    ) {
+      return badRequest("Invalid landmark.");
     }
 
     const name = customer.name.trim();
@@ -154,52 +213,40 @@ export async function onRequestPost({
       .trim()
       .toLowerCase();
 
-    let phone = customer.phone.replace(
-      /\D/g,
-      ""
-    );
+    let phone = customer.phone.replace(/\D/g, "");
 
     if (
-      phone.startsWith("91") &&
-      phone.length === 12
+      phone.length === 12 &&
+      phone.startsWith("91")
     ) {
       phone = phone.slice(2);
     }
 
-    const houseFlat =
-      customer.houseFlat.trim();
-
+    const houseFlat = customer.houseFlat.trim();
     const area = customer.area.trim();
-
-    const landmark = String(
-      customer.landmark || ""
-    ).trim();
-
+    const landmark = (customer.landmark || "").trim();
     const city = customer.city.trim();
-
     const state = customer.state.trim();
-
-    const pincode =
-      customer.pincode.trim();
+    const pincode = customer.pincode.trim();
 
     if (
       !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)
     ) {
-      return json({
-        error: "Enter a valid email address."
-      }, 400);
+      return badRequest(
+        "Enter a valid email address."
+      );
     }
 
     if (!/^[6-9]\d{9}$/.test(phone)) {
-      return json({
-        error: "Enter a valid 10-digit Indian mobile number."
-      }, 400);
+      return badRequest(
+        "Enter a valid 10-digit Indian mobile number."
+      );
     }
 
     if (!/^[1-9]\d{5}$/.test(pincode)) {
-      return json({
-        error: "Enter a valid 6-digit PIN code."
-      }, 400);
+      return badRequest(
+        "Enter a valid 6-digit PIN code."
+      );
     }
 
     if (
@@ -211,9 +258,9 @@ export async function onRequestPost({
       city.length > 100 ||
       state.length > 80
     ) {
-      return json({
-        error: "One or more checkout fields are too long."
-      }, 400);
+      return badRequest(
+        "One or more checkout fields are too long."
+      );
     }
 
     const textFields = [
@@ -231,17 +278,12 @@ export async function onRequestPost({
         /[\u0000-\u001F\u007F<>]/.test(value)
       )
     ) {
-      return json({
-        error: "Invalid characters in checkout details."
-      }, 400);
+      return badRequest(
+        "Invalid characters in checkout details."
+      );
     }
 
-    const catalog = {
-      "Lavender Flow Case": 49900,
-      "Midnight Matte Case": 54900,
-      "Ocean Wave Case": 49900,
-      "Signature 360° Skin": 0
-    };
+    // SERVER-SIDE CART VALIDATION
 
     let subtotal = 0;
 
@@ -249,18 +291,16 @@ export async function onRequestPost({
     const seenItems = new Set();
 
     for (const item of items) {
+
       if (
         !item ||
         typeof item.name !== "string" ||
-        !Object.hasOwn(catalog, item.name)
+        !Object.hasOwn(CATALOG, item.name)
       ) {
-        return json({
-          error: "Invalid cart item."
-        }, 400);
+        return badRequest("Invalid cart item.");
       }
 
-      const unit = catalog[item.name];
-
+      const unit = CATALOG[item.name];
       const qty = Number(item.qty);
 
       if (
@@ -269,9 +309,7 @@ export async function onRequestPost({
         qty > 5 ||
         seenItems.has(item.name)
       ) {
-        return json({
-          error: "Invalid cart item."
-        }, 400);
+        return badRequest("Invalid cart item.");
       }
 
       seenItems.add(item.name);
@@ -285,21 +323,28 @@ export async function onRequestPost({
       });
     }
 
-    if (subtotal < 1) {
-      return json({
-        error: "Add an eligible mobile case before checkout."
-      }, 400);
+    if (subtotal <= 0) {
+      return badRequest(
+        "Add an eligible mobile case before checkout."
+      );
     }
 
-    let paymentMode;
-    let paymentAmountPaise;
-    let balancePaise;
+    // Existing complimentary skin rules preserved.
+    // Final skin eligibility and device compatibility
+    // validation remain pending.
+
+    // PAYMENT OPTIONS
 
     const selectedOption = String(
       paymentOption ?? advance ?? ""
     );
 
+    let paymentMode;
+    let paymentAmountPaise;
+    let balancePaise;
+
     if (selectedOption === "full") {
+
       paymentMode = "full";
       paymentAmountPaise = subtotal;
       balancePaise = 0;
@@ -308,14 +353,16 @@ export async function onRequestPost({
       selectedOption === "30" ||
       selectedOption === "30.00"
     ) {
+
       paymentMode = "advance";
       paymentAmountPaise = 3000;
       balancePaise = subtotal - 3000;
 
     } else {
-      return json({
-        error: "Please select a valid payment option."
-      }, 400);
+
+      return badRequest(
+        "Please select a valid payment option."
+      );
     }
 
     if (
@@ -324,9 +371,7 @@ export async function onRequestPost({
       paymentAmountPaise > subtotal ||
       balancePaise < 0
     ) {
-      return json({
-        error: "Invalid payment amount."
-      }, 400);
+      return badRequest("Invalid payment amount.");
     }
 
     const legacyAddress = [
@@ -335,20 +380,13 @@ export async function onRequestPost({
       landmark
     ].filter(Boolean).join(", ");
 
-    if (session) {
-      const active = await env.DB.prepare(`
-        SELECT 1 AS active
-        WHERE ${SESSION_CHECK}
-      `).bind(
-        session.sessionId,
-        session.userId,
-        session.tokenHash
-      ).first();
+    // RECHECK SESSION BEFORE PAYMENT CREATION
 
-      if (!active) {
-        return unauthorized();
-      }
+    if (!(await isSessionActive(env, session))) {
+      return unauthorized();
     }
+
+    // CREATE RAZORPAY ORDER
 
     const receipt = `f360_${crypto.randomUUID()
       .replace(/-/g, "")
@@ -362,12 +400,10 @@ export async function onRequestPost({
       "https://api.razorpay.com/v1/orders",
       {
         method: "POST",
-
         headers: {
           "Authorization": `Basic ${auth}`,
           "Content-Type": "application/json"
         },
-
         body: JSON.stringify({
           amount: paymentAmountPaise,
           currency: "INR",
@@ -377,7 +413,6 @@ export async function onRequestPost({
             payment_mode: paymentMode
           }
         }),
-
         signal: AbortSignal.timeout(15000)
       }
     );
@@ -388,6 +423,7 @@ export async function onRequestPost({
       rpData = await rp.json();
     } catch {
       return json({
+        success: false,
         error: "Invalid payment provider response."
       }, 502);
     }
@@ -399,20 +435,27 @@ export async function onRequestPost({
       Number(rpData.amount) !== paymentAmountPaise ||
       rpData.currency !== "INR"
     ) {
+
       console.error(
         "FREE360_PAYMENT_PROVIDER_ERROR",
         rp.status
       );
 
       return json({
+        success: false,
         error: "Payment provider could not create the order."
       }, 502);
     }
 
-    const orderId = crypto.randomUUID();
+    // AUTOMATIC CUSTOMER ACCOUNT LINKING
 
-    const userId =
-      session?.userId || null;
+    const orderId = crypto.randomUUID();
+    const userId = session.userId;
+
+    // Account ownership is determined exclusively
+    // by the authenticated server-side session.
+    // Delivery contact details may differ from
+    // the customer's verified account contacts.
 
     const orderValues = [
       orderId,
@@ -437,64 +480,51 @@ export async function onRequestPost({
       userId
     ];
 
-    const orderColumns = `
-      id,
-      customer_name,
-      email,
-      phone,
-      phone_model,
-      address,
-      city,
-      state,
-      pincode,
-      subtotal_paise,
-      advance_paise,
-      balance_paise,
-      razorpay_order_id,
-      payment_status,
-      order_status,
-      house_flat,
-      area,
-      landmark,
-      payment_mode,
-      user_id
-    `;
+    // Device compatibility and variant persistence
+    // will be handled in the product integration.
 
-    const placeholders =
-      orderValues.map(() => "?").join(", ");
+    const placeholders = orderValues
+      .map(() => "?")
+      .join(", ");
 
-    let insertOrder;
+    const insertOrder = env.DB.prepare(`
+      INSERT INTO orders (
+        id,
+        customer_name,
+        email,
+        phone,
+        phone_model,
+        address,
+        city,
+        state,
+        pincode,
+        subtotal_paise,
+        advance_paise,
+        balance_paise,
+        razorpay_order_id,
+        payment_status,
+        order_status,
+        house_flat,
+        area,
+        landmark,
+        payment_mode,
+        user_id
+      )
+      SELECT ${placeholders}
+      WHERE ${SESSION_CHECK}
+    `).bind(
+      ...orderValues,
+      session.sessionId,
+      session.userId,
+      session.tokenHash
+    );
 
-    if (session) {
-      insertOrder = env.DB.prepare(`
-        INSERT INTO orders (
-          ${orderColumns}
-        )
-        SELECT ${placeholders}
-        WHERE ${SESSION_CHECK}
-      `).bind(
-        ...orderValues,
-        session.sessionId,
-        session.userId,
-        session.tokenHash
-      );
+    // SAVE ORDER ITEMS
 
-    } else {
-      insertOrder = env.DB.prepare(`
-        INSERT INTO orders (
-          ${orderColumns}
-        )
-        VALUES (${placeholders})
-      `).bind(
-        ...orderValues
-      );
-    }
-
-    const statements = [
-      insertOrder
-    ];
+    const statements = [insertOrder];
 
     for (const item of cleanItems) {
+
       statements.push(
         env.DB.prepare(`
           INSERT INTO order_items (
@@ -508,16 +538,20 @@ export async function onRequestPost({
             SELECT 1
             FROM orders
             WHERE id = ?
+            AND user_id = ?
           )
         `).bind(
           orderId,
           item.name,
           item.unit,
           item.qty,
-          orderId
+          orderId,
+          userId
         )
       );
     }
+
+    // AUTOMATIC ORDER TRACKING HISTORY
 
     statements.push(
       env.DB.prepare(`
@@ -533,6 +567,7 @@ export async function onRequestPost({
           SELECT 1
           FROM orders
           WHERE id = ?
+          AND user_id = ?
         )
       `).bind(
         crypto.randomUUID(),
@@ -540,52 +575,65 @@ export async function onRequestPost({
         "awaiting_payment",
         "Order created. Awaiting payment.",
         new Date().toISOString(),
-        orderId
+        orderId,
+        userId
       )
     );
 
-    const results = await env.DB.batch(
-      statements
-    );
+    // ATOMIC DATABASE BATCH
+
+    const results = await env.DB.batch(statements);
 
     if (
       Number(results[0]?.meta?.changes || 0) !== 1
     ) {
-      if (session) {
-        return unauthorized();
-      }
+      return unauthorized();
+    }
+
+    if (
+      results.length !== statements.length ||
+      results.some(result =>
+        result.success === false ||
+        Number(result.meta?.changes || 0) !== 1
+      )
+    ) {
+
+      console.error(
+        "FREE360_ORDER_BATCH_INCOMPLETE"
+      );
 
       return json({
-        error: "Unable to save your order."
+        success: false,
+        error: "Unable to complete order creation."
       }, 500);
     }
 
+    // SUCCESS RESPONSE
+
     return json({
       success: true,
+      authenticated: true,
+      accountLinked: true,
 
       keyId: env.RAZORPAY_KEY_ID,
-
       razorpayOrderId: rpData.id,
 
+      orderId,
       amount: paymentAmountPaise,
-
       currency: "INR",
 
-      orderId,
-
       paymentMode,
-
       subtotal,
-
+      totalPaise: subtotal,
       balancePaise,
 
-      accountLinked: Boolean(userId),
-
-      authenticated: Boolean(session)
+      paymentStatus: "created",
+      orderStatus: "awaiting_payment"
 
     }, 200);
 
   } catch {
+
     console.error(
       "FREE360_CREATE_ORDER_ERROR"
     );
@@ -597,27 +645,7 @@ export async function onRequestPost({
   }
 }
 
-function json(
-  data,
-  status = 200,
-  headers = {}
-) {
-  return new Response(
-    JSON.stringify(data),
-    {
-      status,
-
-      headers: {
-        "Content-Type":
-          "application/json; charset=utf-8",
-
-        "Cache-Control": "no-store",
-
-        ...headers
-      }
-    }
-  );
-}
+// UNSUPPORTED HTTP METHODS
 
 function methodNotAllowed() {
   return json({
@@ -643,3 +671,13 @@ export function onRequestPatch() {
 export function onRequestDelete() {
   return methodNotAllowed();
 }
+
+export function onRequestOptions() {
+  return methodNotAllowed();
+}
+
+export function onRequestHead() {
+  return methodNotAllowed();
+}
+
+// END OF FREE360 AUTHENTICATED CHECKOUT API
