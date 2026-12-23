@@ -290,6 +290,14 @@ form.addEventListener("submit", async function(e) {
       throw new Error("Invalid order amount information.");
     }
 
+    const timeline = Array.isArray(order.history)
+      ? order.history.map(event => `
+        <div class="result-row">
+          <strong>${escapeHTML(statusLabel(event.status))}</strong>
+          <p>${escapeHTML(event.description || "")} ${escapeHTML(event.createdAt || "")}</p>
+        </div>`).join("")
+      : "";
+
     result.className = "success";
 
     result.innerHTML = `
@@ -304,17 +312,17 @@ form.addEventListener("submit", async function(e) {
 
       <div class="result-row">
         <strong>Order Status:</strong>
-        ${escapeHTML(order.orderStatus || "Processing")}
+        ${escapeHTML(statusLabel(order.orderStatus || "processing"))}
       </div>
 
       <div class="result-row">
         <strong>Payment Status:</strong>
-        ${escapeHTML(order.paymentStatus || "Pending")}
+        ${escapeHTML(statusLabel(order.paymentStatus || "pending"))}
       </div>
 
       <div class="result-row">
         <strong>Payment Mode:</strong>
-        ${escapeHTML(order.paymentMode || "N/A")}
+        ${escapeHTML(({ full: "Full Payment", advance: "₹30 Advance + COD" })[order.paymentMode] || "N/A")}
       </div>
 
       <div class="result-row">
@@ -336,6 +344,7 @@ form.addEventListener("submit", async function(e) {
         <strong>Order Date:</strong>
         ${escapeHTML(order.createdAt || "N/A")}
       </div>
+      ${timeline ? '<h3>Order Timeline</h3>' + timeline : ''}
     `;
 
   } catch (error) {
@@ -352,6 +361,10 @@ form.addEventListener("submit", async function(e) {
   }
 
 });
+
+function statusLabel(status) {
+  return String(status).replace(/_/g, ' ').replace(/\b\w/g, letter => letter.toUpperCase());
+}
 
 function showError(message) {
 

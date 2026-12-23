@@ -40,6 +40,7 @@
     <a href="#find-device">Find your phone</a>
     <a href="#shop">Shop</a>
     <a href="track-order.html">Track Your Order</a>
+    <a href="dashboard.html">My Account</a>
     <a href="about.html">About</a>
     <a href="contact.html">Contact</a>
     <a href="privacy-policy.html">Privacy Policy</a>
@@ -949,8 +950,13 @@
     <h2 id="checkoutTitle">Delivery Details</h2>
 
     <form id="checkoutForm">
-
       <div class="checkout-fields">
+        <label class="wide" id="checkoutSavedAddressField" hidden>
+          Use a saved address
+          <select id="checkoutSavedAddress">
+            <option value="">Enter an address manually</option>
+          </select>
+        </label>
 
         <label class="wide">
 
@@ -1156,7 +1162,7 @@
 
 <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
 
-<script src="script.js?v=3" defer></script>
+<script src="script.js?v=4" defer></script>
 
 </body>
 </html>

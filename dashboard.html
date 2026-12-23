@@ -718,10 +718,8 @@ p {
   <p class="muted">
     Please sign in to access your customer account.
   </p>
-  <div class="notice">
-    Customer sign-in page integration is coming soon.
-  </div>
-  <a class="btn primary" href="index.html">Back to Store</a>
+  <a class="btn primary" href="login.html">Sign In</a>
+  <a class="btn" href="index.html">Back to Store</a>
   <button class="btn" id="retryGuest">Retry</button>
 </div>
 
@@ -923,24 +921,32 @@ p {
     <section id="section-addresses" class="section">
       <div class="panel">
         <h2>Saved Addresses</h2>
-        <div class="empty">
-          <div class="empty-icon">📍</div>
-          <h3>Coming Soon</h3>
-          <p>Save and manage your delivery addresses.</p>
-          <span class="badge orange">Integration Pending</span>
-        </div>
+        <div id="addressList"></div>
+        <form id="addressForm">
+          <h3 id="addressFormTitle">Add an Address</h3>
+          <div class="field"><label for="addressName">Name</label><input id="addressName" name="fullName" autocomplete="name" maxlength="100" required></div>
+          <div class="field"><label for="addressPhone">Mobile</label><input id="addressPhone" name="phone" type="tel" autocomplete="tel" maxlength="16" required></div>
+          <div class="field"><label for="addressHouse">House or flat</label><input id="addressHouse" name="houseFlat" autocomplete="address-line1" maxlength="200" required></div>
+          <div class="field"><label for="addressArea">Area or street</label><input id="addressArea" name="area" autocomplete="address-line2" maxlength="200" required></div>
+          <div class="field"><label for="addressLandmark">Landmark</label><input id="addressLandmark" name="landmark" maxlength="150"></div>
+          <div class="field"><label for="addressCity">City</label><input id="addressCity" name="city" autocomplete="address-level2" maxlength="100" required></div>
+          <div class="field"><label for="addressState">State</label><input id="addressState" name="state" autocomplete="address-level1" maxlength="100" required></div>
+          <div class="field"><label for="addressPin">PIN code</label><input id="addressPin" name="pincode" autocomplete="postal-code" inputmode="numeric" pattern="[1-9][0-9]{5}" required></div>
+          <button class="btn primary" type="submit">Save Address</button>
+          <button class="btn" id="cancelAddressEdit" type="button" hidden>Cancel Edit</button>
+        </form>
       </div>
     </section>
 
     <section id="section-devices" class="section">
       <div class="panel">
         <h2>My Devices</h2>
-        <div class="empty">
-          <div class="empty-icon">📱</div>
-          <h3>Coming Soon</h3>
-          <p>Save your mobile devices and find compatible accessories.</p>
-          <span class="badge orange">Development Pending</span>
-        </div>
+        <div id="deviceList"></div>
+        <form id="deviceForm">
+          <div class="field"><label for="deviceBrand">Phone brand</label><input id="deviceBrand" name="brand" maxlength="60" required></div>
+          <div class="field"><label for="deviceModel">Phone model</label><input id="deviceModel" name="model" maxlength="100" required></div>
+          <button class="btn primary" type="submit">Save Device</button>
+        </form>
       </div>
     </section>
 
@@ -1083,11 +1089,15 @@ p {
     <section id="section-email" class="section">
       <div class="panel">
         <h2>Change Email Address</h2>
-        <div class="empty">
-          <div class="empty-icon">✉️</div>
-          <h3>Coming Soon</h3>
-          <p>Secure email change integration is pending.</p>
-        </div>
+        <form id="emailForm">
+          <div class="field"><label for="newAccountEmail">New email address</label><input id="newAccountEmail" type="email" autocomplete="email" required></div>
+          <div class="field"><label for="emailPassword">Current password</label><input id="emailPassword" type="password" autocomplete="current-password" minlength="8" maxlength="128" required></div>
+          <button class="btn" id="sendChangeEmailCode" type="button">Send Verification Code</button>
+          <fieldset id="emailCodeFields" hidden disabled>
+            <div class="field"><label for="emailChangeCode">Verification code</label><input id="emailChangeCode" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" required></div>
+            <button class="btn primary" type="submit">Verify and Update Email</button>
+          </fieldset>
+        </form>
       </div>
     </section>
 
@@ -1105,13 +1115,12 @@ p {
     <section id="section-delete" class="section">
       <div class="panel">
         <h2>Delete Account</h2>
-        <div class="notice">
-          Self-service account deletion is not available yet.
-          Contact customer support for assistance.
-        </div>
-        <a class="btn danger" href="mailto:support@free360.in">
-          Contact Support
-        </a>
+        <p>Deleting your account removes your profile and saved preferences, signs out all devices, and detaches your past orders from the account. FREE360 retains order records.</p>
+        <form id="deleteForm">
+          <div class="field"><label for="deletePassword">Current password</label><input id="deletePassword" type="password" autocomplete="current-password" minlength="8" maxlength="128" required></div>
+          <div class="field"><label for="deleteConfirmation">Type DELETE to confirm</label><input id="deleteConfirmation" autocomplete="off" pattern="DELETE" maxlength="6" required></div>
+          <button class="btn danger" type="submit">Permanently Delete Account</button>
+        </form>
       </div>
     </section>
 
@@ -1218,10 +1227,14 @@ function clearPrivateData() {
     'orderDetails',
     'securitySummary',
     'sessionList',
-    'activityList'
+    'activityList',
+    'addressList',
+    'deviceList'
   ].forEach(id => $(id).replaceChildren());
 
   document.querySelectorAll('form').forEach(form => form.reset());
+  resetAddressForm();
+  resetEmailCode();
 
   [
     'fullName',
@@ -1438,6 +1451,9 @@ async function openSection(name) {
       $('orderDetailPanel').hidden = true;
       await loadOrders(1);
     }
+
+    if (name === 'addresses') await loadAddresses();
+    if (name === 'devices') await loadDevices();
 
     if (name === 'notifications') {
       await loadNotifications();
@@ -2092,6 +2108,189 @@ window.addEventListener('pageshow', event => {
   if (event.persisted) {
     initialize();
   }
+});
+
+let editingAddressId = '';
+let emailChallenge = null;
+
+function resetAddressForm() {
+  editingAddressId = '';
+  $('addressForm').reset();
+  $('addressFormTitle').textContent = 'Add an Address';
+  $('cancelAddressEdit').hidden = true;
+}
+
+function resetEmailCode() {
+  emailChallenge = null;
+  $('emailCodeFields').hidden = true;
+  $('emailCodeFields').disabled = true;
+  $('emailChangeCode').value = '';
+}
+
+async function accountAction(button, action) {
+  if (!customer || button.disabled) return;
+  button.disabled = true;
+  clearMessage();
+  try {
+    await action();
+  } catch (error) {
+    if (customer) message(error.message, 'error');
+  } finally {
+    button.disabled = false;
+  }
+}
+
+function addAction(container, label, action) {
+  const button = element('button', label, 'btn');
+  button.type = 'button';
+  button.addEventListener('click', () => accountAction(button, action));
+  container.append(button);
+}
+
+function submitAccount(path, body) {
+  return api(path, { method: 'POST', body });
+}
+
+async function loadAddresses() {
+  const owner = customer?.id;
+  const { addresses } = await api('addresses');
+  if (customer?.id !== owner) return;
+  const list = $('addressList');
+  list.replaceChildren();
+  if (!addresses.length) list.append(element('p', 'You have no saved addresses.', 'muted'));
+
+  for (const address of addresses) {
+    const row = element('div', null, 'notice');
+    row.append(
+      element('strong', address.fullName + (address.isDefault ? ' (Default)' : '')),
+      element('p', [address.houseFlat, address.area, address.landmark, address.city, address.state, address.pincode].filter(Boolean).join(', ')),
+      element('p', address.phone)
+    );
+    addAction(row, 'Edit', () => {
+      editingAddressId = address.id;
+      for (const input of $('addressForm').querySelectorAll('input')) {
+        input.value = address[input.name] || '';
+      }
+      $('addressFormTitle').textContent = 'Edit Address';
+      $('cancelAddressEdit').hidden = false;
+      $('addressName').focus();
+    });
+    if (!address.isDefault) {
+      addAction(row, 'Set as Default', async () => {
+        await submitAccount('addresses', { action: 'set_default', addressId: address.id });
+        await loadAddresses();
+      });
+    }
+    addAction(row, 'Remove', async () => {
+      if (!window.confirm('Remove this saved address?')) return;
+      await submitAccount('addresses', { action: 'delete', addressId: address.id });
+      if (editingAddressId === address.id) resetAddressForm();
+      await loadAddresses();
+    });
+    list.append(row);
+  }
+}
+
+$('cancelAddressEdit').addEventListener('click', resetAddressForm);
+$('addressForm').addEventListener('submit', event => {
+  event.preventDefault();
+  accountAction(event.submitter, async () => {
+    const fields = Object.fromEntries(new FormData($('addressForm')));
+    await submitAccount('addresses', {
+      ...fields,
+      action: editingAddressId ? 'update' : 'add',
+      addressId: editingAddressId
+    });
+    resetAddressForm();
+    message('Address saved.', 'success');
+    await loadAddresses();
+  });
+});
+
+async function loadDevices() {
+  const owner = customer?.id;
+  const { devices } = await api('devices');
+  if (customer?.id !== owner) return;
+  const list = $('deviceList');
+  list.replaceChildren();
+  if (!devices.length) list.append(element('p', 'You have no saved devices.', 'muted'));
+  for (const device of devices) {
+    const row = element('div', null, 'notice');
+    row.append(element('p', device.brand + ' ' + device.model));
+    addAction(row, 'Remove', async () => {
+      await submitAccount('devices', { action: 'delete', id: device.id });
+      await loadDevices();
+    });
+    list.append(row);
+  }
+}
+
+$('deviceForm').addEventListener('submit', event => {
+  event.preventDefault();
+  accountAction(event.submitter, async () => {
+    await submitAccount('devices', {
+      ...Object.fromEntries(new FormData($('deviceForm'))),
+      action: 'add'
+    });
+    $('deviceForm').reset();
+    message('Device saved.', 'success');
+    await loadDevices();
+  });
+});
+
+$('newAccountEmail').addEventListener('input', resetEmailCode);
+$('sendChangeEmailCode').addEventListener('click', event => {
+  const newEmail = $('newAccountEmail').value.trim();
+  if (!$('newAccountEmail').reportValidity() || !$('emailPassword').reportValidity()) return;
+  accountAction(event.currentTarget, async () => {
+    resetEmailCode();
+    const result = await submitAccount('send-change-email-otp', {
+      newEmail,
+      currentPassword: $('emailPassword').value
+    });
+    if ($('newAccountEmail').value.trim() !== newEmail) return;
+    emailChallenge = { id: result.challengeId, newEmail };
+    $('emailCodeFields').hidden = false;
+    $('emailCodeFields').disabled = false;
+    $('emailChangeCode').focus();
+    message('Verification code sent.', 'success');
+  });
+});
+
+$('emailForm').addEventListener('submit', event => {
+  event.preventDefault();
+  if (!emailChallenge) return;
+  accountAction(event.submitter, async () => {
+    const challenge = emailChallenge;
+    const currentPassword = $('emailPassword').value;
+    if (!challenge.verificationToken) {
+      const result = await submitAccount('verify-change-email-otp', {
+        newEmail: challenge.newEmail,
+        challengeId: challenge.id,
+        otp: $('emailChangeCode').value.trim()
+      });
+      challenge.verificationToken = result.verificationToken;
+    }
+    if (emailChallenge !== challenge) return;
+    const result = await submitAccount('change-email', {
+      newEmail: challenge.newEmail,
+      verificationToken: challenge.verificationToken,
+      currentPassword
+    });
+    showGuest(result.message);
+  });
+});
+
+$('deleteForm').addEventListener('submit', event => {
+  event.preventDefault();
+  if (!window.confirm('Permanently delete your FREE360 account?')) return;
+  accountAction(event.submitter, async () => {
+    const result = await submitAccount('delete-account', {
+      password: $('deletePassword').value,
+      confirmation: $('deleteConfirmation').value
+    });
+    showGuest(result.message);
+  });
 });
 
 initialize();

@@ -1,13 +1,3 @@
-File 3/3 — script.js Complete Code
-
-GitHub: [Edit script.js](https://github.com/free360in/free360/edit/main/script.js?utm_source=chatgpt.com)
-
-Commit message: Implement FREE360 universal search and neon UI functionality
-
-Purana code poora select karke neeche wala code paste karna. Download karne ki zarurat nahi hai.
-
-Recovered database ke 19 brands preserve kiye hain. Boltt aur Mivi ke model lists original recovered database mein empty hain. Latest GitHub database comparison aur functional testing pending hai.
-
 'use strict';
 
 // =========================================
@@ -22,6 +12,7 @@ const $$ = (selector, root = document) =>
   [...root.querySelectorAll(selector)];
 
 const CART_KEY = 'free360_cart';
+const CHECKOUT_DEVICE_KEY = 'free360_checkout_device';
 const RECENT_KEY = 'free360_recent_devices';
 const MAX_QTY = 5;
 
@@ -1843,6 +1834,59 @@ const checkoutModal = $('#checkoutModal');
 const checkoutForm = $('#checkoutForm');
 const checkoutButton = $('#payNow');
 const checkoutMessage = $('#checkoutMessage');
+const savedAddressField = $('#checkoutSavedAddressField');
+const savedAddressSelect = $('#checkoutSavedAddress');
+
+let checkoutAddresses = [];
+
+savedAddressSelect?.addEventListener('change', () => {
+  const address = checkoutAddresses.find(item => item.id === savedAddressSelect.value);
+  if (!address) return;
+
+  for (const [name, value] of Object.entries({
+    name: address.fullName,
+    phone: address.phone,
+    houseFlat: address.houseFlat,
+    area: address.area,
+    landmark: address.landmark,
+    state: address.state,
+    city: address.city,
+    pincode: address.pincode
+  })) {
+    const field = checkoutForm.elements.namedItem(name);
+    if (field) field.value = value || '';
+  }
+
+  updateCitySuggestions();
+});
+
+async function loadCheckoutAddresses() {
+  if (!savedAddressField || !savedAddressSelect) return;
+  savedAddressField.hidden = true;
+  savedAddressSelect.length = 1;
+  checkoutAddresses = [];
+
+  try {
+    const response = await fetch('/api/auth/addresses', {
+      credentials: 'same-origin',
+      cache: 'no-store',
+      signal: AbortSignal.timeout(7000)
+    });
+    if (!response.ok) return;
+    const { addresses } = await response.json();
+    if (!Array.isArray(addresses) || checkoutModal.hidden) return;
+    checkoutAddresses = addresses;
+    for (const address of addresses) {
+      savedAddressSelect.add(new Option(
+        [address.fullName, address.houseFlat, address.area, address.city].filter(Boolean).join(', '),
+        address.id
+      ));
+    }
+    savedAddressField.hidden = addresses.length === 0;
+  } catch {
+    // The delivery form remains available when the address service is unavailable.
+  }
+}
 
 let paymentBusy = false;
 let verificationPending = false;
@@ -1928,10 +1972,59 @@ function closeCheckout(force = false) {
 
 }
 
-$('#checkout')?.addEventListener(
-  'click',
-  openCheckout
-);
+function redirectToCheckoutLogin() {
+  try {
+    sessionStorage.setItem(CHECKOUT_DEVICE_KEY, selectedDevice);
+  } catch {}
+  window.location.assign('/login.html?next=checkout');
+}
+
+async function startCheckout() {
+  if (!cart.length || cartSubtotal() <= 0) {
+    openCheckout();
+    return;
+  }
+
+  const button = $('#checkout');
+  if (button.disabled) return;
+  button.disabled = true;
+
+  try {
+    const response = await fetch('/api/auth/me', {
+      credentials: 'same-origin',
+      cache: 'no-store',
+      signal: AbortSignal.timeout(10000)
+    });
+    if (response.status === 401) {
+      redirectToCheckoutLogin();
+      return;
+    }
+    if (!response.ok) throw new Error('Account service unavailable.');
+    const session = await response.json();
+    if (!session.authenticated || !session.user?.id) {
+      throw new Error('Unable to confirm your account.');
+    }
+
+    for (const [field, value] of Object.entries({
+      name: session.user.fullName,
+      email: session.user.email,
+      phone: session.user.phone
+    })) {
+      const input = checkoutForm.elements.namedItem(field);
+      if (input && !input.value && typeof value === 'string') input.value = value;
+    }
+
+    openCheckout();
+    void loadCheckoutAddresses();
+  } catch {
+    openCart();
+    alert('Unable to check your sign-in. Please try again.');
+  } finally {
+    button.disabled = false;
+  }
+}
+
+$('#checkout')?.addEventListener('click', startCheckout);
 
 $('#checkoutClose')?.addEventListener(
   'click',
@@ -2633,6 +2726,11 @@ checkoutForm?.addEventListener(
       const data =
         await response.json().catch(() => ({}));
 
+      if (response.status === 401) {
+        redirectToCheckoutLogin();
+        return;
+      }
+
       if (!response.ok) {
 
         throw new Error(
@@ -2899,3 +2997,14 @@ syncBodyScroll();
 // =========================================
 // END OF FREE360 COMPLETE JAVASCRIPT
 // =========================================
+
+const checkoutUrl = new URL(window.location.href);
+if (checkoutUrl.searchParams.get('checkout') === '1') {
+  checkoutUrl.searchParams.delete('checkout');
+  history.replaceState(history.state, '', checkoutUrl);
+  try {
+    selectedDevice = sessionStorage.getItem(CHECKOUT_DEVICE_KEY) || '';
+    sessionStorage.removeItem(CHECKOUT_DEVICE_KEY);
+  } catch {}
+  if (cart.length && cartSubtotal() > 0) startCheckout();
+}
