@@ -1,13 +1,3 @@
-File 3/3 — script.js Complete Code
-
-GitHub: [Edit script.js](https://github.com/free360in/free360/edit/main/script.js?utm_source=chatgpt.com)
-
-Commit message: Implement FREE360 universal search and neon UI functionality
-
-Purana code poora select karke neeche wala code paste karna. Download karne ki zarurat nahi hai.
-
-Recovered database ke 19 brands preserve kiye hain. Boltt aur Mivi ke model lists original recovered database mein empty hain. Latest GitHub database comparison aur functional testing pending hai.
-
 'use strict';
 
 // =========================================
