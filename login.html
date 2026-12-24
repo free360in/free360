@@ -160,7 +160,7 @@ a {color:var(--cyan);text-decoration:none}
   min-width:0;
 }
 
-.auth-card h2 {
+.auth-card h2 {   text-align:center;
   margin:0 0 8px;
   font-size:27px;
   letter-spacing:-.8px;
@@ -334,10 +334,10 @@ button:disabled {
   font-weight:800;
 }
 
-.forgot-row {
+.forgot-row {   margin:-3px 0 10px !important;
   display:flex;
   justify-content:flex-end;
-  margin:-3px 0 20px;
+  margin:-3px 0 10px;
 }
 
 .message {
@@ -420,7 +420,7 @@ button:disabled {
   margin:18px 0;
 }
 
-.divider {
+.divider {   margin:14px 0 !important;
   display:flex;
   align-items:center;
   gap:12px;
@@ -457,7 +457,7 @@ button:disabled {
   font-weight:700;
 }
 
-.social-btn:disabled {opacity:.65}
+.social-btn:disabled {   opacity:1; }
 
 .social-icon {
   font-size:19px;
@@ -523,7 +523,7 @@ button:disabled {
   to {transform:rotate(360deg)}
 }
 
-.intro::after {   content:"Manage your account and continue securely.";   display:block;   color:var(--muted);   font-size:13px;   margin-top:10px; }  @media(max-width:900px) {
+.intro::after {   font-size:15px !important;   margin-top:4px !important;   font-weight:600 !important;   font-size:15px !important;   margin-top:4px !important;   font-weight:600 !important;   font-size:15px !important;   margin-top:4px !important;   font-weight:600 !important;   content:"Manage your account and continue securely.";   display:block;   color:var(--muted);   font-size:13px;   margin-top:4px;   font-size:15px;   font-weight:600; }  @media(max-width:900px) {
   .layout {
     grid-template-columns:1fr 420px;
     gap:25px;
@@ -531,7 +531,7 @@ button:disabled {
   }
 
   .auth-card {padding:24px}
-  .intro h1 {font-size:40px}
+  .intro h1 {     font-size:38px;     margin:4px 0 10px;font-size:40px}
 }
 
 @media(max-width:700px) {
@@ -682,7 +682,7 @@ button:disabled {
     <h2 id="authTitle">Welcome Back</h2>
 
     <p id="authSubtitle" class="subtitle">
-      Sign in to your FREE360 customer account.
+      Sign in to continue securely.
     </p>
 
     <div id="authTabs" class="tabs">
@@ -700,11 +700,11 @@ button:disabled {
     <div id="authMethods" class="methods">
 
       <button id="emailMethod" class="method active" type="button">
-        ✉ Email Address
+        ✉️ Email Address
       </button>
 
       <button id="mobileMethod" class="method" type="button">
-        ☎ Mobile Number
+        📱 Mobile Number
       </button>
 
     </div>
