@@ -2887,5 +2887,5 @@ hideSearch();
 syncBodyScroll();
 
 // =========================================
-// END OF FREE360 COMPLETE JAVASCRIPT
+const checkoutReturn =   new URLSearchParams(window.location.search).get('checkout') === '1';  if (checkoutReturn) {   window.history.replaceState({}, document.title, '/index.html');    window.setTimeout(() => {     openCheckout();   }, 300); }  // END OF FREE360 COMPLETE JAVASCRIPT
 // =========================================
