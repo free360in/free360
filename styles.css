@@ -2670,7 +2670,7 @@ form textarea {
   border-color: var(--secondary);
 }
 
-.checkout-explain {
+#checkoutForm .checkout-explain {
   margin: 20px 0;
   padding: 15px;
 
