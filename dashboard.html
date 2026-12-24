@@ -2047,7 +2047,7 @@ $('logoutButton').addEventListener('click', async () => {
       body: {}
     });
 
-    showGuest('You have been signed out successfully.');
+    window.location.href = 'index.html';
 
   } catch (error) {
     if (customer) message(error.message, 'error');
