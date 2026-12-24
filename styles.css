@@ -2424,7 +2424,7 @@ textarea {
 }
 
 .claim-card,
-.checkout-card {
+#checkoutModal .checkout-card {
   position: relative;
 
   width: 100%;
