@@ -2620,7 +2620,7 @@ form textarea {
    CHECKOUT FORM
 ========================================= */
 
-.checkout-fields {
+#checkoutForm .checkout-fields {
   display: grid;
   grid-template-columns: 1fr !important;
   gap: 15px;
