@@ -176,7 +176,7 @@ a {color:var(--cyan);text-decoration:none}
 .tabs {
   display:grid;
   grid-template-columns:1fr 1fr;
-  gap:6px;
+  gap:6px;   grid-template-columns:1fr;
   background:var(--input);
   border:1px solid var(--border);
   border-radius:13px;
@@ -437,7 +437,7 @@ button:disabled {
   flex:1;
 }
 
-.social-grid {
+.social-grid {   grid-template-columns:1fr !important;
   display:grid;
   grid-template-columns:1fr 1fr;
   gap:10px;
@@ -467,7 +467,7 @@ button:disabled {
 .google {color:#4285f4}
 .facebook {color:#1877f2}
 .instagram {color:#e1306c}
-.whatsapp {color:#25d366}
+.social-btn:has(.whatsapp) {display:none!important} .whatsapp {color:#25d366}
 
 .small-note {
   color:var(--muted);
@@ -687,11 +687,11 @@ button:disabled {
 
     <div id="authTabs" class="tabs">
 
-      <button id="loginTab" class="tab active" type="button">
+      <button id="loginTab" class="tab active" type="button">👤
         Login
       </button>
 
-      <button id="signupTab" class="tab" type="button">
+      <button id="signupTab" class="tab" type="button">📝
         Create Account
       </button>
 
@@ -1091,7 +1091,7 @@ button:disabled {
 
         <button class="social-btn" type="button" disabled>
           <span class="social-icon google">G</span>
-          Google
+          Continue with Gmail
         </button>
 
         <button class="social-btn" type="button" disabled>
