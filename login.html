@@ -106,7 +106,7 @@ a {color:var(--cyan);text-decoration:none}
 
 .intro h1 span {color:var(--cyan)}
 
-.intro p {
+.intro p {   display:none;
   color:var(--muted);
   line-height:1.9;
   font-size:15px;
@@ -437,7 +437,7 @@ button:disabled {
   flex:1;
 }
 
-.social-grid {   grid-template-columns:1fr !important;
+.social-grid {   display:flex !important;   flex-direction:column !important; }  .social-grid .social-btn:nth-child(1) {   order:3; }  .social-grid .social-btn:nth-child(2) {   order:1; }  .social-grid .social-btn:nth-child(3) {   order:2; }  .social-grid .social-btn:nth-child(4) {   display:none !important; }   grid-template-columns:1fr !important;
   display:grid;
   grid-template-columns:1fr 1fr;
   gap:10px;
@@ -465,7 +465,7 @@ button:disabled {
 }
 
 .google {color:#4285f4}
-.facebook {color:#1877f2}
+.Continue with Facebook {color:#1877f2}
 .instagram {color:#e1306c}
 .social-btn:has(.whatsapp) {display:none!important} .whatsapp {color:#25d366}
 
@@ -523,7 +523,7 @@ button:disabled {
   to {transform:rotate(360deg)}
 }
 
-@media(max-width:900px) {
+.intro::after {   content:"Manage your account and continue securely.";   display:block;   color:var(--muted);   font-size:13px;   margin-top:10px; }  @media(max-width:900px) {
   .layout {
     grid-template-columns:1fr 420px;
     gap:25px;
@@ -556,7 +556,7 @@ button:disabled {
 
   .intro {
     width:100%;
-    padding:5px 8px;
+    .intro {   width:100%;   padding:5px 8px;   text-align:center; }
     text-align:center;
   }
 
@@ -613,8 +613,8 @@ button:disabled {
   <div class="eyebrow">WELCOME TO FREE360</div>
 
   <h1>
-    Your Style.<br>
-    <span>Your Account.</span>
+    FREE360<br>
+    <span></span>
   </h1>
 
   <p>
@@ -1100,7 +1100,7 @@ button:disabled {
         </button>
 
         <button class="social-btn" type="button" disabled>
-          <span class="social-icon instagram">◎</span>
+          <span class="social-icon Continue with Instagram">◎</span>
           Instagram
         </button>
 
@@ -1112,14 +1112,14 @@ button:disabled {
       </div>
 
       <p class="small-note">
-        Additional sign-in options are coming soon.
+        
       </p>
 
     </div>
 
     <p class="small-note">
-      Need help?
-      <a href="/contact.html">Contact FREE360 Support</a>
+      
+      <a href="/contact.html"></a>
     </p>
 
   </div>
