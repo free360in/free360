@@ -1,0 +1,116 @@
+/* FREE360 Contact page — theme-aligned responsive layout */
+:root {
+  --contact-bg: #030b12;
+  --contact-surface: #08141e;
+  --contact-card: #0b1924;
+  --contact-line: #203543;
+  --contact-text: #f5f8fc;
+  --contact-muted: #9aafbf;
+  --contact-cyan: #00cfff;
+  --contact-orange: #ff7900;
+}
+body {
+  min-width: 0;
+  background: var(--contact-bg);
+  color: var(--contact-text);
+}
+.announcement {
+  background: linear-gradient(90deg,#321500,#100c09,#321500);
+  border-bottom: 1px solid rgba(255,121,0,.5);
+  color: #ffba55;
+}
+.header {
+  padding: 12px clamp(16px,5vw,80px);
+  background: rgba(3,11,18,.96);
+  border-bottom: 1px solid rgba(0,207,255,.15);
+}
+.logo { color: var(--contact-text); }
+.logo span { color: var(--contact-orange); }
+.logo small { color: #b7c4cd; }
+.header nav a { color: var(--contact-muted); }
+.header nav a:hover, .header nav a.active { color: var(--contact-cyan); }
+.head-actions a {
+  background: var(--contact-surface);
+  border: 1px solid rgba(0,207,255,.45);
+  color: var(--contact-text);
+}
+.head-actions a:hover { border-color: var(--contact-cyan); color: var(--contact-cyan); }
+.inner-hero {
+  background: radial-gradient(circle at 50% 0%,#123b49 0%,#08141e 52%,#030b12 100%);
+  padding: clamp(54px,8vw,94px) 20px clamp(72px,10vw,110px);
+}
+.inner-hero h1 { color: var(--contact-text); }
+.inner-hero h1 em, .eyebrow { color: var(--contact-cyan); }
+.inner-hero p { color: var(--contact-muted); }
+.contact-wrap {
+  width: min(100%, 1180px);
+  margin: clamp(-45px,-5vw,-28px) auto 88px;
+  padding: 0 clamp(16px,4vw,48px);
+  gap: clamp(18px,3vw,30px);
+  align-items: stretch;
+}
+.contact-panel, .contact-form {
+  min-width: 0;
+  padding: clamp(24px,4vw,42px);
+  border: 1px solid var(--contact-line);
+  border-radius: var(--radius,18px);
+  background: linear-gradient(145deg,rgba(11,25,36,.98),rgba(8,20,30,.98));
+  box-shadow: 0 20px 55px rgba(0,0,0,.32);
+}
+.contact-panel h2, .contact-form h3 { color: var(--contact-text); }
+.contact-panel h2 em { color: var(--contact-orange); }
+.panel-intro, .form-intro, .contact-item small, .form-note { color: var(--contact-muted); }
+.contact-item {
+  border-color: var(--contact-line);
+  background: rgba(8,20,30,.7);
+}
+.contact-item:hover { border-color: var(--contact-cyan); background: rgba(0,207,255,.06); }
+.contact-item b, .contact-item a { color: var(--contact-text); }
+.contact-item a { color: var(--contact-cyan); }
+.whatsapp-link {
+  background: rgba(50,214,155,.12);
+  color: #62e6b6 !important;
+}
+.contact-form label { color: var(--contact-text); }
+.contact-form input, .contact-form textarea {
+  border-color: var(--contact-line);
+  background: var(--contact-surface);
+  color: var(--contact-text);
+  min-height: 48px;
+  border-radius: 12px;
+}
+.contact-form input::placeholder, .contact-form textarea::placeholder { color: #718897; }
+.contact-form input:focus, .contact-form textarea:focus {
+  border-color: var(--contact-cyan);
+  box-shadow: 0 0 0 3px rgba(0,207,255,.12);
+}
+.contact-form textarea { min-height: 150px; }
+.contact-form .btn {
+  min-height: 50px;
+  border: 1px solid var(--contact-cyan);
+  border-radius: 12px;
+  background: linear-gradient(110deg,#00cfff,#008ec2);
+  color: #031018;
+}
+.contact-form .btn:hover { background: linear-gradient(110deg,#ffb800,#ff7900); border-color: var(--contact-orange); }
+.footer {
+  background: #061019;
+  border-top: 1px solid rgba(0,207,255,.15);
+}
+.footer-top p, .footer-top a:not(.logo), .footer-bottom { color: var(--contact-muted); }
+.footer-top a:hover, .footer-bottom a:hover { color: var(--contact-cyan); }
+@media (max-width: 1000px) {
+  .header nav { background: var(--contact-surface); border-bottom-color: var(--contact-cyan); }
+}
+@media (max-width: 760px) {
+  .inner-hero { padding: 48px 18px 78px; }
+  .contact-wrap {
+    grid-template-columns: 1fr;
+    margin-top: -28px;
+    padding-inline: 16px;
+    gap: 16px;
+  }
+  .contact-panel, .contact-form { padding: 24px 20px; }
+  .contact-panel h2 { font-size: clamp(29px,8vw,36px); }
+  .contact-item { padding: 16px; }
+}
