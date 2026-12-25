@@ -210,6 +210,13 @@ export async function onRequestPost({ request, env }) {
       return badRequest("Invalid landmark.");
     }
 
+    if (
+      customer.phoneModel != null &&
+      typeof customer.phoneModel !== "string"
+    ) {
+      return badRequest("Invalid phone model.");
+    }
+
     const name = customer.name.trim();
 
     const email = customer.email
@@ -231,6 +238,7 @@ export async function onRequestPost({ request, env }) {
     const city = customer.city.trim();
     const state = customer.state.trim();
     const pincode = customer.pincode.trim();
+    const phoneModel = (customer.phoneModel || "").trim();
 
     if (
       !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)
@@ -259,7 +267,8 @@ export async function onRequestPost({ request, env }) {
       area.length > 160 ||
       landmark.length > 140 ||
       city.length > 100 ||
-      state.length > 80
+      state.length > 80 ||
+      phoneModel.length > 120
     ) {
       return badRequest(
         "One or more checkout fields are too long."
@@ -273,7 +282,8 @@ export async function onRequestPost({ request, env }) {
       area,
       landmark,
       city,
-      state
+      state,
+      phoneModel
     ];
 
     if (
@@ -484,7 +494,7 @@ export async function onRequestPost({ request, env }) {
       name,
       email,
       phone,
-      "Not provided",
+      phoneModel || "Not provided",
       legacyAddress,
       city,
       state,
@@ -502,8 +512,8 @@ export async function onRequestPost({ request, env }) {
       userId
     ];
 
-    // Device compatibility and variant persistence
-    // will be handled in the product integration.
+    // The selected device is recorded for fulfilment. Compatibility still
+    // needs to be confirmed separately.
 
     const placeholders = orderValues
       .map(() => "?")
@@ -709,3 +719,4 @@ export function onRequestHead() {
 }
 
 // END OF FREE360 AUTHENTICATED CHECKOUT API
+
