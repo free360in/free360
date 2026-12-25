@@ -1,0 +1,1 @@
+document.addEventListener('DOMContentLoaded',()=>{const input=document.querySelector('#brandModelSearch');const cards=[...document.querySelectorAll('[data-model-card]')];input?.addEventListener('input',()=>{const q=input.value.trim().toLowerCase();cards.forEach(card=>{card.hidden=q&&!card.dataset.modelCard.toLowerCase().includes(q)})});});
