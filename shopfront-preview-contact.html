@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact | FREE360 preview</title>
+  <meta name="description" content="Shop premium mobile cases and get a free 360° mobile skin with every eligible order.">
+  <meta name="robots" content="noindex,nofollow">
+  <link rel="canonical" href="https://free360.in/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&amp;family=DM+Mono:wght@400;500&amp;family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/vendor/bootstrap.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="text-center p-2 bg-warning text-dark" role="status">Theme preview only — checkout and forms are simulated; no real order or payment.</div>
+  <div class="announce" id="announce">
+    <div class="shell">
+      <span>Free 360° skin with every eligible case order</span>
+      <button class="announce-close" id="announceClose" aria-label="Dismiss announcement" type="button">×</button>
+    </div>
+  </div>
+  <header class="site-header" id="header">
+    <div class="shell nav-wrap">
+      <a class="brand" href="shopfront-preview.html" aria-label="FREE360 home">
+        <span class="mark" aria-hidden="true">F</span>FREE360
+      </a>
+      <nav class="main-nav" aria-label="Primary">
+        <a href="shopfront-preview.html">Home</a><a href="shopfront-preview.html#find-device">Find your phone</a><a href="shopfront-preview.html#shop">Shop</a>
+        <a href="shopfront-preview-track.html">Track order</a><a href="shopfront-preview-about.html">About</a><a href="shopfront-preview-contact.html">Contact</a>
+      </nav>
+      <div class="nav-actions">
+        <a class="icon-btn" href="login.html" aria-label="My account">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></svg>
+        </a>
+        <button class="icon-btn" id="cartOpen" type="button" aria-label="Open shopping cart">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2 3h2.2l2.2 12.4A1.6 1.6 0 0 0 8 16.7h9.4a1.6 1.6 0 0 0 1.6-1.3L20.6 7H6"/></svg>
+          <span class="cart-count" id="cartCount">0</span>
+        </button>
+        <button class="icon-btn nav-toggle" id="navToggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="drawer">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+  <aside class="drawer" id="drawer" aria-label="Mobile menu" aria-hidden="true">
+    <div class="drawer-head"><span class="brand">FREE360</span><button class="icon-btn" id="drawerClose" type="button" aria-label="Close menu">×</button></div>
+    <nav aria-label="Mobile navigation">
+      <a href="shopfront-preview.html">Home</a><a href="shopfront-preview.html#find-device">Find your phone</a><a href="shopfront-preview.html#shop">Shop</a>
+      <a href="shopfront-preview-track.html">Track order</a><a href="shopfront-preview-about.html">About</a><a href="shopfront-preview-contact.html">Contact</a>
+      <a href="login.html">My account</a>
+    </nav>
+  </aside>
+
+  <main id="main"><section class="section" id="thankYouPage" hidden>
+      <div class="shell"><div class="section-head">
+        <span class="eyebrow">Order confirmed</span><h1>Payment Successful!</h1>
+        <p id="thankYouMessage"></p>
+      </div>
+      <div class="card-p p-4">
+        <p>Order ID: <strong id="thankYouOrderId">—</strong></p>
+        <p>Status: <strong id="thankYouStatus">Confirmed</strong></p>
+        <p>Payment method: <strong id="thankYouPaymentMode">—</strong></p>
+        <p>Order total: <strong id="thankYouTotal">₹0</strong></p>
+        <p>Amount paid: <strong id="thankYouPaid">₹0</strong></p>
+        <p>Remaining balance: <strong id="thankYouBalance">₹0</strong></p>
+        <div><a class="btn-e btn-cobalt" href="shopfront-preview-track.html">Track your order</a> <a class="btn-e btn-ghost" href="shopfront-preview.html">Continue shopping</a></div>
+      </div></div>
+    </section>
+<section class="section"><div class="shell"><div class="section-head">
+  <span class="eyebrow">We're here to help</span><h1>Let's talk.</h1>
+  <p>Have a question about a product, phone compatibility or an order? We're here to help you.</p></div>
+  <div class="row g-4">
+    <div class="col-lg-6"><div class="card-p p-4 h-100"><span class="eyebrow">Get in touch</span><h2>We'd love to hear from you.</h2>
+      <p>Reach out to our team for product information, order assistance and general enquiries.</p>
+      <p><strong>Customer Support</strong><br><a href="mailto:support@free360.in">support@free360.in</a><br><small>Product questions, general help, returns and replacements.</small></p>
+      <p><strong>WhatsApp Business</strong><br><a href="https://wa.me/918660531550?text=Hi%20FREE360%2C%20I%20have%20a%20query." target="_blank" rel="noopener noreferrer">Chat with us on WhatsApp →</a><br><small>For quick product and order enquiries.</small></p>
+      <p><strong>Order Support</strong><br><a href="mailto:orders@free360.in">orders@free360.in</a><br><small>Order status, delivery questions and order-related issues.</small></p>
+    </div></div>
+    <div class="col-lg-6"><form class="card-p p-4 h-100" id="contactForm"><span class="eyebrow">Send a message</span><h2>How can we help?</h2>
+      <p>Fill in the details below and prepare an email for our team.</p>
+      <label class="form-label d-block">Your Name<input class="form-control" required type="text" name="name" maxlength="80" placeholder="Enter your name"></label>
+      <label class="form-label d-block">Email Address<input class="form-control" required type="email" name="email" maxlength="150" placeholder="you@example.com"></label>
+      <label class="form-label d-block">Subject<input class="form-control" required type="text" name="subject" maxlength="150" placeholder="How can we help?"></label>
+      <label class="form-label d-block">Your Message<textarea class="form-control" required name="message" maxlength="3000" placeholder="Write your message here..."></textarea></label>
+      <button class="btn-e btn-cobalt" type="submit">Prepare Email →</button>
+      <p id="formNote">This form opens your email app and addresses your message to support@free360.in. Messages are not stored on this website.</p>
+    </form></div>
+  </div>
+</div></section></main>
+  <footer class="site-footer"><div class="shell"><div class="footer-top">
+    <div class="footer-brand"><a class="brand" href="shopfront-preview.html"><span class="mark">F</span>FREE360</a><p>Make every angle yours. FREE360 is operated by Mobile Access.</p></div>
+    <div class="footer-col"><h4>Shop</h4><ul><li><a href="shopfront-preview.html#shop">Shop cases</a></li><li><a href="shopfront-preview.html#find-device">Find your phone</a></li></ul></div>
+    <div class="footer-col"><h4>Help</h4><ul><li><a href="shopfront-preview-track.html">Track order</a></li><li><a href="shopfront-preview-contact.html">Contact</a></li><li><a href="mailto:support@free360.in">support@free360.in</a></li></ul></div>
+    <div class="footer-col"><h4>Company</h4><ul><li><a href="shopfront-preview-about.html">About us</a></li><li><a href="shopfront-preview-privacy.html">Privacy policy</a></li></ul></div>
+  </div><div class="footer-bottom"><span>© 2026 FREE360. Template by <a href="https://uicookies.com" rel="noopener">uiCookies</a>.</span></div></div></footer>
+
+  <div class="drawer-backdrop" id="backdrop"></div>
+  <aside class="drawer" id="cartDrawer" aria-hidden="true" aria-label="Shopping cart">
+    <div class="drawer-head"><h2>Your cart</h2><button id="cartClose" class="icon-btn" type="button" aria-label="Close cart">×</button></div>
+    <div class="flex-grow-1" id="cartItems"><p>Your cart is currently empty.</p></div>
+    <div class="drawer-foot"><div class="d-flex justify-content-between"><span>Subtotal</span><strong id="cartTotal">₹0</strong></div>
+      <p>Complimentary skin eligibility and shipping are confirmed at checkout.</p>
+      <button class="btn-e btn-cobalt btn-block" id="checkout" type="button">Proceed to checkout</button>
+      <p>Online payments are currently in testing.</p>
+    </div>
+  </aside>
+  <div class="modal bg-dark bg-opacity-50" id="claimModal" aria-hidden="true" hidden>
+    <div class="modal-dialog modal-dialog-centered"><div class="modal-content"><div class="modal-body p-4">
+      <button class="btn-close float-end" id="claimClose" type="button" aria-label="Close"></button>
+      <span class="eyebrow">FREE360 offer</span><h2 id="claimTitle">Claim your free 360° skin</h2><p>Register your interest in the FREE360 offer.</p>
+      <form id="claimForm">
+        <label class="form-label" for="claimName">Full name</label><input class="form-control mb-3" id="claimName" name="name" type="text" maxlength="80" autocomplete="name" required>
+        <label class="form-label" for="claimEmail">Email address</label><input class="form-control mb-3" id="claimEmail" name="email" type="email" maxlength="160" autocomplete="email" required>
+        <label class="d-block mb-2"><input type="checkbox" name="privacyConsent" required> I agree to the <a href="shopfront-preview-privacy.html">Privacy Policy</a>.</label>
+        <label class="d-block mb-3"><input type="checkbox" name="marketingConsent"> Send me offers and product updates.</label>
+        <button class="btn-e btn-cobalt" type="submit">Claim your free skin</button><p id="claimStatus" role="status" aria-live="polite"></p>
+      </form>
+    </div></div></div>
+  </div>
+  <div class="modal bg-dark bg-opacity-50" id="checkoutModal" aria-hidden="true" hidden>
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable"><div class="modal-content"><div class="modal-body p-4">
+      <button class="btn-close float-end" id="checkoutClose" type="button" aria-label="Close checkout"></button>
+      <span class="eyebrow">Secure checkout</span><h2 id="checkoutTitle">Delivery details</h2>
+      <form id="checkoutForm">
+        <div id="savedAddressBox" class="mb-3" hidden><strong>Saved delivery addresses</strong><div id="savedAddressList"></div><p id="savedAddressText"></p><button type="button" class="chip" id="useSavedAddress">Use this address</button> <button type="button" class="chip" id="addNewAddress">Add new address</button> <button type="button" class="chip" id="saveAddressButton">Save address</button></div>
+        <div class="checkout-fields">
+          <label class="form-label d-block">Full name<input class="form-control" type="text" name="name" autocomplete="name" maxlength="80" required></label>
+          <label class="form-label d-block">Email address<input class="form-control" type="email" name="email" list="emailSuggestions" autocomplete="email" maxlength="160" required></label>
+          <label class="form-label d-block">Mobile number<input class="form-control" type="tel" name="phone" inputmode="numeric" autocomplete="tel-national" pattern="[6-9][0-9]{9}" maxlength="10" placeholder="10-digit mobile number" required></label>
+          <label class="form-label d-block">House / flat / door number &amp; floor<input class="form-control" type="text" name="houseFlat" autocomplete="address-line1" maxlength="140" required></label>
+          <label class="form-label d-block">Area / street<input class="form-control" type="text" name="area" autocomplete="address-line2" maxlength="150" required></label>
+          <label class="form-label d-block">Landmark (optional)<input class="form-control" type="text" name="landmark" maxlength="140"></label>
+          <label class="form-label d-block">State<input class="form-control" type="text" name="state" list="indiaStates" autocomplete="address-level1" required></label>
+          <label class="form-label d-block">City<input class="form-control" type="text" name="city" list="citySuggestions" autocomplete="address-level2" required></label>
+          <label class="form-label d-block">PIN code<input class="form-control" type="text" name="pincode" inputmode="numeric" autocomplete="postal-code" pattern="[1-9][0-9]{5}" maxlength="6" required></label>
+          <div id="deliveryModeBlock" class="mb-3"><label class="form-label" for="deliveryModeSelect">Delivery method</label><select class="form-select" name="deliveryMode" id="deliveryModeSelect"><option value="standard">Standard home delivery</option></select>
+            <p id="bengaluruOfferHint" aria-live="polite">Enter your delivery city, state and PIN to check local offers.</p><p id="bengaluruOrderEstimate" aria-live="polite"></p></div>
+          <label class="form-label d-block">Payment option<select class="form-select" name="advance" required><option value="30">₹30 Advance + Balance COD</option><option value="full">Full payment — pay total amount now</option></select></label>
+        </div>
+        <div class="mb-3"><strong>Payment information</strong><p>Pay ₹30 advance and the remaining balance on delivery, or pay the full amount online.</p><p>Payment gateway is currently in test mode.</p></div>
+        <button class="btn-e btn-cobalt btn-block" id="payNow" type="submit">Continue to payment →</button><p id="checkoutMessage" role="status" aria-live="polite"></p>
+      </form>
+    </div></div></div>
+  </div>
+  <datalist id="emailSuggestions"></datalist>
+<datalist id="indiaStates">
+
+  <option value="Andhra Pradesh">
+  <option value="Arunachal Pradesh">
+  <option value="Assam">
+  <option value="Bihar">
+  <option value="Chhattisgarh">
+  <option value="Goa">
+  <option value="Gujarat">
+  <option value="Haryana">
+  <option value="Himachal Pradesh">
+  <option value="Jharkhand">
+  <option value="Karnataka">
+  <option value="Kerala">
+  <option value="Madhya Pradesh">
+  <option value="Maharashtra">
+  <option value="Manipur">
+  <option value="Meghalaya">
+  <option value="Mizoram">
+  <option value="Nagaland">
+  <option value="Odisha">
+  <option value="Punjab">
+  <option value="Rajasthan">
+  <option value="Sikkim">
+  <option value="Tamil Nadu">
+  <option value="Telangana">
+  <option value="Tripura">
+  <option value="Uttar Pradesh">
+  <option value="Uttarakhand">
+  <option value="West Bengal">
+  <option value="Andaman and Nicobar Islands">
+  <option value="Chandigarh">
+  <option value="Dadra and Nagar Haveli and Daman and Diu">
+  <option value="Delhi">
+  <option value="Jammu and Kashmir">
+  <option value="Ladakh">
+  <option value="Lakshadweep">
+  <option value="Puducherry">
+
+</datalist>
+  <datalist id="citySuggestions"></datalist>
+  <script src="shopfront-sandbox.js"></script>
+  <script src="js/main.js" defer></script>
+  <script src="shopfront-preview-script.js" defer></script>
+  <script src="checkout-addresses.js" defer></script>
+  <script src="bengaluru-checkout.js" defer></script>
+  <script src="shopfront-adapter.js" defer></script>
+<script>
+
+document.getElementById("contactForm").addEventListener("submit", function(e){
+
+  e.preventDefault();
+
+  const form = new FormData(this);
+
+  const name = form.get("name").trim();
+  const email = form.get("email").trim();
+  const subject = form.get("subject").trim();
+  const message = form.get("message").trim();
+
+  const body =
+`Name: ${name}
+Email: ${email}
+
+Message:
+${message}`;
+
+  const mailto =
+    "mailto:support@free360.in" +
+    "?subject=" + encodeURIComponent(subject) +
+    "&body=" + encodeURIComponent(body);
+
+  document.getElementById("formNote").textContent =
+    "Your email app will open with your message addressed to FREE360 Customer Support.";
+
+  window.location.href = mailto;
+
+});
+
+</script>
+</body>
+</html>
