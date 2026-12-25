@@ -33,7 +33,7 @@
         <a href="shopfront-preview-track.html">Track order</a><a href="shopfront-preview-about.html">About</a><a href="shopfront-preview-contact.html">Contact</a>
       </nav>
       <div class="nav-actions">
-        <a class="icon-btn" href="login.html" aria-label="My account">
+        <a class="icon-btn" href="shopfront-preview-login.html" aria-label="My account">
           <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></svg>
         </a>
         <button class="icon-btn" id="cartOpen" type="button" aria-label="Open shopping cart">
@@ -52,7 +52,7 @@
     <nav aria-label="Mobile navigation">
       <a href="shopfront-preview.html">Home</a><a href="shopfront-preview.html#find-device">Find your phone</a><a href="shopfront-preview.html#shop">Shop</a>
       <a href="shopfront-preview-track.html">Track order</a><a href="shopfront-preview-about.html">About</a><a href="shopfront-preview-contact.html">Contact</a>
-      <a href="login.html">My account</a>
+      <a href="shopfront-preview-login.html">My account</a>
     </nav>
   </aside>
 
@@ -88,7 +88,7 @@
       <label class="form-label d-block">Subject<input class="form-control" required type="text" name="subject" maxlength="150" placeholder="How can we help?"></label>
       <label class="form-label d-block">Your Message<textarea class="form-control" required name="message" maxlength="3000" placeholder="Write your message here..."></textarea></label>
       <button class="btn-e btn-cobalt" type="submit">Prepare Email →</button>
-      <p id="formNote">This form opens your email app and addresses your message to support@free360.in. Messages are not stored on this website.</p>
+      <p id="formNote">On the live site this form opens your email app. In this preview, no message is sent.</p>
     </form></div>
   </div>
 </div></section></main>
@@ -195,38 +195,6 @@
   <script src="checkout-addresses.js" defer></script>
   <script src="bengaluru-checkout.js" defer></script>
   <script src="shopfront-adapter.js" defer></script>
-<script>
-
-document.getElementById("contactForm").addEventListener("submit", function(e){
-
-  e.preventDefault();
-
-  const form = new FormData(this);
-
-  const name = form.get("name").trim();
-  const email = form.get("email").trim();
-  const subject = form.get("subject").trim();
-  const message = form.get("message").trim();
-
-  const body =
-`Name: ${name}
-Email: ${email}
-
-Message:
-${message}`;
-
-  const mailto =
-    "mailto:support@free360.in" +
-    "?subject=" + encodeURIComponent(subject) +
-    "&body=" + encodeURIComponent(body);
-
-  document.getElementById("formNote").textContent =
-    "Your email app will open with your message addressed to FREE360 Customer Support.";
-
-  window.location.href = mailto;
-
-});
-
-</script>
+<script>document.getElementById("contactForm").addEventListener("submit", function(event) { event.preventDefault(); document.getElementById("formNote").textContent = "Preview only: no email was opened or sent."; });</script>
 </body>
 </html>

@@ -10,7 +10,9 @@ window.fetch = (input, init) => {
   }
   let data = { success: true };
   if (url.pathname === '/api/auth/me') {
-    data = { authenticated: true, user: { id: 'preview-only', name: 'Preview Customer', email: 'preview@example.com', phone: '9876543210' } };
+    data = location.pathname.includes('shopfront-preview-login')
+      ? { authenticated: false }
+      : { authenticated: true, user: { id: 'preview-only', name: 'Preview Customer', email: 'preview@example.com', phone: '9876543210' } };
   } else if (url.pathname === '/api/auth/addresses') {
     data = { addresses: [] };
   } else if (url.pathname === '/api/payment/create-order') {
@@ -26,4 +28,7 @@ window.Razorpay = function (options) {
     options.modal?.ondismiss?.();
   };
   this.on = () => {};
+};
+window.openMobileSignupOTP = (onSuccess, onError) => {
+  if (onError) onError('Mobile verification is unavailable in this preview.');
 };
