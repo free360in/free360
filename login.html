@@ -1640,7 +1640,7 @@ function updateMethod() {
   const mobileSignup =
     mode === 'signup' && !emailSelected;
 
-  $('mobileSignupNotice').hidden = true;  $('mobileMethod').hidden =   mode === 'signup';  if (mode === 'signup' && method === 'mobile') {   method = 'email'; }
+  $('mobileSignupNotice').hidden = !mobileSignup;
   $('signupFields').hidden = mobileSignup;
 
   refreshControls();
