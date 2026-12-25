@@ -245,7 +245,7 @@ $('#backdrop')?.addEventListener(
 
 document.addEventListener('click', event => {
 
-  const button = event.target.closest('.add-btn');
+  const button = event.target.closest('.add-btn,[data-free360-add]');
 
   if (!button) return;
 
