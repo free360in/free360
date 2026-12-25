@@ -43,19 +43,19 @@
         <div class="default-stars" aria-label="5 out of 5 stars">★★★★★</div>
         <strong>Premium feel and strong grip</strong>
         <p>The case feels solid, fits well and gives the phone a clean protected look.</p>
-        <div class="default-review-meta">Verified customer</div>
+        <div class="default-review-meta">Customer feedback</div>
       </article>
       <article class="default-review-card">
         <div class="default-stars" aria-label="5 out of 5 stars">★★★★★</div>
         <strong>Fast support</strong>
         <p>Compatibility help was clear and the order updates were easy to follow.</p>
-        <div class="default-review-meta">Verified customer</div>
+        <div class="default-review-meta">Customer feedback</div>
       </article>
       <article class="default-review-card">
         <div class="default-stars" aria-label="4 out of 5 stars">★★★★☆</div>
         <strong>Good value bundle</strong>
         <p>The bundle offer made it easier to order a case and accessories together.</p>
-        <div class="default-review-meta">Verified customer</div>
+        <div class="default-review-meta">Customer feedback</div>
       </article>
     </div>
   `);
