@@ -239,7 +239,7 @@
             <input id="signupPhone" type="tel" inputmode="numeric" autocomplete="tel-national" maxlength="10" pattern="[6-9][0-9]{9}" placeholder="Enter 10-digit mobile number" disabled>
           </div>
           <button class="auth-btn" id="sendEmailCode" type="button">Send Verification Code</button>
-          <button class="auth-btn" id="verifyPhone" type="button" hidden>Verify Mobile Number</button>
+          <button class="auth-btn" id="verifyPhone" type="button" hidden>   Send Mobile OTP </button>  <div id="mobileOtpPanel" class="auth-form" hidden>   <div id="mobileCaptcha"></div>    <div class="auth-field" id="mobileOtpField" hidden>     <label for="mobileOtpCode">Mobile Verification Code</label>     <input       id="mobileOtpCode"       type="text"       inputmode="numeric"       autocomplete="one-time-code"       maxlength="4"       pattern="[0-9]{4}"       placeholder="Enter 4-digit OTP"     >     <button class="auth-btn" id="verifyMobileCode" type="button">       Verify OTP     </button>   </div> </div>
           <div class="auth-field" id="signupCodeField" hidden>
             <label for="signupCode">Email Verification Code</label>
             <input id="signupCode" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}">
