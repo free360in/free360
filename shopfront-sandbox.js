@@ -16,6 +16,14 @@ window.fetch = (input, init) => {
   } else if (url.pathname === '/api/auth/addresses') {
     data = { addresses: [] };
   } else if (url.pathname === '/api/payment/create-order') {
+    try {
+      const request = JSON.parse(init?.body || '{}');
+      window.__previewOrderCheck = {
+        phoneModel: request.customer?.phoneModel || '',
+        deliveryMode: request.deliveryMode || '',
+        items: request.items || []
+      };
+    } catch {}
     data = { keyId: 'rzp_test_preview', razorpayOrderId: 'order_preview', orderId: 'FREE360-PREVIEW', amount: 3000 };
   }
   return Promise.resolve(new Response(JSON.stringify(data), {

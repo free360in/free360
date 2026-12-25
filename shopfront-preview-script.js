@@ -1351,10 +1351,18 @@ function renderSearch() {
 // SEARCH EVENTS
 // =========================================
 
-searchInput?.addEventListener(
-  'input',
-  renderSearch
-);
+function clearSelectedDevice() {
+  selectedDevice = '';
+  try { sessionStorage.removeItem('free360_selected_device'); } catch {}
+  const selected = $('#selectedDevice');
+  if (selected) selected.hidden = true;
+  setDeviceMessage('');
+}
+
+searchInput?.addEventListener('input', () => {
+  if (selectedDevice && searchInput.value !== selectedDevice) clearSelectedDevice();
+  renderSearch();
+});
 
 searchInput?.addEventListener(
   'focus',
@@ -1449,6 +1457,7 @@ searchClear?.addEventListener(
 
     if (!searchInput) return;
 
+    clearSelectedDevice();
     searchInput.value = '';
     searchInput.focus();
 
@@ -1536,14 +1545,7 @@ $('#changeDevice')?.addEventListener(
   'click',
   () => {
 
-    selectedDevice = '';
-    try { sessionStorage.removeItem('free360_selected_device'); } catch {}
-
-    if ($('#selectedDevice')) {
-
-      $('#selectedDevice').hidden = true;
-
-    }
+    clearSelectedDevice();
 
     if (searchInput) {
 
@@ -1654,7 +1656,7 @@ claimModal?.addEventListener(
 // AUTOMATIC POPUP
 // =========================================
 
-if (claimModal) {
+if (claimModal && $('#freeSkinOpen')) {
 
   let popupSeen = false;
 
