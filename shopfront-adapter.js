@@ -5,11 +5,13 @@ if (typeof selectedDevice === 'string' && selectedDevice) {
   const selected = document.getElementById('selectedDevice');
   const name = document.getElementById('selectedDeviceName');
   const search = document.getElementById('universalSearch');
+  const clear = document.getElementById('searchClear');
   if (selected && name) {
     name.textContent = selectedDevice + ' — compatibility not yet verified';
     selected.hidden = false;
   }
   if (search) search.value = selectedDevice;
+  if (clear) clear.hidden = false;
 }
 
 // The original FREE360 scripts use the hidden attribute. Bootstrap's modal
