@@ -9,731 +9,56 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-<style>
-:root {
-  --bg: #080e1c;
-  --panel: #101a2b;
-  --panel-light: #152238;
-  --border: #25354b;
-  --text: #f5f8ff;
-  --muted: #9caec5;
-  --cyan: #22d3ee;
-  --orange: #ff914d;
-  --green: #34d399;
-  --red: #fb7185;
-}
 
-* {
-  box-sizing: border-box;
-}
 
-[hidden] {
-  display: none !important;
-}
-
-body {
-  margin: 0;
-  background: var(--bg);
-  color: var(--text);
-  font-family: Manrope, Arial, sans-serif;
-  min-height: 100vh;
-}
-
-button, input, select {
-  font: inherit;
-}
-
-button, a {
-  -webkit-tap-highlight-color: transparent;
-}
-
-button {
-  cursor: pointer;
-}
-
-a {
-  color: inherit;
-  text-decoration: none;
-}
-
-.header {
-  min-height: 82px;
-  padding: 18px 5%;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 20px;
-  background: #0b1323;
-  border-bottom: 1px solid var(--border);
-}
-
-.logo {
-  font-size: 30px;
-  font-weight: 800;
-  letter-spacing: -1.5px;
-}
-
-.logo span {
-  color: var(--orange);
-}
-
-.logo small {
-  display: block;
-  font-size: 9px;
-  letter-spacing: 2px;
-  color: var(--muted);
-}
-
-.header-actions {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
-.btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  min-height: 45px;
-  padding: 12px 20px;
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  background: var(--panel-light);
-  color: var(--text);
-  font-weight: 700;
-  transition: .2s;
-}
-
-.btn:hover {
-  border-color: var(--cyan);
-}
-
-.btn:disabled {
-  opacity: .5;
-  cursor: not-allowed;
-}
-
-.btn.primary {
-  background: var(--cyan);
-  color: #07131d;
-  border-color: var(--cyan);
-}
-
-.btn.danger {
-  color: var(--red);
-  border-color: #633143;
-  background: #281923;
-}
-
-.layout {
-  max-width: 1440px;
-  margin: auto;
-  padding: 32px 5%;
-  display: grid;
-  grid-template-columns: 260px minmax(0, 1fr);
-  gap: 26px;
-}
-
-.sidebar {
-  align-self: start;
-  background: var(--panel);
-  border: 1px solid var(--border);
-  border-radius: 20px;
-  padding: 16px;
-}
-
-.user-card {
-  padding: 15px 8px 22px;
-  border-bottom: 1px solid var(--border);
-  margin-bottom: 16px;
-}
-
-.avatar {
-  width: 62px;
-  height: 62px;
-  border-radius: 20px;
-  display: grid;
-  place-items: center;
-  background: linear-gradient(135deg, #22d3ee, #2563eb);
-  font-size: 24px;
-  font-weight: 800;
-  color: white;
-  margin-bottom: 14px;
-}
-
-.user-card h3 {
-  margin: 0 0 6px;
-  overflow-wrap: anywhere;
-}
-
-.user-card p {
-  font-size: 12px;
-  color: var(--muted);
-  margin: 0;
-  overflow-wrap: anywhere;
-}
-
-.nav-label {
-  font-size: 10px;
-  font-weight: 800;
-  letter-spacing: 1.6px;
-  color: var(--muted);
-  margin: 20px 10px 8px;
-}
-
-.nav-btn {
-  display: flex;
-  align-items: center;
-  width: 100%;
-  gap: 12px;
-  text-align: left;
-  padding: 13px 12px;
-  border: 1px solid transparent;
-  border-radius: 10px;
-  background: transparent;
-  color: var(--muted);
-  font-size: 13px;
-  font-weight: 700;
-  margin-bottom: 4px;
-}
-
-.nav-btn:hover,
-.nav-btn.active {
-  color: var(--cyan);
-  background: #102b3b;
-  border-color: #1d4859;
-}
-
-.nav-icon {
-  width: 24px;
-  text-align: center;
-  font-size: 17px;
-}
-
-.nav-btn.danger {
-  color: var(--red);
-}
-
-main {
-  min-width: 0;
-}
-
-.welcome {
-  padding: 30px;
-  background: linear-gradient(125deg, #102a40, #111c30 65%);
-  border: 1px solid #23465d;
-  border-radius: 22px;
-  margin-bottom: 24px;
-}
-
-.eyebrow {
-  font-size: 11px;
-  color: var(--cyan);
-  letter-spacing: 2px;
-  font-weight: 800;
-}
-
-h1 {
-  font-size: clamp(25px, 4vw, 38px);
-  margin: 12px 0;
-  letter-spacing: -1px;
-  overflow-wrap: anywhere;
-}
-
-h2 {
-  font-size: 22px;
-  margin: 0 0 20px;
-}
-
-h3 {
-  font-size: 16px;
-}
-
-p {
-  line-height: 1.7;
-}
-
-.muted {
-  color: var(--muted);
-}
-
-.stats {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 14px;
-  margin-bottom: 26px;
-}
-
-.stat {
-  padding: 22px;
-  border: 1px solid var(--border);
-  background: var(--panel);
-  border-radius: 16px;
-}
-
-.stat strong {
-  display: block;
-  font-size: 28px;
-  color: var(--cyan);
-  margin-bottom: 6px;
-}
-
-.stat span {
-  font-size: 12px;
-  color: var(--muted);
-}
-
-.quick-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 16px;
-}
-
-.quick-card {
-  text-align: left;
-  padding: 22px;
-  border: 1px solid var(--border);
-  border-radius: 16px;
-  background: var(--panel);
-  color: var(--text);
-}
-
-.quick-card:hover {
-  border-color: var(--cyan);
-}
-
-.quick-icon {
-  font-size: 25px;
-}
-
-.quick-card h3 {
-  margin: 12px 0 6px;
-}
-
-.quick-card p {
-  font-size: 12px;
-  color: var(--muted);
-  margin: 0;
-}
-
-.panel {
-  background: var(--panel);
-  border: 1px solid var(--border);
-  border-radius: 20px;
-  padding: 26px;
-  margin-bottom: 20px;
-}
-
-.section {
-  display: none;
-}
-
-.section.active {
-  display: block;
-}
-
-.field {
-  margin-bottom: 20px;
-}
-
-.field label {
-  display: block;
-  font-size: 13px;
-  font-weight: 700;
-  margin-bottom: 9px;
-}
-
-.field input {
-  width: 100%;
-  min-height: 52px;
-  padding: 14px;
-  color: var(--text);
-  background: #0b1424;
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  outline: none;
-}
-
-.field input:focus {
-  border-color: var(--cyan);
-}
-
-.field input:disabled {
-  color: var(--muted);
-  opacity: .8;
-}
-
-.badge {
-  display: inline-flex;
-  padding: 6px 10px;
-  border-radius: 20px;
-  font-size: 11px;
-  font-weight: 800;
-  background: #203149;
-  color: var(--muted);
-  overflow-wrap: anywhere;
-}
-
-.badge.green {
-  background: #103b31;
-  color: var(--green);
-}
-
-.badge.orange {
-  background: #392b20;
-  color: var(--orange);
-}
-
-.info-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  padding: 17px 0;
-  border-bottom: 1px solid var(--border);
-}
-
-.info-row:last-child {
-  border-bottom: 0;
-}
-
-.info-row strong {
-  font-size: 14px;
-  overflow-wrap: anywhere;
-}
-
-.info-row small {
-  display: block;
-  color: var(--muted);
-  margin-top: 5px;
-  font-size: 12px;
-  overflow-wrap: anywhere;
-}
-
-.order-card {
-  padding: 20px;
-  border: 1px solid var(--border);
-  border-radius: 15px;
-  background: #0c1626;
-  margin-bottom: 14px;
-}
-
-.order-top {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  gap: 12px;
-  flex-wrap: wrap;
-}
-
-.order-id {
-  font-size: 12px;
-  color: var(--muted);
-  overflow-wrap: anywhere;
-}
-
-.order-card h3 {
-  margin: 10px 0;
-}
-
-.order-bottom {
-  margin-top: 16px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 12px;
-  flex-wrap: wrap;
-}
-
-.pagination {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  margin-top: 20px;
-}
-
-.empty {
-  text-align: center;
-  padding: 35px 15px;
-  color: var(--muted);
-}
-
-.empty-icon {
-  font-size: 38px;
-  margin-bottom: 12px;
-}
-
-.notice {
-  padding: 16px;
-  border: 1px solid #28506a;
-  background: #102637;
-  border-radius: 12px;
-  color: #b4e6f5;
-  font-size: 13px;
-  line-height: 1.7;
-  margin-bottom: 20px;
-}
-
-.notice.error {
-  background: #301a25;
-  border-color: #663344;
-  color: #fecdd3;
-}
-
-.notice.success {
-  background: #102e27;
-  border-color: #225b49;
-  color: #a7f3d0;
-}
-
-.switch {
-  width: 48px;
-  height: 26px;
-  position: relative;
-  flex-shrink: 0;
-}
-
-.switch input {
-  position: absolute;
-  width: 100%;
-  height: 100%;
-  margin: 0;
-  opacity: 0;
-  cursor: pointer;
-  z-index: 2;
-}
-
-.slider {
-  position: absolute;
-  inset: 0;
-  background: #334155;
-  border-radius: 30px;
-  transition: .2s;
-}
-
-.slider::before {
-  content: "";
-  position: absolute;
-  width: 20px;
-  height: 20px;
-  left: 3px;
-  top: 3px;
-  border-radius: 50%;
-  background: white;
-  transition: .2s;
-}
-
-.switch input:checked + .slider {
-  background: #0891b2;
-}
-
-.switch input:checked + .slider::before {
-  transform: translateX(22px);
-}
-
-.switch input:disabled + .slider {
-  opacity: .45;
-}
-
-.switch input:focus-visible + .slider {
-  outline: 2px solid white;
-  outline-offset: 3px;
-}
-
-.center-card {
-  max-width: 500px;
-  margin: 65px auto;
-  padding: 35px;
-  text-align: center;
-  border: 1px solid var(--border);
-  border-radius: 24px;
-  background: var(--panel);
-}
-
-.loading {
-  width: 34px;
-  height: 34px;
-  border: 3px solid var(--border);
-  border-top-color: var(--cyan);
-  border-radius: 50%;
-  animation: spin .8s linear infinite;
-  margin: 0 auto 20px;
-}
-
-@keyframes spin {
-  to { transform: rotate(360deg); }
-}
-
-.footer {
-  padding: 28px 5%;
-  text-align: center;
-  border-top: 1px solid var(--border);
-  color: var(--muted);
-  font-size: 12px;
-  line-height: 2;
-}
-
-.footer a {
-  color: var(--cyan);
-}
-
-@media(max-width: 900px) {
-  .layout {
-    grid-template-columns: 210px minmax(0, 1fr);
-    padding: 20px 3%;
-    gap: 16px;
-  }
-
-  .stats {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-@media(max-width: 650px) {
-  .header {
-    padding: 14px 4%;
-    min-height: 70px;
-  }
-
-  .logo {
-    font-size: 25px;
-  }
-
-  .header-actions .btn {
-    padding: 10px 12px;
-    font-size: 12px;
-  }
-
-  .layout {
-    display: block;
-    padding: 16px;
-  }
-
-  .sidebar {
-    padding: 12px;
-    margin-bottom: 18px;
-  }
-
-  .user-card {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    padding: 6px 5px 15px;
-  }
-
-  .avatar {
-    width: 46px;
-    height: 46px;
-    font-size: 18px;
-    margin: 0;
-    flex-shrink: 0;
-  }
-
-  .nav-label {
-    display: none;
-  }
-
-  .nav-group {
-    display: flex;
-    gap: 6px;
-    overflow-x: auto;
-    padding-bottom: 6px;
-  }
-
-  .nav-btn {
-    width: auto;
-    white-space: nowrap;
-    flex-shrink: 0;
-    font-size: 12px;
-    padding: 10px;
-  }
-
-  .welcome {
-    padding: 22px;
-  }
-
-  .panel {
-    padding: 19px;
-  }
-
-  .stats {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 8px;
-  }
-
-  .stat {
-    padding: 14px 10px;
-  }
-
-  .stat strong {
-    font-size: 21px;
-  }
-
-  .stat span {
-    font-size: 10px;
-  }
-
-  .quick-grid {
-    gap: 10px;
-  }
-
-  .quick-card {
-    padding: 16px;
-  }
-
-  .center-card {
-    margin: 30px 16px;
-    padding: 25px;
-  }
-}
-</style>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&amp;family=DM+Mono:wght@400;500&amp;family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/vendor/bootstrap.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  
 </head>
 
 <body>
 
-<header class="header">
-  <a class="logo" href="index.html">
+<header class="site-header"><div class="shell nav-wrap">
+  <a class="logo brand" href="index.html">
     FREE<span>360</span>
     <small>STYLE YOUR DEVICE</small>
   </a>
 
   <div class="header-actions">
-    <a class="btn" href="index.html">Continue Shopping</a>
+    <a class="btn-e btn-ghost" href="index.html">Continue Shopping</a>
   </div>
-</header>
+</div></header>
 
-<div id="loadingScreen" class="center-card">
+<div id="loadingScreen" class="center-card container py-5">
   <div class="loading"></div>
   <h3>Loading your account</h3>
   <p class="muted">Please wait...</p>
 </div>
 
-<div id="guestScreen" class="center-card" hidden>
+<div id="guestScreen" class="center-card container py-5" hidden>
   <div class="empty-icon">🔐</div>
   <h2>Welcome to FREE360</h2>
   <p class="muted">
     Please sign in to access your customer account.
   </p>
-  <div class="notice">
+  <div class="notice alert alert-info">
     Customer sign-in page integration is coming soon.
   </div>
-  <a class="btn primary" href="index.html">Back to Store</a>
-  <button class="btn" id="retryGuest">Retry</button>
+  <a class="btn-e btn-cobalt" href="index.html">Back to Store</a>
+  <button class="btn-e btn-ghost" id="retryGuest">Retry</button>
 </div>
 
-<div id="errorScreen" class="center-card" hidden>
+<div id="errorScreen" class="center-card container py-5" hidden>
   <h2>Unable to load account</h2>
   <p id="startupError" class="muted"></p>
-  <button class="btn primary" id="retryLoad">Try Again</button>
+  <button class="btn-e btn-cobalt" id="retryLoad">Try Again</button>
 </div>
 
-<div id="dashboard" class="layout" hidden>
+<div id="dashboard" class="layout container py-4" hidden>
 
-  <aside class="sidebar">
+  <aside class="sidebar card-p p-4 mb-4">
 
     <div class="user-card">
       <div class="avatar" id="avatar">F</div>
@@ -745,64 +70,64 @@ p {
 
     <div class="nav-label">MY ACCOUNT</div>
 
-    <div class="nav-group">
-      <button class="nav-btn active" data-section="overview">
+    <div class="nav-group d-flex flex-wrap gap-2 mb-3">
+      <button class="nav-btn chip active" data-section="overview">
         <span class="nav-icon">⌂</span> Overview
       </button>
 
-      <button class="nav-btn" data-section="profile">
+      <button class="nav-btn chip" data-section="profile">
         <span class="nav-icon">♙</span> My Profile
       </button>
 
-      <button class="nav-btn" data-section="orders">
+      <button class="nav-btn chip" data-section="orders">
         <span class="nav-icon">▣</span> My Orders
       </button>
 
-      <a class="nav-btn" href="track-order.html">
+      <a class="nav-btn chip" href="track-order.html">
         <span class="nav-icon">◎</span> Track Orders
       </a>
 
-      <button class="nav-btn" data-section="addresses">
+      <button class="nav-btn chip" data-section="addresses">
         <span class="nav-icon">⌖</span> Saved Addresses
       </button>
 
-      <button class="nav-btn" data-section="devices">
+      <button class="nav-btn chip" data-section="devices">
         <span class="nav-icon">▯</span> My Devices
       </button>
     </div>
 
     <div class="nav-label">PREFERENCES & SECURITY</div>
 
-    <div class="nav-group">
-      <button class="nav-btn" data-section="notifications">
+    <div class="nav-group d-flex flex-wrap gap-2 mb-3">
+      <button class="nav-btn chip" data-section="notifications">
         <span class="nav-icon">♧</span> Notifications
       </button>
 
-      <button class="nav-btn" data-section="security">
+      <button class="nav-btn chip" data-section="security">
         <span class="nav-icon">◇</span> Security & Activity
       </button>
 
-      <button class="nav-btn" data-section="password">
+      <button class="nav-btn chip" data-section="password">
         <span class="nav-icon">⚿</span> Change Password
       </button>
 
-      <button class="nav-btn" data-section="email">
+      <button class="nav-btn chip" data-section="email">
         <span class="nav-icon">✉</span> Change Email
       </button>
 
-      <button class="nav-btn" data-section="mobile">
+      <button class="nav-btn chip" data-section="mobile">
         <span class="nav-icon">☎</span> Change Mobile
       </button>
     </div>
 
     <div class="nav-label">ACCOUNT ACTIONS</div>
 
-    <div class="nav-group">
-      <button class="nav-btn danger" id="logoutButton">
+    <div class="nav-group d-flex flex-wrap gap-2 mb-3">
+      <button class="nav-btn chip danger" id="logoutButton">
         <span class="nav-icon">↪</span> Logout
       </button>
 
-      <button class="nav-btn danger" data-section="delete">
+      <button class="nav-btn chip danger" data-section="delete">
         <span class="nav-icon">×</span> Delete Account
       </button>
     </div>
@@ -811,9 +136,9 @@ p {
 
   <main>
 
-    <div id="globalMessage" class="notice" role="status" hidden></div>
+    <div id="globalMessage" class="notice alert alert-info" role="status" hidden></div>
 
-    <section id="section-overview" class="section active">
+    <section id="section-overview" class="section active p-0">
 
       <div class="welcome">
         <div class="eyebrow">YOUR PERSONAL SPACE</div>
@@ -821,10 +146,10 @@ p {
         <p class="muted">
           Manage your orders, profile, preferences and account security in one place.
         </p>
-        <a class="btn primary" href="index.html">Explore Collection →</a>
+        <a class="btn-e btn-cobalt" href="index.html">Explore Collection →</a>
       </div>
 
-      <div class="stats">
+      <div class="stats d-flex flex-wrap gap-4 my-4">
         <div class="stat">
           <strong id="totalOrders">—</strong>
           <span>Total Orders</span>
@@ -843,27 +168,27 @@ p {
 
       <h2>Quick Actions</h2>
 
-      <div class="quick-grid">
+      <div class="quick-grid d-flex flex-wrap gap-3">
 
-        <button class="quick-card" data-section="orders">
+        <button class="quick-card card-p p-3" data-section="orders">
           <div class="quick-icon">📦</div>
           <h3>My Orders</h3>
           <p>View your purchases and payment details.</p>
         </button>
 
-        <button class="quick-card" data-section="profile">
+        <button class="quick-card card-p p-3" data-section="profile">
           <div class="quick-icon">👤</div>
           <h3>My Profile</h3>
           <p>Manage your personal information.</p>
         </button>
 
-        <button class="quick-card" data-section="security">
+        <button class="quick-card card-p p-3" data-section="security">
           <div class="quick-icon">🛡️</div>
           <h3>Account Security</h3>
           <p>Review account activity and sessions.</p>
         </button>
 
-        <button class="quick-card" data-section="notifications">
+        <button class="quick-card card-p p-3" data-section="notifications">
           <div class="quick-icon">🔔</div>
           <h3>Notifications</h3>
           <p>Manage communication preferences.</p>
@@ -872,56 +197,56 @@ p {
       </div>
     </section>
 
-    <section id="section-profile" class="section">
-      <div class="panel">
+    <section id="section-profile" class="section p-0" hidden>
+      <div class="panel card-p p-4 mb-3">
         <h2>My Profile</h2>
 
         <form id="profileForm">
-          <div class="field">
+          <div class="field mb-3">
             <label for="fullName">Full Name</label>
-            <input id="fullName" type="text"
+            <input class="form-control" id="fullName" type="text"
               minlength="2" maxlength="100"
               autocomplete="name" required>
           </div>
 
-          <div class="field">
+          <div class="field mb-3">
             <label for="profileEmail">Email Address</label>
-            <input id="profileEmail" type="email" disabled>
+            <input class="form-control" id="profileEmail" type="email" disabled>
             <p><span id="emailBadge" class="badge">Not verified</span></p>
           </div>
 
-          <div class="field">
+          <div class="field mb-3">
             <label for="profilePhone">Mobile Number</label>
-            <input id="profilePhone" type="tel" disabled>
+            <input class="form-control" id="profilePhone" type="tel" disabled>
             <p><span id="phoneBadge" class="badge">Not verified</span></p>
           </div>
 
-          <button class="btn primary" type="submit">Save Changes</button>
+          <button class="btn-e btn-cobalt" type="submit">Save Changes</button>
         </form>
       </div>
     </section>
 
-    <section id="section-orders" class="section">
-      <div class="panel">
+    <section id="section-orders" class="section p-0" hidden>
+      <div class="panel card-p p-4 mb-3">
         <h2>My Orders</h2>
         <div id="ordersList"></div>
 
         <div id="orderPagination" class="pagination" hidden>
-          <button id="previousOrders" class="btn">Previous</button>
+          <button id="previousOrders" class="btn-e btn-ghost">Previous</button>
           <span id="orderPageLabel" class="muted"></span>
-          <button id="nextOrders" class="btn">Next</button>
+          <button id="nextOrders" class="btn-e btn-ghost">Next</button>
         </div>
       </div>
 
-      <div id="orderDetailPanel" class="panel" hidden>
+      <div id="orderDetailPanel" class="panel card-p p-4 mb-3" hidden>
         <h2>Order Details</h2>
         <div id="orderDetails"></div>
-        <button class="btn" id="closeOrderDetails">Close Details</button>
+        <button class="btn-e btn-ghost" id="closeOrderDetails">Close Details</button>
       </div>
     </section>
 
-    <section id="section-addresses" class="section">
-      <div class="panel">
+    <section id="section-addresses" class="section p-0" hidden>
+      <div class="panel card-p p-4 mb-3">
         <h2>Saved Addresses</h2>
         <div class="empty">
           <div class="empty-icon">📍</div>
@@ -932,8 +257,8 @@ p {
       </div>
     </section>
 
-    <section id="section-devices" class="section">
-      <div class="panel">
+    <section id="section-devices" class="section p-0" hidden>
+      <div class="panel card-p p-4 mb-3">
         <h2>My Devices</h2>
         <div class="empty">
           <div class="empty-icon">📱</div>
@@ -944,11 +269,11 @@ p {
       </div>
     </section>
 
-    <section id="section-notifications" class="section">
-      <div class="panel">
+    <section id="section-notifications" class="section p-0" hidden>
+      <div class="panel card-p p-4 mb-3">
         <h2>Notification Preferences</h2>
 
-        <div class="notice">
+        <div class="notice alert alert-info">
           Preferences can be saved. Automatic notification delivery is not active yet.
         </div>
 
@@ -960,7 +285,7 @@ p {
               <small id="emailEligibility">Checking availability...</small>
             </div>
             <label class="switch">
-              <input type="checkbox" id="emailEnabled"
+              <input class="form-check-input" type="checkbox" id="emailEnabled"
                 aria-label="Email notifications" disabled>
               <span class="slider"></span>
             </label>
@@ -972,7 +297,7 @@ p {
               <small id="smsEligibility">Checking availability...</small>
             </div>
             <label class="switch">
-              <input type="checkbox" id="smsEnabled"
+              <input class="form-check-input" type="checkbox" id="smsEnabled"
                 aria-label="SMS notifications" disabled>
               <span class="slider"></span>
             </label>
@@ -984,7 +309,7 @@ p {
               <small>Separate WhatsApp verification pending</small>
             </div>
             <label class="switch">
-              <input type="checkbox" id="whatsappEnabled"
+              <input class="form-check-input" type="checkbox" id="whatsappEnabled"
                 aria-label="WhatsApp notifications" disabled>
               <span class="slider"></span>
             </label>
@@ -999,7 +324,7 @@ p {
           </div>
 
           <br>
-          <button id="saveNotifications" class="btn primary"
+          <button id="saveNotifications" class="btn-e btn-cobalt"
             type="submit" disabled>
             Save Preferences
           </button>
@@ -1008,14 +333,14 @@ p {
       </div>
     </section>
 
-    <section id="section-security" class="section">
+    <section id="section-security" class="section p-0" hidden>
 
-      <div class="panel">
+      <div class="panel card-p p-4 mb-3">
         <h2>Security Overview</h2>
         <div id="securitySummary"></div>
       </div>
 
-      <div class="panel">
+      <div class="panel card-p p-4 mb-3">
         <h2>Active Sessions</h2>
         <div id="sessionList"></div>
 
@@ -1023,56 +348,56 @@ p {
           Device and browser identification is not available yet.
         </p>
 
-        <button class="btn danger" id="logoutAllButton" disabled>
+        <button class="btn-e btn-ghost" id="logoutAllButton" disabled>
           Logout All Devices
         </button>
       </div>
 
-      <div class="panel">
+      <div class="panel card-p p-4 mb-3">
         <h2>Recent Security Activity</h2>
         <div id="activityList"></div>
 
         <div id="activityPagination" class="pagination" hidden>
-          <button id="previousActivity" class="btn">Previous</button>
+          <button id="previousActivity" class="btn-e btn-ghost">Previous</button>
           <span id="activityPageLabel" class="muted"></span>
-          <button id="nextActivity" class="btn">Next</button>
+          <button id="nextActivity" class="btn-e btn-ghost">Next</button>
         </div>
       </div>
 
     </section>
 
-    <section id="section-password" class="section">
-      <div class="panel">
+    <section id="section-password" class="section p-0" hidden>
+      <div class="panel card-p p-4 mb-3">
         <h2>Change Password</h2>
 
-        <div class="notice">
+        <div class="notice alert alert-info">
           Changing your password will sign you out of your active sessions.
         </div>
 
         <form id="passwordForm">
 
-          <div class="field">
+          <div class="field mb-3">
             <label for="currentPassword">Current Password</label>
-            <input id="currentPassword" type="password"
+            <input class="form-control" id="currentPassword" type="password"
               autocomplete="current-password"
               minlength="8" maxlength="128" required>
           </div>
 
-          <div class="field">
+          <div class="field mb-3">
             <label for="newPassword">New Password</label>
-            <input id="newPassword" type="password"
+            <input class="form-control" id="newPassword" type="password"
               autocomplete="new-password"
               minlength="8" maxlength="128" required>
           </div>
 
-          <div class="field">
+          <div class="field mb-3">
             <label for="confirmPassword">Confirm New Password</label>
-            <input id="confirmPassword" type="password"
+            <input class="form-control" id="confirmPassword" type="password"
               autocomplete="new-password"
               minlength="8" maxlength="128" required>
           </div>
 
-          <button class="btn primary" type="submit">
+          <button class="btn-e btn-cobalt" type="submit">
             Update Password
           </button>
 
@@ -1080,8 +405,8 @@ p {
       </div>
     </section>
 
-    <section id="section-email" class="section">
-      <div class="panel">
+    <section id="section-email" class="section p-0" hidden>
+      <div class="panel card-p p-4 mb-3">
         <h2>Change Email Address</h2>
         <div class="empty">
           <div class="empty-icon">✉️</div>
@@ -1091,8 +416,8 @@ p {
       </div>
     </section>
 
-    <section id="section-mobile" class="section">
-      <div class="panel">
+    <section id="section-mobile" class="section p-0" hidden>
+      <div class="panel card-p p-4 mb-3">
         <h2>Change Mobile Number</h2>
         <div class="empty">
           <div class="empty-icon">📱</div>
@@ -1102,14 +427,14 @@ p {
       </div>
     </section>
 
-    <section id="section-delete" class="section">
-      <div class="panel">
+    <section id="section-delete" class="section p-0" hidden>
+      <div class="panel card-p p-4 mb-3">
         <h2>Delete Account</h2>
-        <div class="notice">
+        <div class="notice alert alert-info">
           Self-service account deletion is not available yet.
           Contact customer support for assistance.
         </div>
-        <a class="btn danger" href="mailto:support@free360.in">
+        <a class="btn-e btn-ghost" href="mailto:support@free360.in">
           Contact Support
         </a>
       </div>
@@ -1119,7 +444,7 @@ p {
 
 </div>
 
-<footer class="footer">
+<section class="section"><div class="shell"><span class="eyebrow">Customer reviews</span><h2>Customer feedback</h2><p>Reviews will appear here when available.</p></div></section><footer class="footer site-footer p-4 text-center">
   © FREE360 — STYLE YOUR DEVICE<br>
   <a href="privacy-policy.html">Privacy Policy</a>
   &nbsp;·&nbsp;
@@ -1418,7 +743,7 @@ async function openSection(name) {
   clearMessage();
 
   document.querySelectorAll('.section').forEach(section => {
-    section.classList.toggle('active', section === target);
+    section.classList.toggle('active', section === target); section.hidden = section !== target;
   });
 
   document.querySelectorAll('.nav-btn[data-section]')
@@ -2099,3 +1424,4 @@ initialize();
 
 </body>
 </html>
+

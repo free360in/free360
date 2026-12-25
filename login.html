@@ -9,201 +9,11 @@
   <link rel="manifest" href="/site.webmanifest">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/styles.css">
-  <link rel="stylesheet" href="/free360-theme.css?v=1">
-  <style>
-    /* Inherit the store's colors and radius from styles.css. */
-    :root {
-      --auth-bg: var(--background, #030b12);
-      --auth-panel: var(--card, #0b1924);
-      --auth-input: var(--surface, #08141e);
-      --auth-line: var(--line, #203543);
-      --auth-text: var(--ink, #f5f8fc);
-      --auth-muted: var(--muted, #9aafbf);
-      --auth-accent: var(--secondary, #00cfff);
-      --auth-radius: var(--radius, 18px);
-      --auth-gap: clamp(8px, 2vw, 14px);
-      --auth-pad: clamp(16px, 4vw, 30px);
-      --auth-control-height: 48px;
-    }
-    *, *::before, *::after { box-sizing: border-box; }
-    [hidden] { display: none !important; }
-    .auth-page {
-      margin: 0;
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      background: var(--auth-bg);
-      color: var(--auth-text);
-      font-family: Manrope, Arial, sans-serif;
-    }
-    .auth-page button, .auth-page input { font: inherit; }
-    .auth-page button { cursor: pointer; }
-    .auth-page button:disabled { cursor: not-allowed; opacity: .6; }
-    .auth-page :focus-visible { outline: 2px solid var(--auth-accent); outline-offset: 3px; }
-    .auth-header, .auth-footer {
-      background: var(--auth-input);
-      padding: var(--auth-gap) clamp(16px, 5vw, 80px);
-    }
-    .auth-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: var(--auth-gap);
-      border-bottom: 1px solid var(--auth-line);
-    }
-    .auth-logo { color: var(--white, #fff); font-size: clamp(24px, 4vw, 34px); font-weight: 800; line-height: 1; text-decoration: none; }
-    .auth-logo span { color: var(--primary, #ff7900); }
-    .auth-logo small { display: block; margin-top: 6px; color: var(--auth-muted); font-size: 9px; letter-spacing: 1.6px; }
-    .auth-back, .auth-btn, .auth-tab, .auth-method, .auth-social {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: var(--auth-gap);
-      border: 1px solid var(--auth-line);
-      border-radius: var(--auth-radius);
-      background: var(--auth-input);
-      color: var(--auth-text);
-      font-weight: 700;
-      text-decoration: none;
-    }
-    .auth-back { padding: 10px 16px; font-size: 13px; }
-    .auth-main {
-      flex: 1;
-      width: 100%;
-      display: grid;
-      place-items: start center;
-      padding: clamp(16px, 4vw, 48px) 16px;
-    }
-    .auth-card {
-      width: min(100%, 38rem);
-      min-width: 0;
-      padding: var(--auth-pad);
-      border: 1px solid var(--auth-line);
-      border-radius: var(--auth-radius);
-      background: var(--auth-panel);
-      box-shadow: var(--shadow, 0 18px 50px #0004);
-    }
-    .auth-title { margin: 0; text-align: center; font-size: clamp(26px, 5vw, 38px); line-height: 1.2; }
-    .auth-subtitle { margin: 8px 0 0; color: var(--auth-muted); text-align: center; font-size: 14px; }
-    .auth-tabs, .auth-methods, .auth-socials { display: grid; gap: var(--auth-gap); }
-    .auth-tabs, .auth-methods { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .auth-tabs { margin-top: var(--auth-pad); }
-    .auth-tab, .auth-method, .auth-btn { min-height: var(--auth-control-height); padding: 10px 12px; }
-    .auth-tab.active, .auth-btn.primary {
-      background: var(--auth-accent);
-      border-color: var(--auth-accent);
-      color: var(--on-accent, #07131d);
-    }
-    .auth-method.active { border-color: var(--auth-accent); color: var(--auth-accent); }
-    .auth-methods { margin: var(--auth-pad) 0 var(--auth-gap); }
-    .auth-method { font-size: clamp(12px, 3vw, 15px); gap: .5em; }
-    .auth-icon { width: 1.5em; height: 1.5em; flex: none; }
-    .auth-social-title {
-      margin: var(--auth-pad) 0 var(--auth-gap);
-      color: var(--auth-muted);
-      text-align: center;
-      font-size: clamp(10px, 2.6vw, 12px);
-      letter-spacing: .05em;
-      font-weight: 700;
-    }
-    .auth-socials { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-    .auth-social { min-width: 0; min-height: var(--auth-control-height); padding: 8px 4px; gap: .35em; font-size: clamp(11px, 3vw, 14px); }
-    .auth-social { border-radius: 999px; }
-    .auth-social .auth-icon { width: 1.3em; height: 1.3em; }
-    .auth-form { display: grid; gap: var(--auth-gap); }
-    .auth-field { display: grid; gap: 6px; min-width: 0; }
-    .auth-field label { color: var(--auth-text); font-size: 14px; font-weight: 700; }
-    .auth-field input {
-      width: 100%; min-width: 0; min-height: var(--auth-control-height);
-      padding: 10px 13px; color: var(--auth-text); background: var(--auth-input);
-      border: 1px solid var(--auth-line); border-radius: var(--auth-radius);
-      font-size: 16px;
-    }
-    .auth-field input::placeholder { color: var(--auth-muted); }
-    .auth-password { display: flex; align-items: stretch; gap: 6px; }
-    .auth-password input { flex: 1; }
-    .auth-link {
-      border: 0; padding: 4px; color: var(--auth-accent); background: transparent;
-      font-size: 13px; font-weight: 700; text-decoration: none;
-    }
-    .auth-actions { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--auth-gap); }
-    .auth-message, .auth-verified {
-      padding: 12px; border: 1px solid var(--auth-line); border-radius: var(--auth-radius);
-      background: var(--auth-input); color: var(--auth-text); font-size: 14px; line-height: 1.5;
-    }
-    .auth-message.error { border-color: var(--danger, #ff626e); }
-    .auth-verified { border-color: var(--success, #32d69b); }
-    .auth-consent { display: flex; align-items: flex-start; gap: 8px; color: var(--auth-muted); font-size: 13px; line-height: 1.5; }
-    .auth-consent input { width: 18px; height: 18px; flex: none; accent-color: var(--auth-accent); }
-    .auth-page a { color: var(--auth-accent); }
-    .auth-page .auth-logo { color: var(--white, #fff); }
-    .auth-page .auth-back { color: var(--auth-text); }
-    .auth-footer {
-      display: flex; flex-wrap: wrap; justify-content: center; gap: var(--auth-gap);
-      border-top: 1px solid var(--auth-line); font-size: 13px;
-    }
-    .auth-dialog {
-      width: min(90vw, 26rem); padding: var(--auth-pad); color: var(--auth-text);
-      background: var(--auth-panel); border: 1px solid var(--auth-line); border-radius: var(--auth-radius);
-    }
-    .auth-dialog::backdrop { background: #0009; }
-    .auth-dialog h2 { margin: 0 0 var(--auth-gap); font-size: 22px; }
-    @media (max-width: 380px) {
-      .auth-method .auth-icon { width: 1.2em; height: 1.2em; }
-      .auth-social { flex-direction: column; gap: 3px; }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; }
-    }
-    /* Eight requested visual and wording adjustments */
-    .auth-tabs > .auth-tab,
-    .auth-methods > .auth-method,
-    .auth-socials > .auth-social {
-      width: 100%;
-      min-width: 0;
-    }
-    .auth-tabs,
-    .auth-methods {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      align-items: stretch;
-    }
-    .auth-socials {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      align-items: stretch;
-    }
-    .auth-form > .auth-btn,
-    .auth-field > .auth-btn {
-      width: 100%;
-    }
-    .auth-password {
-      position: relative;
-      min-width: 0;
-    }
-    .auth-password input {
-      padding-right: 64px;
-    }
-    .auth-password > .auth-link {
-      position: absolute;
-      top: 50%;
-      right: 10px;
-      transform: translateY(-50%);
-    }
-    .auth-main {
-      padding-left: clamp(10px, 3vw, 24px);
-      padding-right: clamp(10px, 3vw, 24px);
-    }
-    .auth-card {
-      width: min(100%, 38rem);
-    }
-    @media (max-width: 380px) {
-      .auth-card { padding: 14px; }
-      .auth-tab, .auth-method { padding-left: 6px; padding-right: 6px; }
-      .auth-social { font-size: 11px; }
-    }
-  </style>
-  <link rel="stylesheet" href="site-defaults.css?v=1">
+
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&amp;family=DM+Mono:wght@400;500&amp;family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/vendor/bootstrap.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  
 </head>
 <body class="auth-page">
   <!-- Reusable icons matching the requested envelope and secure phone design. -->
@@ -242,119 +52,119 @@
       <path fill="#EA4335" d="M12 5.1c1.6 0 3 .6 4.1 1.6l3-3A10.2 10.2 0 0 0 12 1.1 10.6 10.6 0 0 0 2.7 6.7l3.5 2.7C7 6.9 9.3 5.1 12 5.1Z"/>
     </symbol>
   </svg>
-  <header class="auth-header">
-    <a class="auth-logo" href="/index.html">FREE<span>360</span><small>STYLE YOUR DEVICE</small></a>
-    <a class="auth-back" href="/index.html">&#8592; Back to Store</a>
+  <header class="auth-header shell d-flex align-items-center justify-content-between py-3">
+    <a class="auth-logo brand" href="/index.html">FREE<span>360</span><small>STYLE YOUR DEVICE</small></a>
+    <a class="auth-back btn-e btn-ghost" href="/index.html">&#8592; Back to Store</a>
   </header>
-  <main class="auth-main">
-    <section class="auth-card" aria-label="Account access">
+  <main class="auth-main container py-5">
+    <section class="auth-card card-p p-4 mx-auto col-md-8 col-lg-6" aria-label="Account access">
       <noscript><p class="auth-message">Please enable JavaScript to access your account.</p></noscript>
       <div id="loading" role="status">Checking your account...</div>
       <div id="authContent" hidden>
         <h1 class="auth-title" id="authTitle">Welcome Back</h1>
         <p class="auth-subtitle" id="authSubtitle">Sign in to continue your order.</p>
-        <div class="auth-tabs" id="authTabs" aria-label="Account action">
-          <button class="auth-tab active" id="loginTab" type="button" aria-pressed="true">Login</button>
-          <button class="auth-tab" id="signupTab" type="button" aria-pressed="false">Create Account</button>
+        <div class="auth-tabs d-flex flex-wrap gap-2 my-3" id="authTabs" aria-label="Account action">
+          <button class="auth-tab chip active" id="loginTab" type="button" aria-pressed="true">Login</button>
+          <button class="auth-tab chip" id="signupTab" type="button" aria-pressed="false">Create Account</button>
         </div>
-        <div class="auth-methods" id="authMethods" aria-label="Sign-in method">
-          <button class="auth-method active" id="emailMethod" type="button" aria-pressed="true"><svg class="auth-icon" aria-hidden="true"><use href="#icon-email"/></svg>Email Address</button>
-          <button class="auth-method" id="mobileMethod" type="button" aria-pressed="false"><svg class="auth-icon" aria-hidden="true"><use href="#icon-phone"/></svg>Mobile Number</button>
+        <div class="auth-methods d-flex flex-wrap gap-2 mb-3" id="authMethods" aria-label="Sign-in method">
+          <button class="auth-method chip active" id="emailMethod" type="button" aria-pressed="true"><svg class="auth-icon" width="20" height="20" aria-hidden="true"><use href="#icon-email"/></svg>Email Address</button>
+          <button class="auth-method chip" id="mobileMethod" type="button" aria-pressed="false"><svg class="auth-icon" width="20" height="20" aria-hidden="true"><use href="#icon-phone"/></svg>Mobile Number</button>
         </div>
         <p id="message" class="auth-message" role="status" aria-live="polite" hidden></p>
         <form id="loginForm" class="auth-form" method="post">
-          <div class="auth-field" id="loginEmailField">
+          <div class="auth-field mb-3" id="loginEmailField">
             <label for="loginEmail">Email Address</label>
-            <input id="loginEmail" type="email" autocomplete="username" maxlength="254" placeholder="Enter registered email" required>
+            <input class="form-control" id="loginEmail" type="email" autocomplete="username" maxlength="254" placeholder="Enter registered email" required>
           </div>
-          <div class="auth-field" id="loginPhoneField" hidden>
+          <div class="auth-field mb-3" id="loginPhoneField" hidden>
             <label for="loginPhone">Mobile Number</label>
-            <input id="loginPhone" type="tel" inputmode="numeric" autocomplete="username" maxlength="10" pattern="[6-9][0-9]{9}" placeholder="Enter 10-digit mobile number" disabled>
+            <input class="form-control" id="loginPhone" type="tel" inputmode="numeric" autocomplete="username" maxlength="10" pattern="[6-9][0-9]{9}" placeholder="Enter 10-digit mobile number" disabled>
           </div>
-          <div class="auth-field">
+          <div class="auth-field mb-3">
             <label for="loginPassword">Password</label>
-            <div class="auth-password"><input id="loginPassword" type="password" autocomplete="current-password" maxlength="128" required><button class="auth-link" type="button" data-toggle="loginPassword">Show</button></div>
+            <div class="auth-password d-flex align-items-center gap-2"><input class="form-control" id="loginPassword" type="password" autocomplete="current-password" maxlength="128" required><button class="auth-link btn btn-link" type="button" data-toggle="loginPassword">Show</button></div>
           </div>
-          <div class="auth-actions"><button class="auth-link" id="forgotButton" type="button">Forgot Password?</button></div>
-          <button class="auth-btn primary" type="submit">Login</button>
+          <div class="auth-actions"><button class="auth-link btn btn-link" id="forgotButton" type="button">Forgot Password?</button></div>
+          <button class="auth-btn primary btn-e btn-cobalt mb-2" type="submit">Login</button>
         </form>
         <form id="signupForm" class="auth-form" method="post" hidden>
-          <div class="auth-field" id="signupEmailField">
+          <div class="auth-field mb-3" id="signupEmailField">
             <label for="signupEmail">Email Address</label>
-            <input id="signupEmail" type="email" autocomplete="email" maxlength="254" placeholder="Enter email address" required>
+            <input class="form-control" id="signupEmail" type="email" autocomplete="email" maxlength="254" placeholder="Enter email address" required>
           </div>
-          <div class="auth-field" id="signupPhoneField" hidden>
+          <div class="auth-field mb-3" id="signupPhoneField" hidden>
             <label for="signupPhone">Mobile Number</label>
-            <input id="signupPhone" type="tel" inputmode="numeric" autocomplete="tel-national" maxlength="10" pattern="[6-9][0-9]{9}" placeholder="Enter 10-digit mobile number" disabled>
+            <input class="form-control" id="signupPhone" type="tel" inputmode="numeric" autocomplete="tel-national" maxlength="10" pattern="[6-9][0-9]{9}" placeholder="Enter 10-digit mobile number" disabled>
           </div>
-          <button class="auth-btn" id="sendEmailCode" type="button">Send Verification Code</button>
-          <button class="auth-btn" id="verifyPhone" type="button" hidden>Verify Mobile Number</button>
-          <div class="auth-field" id="signupCodeField" hidden>
+          <button class="auth-btn btn-e btn-ghost mb-2" id="sendEmailCode" type="button">Send Verification Code</button>
+          <button class="auth-btn btn-e btn-ghost mb-2" id="verifyPhone" type="button" hidden>Verify Mobile Number</button>
+          <div class="auth-field mb-3" id="signupCodeField" hidden>
             <label for="signupCode">Email Verification Code</label>
-            <input id="signupCode" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}">
-            <button class="auth-btn" type="button" id="verifyEmail">Verify Email</button>
-            <button class="auth-link" type="button" id="resendEmail">Resend code</button>
+            <input class="form-control" id="signupCode" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}">
+            <button class="auth-btn btn-e btn-ghost mb-2" type="button" id="verifyEmail">Verify Email</button>
+            <button class="auth-link btn btn-link" type="button" id="resendEmail">Resend code</button>
           </div>
           <p class="auth-verified" id="signupVerified" hidden>Verified</p>
-          <div class="auth-field">
+          <div class="auth-field mb-3">
             <label for="signupPassword">Create Password</label>
-            <div class="auth-password"><input id="signupPassword" type="password" autocomplete="new-password" minlength="8" maxlength="128" required><button class="auth-link" type="button" data-toggle="signupPassword">Show</button></div>
+            <div class="auth-password d-flex align-items-center gap-2"><input class="form-control" id="signupPassword" type="password" autocomplete="new-password" minlength="8" maxlength="128" required><button class="auth-link btn btn-link" type="button" data-toggle="signupPassword">Show</button></div>
           </div>
-          <div class="auth-field">
+          <div class="auth-field mb-3">
             <label for="signupConfirm">Confirm Password</label>
-            <div class="auth-password"><input id="signupConfirm" type="password" autocomplete="new-password" minlength="8" maxlength="128" required><button class="auth-link" type="button" data-toggle="signupConfirm">Show</button></div>
+            <div class="auth-password d-flex align-items-center gap-2"><input class="form-control" id="signupConfirm" type="password" autocomplete="new-password" minlength="8" maxlength="128" required><button class="auth-link btn btn-link" type="button" data-toggle="signupConfirm">Show</button></div>
           </div>
-          <label class="auth-consent"><input id="consent" type="checkbox" required><span>I have read the <a href="/privacy-policy.html" target="_blank" rel="noopener noreferrer">Privacy Policy</a>.</span></label>
-          <button class="auth-btn primary" id="createAccount" type="submit" disabled>Create Account</button>
+          <label class="auth-consent"><input class="form-check-input" id="consent" type="checkbox" required><span>I have read the <a href="/privacy-policy.html" target="_blank" rel="noopener noreferrer">Privacy Policy</a>.</span></label>
+          <button class="auth-btn primary btn-e btn-cobalt mb-2" id="createAccount" type="submit" disabled>Create Account</button>
         </form>
         <form id="recoveryForm" class="auth-form" method="post" hidden>
-          <div class="auth-field"><label for="recoveryEmail">Registered Email Address</label><input id="recoveryEmail" type="email" autocomplete="email" maxlength="254" required></div>
-          <button class="auth-btn" id="sendRecovery" type="button">Send Password Reset Code</button>
-          <div class="auth-field" id="recoveryCodeField" hidden>
+          <div class="auth-field mb-3"><label for="recoveryEmail">Registered Email Address</label><input class="form-control" id="recoveryEmail" type="email" autocomplete="email" maxlength="254" required></div>
+          <button class="auth-btn btn-e btn-ghost mb-2" id="sendRecovery" type="button">Send Password Reset Code</button>
+          <div class="auth-field mb-3" id="recoveryCodeField" hidden>
             <label for="recoveryCode">Verification Code</label>
-            <input id="recoveryCode" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}">
-            <button class="auth-btn" id="verifyRecovery" type="button">Verify Code</button>
+            <input class="form-control" id="recoveryCode" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}">
+            <button class="auth-btn btn-e btn-ghost mb-2" id="verifyRecovery" type="button">Verify Code</button>
           </div>
           <div id="resetFields" class="auth-form" hidden>
-            <div class="auth-field"><label for="resetPassword">New Password</label><input id="resetPassword" type="password" autocomplete="new-password" minlength="8" maxlength="128" disabled required></div>
-            <div class="auth-field"><label for="resetConfirm">Confirm New Password</label><input id="resetConfirm" type="password" autocomplete="new-password" minlength="8" maxlength="128" disabled required></div>
-            <button class="auth-btn primary" type="submit">Reset Password</button>
+            <div class="auth-field mb-3"><label for="resetPassword">New Password</label><input class="form-control" id="resetPassword" type="password" autocomplete="new-password" minlength="8" maxlength="128" disabled required></div>
+            <div class="auth-field mb-3"><label for="resetConfirm">Confirm New Password</label><input class="form-control" id="resetConfirm" type="password" autocomplete="new-password" minlength="8" maxlength="128" disabled required></div>
+            <button class="auth-btn primary btn-e btn-cobalt mb-2" type="submit">Reset Password</button>
           </div>
-          <button class="auth-link" id="backToLogin" type="button">Back to Login</button>
+          <button class="auth-link btn btn-link" id="backToLogin" type="button">Back to Login</button>
         </form>
         <section id="socialSection" aria-label="Social sign-in options">
           <p class="auth-social-title">MORE WAYS TO SIGN IN OR CREATE AN ACCOUNT</p>
-          <div class="auth-socials">
-            <button class="auth-social" type="button" data-provider="facebook" disabled><svg class="auth-icon" aria-hidden="true"><use href="#icon-facebook"/></svg>Facebook</button>
-            <button class="auth-social" type="button" data-provider="instagram" disabled><svg class="auth-icon" aria-hidden="true"><use href="#icon-instagram"/></svg>Instagram</button>
-            <button class="auth-social" type="button" data-provider="google" disabled><svg class="auth-icon" aria-hidden="true"><use href="#icon-google"/></svg>Gmail</button>
+          <div class="auth-socials d-flex flex-wrap gap-2">
+            <button class="auth-social chip" type="button" data-provider="facebook" disabled><svg class="auth-icon" width="20" height="20" aria-hidden="true"><use href="#icon-facebook"/></svg>Facebook</button>
+            <button class="auth-social chip" type="button" data-provider="instagram" disabled><svg class="auth-icon" width="20" height="20" aria-hidden="true"><use href="#icon-instagram"/></svg>Instagram</button>
+            <button class="auth-social chip" type="button" data-provider="google" disabled><svg class="auth-icon" width="20" height="20" aria-hidden="true"><use href="#icon-google"/></svg>Gmail</button>
           </div>
         </section>
       </div>
     </section>
   </main>
-  <dialog id="nameDialog" class="auth-dialog" aria-labelledby="nameTitle">
+  <dialog id="nameDialog" class="auth-dialog p-4" aria-labelledby="nameTitle">
     <h2 id="nameTitle">Enter Your Full Name</h2>
     <form id="nameForm" class="auth-form" method="post">
-      <div class="auth-field"><label for="fullName">Full Name</label><input id="fullName" type="text" autocomplete="name" placeholder="Enter your full name" minlength="2" maxlength="100" required></div>
-      <button class="auth-btn primary" type="submit">Continue</button>
-      <button class="auth-link" id="cancelName" type="button">Cancel</button>
+      <div class="auth-field mb-3"><label for="fullName">Full Name</label><input class="form-control" id="fullName" type="text" autocomplete="name" placeholder="Enter your full name" minlength="2" maxlength="100" required></div>
+      <button class="auth-btn primary btn-e btn-cobalt mb-2" type="submit">Continue</button>
+      <button class="auth-link btn btn-link" id="cancelName" type="button">Cancel</button>
     </form>
   </dialog>
-  <footer class="auth-footer" aria-label="Main menu">
-    <a href="/index.html">Home</a><a href="/index.html#find-device">Find your phone</a>
-    <a href="/index.html#shop">Shop</a><a href="/track-order.html">Track Your Order</a>
-    <a href="/about.html">About</a><a href="/contact.html">Contact</a>
-    <a href="/privacy-policy.html">Privacy Policy</a>
+  <section class="section"><div class="shell"><span class="eyebrow">Customer reviews</span><h2>Customer feedback</h2><p>Reviews will appear here when available.</p></div></section><footer class="auth-footer site-footer p-4 d-flex flex-wrap justify-content-center gap-3" aria-label="Main menu">
+    <a class="text-white" href="/index.html">Home</a><a class="text-white" href="/index.html#find-device">Find your phone</a>
+    <a class="text-white" href="/index.html#shop">Shop</a><a class="text-white" href="/track-order.html">Track Your Order</a>
+    <a class="text-white" href="/about.html">About</a><a class="text-white" href="/contact.html">Contact</a>
+    <a class="text-white" href="/privacy-policy.html">Privacy Policy</a>
   </footer>
-  <!-- Existing MSG91 integration. Its script and verification API must be publicly accessible. -->
   <script src="/mobile-otp.js"></script>
+  
   <script>
     'use strict';
     const $ = id => document.getElementById(id);
     const nextValues = new URLSearchParams(location.search).getAll('next');
     const checkout = nextValues.length === 1 && nextValues[0] === 'checkout';
-    const destination = checkout ? '/index.html?checkout=1' : '/dashboard.html';
+    const destination = checkout ? '/index.html' : '/dashboard.html';
     let mode = 'login', method = 'email', busy = false;
     let emailProof = null, phoneProof = null, emailChallenge = null, recoveryProof = null, recoveryChallenge = null;
     const emailValue = id => $(id).value.trim().toLowerCase();
@@ -652,6 +462,7 @@
     });
     initialize();
   </script>
-  <script src="site-defaults.js?v=1" defer></script>
+  
 </body>
 </html>
+
