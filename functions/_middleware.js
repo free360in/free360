@@ -18,9 +18,9 @@ export async function onRequest(context) {
 
     "/mobile-otp-test",
     "/mobile-otp-test.html",
-    "/mobile-otp.js",
 
-    "/api/auth/verify-mobile-otp",
+
+
 
     "/email-otp-test",
     "/email-otp-test.html",
