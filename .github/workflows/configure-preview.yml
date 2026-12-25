@@ -1,0 +1,66 @@
+name: Configure preview Turnstile
+
+on:
+  push:
+    branches:
+      - login-test
+    paths:
+      - .github/workflows/configure-preview.yml
+
+permissions: {}
+
+jobs:
+  configure:
+    if: github.ref == 'refs/heads/login-test'
+    runs-on: ubuntu-latest
+    environment: free360-preview
+
+    steps:
+      - name: Set preview Turnstile secret
+        env:
+          ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+          API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          WIDGET_SECRET: ${{ secrets.TURNSTILE_SECRET_KEY }}
+        run: |
+          node <<'NODE'
+          (async () => {
+            const { ACCOUNT_ID, API_TOKEN, WIDGET_SECRET } = process.env;
+
+            if (!/^[a-f0-9]{32}$/i.test(ACCOUNT_ID || '') ||
+                !API_TOKEN || !WIDGET_SECRET) {
+              throw new Error('Required configuration is missing or invalid.');
+            }
+
+            const url = `https://api.cloudflare.com/client/v4/accounts/${ACCOUNT_ID}/pages/projects/free360`;
+
+            const response = await fetch(url, {
+              method: 'PATCH',
+              headers: {
+                Authorization: `Bearer ${API_TOKEN}`,
+                'Content-Type': 'application/json'
+              },
+              body: JSON.stringify({
+                deployment_configs: {
+                  preview: {
+                    env_vars: {
+                      TURNSTILE_SECRET_KEY: {
+                        type: 'secret_text',
+                        value: WIDGET_SECRET
+                      }
+                    }
+                  }
+                }
+              })
+            });
+
+            const result = await response.json();
+            if (!response.ok || !result.success) {
+              throw new Error(`Cloudflare request failed (${response.status}).`);
+            }
+
+            console.log('Preview secret configured.');
+          })().catch(() => {
+            console.error('Preview configuration failed. Check settings and permissions.');
+            process.exitCode = 1;
+          });
+          NODE
