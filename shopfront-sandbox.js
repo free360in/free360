@@ -12,7 +12,7 @@ window.fetch = (input, init) => {
   if (url.pathname === '/api/auth/me') {
     data = location.pathname.includes('shopfront-preview-login')
       ? { authenticated: false }
-      : { authenticated: true, user: { id: 'preview-only', name: 'Preview Customer', email: 'preview@example.com', phone: '9876543210' } };
+      : { authenticated: true, user: { id: 'preview-only', name: 'Preview Customer', fullName: 'Preview Customer', email: 'preview@example.com', phone: '9876543210' } };
   } else if (url.pathname === '/api/auth/addresses') {
     data = { addresses: [] };
   } else if (url.pathname === '/api/payment/create-order') {

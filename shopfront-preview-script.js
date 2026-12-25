@@ -19,6 +19,7 @@ const money = value =>
   `₹${Number(value || 0).toLocaleString('en-IN')}`;
 
 let selectedDevice = '';
+try { selectedDevice = sessionStorage.getItem('free360_selected_device') || ''; } catch {}
 
 // =========================================
 // HTML SECURITY
@@ -1089,6 +1090,7 @@ function chooseDevice(brand, model) {
     !normalize(model).startsWith(normalize(brand))
       ? `${brand} ${model}`
       : model;
+  try { sessionStorage.setItem('free360_selected_device', selectedDevice); } catch {}
 
   if (searchInput) {
     searchInput.value = selectedDevice;
@@ -1535,6 +1537,7 @@ $('#changeDevice')?.addEventListener(
   () => {
 
     selectedDevice = '';
+    try { sessionStorage.removeItem('free360_selected_device'); } catch {}
 
     if ($('#selectedDevice')) {
 

@@ -1,0 +1,1427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#080e1c">
+<title>My Account | FREE360</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+
+
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&amp;family=DM+Mono:wght@400;500&amp;family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/vendor/bootstrap.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="shopfront-sandbox.js"></script>
+</head>
+
+<body><div class="text-center p-2 bg-warning text-dark">Theme preview only — account data and actions are simulated.</div>
+
+<header class="site-header"><div class="shell nav-wrap">
+  <a class="logo brand" href="shopfront-preview.html">
+    FREE<span>360</span>
+    <small>STYLE YOUR DEVICE</small>
+  </a>
+
+  <div class="header-actions">
+    <a class="btn-e btn-ghost" href="shopfront-preview.html">Continue Shopping</a>
+  </div>
+</div></header>
+
+<div id="loadingScreen" class="center-card container py-5">
+  <div class="loading"></div>
+  <h3>Loading your account</h3>
+  <p class="muted">Please wait...</p>
+</div>
+
+<div id="guestScreen" class="center-card container py-5" hidden>
+  <div class="empty-icon">🔐</div>
+  <h2>Welcome to FREE360</h2>
+  <p class="muted">
+    Please sign in to access your customer account.
+  </p>
+  <div class="notice alert alert-info">
+    Customer sign-in page integration is coming soon.
+  </div>
+  <a class="btn-e btn-cobalt" href="shopfront-preview.html">Back to Store</a>
+  <button class="btn-e btn-ghost" id="retryGuest">Retry</button>
+</div>
+
+<div id="errorScreen" class="center-card container py-5" hidden>
+  <h2>Unable to load account</h2>
+  <p id="startupError" class="muted"></p>
+  <button class="btn-e btn-cobalt" id="retryLoad">Try Again</button>
+</div>
+
+<div id="dashboard" class="layout container py-4" hidden>
+
+  <aside class="sidebar card-p p-4 mb-4">
+
+    <div class="user-card">
+      <div class="avatar" id="avatar">F</div>
+      <div>
+        <h3 id="sidebarName">Customer</h3>
+        <p id="sidebarContact"></p>
+      </div>
+    </div>
+
+    <div class="nav-label">MY ACCOUNT</div>
+
+    <div class="nav-group d-flex flex-wrap gap-2 mb-3">
+      <button class="nav-btn chip active" data-section="overview">
+        <span class="nav-icon">⌂</span> Overview
+      </button>
+
+      <button class="nav-btn chip" data-section="profile">
+        <span class="nav-icon">♙</span> My Profile
+      </button>
+
+      <button class="nav-btn chip" data-section="orders">
+        <span class="nav-icon">▣</span> My Orders
+      </button>
+
+      <a class="nav-btn chip" href="shopfront-preview-track.html">
+        <span class="nav-icon">◎</span> Track Orders
+      </a>
+
+      <button class="nav-btn chip" data-section="addresses">
+        <span class="nav-icon">⌖</span> Saved Addresses
+      </button>
+
+      <button class="nav-btn chip" data-section="devices">
+        <span class="nav-icon">▯</span> My Devices
+      </button>
+    </div>
+
+    <div class="nav-label">PREFERENCES & SECURITY</div>
+
+    <div class="nav-group d-flex flex-wrap gap-2 mb-3">
+      <button class="nav-btn chip" data-section="notifications">
+        <span class="nav-icon">♧</span> Notifications
+      </button>
+
+      <button class="nav-btn chip" data-section="security">
+        <span class="nav-icon">◇</span> Security & Activity
+      </button>
+
+      <button class="nav-btn chip" data-section="password">
+        <span class="nav-icon">⚿</span> Change Password
+      </button>
+
+      <button class="nav-btn chip" data-section="email">
+        <span class="nav-icon">✉</span> Change Email
+      </button>
+
+      <button class="nav-btn chip" data-section="mobile">
+        <span class="nav-icon">☎</span> Change Mobile
+      </button>
+    </div>
+
+    <div class="nav-label">ACCOUNT ACTIONS</div>
+
+    <div class="nav-group d-flex flex-wrap gap-2 mb-3">
+      <button class="nav-btn chip danger" id="logoutButton">
+        <span class="nav-icon">↪</span> Logout
+      </button>
+
+      <button class="nav-btn chip danger" data-section="delete">
+        <span class="nav-icon">×</span> Delete Account
+      </button>
+    </div>
+
+  </aside>
+
+  <main>
+
+    <div id="globalMessage" class="notice alert alert-info" role="status" hidden></div>
+
+    <section id="section-overview" class="section active p-0">
+
+      <div class="welcome">
+        <div class="eyebrow">YOUR PERSONAL SPACE</div>
+        <h1>Welcome, <span id="welcomeName">Customer</span></h1>
+        <p class="muted">
+          Manage your orders, profile, preferences and account security in one place.
+        </p>
+        <a class="btn-e btn-cobalt" href="shopfront-preview.html">Explore Collection →</a>
+      </div>
+
+      <div class="stats d-flex flex-wrap gap-4 my-4">
+        <div class="stat">
+          <strong id="totalOrders">—</strong>
+          <span>Total Orders</span>
+        </div>
+
+        <div class="stat">
+          <strong id="activeSessions">—</strong>
+          <span>Active Sessions</span>
+        </div>
+
+        <div class="stat">
+          <strong id="verifiedContacts">—</strong>
+          <span>Verified Contacts</span>
+        </div>
+      </div>
+
+      <h2>Quick Actions</h2>
+
+      <div class="quick-grid d-flex flex-wrap gap-3">
+
+        <button class="quick-card card-p p-3" data-section="orders">
+          <div class="quick-icon">📦</div>
+          <h3>My Orders</h3>
+          <p>View your purchases and payment details.</p>
+        </button>
+
+        <button class="quick-card card-p p-3" data-section="profile">
+          <div class="quick-icon">👤</div>
+          <h3>My Profile</h3>
+          <p>Manage your personal information.</p>
+        </button>
+
+        <button class="quick-card card-p p-3" data-section="security">
+          <div class="quick-icon">🛡️</div>
+          <h3>Account Security</h3>
+          <p>Review account activity and sessions.</p>
+        </button>
+
+        <button class="quick-card card-p p-3" data-section="notifications">
+          <div class="quick-icon">🔔</div>
+          <h3>Notifications</h3>
+          <p>Manage communication preferences.</p>
+        </button>
+
+      </div>
+    </section>
+
+    <section id="section-profile" class="section p-0" hidden>
+      <div class="panel card-p p-4 mb-3">
+        <h2>My Profile</h2>
+
+        <form id="profileForm">
+          <div class="field mb-3">
+            <label for="fullName">Full Name</label>
+            <input class="form-control" id="fullName" type="text"
+              minlength="2" maxlength="100"
+              autocomplete="name" required>
+          </div>
+
+          <div class="field mb-3">
+            <label for="profileEmail">Email Address</label>
+            <input class="form-control" id="profileEmail" type="email" disabled>
+            <p><span id="emailBadge" class="badge">Not verified</span></p>
+          </div>
+
+          <div class="field mb-3">
+            <label for="profilePhone">Mobile Number</label>
+            <input class="form-control" id="profilePhone" type="tel" disabled>
+            <p><span id="phoneBadge" class="badge">Not verified</span></p>
+          </div>
+
+          <button class="btn-e btn-cobalt" type="submit">Save Changes</button>
+        </form>
+      </div>
+    </section>
+
+    <section id="section-orders" class="section p-0" hidden>
+      <div class="panel card-p p-4 mb-3">
+        <h2>My Orders</h2>
+        <div id="ordersList"></div>
+
+        <div id="orderPagination" class="pagination" hidden>
+          <button id="previousOrders" class="btn-e btn-ghost">Previous</button>
+          <span id="orderPageLabel" class="muted"></span>
+          <button id="nextOrders" class="btn-e btn-ghost">Next</button>
+        </div>
+      </div>
+
+      <div id="orderDetailPanel" class="panel card-p p-4 mb-3" hidden>
+        <h2>Order Details</h2>
+        <div id="orderDetails"></div>
+        <button class="btn-e btn-ghost" id="closeOrderDetails">Close Details</button>
+      </div>
+    </section>
+
+    <section id="section-addresses" class="section p-0" hidden>
+      <div class="panel card-p p-4 mb-3">
+        <h2>Saved Addresses</h2>
+        <div class="empty">
+          <div class="empty-icon">📍</div>
+          <h3>Coming Soon</h3>
+          <p>Save and manage your delivery addresses.</p>
+          <span class="badge orange">Integration Pending</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="section-devices" class="section p-0" hidden>
+      <div class="panel card-p p-4 mb-3">
+        <h2>My Devices</h2>
+        <div class="empty">
+          <div class="empty-icon">📱</div>
+          <h3>Coming Soon</h3>
+          <p>Save your mobile devices and find compatible accessories.</p>
+          <span class="badge orange">Development Pending</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="section-notifications" class="section p-0" hidden>
+      <div class="panel card-p p-4 mb-3">
+        <h2>Notification Preferences</h2>
+
+        <div class="notice alert alert-info">
+          Preferences can be saved. Automatic notification delivery is not active yet.
+        </div>
+
+        <form id="notificationForm">
+
+          <div class="info-row">
+            <div>
+              <strong>Email Notifications</strong>
+              <small id="emailEligibility">Checking availability...</small>
+            </div>
+            <label class="switch">
+              <input class="form-check-input" type="checkbox" id="emailEnabled"
+                aria-label="Email notifications" disabled>
+              <span class="slider"></span>
+            </label>
+          </div>
+
+          <div class="info-row">
+            <div>
+              <strong>SMS Notifications</strong>
+              <small id="smsEligibility">Checking availability...</small>
+            </div>
+            <label class="switch">
+              <input class="form-check-input" type="checkbox" id="smsEnabled"
+                aria-label="SMS notifications" disabled>
+              <span class="slider"></span>
+            </label>
+          </div>
+
+          <div class="info-row">
+            <div>
+              <strong>WhatsApp Notifications</strong>
+              <small>Separate WhatsApp verification pending</small>
+            </div>
+            <label class="switch">
+              <input class="form-check-input" type="checkbox" id="whatsappEnabled"
+                aria-label="WhatsApp notifications" disabled>
+              <span class="slider"></span>
+            </label>
+          </div>
+
+          <div class="info-row">
+            <div>
+              <strong>Push Notifications</strong>
+              <small>Not available yet</small>
+            </div>
+            <span class="badge orange">Coming Soon</span>
+          </div>
+
+          <br>
+          <button id="saveNotifications" class="btn-e btn-cobalt"
+            type="submit" disabled>
+            Save Preferences
+          </button>
+
+        </form>
+      </div>
+    </section>
+
+    <section id="section-security" class="section p-0" hidden>
+
+      <div class="panel card-p p-4 mb-3">
+        <h2>Security Overview</h2>
+        <div id="securitySummary"></div>
+      </div>
+
+      <div class="panel card-p p-4 mb-3">
+        <h2>Active Sessions</h2>
+        <div id="sessionList"></div>
+
+        <p class="muted">
+          Device and browser identification is not available yet.
+        </p>
+
+        <button class="btn-e btn-ghost" id="logoutAllButton" disabled>
+          Logout All Devices
+        </button>
+      </div>
+
+      <div class="panel card-p p-4 mb-3">
+        <h2>Recent Security Activity</h2>
+        <div id="activityList"></div>
+
+        <div id="activityPagination" class="pagination" hidden>
+          <button id="previousActivity" class="btn-e btn-ghost">Previous</button>
+          <span id="activityPageLabel" class="muted"></span>
+          <button id="nextActivity" class="btn-e btn-ghost">Next</button>
+        </div>
+      </div>
+
+    </section>
+
+    <section id="section-password" class="section p-0" hidden>
+      <div class="panel card-p p-4 mb-3">
+        <h2>Change Password</h2>
+
+        <div class="notice alert alert-info">
+          Changing your password will sign you out of your active sessions.
+        </div>
+
+        <form id="passwordForm">
+
+          <div class="field mb-3">
+            <label for="currentPassword">Current Password</label>
+            <input class="form-control" id="currentPassword" type="password"
+              autocomplete="current-password"
+              minlength="8" maxlength="128" required>
+          </div>
+
+          <div class="field mb-3">
+            <label for="newPassword">New Password</label>
+            <input class="form-control" id="newPassword" type="password"
+              autocomplete="new-password"
+              minlength="8" maxlength="128" required>
+          </div>
+
+          <div class="field mb-3">
+            <label for="confirmPassword">Confirm New Password</label>
+            <input class="form-control" id="confirmPassword" type="password"
+              autocomplete="new-password"
+              minlength="8" maxlength="128" required>
+          </div>
+
+          <button class="btn-e btn-cobalt" type="submit">
+            Update Password
+          </button>
+
+        </form>
+      </div>
+    </section>
+
+    <section id="section-email" class="section p-0" hidden>
+      <div class="panel card-p p-4 mb-3">
+        <h2>Change Email Address</h2>
+        <div class="empty">
+          <div class="empty-icon">✉️</div>
+          <h3>Coming Soon</h3>
+          <p>Secure email change integration is pending.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="section-mobile" class="section p-0" hidden>
+      <div class="panel card-p p-4 mb-3">
+        <h2>Change Mobile Number</h2>
+        <div class="empty">
+          <div class="empty-icon">📱</div>
+          <h3>Coming Soon</h3>
+          <p>Secure mobile number verification is not available yet.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="section-delete" class="section p-0" hidden>
+      <div class="panel card-p p-4 mb-3">
+        <h2>Delete Account</h2>
+        <div class="notice alert alert-info">
+          Self-service account deletion is not available yet.
+          Contact customer support for assistance.
+        </div>
+        <a class="btn-e btn-ghost" href="mailto:support@free360.in">
+          Contact Support
+        </a>
+      </div>
+    </section>
+
+  </main>
+
+</div>
+
+<footer class="footer site-footer p-4 text-center">
+  © FREE360 — STYLE YOUR DEVICE<br>
+  <a href="shopfront-preview-privacy.html">Privacy Policy</a>
+  &nbsp;·&nbsp;
+  <a href="shopfront-preview-contact.html">Contact Support</a>
+</footer>
+
+<script>
+'use strict';
+
+// FREE360 Customer Dashboard V1.
+// Integration draft: browser and live API testing are pending.
+// Unfinished modules remain disabled.
+// Existing website CSS and JavaScript are not modified.
+
+const $ = id => document.getElementById(id);
+
+let customer = null;
+let orderPage = 1;
+let activityPage = 1;
+let currentSection = 'overview';
+let securityAvailable = false;
+
+const API = '/api/auth/';
+
+function element(tag, text, className) {
+  const node = document.createElement(tag);
+
+  if (text !== undefined && text !== null) {
+    node.textContent = String(text);
+  }
+
+  if (className) {
+    node.className = className;
+  }
+
+  return node;
+}
+
+function money(paise) {
+  if (
+    paise === null ||
+    paise === undefined ||
+    !Number.isFinite(Number(paise))
+  ) {
+    return '—';
+  }
+
+  return '₹' + (Number(paise) / 100).toLocaleString('en-IN', {
+    maximumFractionDigits: 2
+  });
+}
+
+function dateText(value) {
+  if (!value) return 'Not available';
+
+  let normalized = String(value);
+
+  if (/^\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}$/.test(normalized)) {
+    normalized = normalized.replace(' ', 'T') + 'Z';
+  }
+
+  const date = new Date(normalized);
+
+  if (Number.isNaN(date.getTime())) {
+    return 'Not available';
+  }
+
+  return date.toLocaleString('en-IN', {
+    dateStyle: 'medium',
+    timeStyle: 'short'
+  });
+}
+
+function message(text, type = '') {
+  const box = $('globalMessage');
+
+  box.className = 'notice' + (type ? ' ' + type : '');
+  box.textContent = text;
+  box.hidden = false;
+}
+
+function clearMessage() {
+  $('globalMessage').hidden = true;
+  $('globalMessage').textContent = '';
+}
+
+function clearPrivateData() {
+  customer = null;
+  securityAvailable = false;
+
+  [
+    'sidebarName',
+    'sidebarContact',
+    'welcomeName',
+    'ordersList',
+    'orderDetails',
+    'securitySummary',
+    'sessionList',
+    'activityList'
+  ].forEach(id => $(id).replaceChildren());
+
+  document.querySelectorAll('form').forEach(form => form.reset());
+
+  [
+    'fullName',
+    'profileEmail',
+    'profilePhone',
+    'currentPassword',
+    'newPassword',
+    'confirmPassword'
+  ].forEach(id => $(id).value = '');
+
+  ['totalOrders', 'activeSessions', 'verifiedContacts']
+    .forEach(id => $(id).textContent = '—');
+
+  $('avatar').textContent = 'F';
+  $('orderDetailPanel').hidden = true;
+  $('saveNotifications').disabled = true;
+  $('logoutAllButton').disabled = true;
+  clearMessage();
+}
+
+function showGuest(text) {
+  clearPrivateData();
+
+  $('dashboard').hidden = true;
+  $('loadingScreen').hidden = true;
+  $('errorScreen').hidden = true;
+  $('guestScreen').hidden = false;
+
+  if (text) {
+    $('guestScreen').querySelector('p').textContent = text;
+  }
+}
+
+async function api(path, options = {}) {
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 20000);
+
+  try {
+    const response = await fetch(API + path, {
+      method: options.method || 'GET',
+      credentials: 'same-origin',
+      cache: 'no-store',
+      signal: controller.signal,
+      headers: {
+        Accept: 'application/json',
+        ...(options.body
+          ? { 'Content-Type': 'application/json' }
+          : {})
+      },
+      ...(options.body
+        ? { body: JSON.stringify(options.body) }
+        : {})
+    });
+
+    if (response.status === 401) {
+      showGuest('Your session has ended. Please sign in again.');
+      throw new Error('Please sign in again.');
+    }
+
+    let data;
+
+    try {
+      data = await response.json();
+    } catch {
+      throw new Error('Unexpected server response.');
+    }
+
+    if (!response.ok || data.success === false) {
+      throw new Error(
+        typeof data.error === 'string'
+          ? data.error
+          : 'Unable to complete your request.'
+      );
+    }
+
+    return data;
+
+  } catch (error) {
+    if (error.name === 'AbortError') {
+      throw new Error('Request timed out. Please try again.');
+    }
+
+    throw error;
+
+  } finally {
+    clearTimeout(timeout);
+  }
+}
+
+function renderCustomer() {
+  const name = customer.fullName || 'Customer';
+
+  $('sidebarName').textContent = name;
+  $('welcomeName').textContent = name.split(/\s+/)[0];
+
+  $('avatar').textContent =
+    Array.from(name.trim())[0]?.toUpperCase() || 'F';
+
+  $('sidebarContact').textContent =
+    customer.email || customer.phone || 'FREE360 Customer';
+
+  $('fullName').value = customer.fullName || '';
+  $('profileEmail').value = customer.email || '';
+  $('profilePhone').value = customer.phone || '';
+
+  const emailVerified =
+    customer.emailVerified === true ||
+    customer.emailVerified === 1;
+
+  const phoneVerified =
+    customer.phoneVerified === true ||
+    customer.phoneVerified === 1;
+
+  $('emailBadge').textContent =
+    emailVerified ? 'Verified' : 'Not verified';
+
+  $('emailBadge').className =
+    'badge' + (emailVerified ? ' green' : '');
+
+  $('phoneBadge').textContent =
+    phoneVerified ? 'Verified' : 'Not verified';
+
+  $('phoneBadge').className =
+    'badge' + (phoneVerified ? ' green' : '');
+
+  $('verifiedContacts').textContent =
+    Number(emailVerified) + Number(phoneVerified);
+}
+
+async function initialize() {
+  clearPrivateData();
+
+  $('loadingScreen').hidden = false;
+  $('guestScreen').hidden = true;
+  $('errorScreen').hidden = true;
+  $('dashboard').hidden = true;
+
+  try {
+    const data = await api('me');
+
+    if (data.authenticated === false || !data.user) {
+      showGuest();
+      return;
+    }
+
+    customer = data.user;
+    renderCustomer();
+
+    $('loadingScreen').hidden = true;
+    $('dashboard').hidden = false;
+
+    await openSection('overview');
+
+  } catch (error) {
+    $('loadingScreen').hidden = true;
+
+    if (!$('guestScreen').hidden) return;
+
+    $('startupError').textContent = error.message;
+    $('errorScreen').hidden = false;
+  }
+}
+
+async function loadOverview() {
+  const results = await Promise.allSettled([
+    api('my-orders?page=1&limit=1'),
+    api('security-activity?page=1&limit=1')
+  ]);
+
+  if (!customer) return;
+
+  const orders = results[0];
+  const security = results[1];
+
+  $('totalOrders').textContent =
+    orders.status === 'fulfilled'
+      ? orders.value.pagination?.totalOrders ?? '—'
+      : '—';
+
+  $('activeSessions').textContent =
+    security.status === 'fulfilled'
+      ? security.value.securitySummary?.activeSessions ?? '—'
+      : '—';
+}
+
+async function openSection(name) {
+  if (!customer) return;
+
+  const target = $('section-' + name);
+
+  if (!target) return;
+
+  currentSection = name;
+  clearMessage();
+
+  document.querySelectorAll('.section').forEach(section => {
+    section.classList.toggle('active', section === target); section.hidden = section !== target;
+  });
+
+  document.querySelectorAll('.nav-btn[data-section]')
+    .forEach(button => {
+      button.classList.toggle(
+        'active',
+        button.dataset.section === name
+      );
+    });
+
+  try {
+    if (name === 'overview') {
+      await loadOverview();
+    }
+
+    if (name === 'orders') {
+      $('orderDetailPanel').hidden = true;
+      await loadOrders(1);
+    }
+
+    if (name === 'notifications') {
+      await loadNotifications();
+    }
+
+    if (name === 'security') {
+      await loadSecurity(1);
+    }
+
+  } catch (error) {
+    if (customer && currentSection === name) {
+      message(error.message, 'error');
+    }
+  }
+}
+
+document.querySelectorAll('[data-section]').forEach(button => {
+  button.addEventListener('click', () => {
+    openSection(button.dataset.section);
+  });
+});
+
+$('profileForm').addEventListener('submit', async event => {
+  event.preventDefault();
+
+  if (!customer) return;
+
+  const button = event.submitter;
+  const fullName = $('fullName').value.trim();
+
+  if (
+    fullName.length < 2 ||
+    fullName.length > 100 ||
+    /[<>\x00-\x1f\x7f]/.test(fullName)
+  ) {
+    message('Please enter a valid full name.', 'error');
+    return;
+  }
+
+  button.disabled = true;
+  clearMessage();
+
+  try {
+    await api('update-profile', {
+      method: 'POST',
+      body: { fullName }
+    });
+
+    const refreshed = await api('me');
+
+    if (!refreshed.user) {
+      showGuest();
+      return;
+    }
+
+    customer = refreshed.user;
+    renderCustomer();
+
+    message('Profile updated successfully.', 'success');
+
+  } catch (error) {
+    if (customer) message(error.message, 'error');
+
+  } finally {
+    button.disabled = false;
+  }
+});
+
+function appendRow(container, title, detail, badge) {
+  const row = element('div', null, 'info-row');
+  const content = element('div');
+
+  content.append(element('strong', title));
+
+  if (detail !== undefined && detail !== null) {
+    content.append(element('small', detail));
+  }
+
+  row.append(content);
+
+  if (badge) {
+    row.append(element('span', badge, 'badge'));
+  }
+
+  container.append(row);
+}
+
+function showEmpty(container, title, description) {
+  const box = element('div', null, 'empty');
+
+  box.append(
+    element('h3', title),
+    element('p', description)
+  );
+
+  container.replaceChildren(box);
+}
+
+async function loadOrders(page) {
+  const list = $('ordersList');
+
+  list.replaceChildren(element('p', 'Loading orders...', 'muted'));
+
+  $('orderPagination').hidden = true;
+
+  const data = await api(
+    'my-orders?page=' + encodeURIComponent(page) + '&limit=10'
+  );
+
+  if (!customer) return;
+
+  orderPage = page;
+  list.replaceChildren();
+
+  const orders = Array.isArray(data.orders) ? data.orders : [];
+
+  if (!orders.length) {
+    showEmpty(
+      list,
+      'No orders found',
+      'Your linked customer orders will appear here.'
+    );
+  }
+
+  orders.forEach(order => {
+    const card = element('article', null, 'order-card');
+    const top = element('div', null, 'order-top');
+    const left = element('div');
+
+    const id = order.orderId || order.id || '';
+
+    left.append(
+      element('div', 'Order ID: ' + id, 'order-id'),
+      element('h3', dateText(order.createdAt))
+    );
+
+    top.append(
+      left,
+      element(
+        'span',
+        order.orderStatusLabel ||
+        order.statusLabel ||
+        order.orderStatus ||
+        order.status ||
+        'Status unavailable',
+        'badge'
+      )
+    );
+
+    card.append(top);
+
+    const items = Array.isArray(order.items) ? order.items : [];
+
+    items.forEach(item => {
+      card.append(element(
+        'p',
+        (item.productName || 'Product') +
+          ' × ' + (item.quantity ?? 1),
+        'muted'
+      ));
+    });
+
+    const bottom = element('div', null, 'order-bottom');
+    const payment = order.paymentSummary || order.payment || order;
+
+    bottom.append(element(
+      'strong',
+      money(payment.totalPaise ?? order.totalPaise ?? order.subtotalPaise)
+    ));
+
+    const details = element('button', 'View Details', 'btn');
+    details.type = 'button';
+    details.disabled = !id;
+
+    details.addEventListener('click', async () => {
+      details.disabled = true;
+
+      try {
+        await loadOrderDetails(id);
+      } catch (error) {
+        if (customer) message(error.message, 'error');
+      } finally {
+        details.disabled = false;
+      }
+    });
+
+    bottom.append(details);
+    card.append(bottom);
+    list.append(card);
+  });
+
+  const pagination = data.pagination || {};
+  const totalPages = Number(pagination.totalPages || 0);
+
+  $('orderPageLabel').textContent =
+    'Page ' + page + ' of ' + Math.max(1, totalPages);
+
+  $('previousOrders').disabled = page <= 1;
+
+  $('nextOrders').disabled =
+    !(pagination.hasNextPage ?? page < totalPages);
+
+  $('orderPagination').hidden = totalPages <= 1;
+
+  if (pagination.totalOrders !== undefined) {
+    $('totalOrders').textContent = pagination.totalOrders;
+  }
+}
+
+async function loadOrderDetails(id) {
+  const data = await api(
+    'order-details?orderId=' + encodeURIComponent(id)
+  );
+
+  if (!customer) return;
+
+  const order = data.order || data;
+  const container = $('orderDetails');
+
+  container.replaceChildren();
+
+  appendRow(container, 'Order ID', order.orderId || order.id || id);
+
+  appendRow(
+    container,
+    'Order Status',
+    order.orderStatusLabel ||
+    order.tracking?.currentStatusLabel ||
+    order.tracking?.currentStatus ||
+    order.orderStatus ||
+    'Not available'
+  );
+
+  const payment =
+    order.paymentSummary || data.paymentSummary || {};
+
+  appendRow(container, 'Order Total', money(payment.totalPaise));
+  appendRow(container, 'Amount Paid', money(payment.paidPaise));
+  appendRow(container, 'Remaining Balance', money(payment.balancePaise));
+
+  const items = order.items || data.items || [];
+
+  if (Array.isArray(items)) {
+    items.forEach(item => {
+      appendRow(
+        container,
+        item.productName || 'Product',
+        'Quantity: ' + (item.quantity ?? 1),
+        money(item.totalPaise)
+      );
+    });
+  }
+
+  const tracking = order.tracking || data.tracking || {};
+  const history = tracking.history || [];
+
+  if (Array.isArray(history) && history.length) {
+    container.append(element('h3', 'Tracking History'));
+
+    history.forEach(event => {
+      appendRow(
+        container,
+        event.statusLabel || event.status || 'Order update',
+        (event.description || '') + ' · ' + dateText(event.createdAt)
+      );
+    });
+  }
+
+  container.append(element(
+    'p',
+    'Invoice download is not available yet.',
+    'muted'
+  ));
+
+  $('orderDetailPanel').hidden = false;
+
+  $('orderDetailPanel').scrollIntoView({
+    behavior: 'smooth',
+    block: 'start'
+  });
+}
+
+$('closeOrderDetails').addEventListener('click', () => {
+  $('orderDetailPanel').hidden = true;
+  $('orderDetails').replaceChildren();
+});
+
+$('previousOrders').addEventListener('click', async () => {
+  if (orderPage <= 1) return;
+
+  try {
+    await loadOrders(orderPage - 1);
+  } catch (error) {
+    if (customer) message(error.message, 'error');
+  }
+});
+
+$('nextOrders').addEventListener('click', async () => {
+  try {
+    await loadOrders(orderPage + 1);
+  } catch (error) {
+    if (customer) message(error.message, 'error');
+  }
+});
+
+async function loadNotifications() {
+  $('saveNotifications').disabled = true;
+  $('emailEnabled').disabled = true;
+  $('smsEnabled').disabled = true;
+  $('whatsappEnabled').disabled = true;
+
+  const data = await api('notification-preferences');
+
+  if (!customer) return;
+
+  const preferences = data.preferences || {};
+  const eligibility = data.eligibility || {};
+
+  const emailEligible = eligibility.email === true;
+  const smsEligible = eligibility.sms === true;
+
+  $('emailEnabled').checked = preferences.emailEnabled === true;
+  $('smsEnabled').checked = preferences.smsEnabled === true;
+  $('whatsappEnabled').checked = false;
+
+  $('emailEnabled').disabled = !emailEligible;
+  $('smsEnabled').disabled = !smsEligible;
+
+  $('emailEligibility').textContent = emailEligible
+    ? 'Verified email · Preference available'
+    : 'Verified email required';
+
+  $('smsEligibility').textContent = smsEligible
+    ? 'Verified mobile · Preference available'
+    : 'Verified mobile required';
+
+  $('saveNotifications').disabled = false;
+}
+
+$('notificationForm').addEventListener('submit', async event => {
+  event.preventDefault();
+
+  if (!customer) return;
+
+  const button = $('saveNotifications');
+  button.disabled = true;
+  clearMessage();
+
+  try {
+    await api('notification-preferences', {
+      method: 'POST',
+      body: {
+        emailEnabled:
+          !$('emailEnabled').disabled &&
+          $('emailEnabled').checked,
+
+        smsEnabled:
+          !$('smsEnabled').disabled &&
+          $('smsEnabled').checked,
+
+        whatsappEnabled: false
+      }
+    });
+
+    await loadNotifications();
+
+    message(
+      'Preferences saved. Notification delivery is not active yet.',
+      'success'
+    );
+
+  } catch (error) {
+    if (customer) {
+      message(error.message, 'error');
+
+      try {
+        await loadNotifications();
+      } catch {
+        button.disabled = true;
+      }
+    }
+  }
+});
+
+async function loadSecurity(page) {
+  securityAvailable = false;
+  $('logoutAllButton').disabled = true;
+
+  $('securitySummary').replaceChildren(
+    element('p', 'Loading security information...', 'muted')
+  );
+
+  $('sessionList').replaceChildren();
+  $('activityList').replaceChildren();
+  $('activityPagination').hidden = true;
+
+  const data = await api(
+    'security-activity?page=' +
+    encodeURIComponent(page) +
+    '&limit=20'
+  );
+
+  if (!customer) return;
+
+  activityPage = page;
+
+  const summary = data.securitySummary || {};
+  const summaryBox = $('securitySummary');
+
+  summaryBox.replaceChildren();
+
+  appendRow(
+    summaryBox,
+    'Last Recorded Login',
+    dateText(summary.lastLoginAt)
+  );
+
+  appendRow(
+    summaryBox,
+    'Active Sessions',
+    summary.activeSessions ?? 'Not available'
+  );
+
+  appendRow(
+    summaryBox,
+    'Recorded Failed Logins — Last 24 Hours',
+    summary.failedLoginAttemptsLast24Hours ?? 'Not available'
+  );
+
+  appendRow(
+    summaryBox,
+    'Password',
+    summary.passwordConfigured === true
+      ? 'Configured'
+      : 'Not configured or unavailable'
+  );
+
+  $('activeSessions').textContent =
+    summary.activeSessions ?? '—';
+
+  const sessions = Array.isArray(data.sessions)
+    ? data.sessions
+    : [];
+
+  const sessionBox = $('sessionList');
+
+  sessions.forEach(session => {
+    appendRow(
+      sessionBox,
+      session.currentSession
+        ? 'Current Session'
+        : 'Other Active Session',
+      'Created: ' + dateText(session.createdAt) +
+        ' · Expires: ' + dateText(session.expiresAt),
+      session.currentSession ? 'Current' : 'Active'
+    );
+  });
+
+  if (!sessions.length) {
+    showEmpty(
+      sessionBox,
+      'No sessions displayed',
+      'Session information is currently unavailable.'
+    );
+  }
+
+  if (data.sessionListTruncated) {
+    sessionBox.append(element(
+      'p',
+      'Only a limited number of sessions are displayed.',
+      'muted'
+    ));
+  }
+
+  const activities = Array.isArray(data.activities)
+    ? data.activities
+    : [];
+
+  const activityBox = $('activityList');
+
+  activities.forEach(activity => {
+    appendRow(
+      activityBox,
+      activity.title || activity.eventType || 'Account activity',
+      (activity.description || '') +
+        ' · ' + dateText(activity.createdAt)
+    );
+  });
+
+  if (!activities.length) {
+    showEmpty(
+      activityBox,
+      'No recorded activity',
+      'Recorded security events will appear here.'
+    );
+  }
+
+  const pagination = data.pagination || {};
+  const totalPages = Number(pagination.totalPages || 0);
+
+  $('activityPageLabel').textContent =
+    'Page ' + page + ' of ' + Math.max(1, totalPages);
+
+  $('previousActivity').disabled = page <= 1;
+
+  $('nextActivity').disabled =
+    !(pagination.hasNextPage ?? page < totalPages);
+
+  $('activityPagination').hidden = totalPages <= 1;
+
+  securityAvailable =
+    data.securityActions?.logoutAllDevicesAvailable === true;
+
+  $('logoutAllButton').disabled = !securityAvailable;
+}
+
+$('previousActivity').addEventListener('click', async () => {
+  if (activityPage <= 1) return;
+
+  try {
+    await loadSecurity(activityPage - 1);
+  } catch (error) {
+    if (customer) message(error.message, 'error');
+  }
+});
+
+$('nextActivity').addEventListener('click', async () => {
+  try {
+    await loadSecurity(activityPage + 1);
+  } catch (error) {
+    if (customer) message(error.message, 'error');
+  }
+});
+
+$('passwordForm').addEventListener('submit', async event => {
+  event.preventDefault();
+
+  if (!customer) return;
+
+  const currentPassword = $('currentPassword').value;
+  const newPassword = $('newPassword').value;
+  const confirmPassword = $('confirmPassword').value;
+
+  if (newPassword !== confirmPassword) {
+    message('New passwords do not match.', 'error');
+    return;
+  }
+
+  if (currentPassword === newPassword) {
+    message('Choose a different new password.', 'error');
+    return;
+  }
+
+  if (
+    newPassword.length < 8 ||
+    newPassword.length > 128
+  ) {
+    message('Password must contain 8 to 128 characters.', 'error');
+    return;
+  }
+
+  if (!window.confirm(
+    'Change your password and sign out of your active sessions?'
+  )) {
+    return;
+  }
+
+  const button = event.submitter;
+  button.disabled = true;
+  clearMessage();
+
+  try {
+    await api('change-password', {
+      method: 'POST',
+      body: {
+        currentPassword,
+        newPassword
+      }
+    });
+
+    showGuest(
+      'Password changed successfully. Please sign in with your new password.'
+    );
+
+  } catch (error) {
+    if (customer) message(error.message, 'error');
+
+  } finally {
+    $('passwordForm').reset();
+    button.disabled = false;
+  }
+});
+
+$('logoutButton').addEventListener('click', async () => {
+  if (!customer) return;
+
+  if (!window.confirm('Sign out of your FREE360 account?')) {
+    return;
+  }
+
+  const button = $('logoutButton');
+  button.disabled = true;
+
+  try {
+    await api('logout', {
+      method: 'POST',
+      body: {}
+    });
+
+    window.location.href = 'index.html';
+
+  } catch (error) {
+    if (customer) message(error.message, 'error');
+
+  } finally {
+    button.disabled = false;
+  }
+});
+
+$('logoutAllButton').addEventListener('click', async () => {
+  if (!customer || !securityAvailable) return;
+
+  if (!window.confirm(
+    'Sign out of every active session, including this one?'
+  )) {
+    return;
+  }
+
+  const button = $('logoutAllButton');
+  button.disabled = true;
+
+  try {
+    await api('logout-all', {
+      method: 'POST',
+      body: {}
+    });
+
+    showGuest('All active sessions have been signed out.');
+
+  } catch (error) {
+    if (customer) {
+      message(error.message, 'error');
+      button.disabled = !securityAvailable;
+    }
+  }
+});
+
+$('retryGuest').addEventListener('click', initialize);
+$('retryLoad').addEventListener('click', initialize);
+
+window.addEventListener('pageshow', event => {
+  if (event.persisted) {
+    initialize();
+  }
+});
+
+initialize();
+</script>
+
+</body>
+</html>
+

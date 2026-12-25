@@ -1,5 +1,17 @@
 'use strict';
 
+// Preserve the phone selection while navigating between product pages.
+if (typeof selectedDevice === 'string' && selectedDevice) {
+  const selected = document.getElementById('selectedDevice');
+  const name = document.getElementById('selectedDeviceName');
+  const search = document.getElementById('universalSearch');
+  if (selected && name) {
+    name.textContent = selectedDevice + ' — compatibility not yet verified';
+    selected.hidden = false;
+  }
+  if (search) search.value = selectedDevice;
+}
+
 // The original FREE360 scripts use the hidden attribute. Bootstrap's modal
 // display classes make those same dialogs visible within the Shopfront theme.
 for (const id of ['claimModal', 'checkoutModal']) {
