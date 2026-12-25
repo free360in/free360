@@ -10,6 +10,39 @@ import {
   isSameOrigin
 } from "./auth-utils.js";
 
+// Limit public provider verification calls using a keyed hash of the edge client IP.
+// The D1 migration must be applied before this endpoint is made public.
+async function reserveVerificationAttempt(request, env) {
+  const ip = request.headers.get("CF-Connecting-IP");
+  if (!ip || ip.length > 64 || !env.MSG91_AUTH_KEY) return null;
+
+  const encoder = new TextEncoder();
+  const key = await crypto.subtle.importKey(
+    "raw", encoder.encode(env.MSG91_AUTH_KEY),
+    { name: "HMAC", hash: "SHA-256" }, false, ["sign"]
+  );
+  const signature = await crypto.subtle.sign(
+    "HMAC", key, encoder.encode("free360:mobile-verify:" + ip)
+  );
+  const keyHash = Array.from(new Uint8Array(signature),
+    byte => byte.toString(16).padStart(2, "0")).join("");
+
+  await env.DB.prepare(
+    "DELETE FROM mobile_otp_rate_limits WHERE window_start < unixepoch('now') - 86400"
+  ).run();
+
+  return env.DB.prepare(
+    "INSERT INTO mobile_otp_rate_limits (key_hash, window_start, hits) " +
+    "VALUES (?, unixepoch('now'), 1) " +
+    "ON CONFLICT(key_hash) DO UPDATE SET " +
+    "hits = CASE WHEN window_start <= excluded.window_start - 600 THEN 1 ELSE hits + 1 END, " +
+    "window_start = CASE WHEN window_start <= excluded.window_start - 600 " +
+    "THEN excluded.window_start ELSE window_start END " +
+    "WHERE window_start <= excluded.window_start - 600 OR hits < 30 " +
+    "RETURNING hits"
+  ).bind(keyHash).first();
+}
+
 export async function onRequestPost({ request, env }) {
   try {
 
@@ -29,6 +62,25 @@ export async function onRequestPost({ request, env }) {
         success: false,
         error: "Invalid request origin."
       }, 403);
+    }
+
+    // Reserve a rate-limited attempt before contacting the OTP provider.
+    // Fail closed if the edge IP or D1 rate-limit table is unavailable.
+    if (!request.headers.get("CF-Connecting-IP")) {
+      return json({ success: false, error: "Mobile verification is unavailable." }, 503);
+    }
+
+    let reservation;
+    try {
+      reservation = await reserveVerificationAttempt(request, env);
+    } catch {
+      return json({ success: false, error: "Mobile verification is unavailable." }, 503);
+    }
+    if (!reservation) {
+      return json(
+        { success: false, error: "Too many verification requests. Please try again later." },
+        429, { "Retry-After": "600" }
+      );
     }
 
     // READ REQUEST
