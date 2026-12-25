@@ -1,3 +1,5 @@
+import { priceForDelivery } from "./bengaluru-pricing.js";
+
 import {
   hashToken,
   readSessionCookie,
@@ -162,7 +164,8 @@ export async function onRequestPost({ request, env }) {
       customer,
       items,
       paymentOption,
-      advance
+      advance,
+      deliveryMode = "standard"
     } = body;
 
     if (
@@ -333,6 +336,16 @@ export async function onRequestPost({ request, env }) {
     // Final skin eligibility and device compatibility
     // validation remain pending.
 
+    // Server-owned delivery discounts and flat delivery fee.
+    // Fail closed on non-Bengaluru attempts to select special modes.
+    let pricing;
+    try {
+      pricing = priceForDelivery(subtotal, { city, state, pincode }, deliveryMode);
+    } catch {
+      return badRequest("Invalid delivery option for this address.");
+    }
+    const chargeTotal = pricing.totalPaise;
+
     // PAYMENT OPTIONS
 
     const selectedOption = String(
@@ -346,7 +359,7 @@ export async function onRequestPost({ request, env }) {
     if (selectedOption === "full") {
 
       paymentMode = "full";
-      paymentAmountPaise = subtotal;
+      paymentAmountPaise = chargeTotal;
       balancePaise = 0;
 
     } else if (
@@ -356,7 +369,7 @@ export async function onRequestPost({ request, env }) {
 
       paymentMode = "advance";
       paymentAmountPaise = 3000;
-      balancePaise = subtotal - 3000;
+      balancePaise = chargeTotal - 3000;
 
     } else {
 
@@ -368,13 +381,19 @@ export async function onRequestPost({ request, env }) {
     if (
       !Number.isSafeInteger(paymentAmountPaise) ||
       paymentAmountPaise <= 0 ||
-      paymentAmountPaise > subtotal ||
+      paymentAmountPaise > chargeTotal ||
       balancePaise < 0
     ) {
       return badRequest("Invalid payment amount.");
     }
 
+    const fulfillmentLabel =
+      deliveryMode === "pickup" ? "BENGALURU STORE PICKUP" :
+      deliveryMode === "instant" ? "BENGALURU INSTANT DELIVERY (FLAT INR 100)" :
+      "STANDARD HOME DELIVERY";
+
     const legacyAddress = [
+      fulfillmentLabel,
       houseFlat,
       area,
       landmark
@@ -410,7 +429,10 @@ export async function onRequestPost({ request, env }) {
           receipt,
           notes: {
             store: "FREE360",
-            payment_mode: paymentMode
+            payment_mode: paymentMode,
+            fulfillment: deliveryMode,
+            discount_paise: String(pricing.discountPaise),
+            shipping_paise: String(pricing.shippingPaise)
           }
         }),
         signal: AbortSignal.timeout(15000)
@@ -467,7 +489,7 @@ export async function onRequestPost({ request, env }) {
       city,
       state,
       pincode,
-      subtotal,
+      chargeTotal,
       paymentAmountPaise,
       balancePaise,
       rpData.id,
@@ -573,7 +595,7 @@ export async function onRequestPost({ request, env }) {
         crypto.randomUUID(),
         orderId,
         "awaiting_payment",
-        "Order created. Awaiting payment.",
+        `Order created. ${fulfillmentLabel}. Base INR ${(subtotal / 100).toFixed(2)}; discount INR ${(pricing.discountPaise / 100).toFixed(2)}; delivery INR ${(pricing.shippingPaise / 100).toFixed(2)}; payable INR ${(chargeTotal / 100).toFixed(2)}. Awaiting payment.`,
         new Date().toISOString(),
         orderId,
         userId
@@ -624,7 +646,13 @@ export async function onRequestPost({ request, env }) {
 
       paymentMode,
       subtotal,
-      totalPaise: subtotal,
+      totalPaise: chargeTotal,
+      deliveryMode,
+      bengaluruEligible: pricing.bengaluru,
+      discountPercent: pricing.discountPercent,
+      discountPaise: pricing.discountPaise,
+      shippingPaise: pricing.shippingPaise,
+      originalSubtotalPaise: subtotal,
       balancePaise,
 
       paymentStatus: "created",
