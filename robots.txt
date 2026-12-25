@@ -1,0 +1,18 @@
+User-agent: *
+Allow: /
+
+# Private account and testing pages are not search landing pages.
+Disallow: /dashboard.html
+Disallow: /login.html
+Disallow: /*-test.html
+
+# Keep implementation files and internal documentation out of crawlers.
+Disallow: /functions/
+Disallow: /lib/
+Disallow: /migrations/
+Disallow: /BACKEND-SETUP.txt
+Disallow: /README.md
+Disallow: /README.txt
+Disallow: /UPLOAD-GUIDE.txt
+
+Sitemap: https://free360.in/sitemap.xml

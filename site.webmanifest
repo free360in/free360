@@ -1,0 +1,18 @@
+{
+  "name": "FREE360 | Premium Mobile Cases",
+  "short_name": "FREE360",
+  "description": "Shop premium mobile cases and get a FREE 360° mobile skin with every eligible order.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#f5f8fc",
+  "theme_color": "#24415f",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
