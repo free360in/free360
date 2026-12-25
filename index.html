@@ -1,1262 +1,572 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#030B12">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shopfront — Autumn Ember Collection | Modern Online Store</title>
+  <meta name="description" content="Shopfront is a free Bootstrap 5 e-commerce template — a sneaker &amp; apparel storefront with a product grid, sale banner, reviews and a full product page. Built with vanilla JS.">
 
-<title>FREE360 | Premium Mobile Cases & Free 360° Skin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=DM+Mono:wght@400;500&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
 
-<meta name="description" content="Shop premium mobile cases and get a FREE 360° mobile skin with every eligible order.">
-<link rel="canonical" href="https://free360.in/">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="FREE360">
-<meta property="og:title" content="FREE360 | Premium Mobile Cases & Free 360° Skin">
-<meta property="og:description" content="Shop premium mobile cases and get a FREE 360° mobile skin with every eligible order.">
-<meta property="og:url" content="https://free360.in/">
-<meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="FREE360 | Premium Mobile Cases & Free 360° Skin">
-<meta name="twitter:description" content="Shop premium mobile cases and get a FREE 360° mobile skin with every eligible order.">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="manifest" href="/site.webmanifest">
-
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "Organization",
-      "@id": "https://free360.in/#organization",
-      "name": "FREE360",
-      "url": "https://free360.in/",
-      "logo": "https://free360.in/favicon.svg",
-      "email": "support@free360.in",
-      "brand": {
-        "@type": "Brand",
-        "name": "FREE360"
-      }
-    },
-    {
-      "@type": "WebSite",
-      "@id": "https://free360.in/#website",
-      "url": "https://free360.in/",
-      "name": "FREE360",
-      "description": "Premium mobile cases and a complimentary 360° mobile skin with eligible orders.",
-      "publisher": {
-        "@id": "https://free360.in/#organization"
-      },
-      "inLanguage": "en-IN"
-    },
-    {
-      "@type": "FAQPage",
-      "@id": "https://free360.in/#faq",
-      "mainEntity": [
-        {
-          "@type": "Question",
-          "name": "How do I get my FREE 360° skin?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "A complimentary 360° skin is included with every eligible mobile case order, subject to device compatibility and availability."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "How do I find my phone model?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Search for your phone brand or model using the search bar, or browse the brand collection."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Is Cash on Delivery available?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "The planned payment options are ₹30 advance with the remaining balance payable on delivery, or full online payment."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "How can I track my order?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Visit the Track Your Order page and enter your Order ID and registered mobile number."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "How can I contact FREE360?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Email support@free360.in for product enquiries or orders@free360.in for order-related assistance."
-          }
-        }
-      ]
-    }
-  ]
-}
-</script>
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
-<link rel="stylesheet" href="styles.css?v=3"> <!-- old localStorage script removed -->
-<link rel="stylesheet" href="free360-theme.css?v=1">
-<script src="checkout-addresses.js?v=1" defer></script>
-<style> .checkout-modal {   align-items: center;   justify-content: center; }  .checkout-card {   width: 100% !important;   max-width: 650px !important;   overflow-x: hidden !important; }  .checkout-fields {   display: grid !important;   grid-template-columns: 1fr !important;   width: 100% !important; }  .checkout-fields label, .checkout-explain, .saved-address-box {   width: 100% !important;   max-width: 100% !important; }  .saved-address-box {   display: block !important;   overflow: hidden !important; }  .saved-address-box button {   display: block !important;   width: 100% !important;   margin: 8px 0 0 !important; }  .checkout-explain {   margin: 18px 0 !important;   overflow-wrap: anywhere !important; }  #payNow {   display: block !important;   width: 100% !important; }  @media (max-width: 760px) {   .checkout-modal {     padding: 12px !important;   }    .checkout-card {     width: 100% !important;     max-width: 100% !important;     padding: 24px 16px !important;   }    .checkout-fields {     grid-template-columns: 1fr !important;   } } </style> <style> #checkoutForm {   display: block !important;   width: 100% !important; }  .checkout-card {   display: block !important;   width: 100% !important;   max-width: 650px !important;   overflow-x: hidden !important; }  .checkout-fields {   display: block !important;   width: 100% !important; }  .checkout-fields label, .saved-address-box, .checkout-explain, #payNow {   display: block !important;   width: 100% !important;   max-width: 100% !important; }  .checkout-fields label {   margin-bottom: 15px !important; }  .saved-address-box {   margin-bottom: 20px !important; }  .saved-address-box button {   display: block !important;   width: 100% !important;   margin: 8px 0 0 !important; }  .checkout-explain {   margin: 20px 0 !important;   overflow-wrap: anywhere !important; }  @media (max-width: 760px) {   .checkout-modal {     padding: 10px !important;   }    .checkout-card {     width: 100% !important;     max-width: 100% !important;     padding: 24px 16px !important;   } } html, body {   overflow-x: hidden !important; }  .checkout-modal {   width: 100vw !important;   max-width: 100vw !important;   overflow-x: hidden !important; }  .checkout-card {   position: relative !important;   margin: 0 auto !important;   width: calc(100vw - 24px) !important;   max-width: 650px !important;   min-width: 0 !important;   box-sizing: border-box !important;   overflow-x: hidden !important; }  #checkoutForm, .checkout-fields, .checkout-explain {   display: block !important;   width: 100% !important;   min-width: 0 !important;   max-width: 100% !important;   float: none !important; }  .checkout-explain p, .checkout-explain strong {   display: block !important;   width: 100% !important;   white-space: normal !important;   word-break: normal !important;   overflow-wrap: break-word !important; }  .checkout-fields label {   display: block !important;   width: 100% !important;   min-width: 0 !important; }  .checkout-fields input, .checkout-fields select, .phone-input-wrap {   width: 100% !important;   max-width: 100% !important;   min-width: 0 !important; } </style> <style> #checkoutForm {   display: block !important;   width: 100% !important; }  .checkout-card {   display: block !important;   width: 100% !important;   max-width: 650px !important;   overflow-x: hidden !important; }  .checkout-fields {   display: block !important;   width: 100% !important; }  .checkout-fields label, .saved-address-box, .checkout-explain, #payNow {   display: block !important;   width: 100% !important;   max-width: 100% !important; }  .checkout-fields label {   margin-bottom: 15px !important; }  .saved-address-box {   margin-bottom: 20px !important; }  .saved-address-box button {   display: block !important;   width: 100% !important;   margin: 8px 0 0 !important; }  .checkout-explain {   margin: 20px 0 !important;   overflow-wrap: anywhere !important; }  @media (max-width: 760px) {   .checkout-modal {     padding: 10px !important;   }    .checkout-card {     width: 100% !important;     max-width: 100% !important;     padding: 24px 16px !important;   } } html, body {   overflow-x: hidden !important; }  .checkout-modal {   width: 100vw !important;   max-width: 100vw !important;   overflow-x: hidden !important; }  .checkout-card {   position: relative !important;   margin: 0 auto !important;   width: calc(100vw - 24px) !important;   max-width: 650px !important;   min-width: 0 !important;   box-sizing: border-box !important;   overflow-x: hidden !important; }  #checkoutForm, .checkout-fields, .checkout-explain {   display: block !important;   width: 100% !important;   min-width: 0 !important;   max-width: 100% !important;   float: none !important; }  .checkout-explain p, .checkout-explain strong {   display: block !important;   width: 100% !important;   white-space: normal !important;   word-break: normal !important;   overflow-wrap: break-word !important; }  .checkout-fields label {   display: block !important;   width: 100% !important;   min-width: 0 !important; }  .checkout-fields input, .checkout-fields select, .phone-input-wrap {   width: 100% !important;   max-width: 100% !important;   min-width: 0 !important; } </style> <style> #checkoutForm {   display: block !important;   width: 100% !important; }  .checkout-card {   display: block !important;   width: 100% !important;   max-width: 650px !important;   overflow-x: hidden !important; }  .checkout-fields {   display: block !important;   width: 100% !important; }  .checkout-fields label, .saved-address-box, .checkout-explain, #payNow {   display: block !important;   width: 100% !important;   max-width: 100% !important; }  .checkout-fields label {   margin-bottom: 15px !important; }  .saved-address-box {   margin-bottom: 20px !important; }  .saved-address-box button {   display: block !important;   width: 100% !important;   margin: 8px 0 0 !important; }  .checkout-explain {   margin: 20px 0 !important;   overflow-wrap: anywhere !important; }  @media (max-width: 760px) {   .checkout-modal {     padding: 10px !important;   }    .checkout-card {     width: 100% !important;     max-width: 100% !important;     padding: 24px 16px !important;   } } html, body {   overflow-x: hidden !important; }  .checkout-modal {   width: 100vw !important;   max-width: 100vw !important;   overflow-x: hidden !important; }  .checkout-card {   position: relative !important;   margin: 0 auto !important;   width: calc(100vw - 24px) !important;   max-width: 650px !important;   min-width: 0 !important;   box-sizing: border-box !important;   overflow-x: hidden !important; }  #checkoutForm, .checkout-fields, .checkout-explain {   display: block !important;   width: 100% !important;   min-width: 0 !important;   max-width: 100% !important;   float: none !important; }  .checkout-explain p, .checkout-explain strong {   display: block !important;   width: 100% !important;   white-space: normal !important;   word-break: normal !important;   overflow-wrap: break-word !important; }  .checkout-fields label {   display: block !important;   width: 100% !important;   min-width: 0 !important; }  .checkout-fields input, .checkout-fields select, .phone-input-wrap {   width: 100% !important;   max-width: 100% !important;   min-width: 0 !important; } </style> <style> #checkoutForm {   display: block !important;   width: 100% !important; }  .checkout-card {   display: block !important;   width: 100% !important;   max-width: 650px !important;   overflow-x: hidden !important; }  .checkout-fields {   display: block !important;   width: 100% !important; }  .checkout-fields label, .saved-address-box, .checkout-explain, #payNow {   display: block !important;   width: 100% !important;   max-width: 100% !important; }  .checkout-fields label {   margin-bottom: 15px !important; }  .saved-address-box {   margin-bottom: 20px !important; }  .saved-address-box button {   display: block !important;   width: 100% !important;   margin: 8px 0 0 !important; }  .checkout-explain {   margin: 20px 0 !important;   overflow-wrap: anywhere !important; }  @media (max-width: 760px) {   .checkout-modal {     padding: 10px !important;   }    .checkout-card {     width: 100% !important;     max-width: 100% !important;     padding: 24px 16px !important;   } } html, body {   overflow-x: hidden !important; }  .checkout-modal {   width: 100vw !important;   max-width: 100vw !important;   overflow-x: hidden !important; }  .checkout-card {   position: relative !important;   margin: 0 auto !important;   width: calc(100vw - 24px) !important;   max-width: 650px !important;   min-width: 0 !important;   box-sizing: border-box !important;   overflow-x: hidden !important; }  #checkoutForm, .checkout-fields, .checkout-explain {   display: block !important;   width: 100% !important;   min-width: 0 !important;   max-width: 100% !important;   float: none !important; }  .checkout-explain p, .checkout-explain strong {   display: block !important;   width: 100% !important;   white-space: normal !important;   word-break: normal !important;   overflow-wrap: break-word !important; }  .checkout-fields label {   display: block !important;   width: 100% !important;   min-width: 0 !important; }  .checkout-fields input, .checkout-fields select, .phone-input-wrap {   width: 100% !important;   max-width: 100% !important;   min-width: 0 !important; } </style>   <link rel="stylesheet" href="site-defaults.css?v=1">
+  <link rel="stylesheet" href="css/vendor/bootstrap.min.css">
+  <link rel="stylesheet" href="css/style.css">
 </head>
-
 <body>
+  <a class="skip-link" href="#main">Skip to content</a>
 
-<!-- ANNOUNCEMENT -->
-
-<button class="announcement" id="freeSkinOpen" type="button">
-  🎁 CLAIM YOUR FREE 360° SKIN WITH EVERY ORDER
-  <span>→</span>
-</button>
-
-<!-- HEADER -->
-
-<header class="header">
-
-  <a class="logo" href="index.html">
-    <span class="logo-main">FREE<span>360</span></span>
-    <small>STYLE YOUR DEVICE</small>
-  </a>
-
-  <nav id="nav">
-    <a class="active" href="index.html">Home</a>
-    <a href="#find-device">Find your phone</a>
-    <a href="#shop">Shop</a>
-    <a href="track-order.html">Track Your Order</a>
-    <a href="about.html">About</a>
-    <a href="contact.html">Contact</a>
-    <a href="privacy-policy.html">Privacy Policy</a>
-  </nav>
-
-  <div class="head-actions">
-
-    <button class="icon-btn" id="cartOpen" type="button" aria-label="Open cart">
-
-      <svg width="24" height="24" viewBox="0 0 24 24"
-        fill="none" stroke="currentColor" stroke-width="1.8">
-        <path d="M2 3h3l3 12h11l3-9H6"/>
-        <circle cx="9" cy="20" r="1"/>
-        <circle cx="19" cy="20" r="1"/>
-      </svg>
-
-      <span>Cart</span>
-      <b id="cartCount">0</b>
-
-    </button>
-
-    <div class="account-menu-wrap">   <button class="account-btn" id="accountButton"     type="button" aria-label="Open account menu"     aria-expanded="false">     <span id="accountButtonText">My Account</span>     <span>▾</span>   </button>    <div class="account-menu" id="accountMenu" hidden>     <a id="accountDashboardLink" href="/dashboard.html">       My Dashboard     </a>      <a id="accountLoginLink" href="/login.html">       Login / Create Account     </a>      <button id="accountLogoutButton" type="button">       Logout     </button>   </div> </div>      <button class="menu-btn" id="menuBtn"
-      type="button" aria-label="Open navigation"
-      aria-controls="nav" aria-expanded="false">
-      <span></span>
-      <span></span>
-      <span></span>
-    </button>
-
+  <!-- announcement -->
+  <div class="announce" id="announce">
+    <div class="shell">
+      <span>Free express shipping on orders over <strong>$75</strong> &nbsp;·&nbsp; 30-day easy returns</span>
+      <button class="announce-close" id="announceClose" aria-label="Dismiss announcement">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
   </div>
 
-</header>
-
-<main>
-
-<!-- PAYMENT SUCCESS PAGE -->
-
-<section class="thank-you-page" id="thankYouPage" hidden>
-
-  <div class="thank-you-container">
-
-    <div class="thank-you-card">
-
-      <div class="success-icon">✓</div>
-
-      <h2>Payment Successful!</h2>
-
-      <div class="order-status">
-        ✓ ORDER CONFIRMED
-      </div>
-
-      <div class="order-details">
-
-        <h2>Order Details</h2>
-
-        <div class="order-detail-row">
-          <span>Order ID</span>
-          <strong id="thankYouOrderId">—</strong>
-        </div>
-
-        <div class="order-detail-row">
-          <span>Order Status</span>
-          <strong id="thankYouStatus">Confirmed</strong>
-        </div>
-
-        <div class="order-detail-row">
-          <span>Payment Method</span>
-          <strong id="thankYouPaymentMode">—</strong>
-        </div>
-
-      </div>
-
-      <div class="payment-summary">
-
-        <h2>Payment Summary</h2>
-
-        <div class="payment-summary-row">
-          <span>Order Total</span>
-          <strong id="thankYouTotal">₹0</strong>
-        </div>
-
-        <div class="payment-summary-row">
-          <span>Amount Paid</span>
-          <strong id="thankYouPaid">₹0</strong>
-        </div>
-
-        <div class="payment-summary-row">
-          <span>Remaining Balance</span>
-          <strong id="thankYouBalance">₹0</strong>
-        </div>
-
-      </div>
-
-      <p id="thankYouMessage"></p>
-
-      <div class="thank-you-actions">
-
-        <a class="btn btn-primary" href="track-order.html">
-          Track Your Order →
-        </a>
-
-        <a class="btn btn-outline" href="index.html">
-          Continue Shopping
-        </a>
-
-      </div>
-
-    </div>
-
-  </div>
-
-</section>
-
-<!-- PREMIUM HERO -->
-
-<section class="hero" id="home">
-
-  <div class="hero-background" aria-hidden="true">
-    <div class="neon-glow neon-orange"></div>
-    <div class="neon-glow neon-blue"></div>
-    <div class="light-streak streak-one"></div>
-    <div class="light-streak streak-two"></div>
-    <div class="light-streak streak-three"></div>
-  </div>
-
-  <div class="hero-content">
-
-    <div class="hero-copy">
-
-      <h1 class="hero-title">
-        Get a <span>360° Skin</span>
-        <br>
-        for <strong>FREE!</strong>
-      </h1>
-
-      <p class="hero-description">
-        Shop your favorite case &amp; get complete
-        scratch protection.
-      </p>
-
-    </div>
-
-    <!-- PHONE ARTWORK -->
-
-    <div class="hero-art" aria-hidden="true">
-
-      <div class="orb orb-one"></div>
-      <div class="orb orb-two"></div>
-
-      <div class="hero-platform"></div>
-
-      <div class="floating-skin skin-one"></div>
-      <div class="floating-skin skin-two"></div>
-
-      <div class="phone phone-back">
-
-        <div class="camera">
-          <i></i>
-          <i></i>
-          <i></i>
-        </div>
-
-        <div class="case-pattern"></div>
-
-      </div>
-
-      <div class="phone phone-front">
-
-        <div class="screen-glow"></div>
-        <div class="screen-camera"></div>
-
-        <div class="screen-label">
-          MAKE IT<br>YOURS.
-        </div>
-
-      </div>
-
-    </div>
-
-  </div>
-
-  <!-- BENEFITS -->
-
-  <div class="benefits hero-benefits">
-
-    <div class="benefit">
-
-      <svg viewBox="0 0 24 24" fill="none"
-        stroke="currentColor" stroke-width="1.6">
-        <path d="M12 2l8 4v6c0 5-8 10-8 10S4 17 4 12V6z"/>
-        <path d="M8 12l3 3 5-6"/>
-      </svg>
-
-      <span>
-        <strong>Stylish &amp; Durable</strong>
-        <small>Cases</small>
-      </span>
-
-    </div>
-
-    <div class="benefit">
-
-      <svg viewBox="0 0 24 24" fill="none"
-        stroke="currentColor" stroke-width="1.6">
-        <rect x="5" y="2" width="14" height="20" rx="3"/>
-        <path d="M9 5h6M10 19h4"/>
-      </svg>
-
-      <span>
-        <strong>FREE 360° Skin</strong>
-        <small>With Every Order</small>
-      </span>
-
-    </div>
-
-    <div class="benefit">
-
-      <svg viewBox="0 0 24 24" fill="none"
-        stroke="currentColor" stroke-width="1.6">
-        <path d="M2 5h13v13H2zM15 9h4l3 4v5h-7"/>
-        <circle cx="6" cy="19" r="2"/>
-        <circle cx="18" cy="19" r="2"/>
-      </svg>
-
-      <span>
-        <strong>PAN India</strong>
-        <small>Delivery</small>
-      </span>
-
-    </div>
-
-  </div>
-
-  <!-- SINGLE UNIVERSAL SEARCH -->
-
-  <div class="hero-actions" id="find-device">
-
-    <div class="universal-search">
-
-      <form id="deviceFinder" class="universal-search-form"
-        autocomplete="off">
-
-        <svg class="search-icon" viewBox="0 0 24 24"
-          fill="none" stroke="currentColor" stroke-width="2">
-          <circle cx="10.5" cy="10.5" r="7"/>
-          <path d="M16 16l5 5"/>
-        </svg>
-
-        <input
-          type="search"
-          id="universalSearch"
-          name="search"
-          placeholder="Search cases, brands, models..."
-          aria-label="Search cases, brands and phone models"
-          aria-controls="searchDropdown"
-          aria-expanded="false"
-          autocomplete="off"
-        >
-
-        <button type="button" id="searchClear"
-          class="search-clear" aria-label="Clear search" hidden>
-          ×
+  <!-- header -->
+  <header class="site-header" id="header">
+    <div class="shell nav-wrap">
+      <a class="brand" href="index.html" aria-label="Shopfront home">
+        <span class="mark" aria-hidden="true">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8l1.4-3.2A2 2 0 0 1 7.2 3.6h9.6a2 2 0 0 1 1.8 1.2L20 8M4 8h16v10.4A1.6 1.6 0 0 1 18.4 20H5.6A1.6 1.6 0 0 1 4 18.4V8zM9 12a3 3 0 0 0 6 0"/></svg>
+        </span>
+        Shopfront
+      </a>
+
+      <nav class="main-nav" aria-label="Primary">
+        <a href="#collection">New In</a>
+        <a href="#categories">Shop</a>
+        <a href="product.html">Sneakers</a>
+        <a href="#sale">Sale</a>
+        <a href="#reviews">Reviews</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="icon-btn" aria-label="Search products">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
         </button>
-
-      </form>
-
-      <div id="searchDropdown" class="search-dropdown" hidden>
-
-        <div id="searchResults"></div>
-
-        <div id="recentDevices" class="finder-recent" hidden>
-
-          <h3>RECENTLY SEARCHED</h3>
-
-          <div id="recentDeviceList"></div>
-
-        </div>
-
+        <button class="icon-btn" aria-label="My account">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></svg>
+        </button>
+        <button class="icon-btn" id="cartBtn" aria-label="Shopping cart, 2 items">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2 3h2.2l2.2 12.4A1.6 1.6 0 0 0 8 16.7h9.4a1.6 1.6 0 0 0 1.6-1.3L20.6 7H6"/></svg>
+          <span class="cart-count" id="cartCount" aria-hidden="true">2</span>
+        </button>
+        <button class="icon-btn nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false" aria-controls="drawer">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
       </div>
-
     </div>
+  </header>
 
-    <a class="btn btn-primary explore-btn" href="#shop">
-      Explore Collection <span>→</span>
-    </a>
-
-  </div>
-
-  <p id="deviceMessage" class="device-message"
-    role="status" aria-live="polite"></p>
-
-</section>
-
-<!-- BRAND COLLECTION -->
-
-<section class="brand-section" id="brands">
-
-  <div class="section-heading">
-
-    <h2>Select Your Phone Model</h2>
-
-    <div class="carousel-controls">
-
-      <button id="brandPrev" type="button"
-        aria-label="Previous brands">‹</button>
-
-      <button id="brandNext" type="button"
-        aria-label="Next brands">›</button>
-
-    </div>
-
-  </div>
-
-  <div class="brand-carousel" id="brandCarousel">
-
-    <button class="brand-card" data-brand="Apple" type="button">
-      <span class="brand-phone brand-apple"><i></i></span>
-      <strong>Apple</strong>
-    </button>
-
-    <button class="brand-card" data-brand="Samsung" type="button">
-      <span class="brand-phone brand-samsung"><i></i></span>
-      <strong>Samsung</strong>
-    </button>
-
-    <button class="brand-card" data-brand="Nothing" type="button">
-      <span class="brand-phone brand-nothing"><i></i></span>
-      <strong>Nothing</strong>
-    </button>
-
-    <button class="brand-card" data-brand="OnePlus" type="button">
-      <span class="brand-phone brand-oneplus"><i></i></span>
-      <strong>OnePlus</strong>
-    </button>
-
-    <button class="brand-card" data-brand="Oppo" type="button">
-      <span class="brand-phone brand-oppo"><i></i></span>
-      <strong>Oppo</strong>
-    </button>
-
-    <button class="brand-card" data-brand="Vivo" type="button">
-      <span class="brand-phone brand-vivo"><i></i></span>
-      <strong>Vivo</strong>
-    </button>
-
-    <button class="brand-card" data-brand="Motorola" type="button">
-      <span class="brand-phone brand-motorola"><i></i></span>
-      <strong>Motorola</strong>
-    </button>
-
-    <button class="brand-card" data-brand="Realme" type="button">
-      <span class="brand-phone brand-realme"><i></i></span>
-      <strong>Realme</strong>
-    </button>
-
-    <button class="brand-card" data-brand="Google" type="button">
-      <span class="brand-phone brand-google"><i></i></span>
-      <strong>Google</strong>
-    </button>
-
-    <button class="brand-card" data-brand="Poco" type="button">
-      <span class="brand-phone brand-poco"><i></i></span>
-      <strong>Poco</strong>
-    </button>
-
-    <button class="brand-card" data-brand="Redmi" type="button">
-      <span class="brand-phone brand-redmi"><i></i></span>
-      <strong>Redmi</strong>
-    </button>
-
-    <button class="brand-card" data-brand="Xiaomi" type="button">
-      <span class="brand-phone brand-xiaomi"><i></i></span>
-      <strong>Xiaomi</strong>
-    </button>
-
-    <button class="brand-card" data-brand="HMD" type="button">
-      <span class="brand-phone brand-hmd"><i></i></span>
-      <strong>HMD</strong>
-    </button>
-
-    <button class="brand-card" data-brand="Infinix" type="button">
-      <span class="brand-phone brand-infinix"><i></i></span>
-      <strong>Infinix</strong>
-    </button>
-
-    <button class="brand-card" data-brand="Tecno" type="button">
-      <span class="brand-phone brand-tecno"><i></i></span>
-      <strong>Tecno</strong>
-    </button>
-
-    <button class="brand-card" data-brand="Lava" type="button">
-      <span class="brand-phone brand-lava"><i></i></span>
-      <strong>Lava</strong>
-    </button>
-
-    <button class="brand-card" data-brand="AI+" type="button">
-      <span class="brand-phone brand-ai"><i></i></span>
-      <strong>AI+</strong>
-    </button>
-
-    <button class="brand-card" data-brand="Boltt" type="button">
-      <span class="brand-phone brand-boltt"><i></i></span>
-      <strong>Boltt</strong>
-    </button>
-
-    <button class="brand-card" data-brand="Mivi" type="button">
-      <span class="brand-phone brand-mivi"><i></i></span>
-      <strong>Mivi</strong>
-    </button>
-
-  </div>
-
-  <!-- SELECTED BRAND MODELS -->
-
-  <div class="model-collection" id="modelCollection" hidden>
-
-    <div class="section-heading">
-
-      <h3 id="selectedBrandTitle"></h3>
-
-      <button type="button" id="closeModels"
-        class="close-models" aria-label="Close phone models">
-        ×
+  <!-- mobile drawer -->
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+  <aside class="drawer" id="drawer" aria-label="Mobile menu" aria-hidden="true">
+    <div class="drawer-head">
+      <span class="brand">Shopfront</span>
+      <button class="icon-btn" id="drawerClose" aria-label="Close menu">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
       </button>
-
     </div>
-
-    <div class="model-grid" id="modelGrid"></div>
-
-  </div>
-
-</section>
-
-<!-- PRODUCTS -->
-
-<section class="section shop-section" id="shop">
-
-  <div class="section-heading">
-
-    <div>
-      <span class="eyebrow">FREE360 COLLECTION</span>
-      <h2>Explore Collection</h2>
+    <nav aria-label="Mobile">
+      <a href="#collection">New In</a>
+      <a href="#categories">Shop</a>
+      <a href="product.html">Sneakers</a>
+      <a href="#sale">Sale</a>
+      <a href="#reviews">Reviews</a>
+    </nav>
+    <div class="drawer-foot">
+      <a href="#collection" class="btn-e btn-cobalt btn-block">Shop the drop</a>
     </div>
-
-  </div>
-
-  <div class="selected-device" id="selectedDevice" hidden>
-
-    <span id="selectedDeviceName"></span>
-
-    <button type="button" id="changeDevice">
-      Change
-    </button>
-
-  </div>
-
-  <div class="filters">
-
-    <button class="filter active" data-filter="all" type="button">
-      All Products
-    </button>
-
-    <button class="filter" data-filter="case" type="button">
-      Mobile Cases
-    </button>
-
-    <button class="filter" data-filter="skin" type="button">
-      360° Skins
-    </button>
-
-  </div>
-
-  <div class="product-grid" id="products">
-
-    <article class="product" data-category="case">
-
-      <div class="product-art art-lilac">
-
-        <span class="product-badge">FREE 360° SKIN</span>
-
-        <div class="mock-phone">
-          <i></i><i></i><i></i>
-        </div>
-
-      </div>
-
-      <div class="product-info">
-
-        <h3>Lavender Flow Case</h3>
-
-        <p>Premium Mobile Case</p>
-
-        <div class="product-bottom">
-
-          <strong class="price">₹499</strong>
-
-          <button class="add-btn"
-            data-name="Lavender Flow Case"
-            data-price="499"
-            type="button">
-            Add to Cart
-          </button>
-
-        </div>
-
-      </div>
-
-    </article>
-
-    <article class="product" data-category="case">
-
-      <div class="product-art art-black">
-
-        <span class="product-badge">FREE 360° SKIN</span>
-
-        <div class="mock-phone">
-          <i></i><i></i><i></i>
-        </div>
-
-      </div>
-
-      <div class="product-info">
-
-        <h3>Midnight Matte Case</h3>
-
-        <p>Premium Mobile Case</p>
-
-        <div class="product-bottom">
-
-          <strong class="price">₹549</strong>
-
-          <button class="add-btn"
-            data-name="Midnight Matte Case"
-            data-price="549"
-            type="button">
-            Add to Cart
-          </button>
-
-        </div>
-
-      </div>
-
-    </article>
-
-    <article class="product" data-category="case">
-
-      <div class="product-art art-blue">
-
-        <span class="product-badge">FREE 360° SKIN</span>
-
-        <div class="mock-phone">
-          <i></i><i></i><i></i>
-        </div>
-
-      </div>
-
-      <div class="product-info">
-
-        <h3>Ocean Wave Case</h3>
-
-        <p>Premium Mobile Case</p>
-
-        <div class="product-bottom">
-
-          <strong class="price">₹499</strong>
-
-          <button class="add-btn"
-            data-name="Ocean Wave Case"
-            data-price="499"
-            type="button">
-            Add to Cart
-          </button>
-
-        </div>
-
-      </div>
-
-    </article>
-
-    <article class="product" data-category="skin">
-
-      <div class="product-art art-skin">
-
-        <span class="product-badge">COMPLIMENTARY</span>
-
-        <div class="skin-word">360°</div>
-
-      </div>
-
-      <div class="product-info">
-
-        <h3>Signature 360° Skin</h3>
-
-        <p>Included with eligible case orders</p>
-
-        <div class="product-bottom">
-
-          <strong class="price free-price">FREE</strong>
-
-          <span class="included-label">
-            With Case Order
-          </span>
-
-        </div>
-
-      </div>
-
-    </article>
-
-  </div>
-
-  <p class="fineprint">
-    One complimentary 360° skin with every eligible case order.
-    Subject to availability and device compatibility.
-  </p>
-
-</section>
-
-<!-- OFFER -->
-
-<section class="promo">
-
-  <div class="promo-symbol" aria-hidden="true">360°</div>
-
-  <div class="promo-copy">
-
-    <span class="eyebrow">THE FREE360 OFFER</span>
-
-    <h2>One Order. Double Protection.</h2>
-
-    <p>
-      Choose your favorite mobile case and get a
-      complimentary 360° mobile skin.
-    </p>
-
-    <a class="btn btn-primary" href="#shop">
-      Shop Now →
-    </a>
-
-  </div>
-
-</section>
-
-<!-- FAQ -->
-
-<section class="section faq">
-
-  <div class="section-heading">
-    <h2>Frequently Asked Questions</h2>
-  </div>
-
-  <div class="faq-list">
-
-    <details>
-      <summary>How do I get my FREE 360° skin?</summary>
-      <p>
-        A complimentary 360° skin is included with
-        every eligible mobile case order, subject to
-        device compatibility and availability.
-      </p>
-    </details>
-
-    <details>
-      <summary>How do I find my phone model?</summary>
-      <p>
-        Search for your phone brand or model using
-        the search bar, or browse the brand collection.
-      </p>
-    </details>
-
-    <details>
-      <summary>Is Cash on Delivery available?</summary>
-      <p>
-        The planned payment options are ₹30 advance
-        with the remaining balance payable on delivery,
-        or full online payment.
-      </p>
-    </details>
-
-    <details>
-      <summary>How can I track my order?</summary>
-      <p>
-        Visit the Track Your Order page and enter
-        your Order ID and registered mobile number.
-      </p>
-    </details>
-
-    <details>
-      <summary>How can I contact FREE360?</summary>
-      <p>
-        Email support@free360.in for product enquiries
-        or orders@free360.in for order-related assistance.
-      </p>
-    </details>
-
-  </div>
-
-</section>
-
-</main>
-
-<!-- FOOTER -->
-
-<footer class="footer">
-
-  <div class="footer-top">
-
-    <div class="footer-brand">
-
-      <a class="logo" href="index.html">
-
-        <span class="logo-main">
-          FREE<span>360</span>
-        </span>
-
-        <small>STYLE YOUR DEVICE</small>
-
-      </a>
-
-      <p>
-        Premium mobile cases and complimentary
-        360° mobile skins.
-      </p>
-
-    </div>
-
-    <div class="footer-links">
-
-      <h3>Explore</h3>
-
-      <a href="#shop">Shop</a>
-      <a href="#brands">Find Your Phone</a>
-      <a href="track-order.html">Track Your Order</a>
-      <a href="about.html">About Us</a>
-      <a href="contact.html">Contact Us</a>
-      <a href="privacy-policy.html">Privacy Policy</a>
-
-    </div>
-
-    <div class="footer-links">
-
-      <h3>Need Help?</h3>
-
-      <a href="mailto:support@free360.in">
-        support@free360.in
-      </a>
-
-      <a href="mailto:orders@free360.in">
-        orders@free360.in
-      </a>
-
-    </div>
-
-    <div class="footer-offer">
-
-      <strong>FREE 360° SKIN</strong>
-
-      <p>With every eligible case order.</p>
-
-    </div>
-
-  </div>
-
-  <div class="footer-bottom">
-
-    <span>© 2026 FREE360. All rights reserved.</span>
-
-    <span>Operated by Mobile Access</span>
-
-  </div>
-
-</footer>
-
-<!-- CART DRAWER -->
-
-<div class="cart-backdrop" id="backdrop"></div>
-
-<aside class="cart-drawer" id="cartDrawer"
-  aria-hidden="true" aria-label="Shopping cart">
-
-  <div class="cart-head">
-
-    <h2>Your Cart</h2>
-
-    <button id="cartClose" type="button"
-      aria-label="Close cart">×</button>
-
-  </div>
-
-  <div class="cart-items" id="cartItems">
-
-    <p>Your cart is currently empty.</p>
-
-  </div>
-
-  <div class="cart-bottom">
-
-    <div class="cart-total">
-
-      <span>Subtotal</span>
-
-      <strong id="cartTotal">₹0</strong>
-
-    </div>
-
-    <p class="fineprint">
-      Complimentary skin eligibility and shipping
-      are confirmed at checkout.
-    </p>
-
-    <button class="btn btn-primary checkout"
-      id="checkout" type="button">
-      Proceed to Checkout →
-    </button>
-
-    <p class="fineprint">
-      Online payments are currently in testing.
-    </p>
-
-  </div>
-
-</aside>
-
-<!-- FREE SKIN POPUP -->
-
-<div class="claim-modal" id="claimModal"
-  aria-hidden="true" hidden>
-
-  <div class="claim-card" role="dialog"
-    aria-modal="true" aria-labelledby="claimTitle">
-
-    <button class="claim-x" id="claimClose"
-      type="button" aria-label="Close popup">×</button>
-
-    <div class="claim-symbol">360°</div>
-
-    <span class="eyebrow">FREE360 OFFER</span>
-
-    <h2 id="claimTitle">
-      Claim Your FREE 360° Skin
-    </h2>
-
-    <p>Register your interest in the FREE360 offer.</p>
-
-    <form id="claimForm">
-
-      <label for="claimName">Full Name</label>
-
-      <input id="claimName" name="name"
-        type="text" maxlength="80"
-        autocomplete="name" required>
-
-      <label for="claimEmail">Email Address</label>
-
-      <input id="claimEmail" name="email"
-        type="email" maxlength="160"
-        autocomplete="email" required>
-
-      <label class="checkbox-label">
-
-        <input type="checkbox"
-          name="privacyConsent" required>
-
-        <span>
-          I agree to the
-          <a href="privacy-policy.html">Privacy Policy</a>.
-        </span>
-
-      </label>
-
-      <label class="checkbox-label">
-
-        <input type="checkbox" name="marketingConsent">
-
-        <span>
-          Send me offers and product updates.
-        </span>
-
-      </label>
-
-      <button class="btn btn-primary" type="submit">
-        Claim Your Free Skin →
-      </button>
-
-      <p class="claim-status" id="claimStatus"
-        role="status" aria-live="polite"></p>
-
-    </form>
-
-  </div>
-
-</div>
-
-<!-- CHECKOUT MODAL -->
-
-<div class="checkout-modal" id="checkoutModal"
-  aria-hidden="true" hidden>
-
-  <div class="checkout-card" role="dialog"
-    aria-modal="true" aria-labelledby="checkoutTitle">
-
-    <button class="checkout-x" id="checkoutClose"
-      type="button" aria-label="Close checkout">×</button>
-
-    <span class="eyebrow">SECURE CHECKOUT</span>
-
-    <h2 id="checkoutTitle">Delivery Details</h2>
-
-    <form id="checkoutForm">    <div id="savedAddressBox" class="saved-address-box" hidden>   <strong>Saved Delivery Addresses</strong>   <div id="savedAddressList"></div>   <p id="savedAddressText"></p>    <button type="button" id="useSavedAddress">     Use This Address   </button>    <button type="button" id="addNewAddress">     Add New Address   </button>    <button type="button" id="saveAddressButton">     Save Address   </button> </div>  <div class="checkout-fields">
-
-        <label class="wide">
-
-          Full Name
-
-          <input type="text" name="name"
-            autocomplete="name" maxlength="100"
-            required>
-
-        </label>
-
-        <label class="wide">
-
-          Email Address
-
-          <input type="email" name="email"
-            list="emailSuggestions"
-            autocomplete="email"
-            maxlength="254" required>
-
-        </label>
-
-        <label class="wide">
-
-          Mobile Number
-
-          <div class="phone-input-wrap">
-
-            <span class="phone-country">+91</span>
-
-            <input type="tel" name="phone"
-              inputmode="numeric"
-              autocomplete="tel-national"
-              pattern="[6-9][0-9]{9}"
-              maxlength="10"
-              placeholder="10-digit mobile number"
-              required>
-
+  </aside>
+
+  <main id="main">
+    <!-- hero -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="shell hero-grid">
+        <div class="hero-copy">
+          <span class="eyebrow">Drop 04 · Autumn / Winter</span>
+          <h1 id="hero-title">The <span class="accent">Ember</span> Collection has landed.</h1>
+          <p class="lead">Warm-weather staples reworked for the cold months — cushioned sneakers, waxed outerwear and carry-everywhere bags, made to last past the season.</p>
+          <div class="hero-cta">
+            <a href="#collection" class="btn-e btn-cobalt btn-lg">Shop new arrivals</a>
+            <a href="#categories" class="text-link">Browse categories
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
           </div>
+          <div class="hero-stats">
+            <div><span class="num">120k+</span><span class="lbl">Orders shipped</span></div>
+            <div><span class="num">4.9/5</span><span class="lbl">14,200 reviews</span></div>
+            <div><span class="num">48 hrs</span><span class="lbl">Avg delivery</span></div>
+          </div>
+        </div>
+        <div class="hero-media reveal">
+          <div class="frame">
+            <img src="img/hero.jpg" alt="Person in a rust checked coat with a leather bag, walking a small dog past stone columns" width="1280" height="1600">
+          </div>
+          <span class="hero-drop-tag">Just dropped</span>
+          <div class="hero-badge">
+            <span class="ring" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
+            </span>
+            <span><b>Free 30-day returns</b><span>Try it at home, no risk</span></span>
+          </div>
+        </div>
+      </div>
+    </section>
 
-        </label>
+    <!-- marquee -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <span>New season sneakers</span><span>Waxed outerwear</span><span>Everyday carry</span><span>Free express shipping</span><span>Ethically made</span>
+        <span>New season sneakers</span><span>Waxed outerwear</span><span>Everyday carry</span><span>Free express shipping</span><span>Ethically made</span>
+      </div>
+    </div>
 
-        <label class="wide">
+    <!-- categories -->
+    <section class="section" id="categories" aria-labelledby="cat-title">
+      <div class="shell">
+        <div class="section-head">
+          <span class="eyebrow">Shop by category</span>
+          <h2 id="cat-title">Find your fit, faster.</h2>
+          <p>Three edits, curated by our buyers each month. Everything in stock ships same day.</p>
+        </div>
+        <div class="cat-grid">
+          <a class="cat-card reveal" href="product.html">
+            <img src="img/cat-shoes.jpg" alt="White low-top sneakers worn with black trousers on dark gravel" width="600" height="700" style="object-position:50% 75%">
+            <div class="cat-body">
+              <span class="kicker">64 styles</span>
+              <h3>Sneakers</h3>
+              <span class="go">Shop sneakers
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+              </span>
+            </div>
+          </a>
+          <a class="cat-card reveal d1" href="#collection">
+            <img src="img/cat-bags.jpg" alt="A leather backpack photographed in soft studio light" width="600" height="700">
+            <div class="cat-body">
+              <span class="kicker">39 styles</span>
+              <h3>Bags &amp; Carry</h3>
+              <span class="go">Shop bags
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+              </span>
+            </div>
+          </a>
+          <a class="cat-card reveal d2" href="#collection">
+            <img src="img/cat-apparel.jpg" alt="Folded knit sweaters in muted tones" width="600" height="700">
+            <div class="cat-body">
+              <span class="kicker">112 styles</span>
+              <h3>Apparel</h3>
+              <span class="go">Shop apparel
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+              </span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
 
-          House / Flat / Door Number &amp; Floor
-
-          <input type="text" name="houseFlat"
-            autocomplete="address-line1"
-            maxlength="150" required>
-
-        </label>
-
-        <label class="wide">
-
-          Area / Street
-
-          <input type="text" name="area"
-            autocomplete="address-line2"
-            maxlength="150" required>
-
-        </label>
-
-        <label class="wide">
-
-          Landmark (Optional)
-
-          <input type="text" name="landmark"
-            maxlength="150">
-
-        </label>
-
-        <label>
-
-          State
-
-          <input type="text" name="state"
-            list="indiaStates"
-            autocomplete="address-level1"
-            required>
-
-        </label>
-
-        <label>
-
-          City
-
-          <input type="text" name="city"
-            list="citySuggestions"
-            autocomplete="address-level2"
-            required>
-
-        </label>
-
-        <label class="wide">
-
-          PIN Code
-
-          <input type="text" name="pincode"
-            inputmode="numeric"
-            autocomplete="postal-code"
-            pattern="[1-9][0-9]{5}"
-            maxlength="6" required>
-
-        </label>
-
-        <div class="wide" id="deliveryModeBlock" style="margin:16px 0;padding:18px;border:1px solid #cbd5e1;border-radius:18px;background:#f8fafc;color:#23364b">
-          <label for="deliveryModeSelect" style="display:block;font-weight:800;margin-bottom:10px">Delivery Method</label>
-          <select name="deliveryMode" id="deliveryModeSelect" style="width:100%;min-height:48px;border-radius:12px;border:1px solid #cbd5e1;background:#fff;color:#23364b;padding:10px">
-            <option value="standard">Standard Home Delivery</option>
-          </select>
-          <p id="bengaluruOfferHint" style="margin:10px 0 0;font-size:13px;line-height:1.55" aria-live="polite">Enter your delivery city, state and PIN to check local offers.</p>
-          <p id="bengaluruOrderEstimate" style="margin:8px 0 0;font-weight:800;font-size:14px" aria-live="polite"></p>
+    <!-- product grid -->
+    <section class="section" id="collection" style="padding-top:0" aria-labelledby="coll-title">
+      <div class="shell">
+        <div class="section-head">
+          <span class="eyebrow">New arrivals</span>
+          <h2 id="coll-title">This week&rsquo;s drop</h2>
+          <p>Eight new pieces added Friday. Filter to jump straight to what you&rsquo;re after.</p>
         </div>
 
-        <label class="wide">
+        <div class="filter-bar" role="group" aria-label="Filter products by category">
+          <button class="chip active" data-filter="all">All</button>
+          <button class="chip" data-filter="sneakers">Sneakers</button>
+          <button class="chip" data-filter="bags">Bags</button>
+          <button class="chip" data-filter="apparel">Apparel</button>
+          <button class="chip" data-filter="accessories">Accessories</button>
+        </div>
 
-          Payment Option
+        <div class="product-grid" id="productGrid">
+          <!-- 1 -->
+          <article class="card-p reveal" data-category="sneakers">
+            <div class="card-p-media">
+              <span class="tag sale">Save 20%</span>
+              <button class="wishlist" aria-label="Add Ember Runner Low to wishlist" aria-pressed="false">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.5-9.2-9C1.3 8 2.6 5 5.6 4.6c2-.3 3.4.9 4.4 2.4 1-1.5 2.4-2.7 4.4-2.4 3 .4 4.3 3.4 2.8 6.4C19 15.5 12 20 12 20z"/></svg>
+              </button>
+              <a href="product.html"><img src="img/p1.jpg" alt="Ember Runner Low sneaker in bone white" width="600" height="600" loading="lazy"></a>
+            </div>
+            <div class="card-p-body">
+              <span class="card-p-cat">Sneakers</span>
+              <h3><a href="product.html">Ember Runner Low</a></h3>
+              <div class="card-p-rate"><span class="stars" aria-hidden="true"></span> 4.9 <span>(312)</span></div>
+              <div class="card-p-foot">
+                <span class="price on-sale">$128 <span class="was">$160</span></span>
+                <button class="add-btn" data-add="Ember Runner Low" aria-label="Add Ember Runner Low to cart">
+                  <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>
+                </button>
+              </div>
+            </div>
+          </article>
+          <!-- 2 -->
+          <article class="card-p reveal d1" data-category="sneakers">
+            <div class="card-p-media">
+              <span class="tag new">New</span>
+              <button class="wishlist" aria-label="Add Trailhead GTX to wishlist" aria-pressed="false">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.5-9.2-9C1.3 8 2.6 5 5.6 4.6c2-.3 3.4.9 4.4 2.4 1-1.5 2.4-2.7 4.4-2.4 3 .4 4.3 3.4 2.8 6.4C19 15.5 12 20 12 20z"/></svg>
+              </button>
+              <a href="product.html"><img src="img/p2.jpg" alt="Trailhead GTX running sneaker in white and orange" width="600" height="600" loading="lazy"></a>
+            </div>
+            <div class="card-p-body">
+              <span class="card-p-cat">Sneakers</span>
+              <h3><a href="product.html">Trailhead GTX</a></h3>
+              <div class="card-p-rate"><span class="stars" aria-hidden="true"></span> 4.8 <span>(96)</span></div>
+              <div class="card-p-foot">
+                <span class="price">$145</span>
+                <button class="add-btn" data-add="Trailhead GTX" aria-label="Add Trailhead GTX to cart">
+                  <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>
+                </button>
+              </div>
+            </div>
+          </article>
+          <!-- 3 -->
+          <article class="card-p reveal d2" data-category="bags">
+            <div class="card-p-media">
+              <button class="wishlist" aria-label="Add Marlowe Leather Crossbody to wishlist" aria-pressed="false">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.5-9.2-9C1.3 8 2.6 5 5.6 4.6c2-.3 3.4.9 4.4 2.4 1-1.5 2.4-2.7 4.4-2.4 3 .4 4.3 3.4 2.8 6.4C19 15.5 12 20 12 20z"/></svg>
+              </button>
+              <a href="product.html"><img src="img/p3.jpg" alt="Marlowe tan leather crossbody bag" width="600" height="600" loading="lazy"></a>
+            </div>
+            <div class="card-p-body">
+              <span class="card-p-cat">Bags</span>
+              <h3><a href="product.html">Marlowe Leather Crossbody</a></h3>
+              <div class="card-p-rate"><span class="stars" aria-hidden="true"></span> 4.9 <span>(148)</span></div>
+              <div class="card-p-foot">
+                <span class="price">$189</span>
+                <button class="add-btn" data-add="Marlowe Leather Crossbody" aria-label="Add Marlowe Leather Crossbody to cart">
+                  <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>
+                </button>
+              </div>
+            </div>
+          </article>
+          <!-- 4 -->
+          <article class="card-p reveal d3" data-category="accessories">
+            <div class="card-p-media">
+              <button class="wishlist" aria-label="Add Cassette Round Sunglasses to wishlist" aria-pressed="false">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.5-9.2-9C1.3 8 2.6 5 5.6 4.6c2-.3 3.4.9 4.4 2.4 1-1.5 2.4-2.7 4.4-2.4 3 .4 4.3 3.4 2.8 6.4C19 15.5 12 20 12 20z"/></svg>
+              </button>
+              <a href="product.html"><img src="img/p4.jpg" alt="Cassette Round sunglasses with green lenses and a gold frame" width="600" height="600" loading="lazy"></a>
+            </div>
+            <div class="card-p-body">
+              <span class="card-p-cat">Accessories</span>
+              <h3><a href="product.html">Cassette Round</a></h3>
+              <div class="card-p-rate"><span class="stars" aria-hidden="true"></span> 4.7 <span>(53)</span></div>
+              <div class="card-p-foot">
+                <span class="price">$74</span>
+                <button class="add-btn" data-add="Cassette Round" aria-label="Add Cassette Round to cart">
+                  <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>
+                </button>
+              </div>
+            </div>
+          </article>
+          <!-- 5 -->
+          <article class="card-p reveal" data-category="accessories">
+            <div class="card-p-media">
+              <button class="wishlist" aria-label="Add Field Chrono Watch to wishlist" aria-pressed="false">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.5-9.2-9C1.3 8 2.6 5 5.6 4.6c2-.3 3.4.9 4.4 2.4 1-1.5 2.4-2.7 4.4-2.4 3 .4 4.3 3.4 2.8 6.4C19 15.5 12 20 12 20z"/></svg>
+              </button>
+              <a href="product.html"><img src="img/p5.jpg" alt="Field Chrono wristwatch on a leather strap" width="600" height="600" loading="lazy"></a>
+            </div>
+            <div class="card-p-body">
+              <span class="card-p-cat">Accessories</span>
+              <h3><a href="product.html">Field Chrono Watch</a></h3>
+              <div class="card-p-rate"><span class="stars" aria-hidden="true"></span> 5.0 <span>(71)</span></div>
+              <div class="card-p-foot">
+                <span class="price">$210</span>
+                <button class="add-btn" data-add="Field Chrono Watch" aria-label="Add Field Chrono Watch to cart">
+                  <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>
+                </button>
+              </div>
+            </div>
+          </article>
+          <!-- 6 -->
+          <article class="card-p reveal d1" data-category="apparel">
+            <div class="card-p-media">
+              <span class="tag sale">Save 20%</span>
+              <button class="wishlist" aria-label="Add Vantage Denim Jacket to wishlist" aria-pressed="false">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.5-9.2-9C1.3 8 2.6 5 5.6 4.6c2-.3 3.4.9 4.4 2.4 1-1.5 2.4-2.7 4.4-2.4 3 .4 4.3 3.4 2.8 6.4C19 15.5 12 20 12 20z"/></svg>
+              </button>
+              <a href="product.html"><img src="img/p6.jpg" alt="Vantage washed denim jacket" width="600" height="600" loading="lazy"></a>
+            </div>
+            <div class="card-p-body">
+              <span class="card-p-cat">Apparel</span>
+              <h3><a href="product.html">Vantage Denim Jacket</a></h3>
+              <div class="card-p-rate"><span class="stars" aria-hidden="true"></span> 4.6 <span>(88)</span></div>
+              <div class="card-p-foot">
+                <span class="price on-sale">$118 <span class="was">$148</span></span>
+                <button class="add-btn" data-add="Vantage Denim Jacket" aria-label="Add Vantage Denim Jacket to cart">
+                  <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>
+                </button>
+              </div>
+            </div>
+          </article>
+          <!-- 7 -->
+          <article class="card-p reveal d2" data-category="bags">
+            <div class="card-p-media">
+              <span class="tag new">New</span>
+              <button class="wishlist" aria-label="Add Basecamp 22L Backpack to wishlist" aria-pressed="false">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.5-9.2-9C1.3 8 2.6 5 5.6 4.6c2-.3 3.4.9 4.4 2.4 1-1.5 2.4-2.7 4.4-2.4 3 .4 4.3 3.4 2.8 6.4C19 15.5 12 20 12 20z"/></svg>
+              </button>
+              <a href="product.html"><img src="img/p7.jpg" alt="Basecamp 22 litre canvas backpack in grey with tan leather straps, worn on a forest trail" width="600" height="600" loading="lazy"></a>
+            </div>
+            <div class="card-p-body">
+              <span class="card-p-cat">Bags</span>
+              <h3><a href="product.html">Basecamp 22L Backpack</a></h3>
+              <div class="card-p-rate"><span class="stars" aria-hidden="true"></span> 4.8 <span>(204)</span></div>
+              <div class="card-p-foot">
+                <span class="price">$96</span>
+                <button class="add-btn" data-add="Basecamp 22L Backpack" aria-label="Add Basecamp 22L Backpack to cart">
+                  <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>
+                </button>
+              </div>
+            </div>
+          </article>
+          <!-- 8 -->
+          <article class="card-p reveal d3" data-category="apparel">
+            <div class="card-p-media">
+              <button class="wishlist" aria-label="Add Prospect Rib Beanie to wishlist" aria-pressed="false">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.5-9.2-9C1.3 8 2.6 5 5.6 4.6c2-.3 3.4.9 4.4 2.4 1-1.5 2.4-2.7 4.4-2.4 3 .4 4.3 3.4 2.8 6.4C19 15.5 12 20 12 20z"/></svg>
+              </button>
+              <a href="product.html"><img src="img/p8.jpg" alt="Prospect ribbed knit beanie in amber" width="600" height="600" loading="lazy"></a>
+            </div>
+            <div class="card-p-body">
+              <span class="card-p-cat">Apparel</span>
+              <h3><a href="product.html">Prospect Rib Beanie</a></h3>
+              <div class="card-p-rate"><span class="stars" aria-hidden="true"></span> 4.7 <span>(140)</span></div>
+              <div class="card-p-foot">
+                <span class="price">$38</span>
+                <button class="add-btn" data-add="Prospect Rib Beanie" aria-label="Add Prospect Rib Beanie to cart">
+                  <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>
+                </button>
+              </div>
+            </div>
+          </article>
+        </div>
 
-          <select name="advance" required>
-
-            <option value="30">
-              ₹30 Advance + Balance COD
-            </option>
-
-            <option value="full">
-              Full Payment — Pay total amount now
-            </option>
-
-          </select>
-
-        </label>
-
+        <div class="grid-cta">
+          <a href="product.html" class="btn-e btn-ghost btn-lg">View full catalog</a>
+        </div>
       </div>
+    </section>
 
-      <div class="checkout-explain">
-
-        <strong>Payment Information</strong>
-
-        <p>
-          Pay ₹30 advance and the remaining balance
-          on delivery, or pay the full amount online.
-        </p>
-
-        <p>Payment gateway is currently in test mode.</p>
-
+    <!-- promo / sale -->
+    <section class="promo" id="sale" aria-labelledby="sale-title">
+      <div class="promo-grid">
+        <div class="promo-media">
+          <img src="img/promo.jpg" alt="Flat lay of jeans, a knit sweater, glasses and sandals" width="1200" height="1200" loading="lazy">
+        </div>
+        <div class="promo-copy">
+          <span class="eyebrow on-ink">Mid-season sale</span>
+          <h2 id="sale-title">Up to <em>40% off</em> the pieces everyone&rsquo;s reaching for.</h2>
+          <p>Ends Sunday at midnight. Discount applies automatically at checkout &mdash; stack it with the code below for an extra 10% on full-price styles.</p>
+          <div class="countdown" id="countdown" aria-hidden="true">
+            <div class="count-cell"><b data-c="days">02</b><span>Days</span></div>
+            <div class="count-cell"><b data-c="hours">08</b><span>Hrs</span></div>
+            <div class="count-cell"><b data-c="mins">45</b><span>Min</span></div>
+            <div class="count-cell"><b data-c="secs">30</b><span>Sec</span></div>
+          </div>
+          <div class="promo-code">
+            <span>Code</span>
+            <b id="promoCode">EMBER10</b>
+            <button class="copy-code" id="copyCode" aria-label="Copy discount code EMBER10">Copy</button>
+          </div>
+          <br>
+          <a href="#collection" class="btn-e btn-ghost on-ink btn-lg">Shop the sale</a>
+        </div>
       </div>
+    </section>
 
-      <button class="btn btn-primary" id="payNow"
-        type="submit">
-        Continue to Payment →
-      </button>
+    <!-- benefits -->
+    <section class="section benefits" aria-labelledby="ben-title">
+      <div class="shell">
+        <div class="section-head center">
+          <span class="eyebrow">Why Shopfront</span>
+          <h2 id="ben-title">Shopping that respects your time.</h2>
+        </div>
+        <div class="benefit-grid">
+          <div class="benefit reveal">
+            <span class="ic" aria-hidden="true">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M1 3h13v11H1zM14 7h4l3 3v4h-7z"/><circle cx="6" cy="18" r="1.8"/><circle cx="17.5" cy="18" r="1.8"/></svg>
+            </span>
+            <h3>Free express shipping</h3>
+            <p>On every order over $75, delivered in 48 hours by courier &mdash; tracked door to door.</p>
+          </div>
+          <div class="benefit reveal d1">
+            <span class="ic" aria-hidden="true">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+            </span>
+            <h3>30-day easy returns</h3>
+            <p>Changed your mind? Send it back free within 30 days for a full, no-questions refund.</p>
+          </div>
+          <div class="benefit reveal d2">
+            <span class="ic" aria-hidden="true">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8 3v6c0 5-3.5 8.5-8 11-4.5-2.5-8-6-8-11V5z"/><path d="M9 12l2 2 4-4"/></svg>
+            </span>
+            <h3>Secure checkout</h3>
+            <p>256-bit encrypted payments with Visa, Mastercard, Apple&nbsp;Pay and Klarna at checkout.</p>
+          </div>
+          <div class="benefit reveal d3">
+            <span class="ic" aria-hidden="true">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.4 4.9 5.4.8-3.9 3.8.9 5.4L12 15.9 7.2 17.7l.9-5.4L4.2 8.5l5.4-.8z"/></svg>
+            </span>
+            <h3>Genuine, guaranteed</h3>
+            <p>Every item is sourced direct from the brand or maker &mdash; authenticity verified, always.</p>
+          </div>
+        </div>
+      </div>
+    </section>
 
-      <p id="checkoutMessage"
-        role="status" aria-live="polite"></p>
+    <!-- reviews -->
+    <section class="section" id="reviews" aria-labelledby="rev-title">
+      <div class="shell">
+        <div class="section-head center">
+          <span class="eyebrow">4.9 out of 5 · 14,200 reviews</span>
+          <h2 id="rev-title">Loved by people who hate returns.</h2>
+        </div>
+        <div class="review-grid">
+          <figure class="review reveal">
+            <span class="stars" aria-label="Rated 5 out of 5"></span>
+            <blockquote>&ldquo;The Ember Runners are the first sneakers I&rsquo;ve bought online that fit true to size. Ordered Tuesday, wore them Thursday.&rdquo;</blockquote>
+            <figcaption class="review-by">
+              <span class="avatar" style="background:#2743e6" aria-hidden="true">MR</span>
+              <span><b>Maya R.</b><span>Portland, OR</span></span>
+              <span class="verified">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Verified
+              </span>
+            </figcaption>
+          </figure>
+          <figure class="review reveal d1">
+            <span class="stars" aria-label="Rated 5 out of 5"></span>
+            <blockquote>&ldquo;Packaging was gorgeous and the leather crossbody is even nicer in person. Returns are genuinely one-click &mdash; not that I needed it.&rdquo;</blockquote>
+            <figcaption class="review-by">
+              <span class="avatar" style="background:#ff5636" aria-hidden="true">DK</span>
+              <span><b>Devin K.</b><span>Austin, TX</span></span>
+              <span class="verified">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Verified
+              </span>
+            </figcaption>
+          </figure>
+          <figure class="review reveal d2">
+            <span class="stars" aria-label="Rated 5 out of 5"></span>
+            <blockquote>&ldquo;I&rsquo;ve ordered four times now. Fast delivery, honest sizing charts, and their support answered me in minutes. My default store.&rdquo;</blockquote>
+            <figcaption class="review-by">
+              <span class="avatar" style="background:#17181d" aria-hidden="true">SL</span>
+              <span><b>Sofia L.</b><span>Chicago, IL</span></span>
+              <span class="verified">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Verified
+              </span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
 
-    </form>
+    <!-- newsletter -->
+    <section class="section newsletter" aria-labelledby="news-title">
+      <div class="shell news-inner">
+        <div>
+          <span class="eyebrow on-ink">Join the list</span>
+          <h2 id="news-title">Get 10% off your first order.</h2>
+          <p class="lead">Early access to drops, restock alerts and members-only sizes. One email a week, unsubscribe anytime.</p>
+        </div>
+        <form class="news-form" id="newsForm" novalidate>
+          <div class="field-row">
+            <label for="newsEmail" class="visually-hidden" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Email address</label>
+            <input type="email" id="newsEmail" name="email" placeholder="you@email.com" autocomplete="email" required>
+            <button type="submit" class="btn-e">Get my 10%</button>
+          </div>
+          <p class="news-msg" id="newsMsg" role="status" aria-live="polite"></p>
+          <p class="news-note">By subscribing you agree to our privacy policy. No spam, ever.</p>
+        </form>
+      </div>
+    </section>
+  </main>
 
-  </div>
+  <!-- footer -->
+  <footer class="site-footer">
+    <div class="shell">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a class="brand" href="index.html">
+            <span class="mark" aria-hidden="true">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8l1.4-3.2A2 2 0 0 1 7.2 3.6h9.6a2 2 0 0 1 1.8 1.2L20 8M4 8h16v10.4A1.6 1.6 0 0 1 18.4 20H5.6A1.6 1.6 0 0 1 4 18.4V8zM9 12a3 3 0 0 0 6 0"/></svg>
+            </span>
+            Shopfront
+          </a>
+          <p>A modern storefront for sneakers, bags and apparel &mdash; curated by real buyers, shipped fast, backed by an honest return policy.</p>
+          <div class="pay-row" aria-label="Accepted payment methods">
+            <span class="pay-chip">VISA</span>
+            <span class="pay-chip">MC</span>
+            <span class="pay-chip">AMEX</span>
+            <span class="pay-chip">PAYPAL</span>
+            <span class="pay-chip">KLARNA</span>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Shop</h4>
+          <ul>
+            <li><a href="#collection">New arrivals</a></li>
+            <li><a href="product.html">Sneakers</a></li>
+            <li><a href="#categories">Bags &amp; carry</a></li>
+            <li><a href="#categories">Apparel</a></li>
+            <li><a href="#sale">Sale</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Help</h4>
+          <ul>
+            <li><a href="#">Shipping &amp; delivery</a></li>
+            <li><a href="#">Returns &amp; refunds</a></li>
+            <li><a href="#">Size guide</a></li>
+            <li><a href="#">Track my order</a></li>
+            <li><a href="#">Contact us</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Company</h4>
+          <ul>
+            <li><a href="#">Our story</a></li>
+            <li><a href="#">Sustainability</a></li>
+            <li><a href="#">Careers</a></li>
+            <li><a href="#">Store locator</a></li>
+            <li><a href="#">Gift cards</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Shopfront. Free template by <a href="https://uicookies.com" rel="noopener">uiCookies</a>.</span>
+        <div class="socials">
+          <a href="#" aria-label="Shopfront on Instagram">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="3.6"/><circle cx="17.4" cy="6.6" r="1" fill="currentColor" stroke="none"/></svg>
+          </a>
+          <a href="#" aria-label="Shopfront on X">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 3h3l-6.6 7.6L21.8 21h-5.9l-4.6-6-5.3 6H3l7-8L2.6 3h6l4.2 5.5L17.5 3zm-1 16h1.6L7.6 4.7H5.9L16.5 19z"/></svg>
+          </a>
+          <a href="#" aria-label="Shopfront on TikTok">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M16 3c.3 2.1 1.5 3.7 3.6 4v2.6c-1.3 0-2.5-.4-3.6-1v5.9a5.7 5.7 0 1 1-5.7-5.7c.3 0 .6 0 .9.1v2.7a3 3 0 1 0 2.1 2.9V3H16z"/></svg>
+          </a>
+          <a href="#" aria-label="Shopfront on Pinterest">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-3.6 19.3c-.1-.8-.1-2 0-2.9l1.2-5s-.3-.6-.3-1.5c0-1.4.8-2.4 1.8-2.4.9 0 1.3.6 1.3 1.4 0 .9-.6 2.2-.9 3.4-.2 1 .5 1.8 1.5 1.8 1.8 0 3-2.3 3-5 0-2.1-1.4-3.6-3.9-3.6a4.5 4.5 0 0 0-4.7 4.5c0 .9.3 1.5.7 2 .2.2.2.3.1.5l-.2.9c-.1.3-.3.4-.6.2-1.2-.5-1.7-1.9-1.7-3.4 0-2.5 2.1-5.6 6.4-5.6 3.4 0 5.7 2.5 5.7 5.2 0 3.5-2 6.2-4.9 6.2-1 0-1.9-.5-2.2-1.1l-.6 2.4c-.2.8-.7 1.7-1.1 2.4A10 10 0 1 0 12 2z"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </footer>
 
-</div>
+  <!-- toast host -->
+  <div class="toast-wrap" id="toastWrap" aria-live="polite" aria-atomic="true"></div>
 
-<!-- EMAIL SUGGESTIONS -->
-
-<datalist id="emailSuggestions"></datalist>
-
-<!-- INDIA STATES -->
-
-<datalist id="indiaStates">
-
-  <option value="Andhra Pradesh">
-  <option value="Arunachal Pradesh">
-  <option value="Assam">
-  <option value="Bihar">
-  <option value="Chhattisgarh">
-  <option value="Goa">
-  <option value="Gujarat">
-  <option value="Haryana">
-  <option value="Himachal Pradesh">
-  <option value="Jharkhand">
-  <option value="Karnataka">
-  <option value="Kerala">
-  <option value="Madhya Pradesh">
-  <option value="Maharashtra">
-  <option value="Manipur">
-  <option value="Meghalaya">
-  <option value="Mizoram">
-  <option value="Nagaland">
-  <option value="Odisha">
-  <option value="Punjab">
-  <option value="Rajasthan">
-  <option value="Sikkim">
-  <option value="Tamil Nadu">
-  <option value="Telangana">
-  <option value="Tripura">
-  <option value="Uttar Pradesh">
-  <option value="Uttarakhand">
-  <option value="West Bengal">
-  <option value="Andaman and Nicobar Islands">
-  <option value="Chandigarh">
-  <option value="Dadra and Nagar Haveli and Daman and Diu">
-  <option value="Delhi">
-  <option value="Jammu and Kashmir">
-  <option value="Ladakh">
-  <option value="Lakshadweep">
-  <option value="Puducherry">
-
-</datalist>
-
-<datalist id="citySuggestions"></datalist>
-
-<!-- SCRIPTS -->
-
-<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
-
-<script src="script.js?v=4" defer></script>
-<script src="bengaluru-checkout.js?v=1" defer></script>
-
-  <script src="site-defaults.js?v=1" defer></script>
+  <script src="js/vendor/bootstrap.bundle.min.js"></script>
+  <script src="js/main.js"></script>
 </body>
 </html>
