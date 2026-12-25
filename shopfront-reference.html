@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shopfront — Autumn Ember Collection | Modern Online Store</title>
+  <meta name="description" content="Shopfront is a free Bootstrap 5 e-commerce template — a sneaker &amp; apparel storefront with a product grid, sale banner, reviews and a full product page. Built with vanilla JS.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=DM+Mono:wght@400;500&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/vendor/bootstrap.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- announcement -->
+  <div class="announce" id="announce">
+    <div class="shell">
+      <span>Free express shipping on orders over <strong>$75</strong> &nbsp;·&nbsp; 30-day easy returns</span>
+      <button class="announce-close" id="announceClose" aria-label="Dismiss announcement">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- header -->
+  <header class="site-header" id="header">
+    <div class="shell nav-wrap">
+      <a class="brand" href="index.html" aria-label="Shopfront home">
+        <span class="mark" aria-hidden="true">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8l1.4-3.2A2 2 0 0 1 7.2 3.6h9.6a2 2 0 0 1 1.8 1.2L20 8M4 8h16v10.4A1.6 1.6 0 0 1 18.4 20H5.6A1.6 1.6 0 0 1 4 18.4V8zM9 12a3 3 0 0 0 6 0"/></svg>
+        </span>
+        Shopfront
+      </a>
+
+      <nav class="main-nav" aria-label="Primary">
+        <a href="#collection">New In</a>
+        <a href="#categories">Shop</a>
+        <a href="product.html">Sneakers</a>
+        <a href="#sale">Sale</a>
+        <a href="#reviews">Reviews</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="icon-btn" aria-label="Search products">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+        </button>
+        <button class="icon-btn" aria-label="My account">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></svg>
+        </button>
+        <button class="icon-btn" id="cartBtn" aria-label="Shopping cart, 2 items">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2 3h2.2l2.2 12.4A1.6 1.6 0 0 0 8 16.7h9.4a1.6 1.6 0 0 0 1.6-1.3L20.6 7H6"/></svg>
+          <span class="cart-count" id="cartCount" aria-hidden="true">2</span>
+        </button>
+        <button class="icon-btn nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false" aria-controls="drawer">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- mobile drawer -->
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+  <aside class="drawer" id="drawer" aria-label="Mobile menu" aria-hidden="true">
+    <div class="drawer-head">
+      <span class="brand">Shopfront</span>
+      <button class="icon-btn" id="drawerClose" aria-label="Close menu">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <nav aria-label="Mobile">
+      <a href="#collection">New In</a>
+      <a href="#categories">Shop</a>
+      <a href="product.html">Sneakers</a>
+      <a href="#sale">Sale</a>
+      <a href="#reviews">Reviews</a>
+    </nav>
+    <div class="drawer-foot">
+      <a href="#collection" class="btn-e btn-cobalt btn-block">Shop the drop</a>
+    </div>
+  </aside>
+
+  <main id="main">
+    <!-- hero -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="shell hero-grid">
+        <div class="hero-copy">
+          <span class="eyebrow">Drop 04 · Autumn / Winter</span>
+          <h1 id="hero-title">The <span class="accent">Ember</span> Collection has landed.</h1>
+          <p class="lead">Warm-weather staples reworked for the cold months — cushioned sneakers, waxed outerwear and carry-everywhere bags, made to last past the season.</p>
+          <div class="hero-cta">
+            <a href="#collection" class="btn-e btn-cobalt btn-lg">Shop new arrivals</a>
+            <a href="#categories" class="text-link">Browse categories
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+          </div>
+          <div class="hero-stats">
+            <div><span class="num">120k+</span><span class="lbl">Orders shipped</span></div>
+            <div><span class="num">4.9/5</span><span class="lbl">14,200 reviews</span></div>
+            <div><span class="num">48 hrs</span><span class="lbl">Avg delivery</span></div>
+          </div>
+        </div>
+        <div class="hero-media reveal">
+          <div class="frame">
+            <img src="hero.jpg" alt="Person in a rust checked coat with a leather bag, walking a small dog past stone columns" width="1280" height="1600">
+          </div>
+          <span class="hero-drop-tag">Just dropped</span>
+          <div class="hero-badge">
+            <span class="ring" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
+            </span>
+            <span><b>Free 30-day returns</b><span>Try it at home, no risk</span></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- marquee -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <span>New season sneakers</span><span>Waxed outerwear</span><span>Everyday carry</span><span>Free express shipping</span><span>Ethically made</span>
+        <span>New season sneakers</span><span>Waxed outerwear</span><span>Everyday carry</span><span>Free express shipping</span><span>Ethically made</span>
+      </div>
+    </div>
+
+    <!-- categories -->
+    <section class="section" id="categories" aria-labelledby="cat-title">
+      <div class="shell">
+        <div class="section-head">
+          <span class="eyebrow">Shop by category</span>
+          <h2 id="cat-title">Find your fit, faster.</h2>
+          <p>Three edits, curated by our buyers each month. Everything in stock ships same day.</p>
+        </div>
+        <div class="cat-grid">
+          <a class="cat-card reveal" href="product.html">
+            <img src="cat-shoes.jpg" alt="White low-top sneakers worn with black trousers on dark gravel" width="600" height="700" style="object-position:50% 75%">
+            <div class="cat-body">
+              <span class="kicker">64 styles</span>
+              <h3>Sneakers</h3>
+              <span class="go">Shop sneakers
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+              </span>
+            </div>
+          </a>
+          <a class="cat-card reveal d1" href="#collection">
+            <img src="cat-bags.jpg" alt="A leather backpack photographed in soft studio light" width="600" height="700">
+            <div class="cat-body">
+              <span class="kicker">39 styles</span>
+              <h3>Bags &amp; Carry</h3>
+              <span class="go">Shop bags
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+              </span>
+            </div>
+          </a>
+          <a class="cat-card reveal d2" href="#collection">
+            <img src="cat-apparel.jpg" alt="Folded knit sweaters in muted tones" width="600" height="700">
+            <div class="cat-body">
+              <span class="kicker">112 styles</span>
+              <h3>Apparel</h3>
+              <span class="go">Shop apparel
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+              </span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- product grid -->
+    <section class="section" id="collection" style="padding-top:0" aria-labelledby="coll-title">
+      <div class="shell">
+        <div class="section-head">
+          <span class="eyebrow">New arrivals</span>
+          <h2 id="coll-title">This week&rsquo;s drop</h2>
+          <p>Eight new pieces added Friday. Filter to jump straight to what you&rsquo;re after.</p>
+        </div>
+
+        <div class="filter-bar" role="group" aria-label="Filter products by category">
+          <button class="chip active" data-filter="all">All</button>
+          <button class="chip" data-filter="sneakers">Sneakers</button>
+          <button class="chip" data-filter="bags">Bags</button>
+          <button class="chip" data-filter="apparel">Apparel</button>
+          <button class="chip" data-filter="accessories">Accessories</button>
+        </div>
+
+        <div class="product-grid" id="productGrid">
+          <!-- 1 -->
+          <article class="card-p reveal" data-category="sneakers">
+            <div class="card-p-media">
+              <span class="tag sale">Save 20%</span>
+              <button class="wishlist" aria-label="Add Ember Runner Low to wishlist" aria-pressed="false">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.5-9.2-9C1.3 8 2.6 5 5.6 4.6c2-.3 3.4.9 4.4 2.4 1-1.5 2.4-2.7 4.4-2.4 3 .4 4.3 3.4 2.8 6.4C19 15.5 12 20 12 20z"/></svg>
+              </button>
+              <a href="product.html"><img src="p1.jpg" alt="Ember Runner Low sneaker in bone white" width="600" height="600" loading="lazy"></a>
+            </div>
+            <div class="card-p-body">
+              <span class="card-p-cat">Sneakers</span>
+              <h3><a href="product.html">Ember Runner Low</a></h3>
+              <div class="card-p-rate"><span class="stars" aria-hidden="true"></span> 4.9 <span>(312)</span></div>
+              <div class="card-p-foot">
+                <span class="price on-sale">$128 <span class="was">$160</span></span>
+                <button class="add-btn" data-add="Ember Runner Low" aria-label="Add Ember Runner Low to cart">
+                  <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>
+                </button>
+              </div>
+            </div>
+          </article>
+          <!-- 2 -->
+          <article class="card-p reveal d1" data-category="sneakers">
+            <div class="card-p-media">
+              <span class="tag new">New</span>
+              <button class="wishlist" aria-label="Add Trailhead GTX to wishlist" aria-pressed="false">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.5-9.2-9C1.3 8 2.6 5 5.6 4.6c2-.3 3.4.9 4.4 2.4 1-1.5 2.4-2.7 4.4-2.4 3 .4 4.3 3.4 2.8 6.4C19 15.5 12 20 12 20z"/></svg>
+              </button>
+              <a href="product.html"><img src="p2.jpg" alt="Trailhead GTX running sneaker in white and orange" width="600" height="600" loading="lazy"></a>
+            </div>
+            <div class="card-p-body">
+              <span class="card-p-cat">Sneakers</span>
+              <h3><a href="product.html">Trailhead GTX</a></h3>
+              <div class="card-p-rate"><span class="stars" aria-hidden="true"></span> 4.8 <span>(96)</span></div>
+              <div class="card-p-foot">
+                <span class="price">$145</span>
+                <button class="add-btn" data-add="Trailhead GTX" aria-label="Add Trailhead GTX to cart">
+                  <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>
+                </button>
+              </div>
+            </div>
+          </article>
+          <!-- 3 -->
+          <article class="card-p reveal d2" data-category="bags">
+            <div class="card-p-media">
+              <button class="wishlist" aria-label="Add Marlowe Leather Crossbody to wishlist" aria-pressed="false">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.5-9.2-9C1.3 8 2.6 5 5.6 4.6c2-.3 3.4.9 4.4 2.4 1-1.5 2.4-2.7 4.4-2.4 3 .4 4.3 3.4 2.8 6.4C19 15.5 12 20 12 20z"/></svg>
+              </button>
+              <a href="product.html"><img src="p3.jpg" alt="Marlowe tan leather crossbody bag" width="600" height="600" loading="lazy"></a>
+            </div>
+            <div class="card-p-body">
+              <span class="card-p-cat">Bags</span>
+              <h3><a href="product.html">Marlowe Leather Crossbody</a></h3>
+              <div class="card-p-rate"><span class="stars" aria-hidden="true"></span> 4.9 <span>(148)</span></div>
+              <div class="card-p-foot">
+                <span class="price">$189</span>
+                <button class="add-btn" data-add="Marlowe Leather Crossbody" aria-label="Add Marlowe Leather Crossbody to cart">
+                  <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>
+                </button>
+              </div>
+            </div>
+          </article>
+          <!-- 4 -->
+          <article class="card-p reveal d3" data-category="accessories">
+            <div class="card-p-media">
+              <button class="wishlist" aria-label="Add Cassette Round Sunglasses to wishlist" aria-pressed="false">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.5-9.2-9C1.3 8 2.6 5 5.6 4.6c2-.3 3.4.9 4.4 2.4 1-1.5 2.4-2.7 4.4-2.4 3 .4 4.3 3.4 2.8 6.4C19 15.5 12 20 12 20z"/></svg>
+              </button>
+              <a href="product.html"><img src="p4.jpg" alt="Cassette Round sunglasses with green lenses and a gold frame" width="600" height="600" loading="lazy"></a>
+            </div>
+            <div class="card-p-body">
+              <span class="card-p-cat">Accessories</span>
+              <h3><a href="product.html">Cassette Round</a></h3>
+              <div class="card-p-rate"><span class="stars" aria-hidden="true"></span> 4.7 <span>(53)</span></div>
+              <div class="card-p-foot">
+                <span class="price">$74</span>
+                <button class="add-btn" data-add="Cassette Round" aria-label="Add Cassette Round to cart">
+                  <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>
+                </button>
+              </div>
+            </div>
+          </article>
+          <!-- 5 -->
+          <article class="card-p reveal" data-category="accessories">
+            <div class="card-p-media">
+              <button class="wishlist" aria-label="Add Field Chrono Watch to wishlist" aria-pressed="false">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.5-9.2-9C1.3 8 2.6 5 5.6 4.6c2-.3 3.4.9 4.4 2.4 1-1.5 2.4-2.7 4.4-2.4 3 .4 4.3 3.4 2.8 6.4C19 15.5 12 20 12 20z"/></svg>
+              </button>
+              <a href="product.html"><img src="p5.jpg" alt="Field Chrono wristwatch on a leather strap" width="600" height="600" loading="lazy"></a>
+            </div>
+            <div class="card-p-body">
+              <span class="card-p-cat">Accessories</span>
+              <h3><a href="product.html">Field Chrono Watch</a></h3>
+              <div class="card-p-rate"><span class="stars" aria-hidden="true"></span> 5.0 <span>(71)</span></div>
+              <div class="card-p-foot">
+                <span class="price">$210</span>
+                <button class="add-btn" data-add="Field Chrono Watch" aria-label="Add Field Chrono Watch to cart">
+                  <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>
+                </button>
+              </div>
+            </div>
+          </article>
+          <!-- 6 -->
+          <article class="card-p reveal d1" data-category="apparel">
+            <div class="card-p-media">
+              <span class="tag sale">Save 20%</span>
+              <button class="wishlist" aria-label="Add Vantage Denim Jacket to wishlist" aria-pressed="false">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.5-9.2-9C1.3 8 2.6 5 5.6 4.6c2-.3 3.4.9 4.4 2.4 1-1.5 2.4-2.7 4.4-2.4 3 .4 4.3 3.4 2.8 6.4C19 15.5 12 20 12 20z"/></svg>
+              </button>
+              <a href="product.html"><img src="p6.jpg" alt="Vantage washed denim jacket" width="600" height="600" loading="lazy"></a>
+            </div>
+            <div class="card-p-body">
+              <span class="card-p-cat">Apparel</span>
+              <h3><a href="product.html">Vantage Denim Jacket</a></h3>
+              <div class="card-p-rate"><span class="stars" aria-hidden="true"></span> 4.6 <span>(88)</span></div>
+              <div class="card-p-foot">
+                <span class="price on-sale">$118 <span class="was">$148</span></span>
+                <button class="add-btn" data-add="Vantage Denim Jacket" aria-label="Add Vantage Denim Jacket to cart">
+                  <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>
+                </button>
+              </div>
+            </div>
+          </article>
+          <!-- 7 -->
+          <article class="card-p reveal d2" data-category="bags">
+            <div class="card-p-media">
+              <span class="tag new">New</span>
+              <button class="wishlist" aria-label="Add Basecamp 22L Backpack to wishlist" aria-pressed="false">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.5-9.2-9C1.3 8 2.6 5 5.6 4.6c2-.3 3.4.9 4.4 2.4 1-1.5 2.4-2.7 4.4-2.4 3 .4 4.3 3.4 2.8 6.4C19 15.5 12 20 12 20z"/></svg>
+              </button>
+              <a href="product.html"><img src="p7.jpg" alt="Basecamp 22 litre canvas backpack in grey with tan leather straps, worn on a forest trail" width="600" height="600" loading="lazy"></a>
+            </div>
+            <div class="card-p-body">
+              <span class="card-p-cat">Bags</span>
+              <h3><a href="product.html">Basecamp 22L Backpack</a></h3>
+              <div class="card-p-rate"><span class="stars" aria-hidden="true"></span> 4.8 <span>(204)</span></div>
+              <div class="card-p-foot">
+                <span class="price">$96</span>
+                <button class="add-btn" data-add="Basecamp 22L Backpack" aria-label="Add Basecamp 22L Backpack to cart">
+                  <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>
+                </button>
+              </div>
+            </div>
+          </article>
+          <!-- 8 -->
+          <article class="card-p reveal d3" data-category="apparel">
+            <div class="card-p-media">
+              <button class="wishlist" aria-label="Add Prospect Rib Beanie to wishlist" aria-pressed="false">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.5-9.2-9C1.3 8 2.6 5 5.6 4.6c2-.3 3.4.9 4.4 2.4 1-1.5 2.4-2.7 4.4-2.4 3 .4 4.3 3.4 2.8 6.4C19 15.5 12 20 12 20z"/></svg>
+              </button>
+              <a href="product.html"><img src="p8.jpg" alt="Prospect ribbed knit beanie in amber" width="600" height="600" loading="lazy"></a>
+            </div>
+            <div class="card-p-body">
+              <span class="card-p-cat">Apparel</span>
+              <h3><a href="product.html">Prospect Rib Beanie</a></h3>
+              <div class="card-p-rate"><span class="stars" aria-hidden="true"></span> 4.7 <span>(140)</span></div>
+              <div class="card-p-foot">
+                <span class="price">$38</span>
+                <button class="add-btn" data-add="Prospect Rib Beanie" aria-label="Add Prospect Rib Beanie to cart">
+                  <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>
+                </button>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div class="grid-cta">
+          <a href="product.html" class="btn-e btn-ghost btn-lg">View full catalog</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- promo / sale -->
+    <section class="promo" id="sale" aria-labelledby="sale-title">
+      <div class="promo-grid">
+        <div class="promo-media">
+          <img src="promo.jpg" alt="Flat lay of jeans, a knit sweater, glasses and sandals" width="1200" height="1200" loading="lazy">
+        </div>
+        <div class="promo-copy">
+          <span class="eyebrow on-ink">Mid-season sale</span>
+          <h2 id="sale-title">Up to <em>40% off</em> the pieces everyone&rsquo;s reaching for.</h2>
+          <p>Ends Sunday at midnight. Discount applies automatically at checkout &mdash; stack it with the code below for an extra 10% on full-price styles.</p>
+          <div class="countdown" id="countdown" aria-hidden="true">
+            <div class="count-cell"><b data-c="days">02</b><span>Days</span></div>
+            <div class="count-cell"><b data-c="hours">08</b><span>Hrs</span></div>
+            <div class="count-cell"><b data-c="mins">45</b><span>Min</span></div>
+            <div class="count-cell"><b data-c="secs">30</b><span>Sec</span></div>
+          </div>
+          <div class="promo-code">
+            <span>Code</span>
+            <b id="promoCode">EMBER10</b>
+            <button class="copy-code" id="copyCode" aria-label="Copy discount code EMBER10">Copy</button>
+          </div>
+          <br>
+          <a href="#collection" class="btn-e btn-ghost on-ink btn-lg">Shop the sale</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- benefits -->
+    <section class="section benefits" aria-labelledby="ben-title">
+      <div class="shell">
+        <div class="section-head center">
+          <span class="eyebrow">Why Shopfront</span>
+          <h2 id="ben-title">Shopping that respects your time.</h2>
+        </div>
+        <div class="benefit-grid">
+          <div class="benefit reveal">
+            <span class="ic" aria-hidden="true">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M1 3h13v11H1zM14 7h4l3 3v4h-7z"/><circle cx="6" cy="18" r="1.8"/><circle cx="17.5" cy="18" r="1.8"/></svg>
+            </span>
+            <h3>Free express shipping</h3>
+            <p>On every order over $75, delivered in 48 hours by courier &mdash; tracked door to door.</p>
+          </div>
+          <div class="benefit reveal d1">
+            <span class="ic" aria-hidden="true">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+            </span>
+            <h3>30-day easy returns</h3>
+            <p>Changed your mind? Send it back free within 30 days for a full, no-questions refund.</p>
+          </div>
+          <div class="benefit reveal d2">
+            <span class="ic" aria-hidden="true">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8 3v6c0 5-3.5 8.5-8 11-4.5-2.5-8-6-8-11V5z"/><path d="M9 12l2 2 4-4"/></svg>
+            </span>
+            <h3>Secure checkout</h3>
+            <p>256-bit encrypted payments with Visa, Mastercard, Apple&nbsp;Pay and Klarna at checkout.</p>
+          </div>
+          <div class="benefit reveal d3">
+            <span class="ic" aria-hidden="true">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.4 4.9 5.4.8-3.9 3.8.9 5.4L12 15.9 7.2 17.7l.9-5.4L4.2 8.5l5.4-.8z"/></svg>
+            </span>
+            <h3>Genuine, guaranteed</h3>
+            <p>Every item is sourced direct from the brand or maker &mdash; authenticity verified, always.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- reviews -->
+    <section class="section" id="reviews" aria-labelledby="rev-title">
+      <div class="shell">
+        <div class="section-head center">
+          <span class="eyebrow">4.9 out of 5 · 14,200 reviews</span>
+          <h2 id="rev-title">Loved by people who hate returns.</h2>
+        </div>
+        <div class="review-grid">
+          <figure class="review reveal">
+            <span class="stars" aria-label="Rated 5 out of 5"></span>
+            <blockquote>&ldquo;The Ember Runners are the first sneakers I&rsquo;ve bought online that fit true to size. Ordered Tuesday, wore them Thursday.&rdquo;</blockquote>
+            <figcaption class="review-by">
+              <span class="avatar" style="background:#2743e6" aria-hidden="true">MR</span>
+              <span><b>Maya R.</b><span>Portland, OR</span></span>
+              <span class="verified">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Verified
+              </span>
+            </figcaption>
+          </figure>
+          <figure class="review reveal d1">
+            <span class="stars" aria-label="Rated 5 out of 5"></span>
+            <blockquote>&ldquo;Packaging was gorgeous and the leather crossbody is even nicer in person. Returns are genuinely one-click &mdash; not that I needed it.&rdquo;</blockquote>
+            <figcaption class="review-by">
+              <span class="avatar" style="background:#ff5636" aria-hidden="true">DK</span>
+              <span><b>Devin K.</b><span>Austin, TX</span></span>
+              <span class="verified">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Verified
+              </span>
+            </figcaption>
+          </figure>
+          <figure class="review reveal d2">
+            <span class="stars" aria-label="Rated 5 out of 5"></span>
+            <blockquote>&ldquo;I&rsquo;ve ordered four times now. Fast delivery, honest sizing charts, and their support answered me in minutes. My default store.&rdquo;</blockquote>
+            <figcaption class="review-by">
+              <span class="avatar" style="background:#17181d" aria-hidden="true">SL</span>
+              <span><b>Sofia L.</b><span>Chicago, IL</span></span>
+              <span class="verified">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Verified
+              </span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- newsletter -->
+    <section class="section newsletter" aria-labelledby="news-title">
+      <div class="shell news-inner">
+        <div>
+          <span class="eyebrow on-ink">Join the list</span>
+          <h2 id="news-title">Get 10% off your first order.</h2>
+          <p class="lead">Early access to drops, restock alerts and members-only sizes. One email a week, unsubscribe anytime.</p>
+        </div>
+        <form class="news-form" id="newsForm" novalidate>
+          <div class="field-row">
+            <label for="newsEmail" class="visually-hidden" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Email address</label>
+            <input type="email" id="newsEmail" name="email" placeholder="you@email.com" autocomplete="email" required>
+            <button type="submit" class="btn-e">Get my 10%</button>
+          </div>
+          <p class="news-msg" id="newsMsg" role="status" aria-live="polite"></p>
+          <p class="news-note">By subscribing you agree to our privacy policy. No spam, ever.</p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- footer -->
+  <footer class="site-footer">
+    <div class="shell">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a class="brand" href="index.html">
+            <span class="mark" aria-hidden="true">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8l1.4-3.2A2 2 0 0 1 7.2 3.6h9.6a2 2 0 0 1 1.8 1.2L20 8M4 8h16v10.4A1.6 1.6 0 0 1 18.4 20H5.6A1.6 1.6 0 0 1 4 18.4V8zM9 12a3 3 0 0 0 6 0"/></svg>
+            </span>
+            Shopfront
+          </a>
+          <p>A modern storefront for sneakers, bags and apparel &mdash; curated by real buyers, shipped fast, backed by an honest return policy.</p>
+          <div class="pay-row" aria-label="Accepted payment methods">
+            <span class="pay-chip">VISA</span>
+            <span class="pay-chip">MC</span>
+            <span class="pay-chip">AMEX</span>
+            <span class="pay-chip">PAYPAL</span>
+            <span class="pay-chip">KLARNA</span>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Shop</h4>
+          <ul>
+            <li><a href="#collection">New arrivals</a></li>
+            <li><a href="product.html">Sneakers</a></li>
+            <li><a href="#categories">Bags &amp; carry</a></li>
+            <li><a href="#categories">Apparel</a></li>
+            <li><a href="#sale">Sale</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Help</h4>
+          <ul>
+            <li><a href="#">Shipping &amp; delivery</a></li>
+            <li><a href="#">Returns &amp; refunds</a></li>
+            <li><a href="#">Size guide</a></li>
+            <li><a href="#">Track my order</a></li>
+            <li><a href="#">Contact us</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Company</h4>
+          <ul>
+            <li><a href="#">Our story</a></li>
+            <li><a href="#">Sustainability</a></li>
+            <li><a href="#">Careers</a></li>
+            <li><a href="#">Store locator</a></li>
+            <li><a href="#">Gift cards</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Shopfront. Free template by <a href="https://uicookies.com" rel="noopener">uiCookies</a>.</span>
+        <div class="socials">
+          <a href="#" aria-label="Shopfront on Instagram">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="3.6"/><circle cx="17.4" cy="6.6" r="1" fill="currentColor" stroke="none"/></svg>
+          </a>
+          <a href="#" aria-label="Shopfront on X">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 3h3l-6.6 7.6L21.8 21h-5.9l-4.6-6-5.3 6H3l7-8L2.6 3h6l4.2 5.5L17.5 3zm-1 16h1.6L7.6 4.7H5.9L16.5 19z"/></svg>
+          </a>
+          <a href="#" aria-label="Shopfront on TikTok">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M16 3c.3 2.1 1.5 3.7 3.6 4v2.6c-1.3 0-2.5-.4-3.6-1v5.9a5.7 5.7 0 1 1-5.7-5.7c.3 0 .6 0 .9.1v2.7a3 3 0 1 0 2.1 2.9V3H16z"/></svg>
+          </a>
+          <a href="#" aria-label="Shopfront on Pinterest">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-3.6 19.3c-.1-.8-.1-2 0-2.9l1.2-5s-.3-.6-.3-1.5c0-1.4.8-2.4 1.8-2.4.9 0 1.3.6 1.3 1.4 0 .9-.6 2.2-.9 3.4-.2 1 .5 1.8 1.5 1.8 1.8 0 3-2.3 3-5 0-2.1-1.4-3.6-3.9-3.6a4.5 4.5 0 0 0-4.7 4.5c0 .9.3 1.5.7 2 .2.2.2.3.1.5l-.2.9c-.1.3-.3.4-.6.2-1.2-.5-1.7-1.9-1.7-3.4 0-2.5 2.1-5.6 6.4-5.6 3.4 0 5.7 2.5 5.7 5.2 0 3.5-2 6.2-4.9 6.2-1 0-1.9-.5-2.2-1.1l-.6 2.4c-.2.8-.7 1.7-1.1 2.4A10 10 0 1 0 12 2z"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- toast host -->
+  <div class="toast-wrap" id="toastWrap" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="js/vendor/bootstrap.bundle.min.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
