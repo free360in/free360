@@ -1144,6 +1144,15 @@
 
         </label>
 
+        <div class="wide" id="deliveryModeBlock" style="margin:16px 0;padding:18px;border:1px solid #cbd5e1;border-radius:18px;background:#f8fafc;color:#23364b">
+          <label for="deliveryModeSelect" style="display:block;font-weight:800;margin-bottom:10px">Delivery Method</label>
+          <select name="deliveryMode" id="deliveryModeSelect" style="width:100%;min-height:48px;border-radius:12px;border:1px solid #cbd5e1;background:#fff;color:#23364b;padding:10px">
+            <option value="standard">Standard Home Delivery</option>
+          </select>
+          <p id="bengaluruOfferHint" style="margin:10px 0 0;font-size:13px;line-height:1.55" aria-live="polite">Enter your delivery city, state and PIN to check local offers.</p>
+          <p id="bengaluruOrderEstimate" style="margin:8px 0 0;font-weight:800;font-size:14px" aria-live="polite"></p>
+        </div>
+
         <label class="wide">
 
           Payment Option
@@ -1244,7 +1253,8 @@
 
 <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
 
-<script src="script.js?v=3" defer></script>
+<script src="script.js?v=4" defer></script>
+<script src="bengaluru-checkout.js?v=1" defer></script>
 
 </body>
 </html>

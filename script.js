@@ -2533,6 +2533,8 @@ checkoutForm?.addEventListener(
 
     };
 
+    const deliveryMode = get('deliveryMode') || 'standard';
+
     const advance = get('advance');
 
     if (
@@ -2613,7 +2615,9 @@ checkoutForm?.addEventListener(
 
             advance,
 
-            paymentOption: advance
+            paymentOption: advance,
+
+            deliveryMode
 
           })
 
