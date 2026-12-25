@@ -19,6 +19,9 @@ const money = value =>
   `₹${Number(value || 0).toLocaleString('en-IN')}`;
 
 let selectedDevice = '';
+try {
+  selectedDevice = sessionStorage.getItem('free360_selected_device') || '';
+} catch {}
 
 // =========================================
 // HTML SECURITY
@@ -933,6 +936,14 @@ const searchDropdown = $('#searchDropdown');
 const searchResults = $('#searchResults');
 const searchClear = $('#searchClear');
 
+if (selectedDevice) {
+  if (searchInput) searchInput.value = selectedDevice;
+  const selected = $('#selectedDevice');
+  const name = $('#selectedDeviceName');
+  if (selected) selected.hidden = false;
+  if (name) name.textContent = selectedDevice + ' — compatibility not yet verified';
+}
+
 const normalize = value =>
   String(value || '')
     .toLowerCase()
@@ -1088,6 +1099,9 @@ function chooseDevice(brand, model) {
     !normalize(model).startsWith(normalize(brand))
       ? `${brand} ${model}`
       : model;
+  try {
+    sessionStorage.setItem('free360_selected_device', selectedDevice);
+  } catch {}
 
   if (searchInput) {
     searchInput.value = selectedDevice;
@@ -1534,6 +1548,9 @@ $('#changeDevice')?.addEventListener(
   () => {
 
     selectedDevice = '';
+    try {
+      sessionStorage.removeItem('free360_selected_device');
+    } catch {}
 
     if ($('#selectedDevice')) {
 
@@ -2893,3 +2910,4 @@ syncBodyScroll();
 // =========================================
 const checkoutReturn =   new URLSearchParams(window.location.search).get('checkout') === '1';  if (checkoutReturn) {   window.history.replaceState({}, document.title, '/index.html');    window.setTimeout(() => {     openCheckout();   }, 300); }  async function updateAccountButton() {   const button = $('#accountButton');   const text = $('#accountButtonText');    if (!button || !text) return;    try {     const response = await fetch('/api/auth/me', {       credentials: 'same-origin',       cache: 'no-store',       headers: {         Accept: 'application/json'       }     });      const session = await response.json().catch(() => ({}));      if (       response.ok &&       session.authenticated !== false &&       session.user     ) {       text.textContent = 'My Account';        button.onclick = () => {         window.location.href = '/dashboard.html';       };     } else {       text.textContent = 'Login';        button.onclick = () => {         window.location.href = '/login.html';       };     }    } catch {     text.textContent = 'Login';      button.onclick = () => {       window.location.href = '/login.html';     };   } }  async function setupAccountMenu() {   const accountButton = $('#accountButton');   const accountMenu = $('#accountMenu');   const dashboardLink = $('#accountDashboardLink');   const loginLink = $('#accountLoginLink');   const logoutButton = $('#accountLogoutButton');    if (!accountButton || !accountMenu) return;    let loggedIn = false;    try {     const response = await fetch('/api/auth/me', {       credentials: 'same-origin',       cache: 'no-store',       headers: {         Accept: 'application/json'       }     });      const session = await response.json().catch(() => ({}));      loggedIn =       response.ok &&       session.authenticated !== false &&       session.user;    } catch {     loggedIn = false;   }    if (loggedIn) {     dashboardLink.hidden = false;     logoutButton.hidden = false;     loginLink.hidden = true;   } else {     dashboardLink.hidden = true;     logoutButton.hidden = true;     loginLink.hidden = false;   }    accountButton.addEventListener('click', event => {     event.stopPropagation();      const isOpen = !accountMenu.hidden;     accountMenu.hidden = isOpen;     accountButton.setAttribute(       'aria-expanded',       String(!isOpen)     );   });    document.addEventListener('click', () => {     accountMenu.hidden = true;     accountButton.setAttribute(       'aria-expanded',       'false'     );   });    logoutButton.addEventListener('click', async () => {     logoutButton.disabled = true;      try {       await fetch('/api/auth/logout', {         method: 'POST',         credentials: 'same-origin',         headers: {           Accept: 'application/json'         }       });        window.location.href = '/index.html';      } catch {       logoutButton.disabled = false;       alert('Logout failed. Please try again.');     }   }); }  setupAccountMenu();  // FREE360 SAVED CHECKOUT ADDRESS  const SAVED_CHECKOUT_KEY = 'free360_saved_checkout_address';  function saveCheckoutAddress() {   const form = $('#checkoutForm');   if (!form) return;    const fields = [     'phone',     'houseFlat',     'area',     'landmark',     'state',     'city',     'pincode'   ];    const saved = {};    fields.forEach(name => {     const input = form.querySelector(`[name="${name}"]`);     if (input) saved[name] = input.value;   });    try {     localStorage.setItem(       SAVED_CHECKOUT_KEY,       JSON.stringify(saved)     );   } catch {} }  function restoreCheckoutAddress() {   const form = $('#checkoutForm');   if (!form) return;    try {     const saved = JSON.parse(       localStorage.getItem(SAVED_CHECKOUT_KEY) || '{}'     );      Object.entries(saved).forEach(([name, value]) => {       const input = form.querySelector(`[name="${name}"]`);        if (input && value) {         input.value = value;       }     });      updateCitySuggestions();    } catch {} }  $('#checkoutForm')?.addEventListener(   'input',   saveCheckoutAddress );  $('#checkout')?.addEventListener(   'click',   () => {     window.setTimeout(restoreCheckoutAddress, 400);   } );  function showSavedAddressOption() {   const box = $('#savedAddressBox');   const text = $('#savedAddressText');    if (!box || !text) return;    try {     const saved = JSON.parse(       localStorage.getItem(SAVED_CHECKOUT_KEY) || '{}'     );      const address = [       saved.houseFlat,       saved.area,       saved.landmark,       saved.city,       saved.state,       saved.pincode     ].filter(Boolean).join(', ');      if (address) {       text.textContent =         `${saved.phone ? '+91 ' + saved.phone + ' · ' : ''}${address}`;        box.hidden = false;     } else {       box.hidden = true;     }    } catch {     box.hidden = true;   } }  $('#useSavedAddress')?.addEventListener(   'click',   () => {     restoreCheckoutAddress();     showSavedAddressOption();   } );  $('#addNewAddress')?.addEventListener(   'click',   () => {     const form = $('#checkoutForm');      [       'phone',       'houseFlat',       'area',       'landmark',       'state',       'city',       'pincode'     ].forEach(name => {       const input = form?.querySelector(`[name="${name}"]`);       if (input) input.value = '';     });      $('#savedAddressBox').hidden = true;   } );  const savedAddressObserver = new MutationObserver(() => {   const modal = $('#checkoutModal');    if (modal && !modal.hidden) {     window.setTimeout(() => {       showSavedAddressOption();     }, 150);   } });  if ($('#checkoutModal')) {   savedAddressObserver.observe($('#checkoutModal'), {     attributes: true,     attributeFilter: ['hidden']   }); }  function showSavedAddressOption() {   const box = $('#savedAddressBox');   const text = $('#savedAddressText');    if (!box || !text) return;    try {     const saved = JSON.parse(       localStorage.getItem(SAVED_CHECKOUT_KEY) || '{}'     );      const address = [       saved.houseFlat,       saved.area,       saved.landmark,       saved.city,       saved.state,       saved.pincode     ].filter(Boolean).join(', ');      if (!address) {       box.hidden = true;       return;     }      text.textContent =       `${saved.phone ? '+91 ' + saved.phone + ' · ' : ''}${address}`;      box.hidden = false;    } catch {     box.hidden = true;   } }  window.setTimeout(() => {   showSavedAddressOption(); }, 800);  document.addEventListener('click', event => {   const useButton = event.target.closest('#useSavedAddress');   const newButton = event.target.closest('#addNewAddress');    if (useButton) {     restoreCheckoutAddress();      const box = $('#savedAddressBox');     if (box) box.hidden = false;      setCheckoutMessage(       'Saved delivery address selected.',       'success'     );   }    if (newButton) {     const form = $('#checkoutForm');      [       'phone',       'houseFlat',       'area',       'landmark',       'state',       'city',       'pincode'     ].forEach(name => {       const input = form?.querySelector(`[name="${name}"]`);       if (input) input.value = '';     });      const box = $('#savedAddressBox');     if (box) box.hidden = true;      setCheckoutMessage(       'Enter your new delivery address.',       'info'     );   } });  $('#checkoutForm')?.addEventListener(   'change',   saveCheckoutAddress );  window.setTimeout(() => {   showSavedAddressOption(); }, 300);  // END OF FREE360 COMPLETE JAVASCRIPT
 // =========================================
+
