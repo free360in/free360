@@ -876,11 +876,7 @@ button:disabled {
 
     </form>    <form id="signupForm" method="post" hidden>
 
-      <div id="mobileSignupNotice" class="message" hidden>
-        Mobile OTP registration is temporarily unavailable.
-        Please create your account using email.
-        Existing mobile customers can sign in using their password.
-      </div>
+      <div id="mobileSignupPanel" hidden>    <div class="field">     <label for="mobileSignupName">Full Name</label>      <input       id="mobileSignupName"       type="text"       autocomplete="name"       minlength="2"       maxlength="100"       placeholder="Enter your full name">   </div>    <button     id="sendMobileSignupOTP"     class="btn"     type="button">     Verify Mobile Number   </button>    <div id="mobileSignupVerified" class="verified" hidden>     ✓ Mobile number verified   </div>    <div class="field">     <label for="mobileSignupPassword">Create Password</label>      <input       id="mobileSignupPassword"       type="password"       minlength="8"       maxlength="128"       placeholder="Minimum 8 characters">   </div>    <div class="field">     <label for="mobileSignupConfirmPassword">       Confirm Password     </label>      <input       id="mobileSignupConfirmPassword"       type="password"       minlength="8"       maxlength="128"       placeholder="Re-enter password">   </div>    <button     id="mobileSignupButton"     class="btn primary"     type="button"     disabled>     Create Account →   </button>  </div>
 
       <fieldset
         id="signupFields"
@@ -1640,7 +1636,7 @@ function updateMethod() {
   const mobileSignup =
     mode === 'signup' && !emailSelected;
 
-  $('mobileSignupNotice').hidden = !mobileSignup;
+  $('mobileSignupPanel').hidden = !mobileSignup;
   $('signupFields').hidden = mobileSignup;
 
   refreshControls();
@@ -2063,7 +2059,7 @@ async function initialize() {
   setMode('login');
 }
 
-initialize();
+let mobileSignupToken = ''; let mobileSignupPhone = '';  $('sendMobileSignupOTP').addEventListener('click', () => {    if (typeof window.openMobileSignupOTP !== 'function') {     showMessage(       'Mobile verification service is not loaded.',       'error'     );     return;   }    window.openMobileSignupOTP(     result => {       mobileSignupToken = result.verificationToken; mobileSignupPhone = result.phone;        $('mobileSignupVerified').hidden = false; $('mobileSignupButton').disabled = false; $('mobileSignupButton').disabled = false;        showMessage(         'Mobile number verified. You can create your account now.',         'success'       );        refreshControls();     },     error => {       showMessage(         error || 'Mobile verification failed.',         'error'       );     }   );  });  $('mobileSignupButton').addEventListener('click', async () => {    if (busy || redirecting) return;    const fullName =     $('mobileSignupName').value.trim();    const password =     $('mobileSignupPassword').value;    const confirmPassword =     $('mobileSignupConfirmPassword').value;    if (fullName.length < 2) {     showMessage('Please enter your full name.', 'error');     return;   }    if (!mobileSignupPhone || !mobileSignupToken) {     showMessage(       'Please verify your mobile number first.',       'error'     );     return;   }    if (!validPassword(password)) {     showMessage(       'Password must contain 8 to 128 characters.',       'error'     );     return;   }    if (password !== confirmPassword) {     showMessage('Passwords do not match.', 'error');     return;   }    if (!$('mobileSignupConsent').checked) {     showMessage(       'Please accept the Privacy Policy.',       'error'     );     return;   }    clearMessage();   setBusy(true);    try {      await api('register-mobile', {       fullName,       phone: mobileSignupPhone,       password,       verificationToken: mobileSignupToken     });      setBusy(false);     setMode('login');     setMethod('mobile');      $('loginMobile').value = mobileSignupPhone;      showMessage(       'Account created successfully. Please log in.',       'success'     );    } catch (error) {      showMessage(       error.message ||       'Unable to create your account.',       'error'     );    } finally {     setBusy(false);   }  });  $('mobileSignupButton').addEventListener('click', async () => {    if (busy || redirecting) return;    const fullName =     $('mobileSignupName').value.trim();    const password =     $('mobileSignupPassword').value;    const confirmPassword =     $('mobileSignupConfirmPassword').value;    if (fullName.length < 2) {     showMessage('Please enter your full name.', 'error');     return;   }    if (!mobileSignupPhone || !mobileSignupToken) {     showMessage(       'Please verify your mobile number first.',       'error'     );     return;   }    if (!validPassword(password)) {     showMessage(       'Password must contain 8 to 128 characters.',       'error'     );     return;   }    if (password !== confirmPassword) {     showMessage('Passwords do not match.', 'error');     return;   }    if (!$('mobileSignupConsent').checked) {     showMessage(       'Please accept the Privacy Policy.',       'error'     );     return;   }    clearMessage();   setBusy(true);    try {      await api('register-mobile', {       fullName,       phone: mobileSignupPhone,       password,       verificationToken: mobileSignupToken     });      setBusy(false);     setMode('login');     setMethod('mobile');      $('loginMobile').value = mobileSignupPhone;      showMessage(       'Account created successfully. Please log in.',       'success'     );    } catch (error) {      showMessage(       error.message ||       'Unable to create your account.',       'error'     );    } finally {     setBusy(false);   }  });  initialize();
 </script>
 
 </body>
