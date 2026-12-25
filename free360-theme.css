@@ -452,3 +452,62 @@ input, select, textarea {
   .products, .product-grid, .shop-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 12px !important; }
   .product-card { border-radius: 8px !important; }
 }
+
+
+/* FINAL THEME NORMALIZATION — remove old custom sizing/contrast overrides */
+:root {
+  --theme-page: #f7f8fa;
+  --theme-card: #ffffff;
+  --theme-ink: #17202a;
+  --theme-muted: #68737d;
+  --theme-line: #e5e8eb;
+  --theme-blue: #1769aa;
+  --theme-orange: #ef7d22;
+  --theme-radius: 10px;
+  --theme-shadow: 0 8px 24px rgba(20,35,50,.07);
+}
+html, body { background: var(--theme-page) !important; color: var(--theme-ink) !important; }
+* { box-shadow: none; }
+button, input, select, textarea { font: inherit; max-width: 100%; }
+button, .btn, .add-btn, .buy-btn, .buy-now, #checkout, #payNow {
+  width: auto !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+  min-height: 44px !important;
+  height: auto !important;
+  border-radius: 8px !important;
+  box-shadow: none !important;
+}
+input, select, textarea {
+  width: 100% !important;
+  min-width: 0 !important;
+  height: auto !important;
+  min-height: 46px !important;
+  border-radius: 8px !important;
+}
+.container, .section, .page, main {
+  max-width: 1180px !important;
+  width: 100% !important;
+  margin-inline: auto !important;
+}
+.product, .product-card, .card, .form-card, .contact-card, .policy-card, .auth-card {
+  border-radius: var(--theme-radius) !important;
+  background: var(--theme-card) !important;
+  border: 1px solid var(--theme-line) !important;
+}
+.add-btn, .add-to-cart, #checkout, #payNow {
+  background: var(--theme-blue) !important;
+  border-color: var(--theme-blue) !important;
+  color: #fff !important;
+}
+.buy-btn, .buy-now, #buyNow {
+  background: var(--theme-orange) !important;
+  border-color: var(--theme-orange) !important;
+  color: #fff !important;
+}
+@media (max-width: 700px) {
+  .container, .section, .page, main { padding-inline: 14px !important; }
+  button, .btn, .add-btn, .buy-btn, .buy-now, #checkout, #payNow {
+    width: 100% !important;
+  }
+}
