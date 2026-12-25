@@ -390,3 +390,65 @@ body:has(.container) > footer { background: var(--theme-slate-dark) !important; 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
 }
+
+
+/* FREE360 storefront layer — clean WooCommerce/Shoptimizer-inspired visual system. */
+:root {
+  --shop-page: #f7f8fa;
+  --shop-card: #fff;
+  --shop-ink: #17202a;
+  --shop-muted: #68737d;
+  --shop-line: #e5e8eb;
+  --shop-blue: #1769aa;
+  --shop-orange: #ef7d22;
+  --shop-radius: 10px;
+}
+
+html { background: var(--shop-page); }
+body { background: var(--shop-page); color: var(--shop-ink); }
+
+.site-header, header, .header, .topbar {
+  background: #fff !important;
+  border-bottom: 1px solid var(--shop-line) !important;
+  box-shadow: 0 2px 12px rgba(20, 35, 50, .06) !important;
+}
+
+.announcement { background: var(--shop-blue) !important; color: #fff !important; }
+
+main, .page, .content, .container { color: var(--shop-ink); }
+
+.card, .product-card, .form-card, .contact-card, .policy-card, .auth-card {
+  background: var(--shop-card) !important;
+  border: 1px solid var(--shop-line) !important;
+  border-radius: var(--shop-radius) !important;
+  box-shadow: 0 8px 24px rgba(20, 35, 50, .07) !important;
+}
+
+button, .btn, .add-btn, .primary-btn, .cta {
+  border-radius: 7px !important;
+  font-weight: 700;
+  transition: transform .18s ease, box-shadow .18s ease, background .18s ease;
+}
+button:hover, .btn:hover, .add-btn:hover, .cta:hover { transform: translateY(-1px); }
+
+input, select, textarea {
+  background: #fff !important;
+  border: 1px solid #d8dee4 !important;
+  border-radius: 7px !important;
+  color: var(--shop-ink) !important;
+}
+
+.add-btn, #checkout, #payNow { background: var(--shop-blue) !important; color: #fff !important; }
+.buy-now, .buy-btn { background: var(--shop-orange) !important; color: #fff !important; }
+
+.products, .product-grid, .shop-grid { gap: 22px !important; }
+.product-card img, .product-image { border-radius: 8px 8px 0 0; }
+
+@media (max-width: 900px) {
+  .container, main, .page { padding-left: 22px !important; padding-right: 22px !important; }
+}
+@media (max-width: 600px) {
+  .container, main, .page { padding-left: 14px !important; padding-right: 14px !important; }
+  .products, .product-grid, .shop-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 12px !important; }
+  .product-card { border-radius: 8px !important; }
+}
