@@ -24,6 +24,7 @@
     .brand-tagline .phone{color:#e62886}
     @media (max-width:639px){.brand-logo-image{height:30px;max-width:44vw}.brand-tagline{font-size:7px}}
     .footer-menu-grid{display:grid;grid-template-columns:1.2fr 1fr 1fr 1.35fr;gap:22px;padding:clamp(56px,7vw,84px) 0 34px;text-align:center;align-items:start}
+    .footer-menu-grid.footer-without-office{grid-template-columns:1fr 1fr 1.35fr}
     .footer-address-column{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:180px;padding:26px 20px;border:1px solid rgba(255,255,255,.13);border-radius:20px;background:linear-gradient(145deg,rgba(255,255,255,.08),rgba(255,255,255,.025));box-shadow:0 14px 34px rgba(0,0,0,.14);transition:transform .2s var(--ease),border-color .2s var(--ease),background .2s var(--ease)}
     .footer-policy-link{display:flex;align-items:center;justify-content:center;min-height:120px;padding:18px 14px;border:1px solid rgba(255,255,255,.13);border-radius:16px;background:linear-gradient(145deg,rgba(255,255,255,.07),rgba(255,255,255,.025));box-shadow:0 10px 26px rgba(0,0,0,.11);transition:transform .2s var(--ease),border-color .2s var(--ease),background .2s var(--ease)}
     .footer-address-column:hover,.footer-policy-link:hover{transform:translateY(-3px);border-color:rgba(255,255,255,.24);background:rgba(255,255,255,.09)}
@@ -49,7 +50,7 @@
     .footer-payment-card{text-align:center;width:100%}
     .payment-methods-image{display:block;width:100%;height:auto;max-width:520px;margin:0 auto;border-radius:16px;box-shadow:0 12px 28px rgba(0,0,0,.18)}
     .footer-bottom{justify-content:center;text-align:center;padding-top:20px;font-size:.78rem;color:rgba(255,255,255,.5)}
-    @media (max-width:680px){.footer-menu-grid{grid-template-columns:1fr;gap:14px;padding-top:44px}.footer-address-column,.footer-policy-link,.footer-payment-column{grid-column:1/-1;width:100%}.footer-address-column{min-height:190px;padding:24px 16px}.footer-policy-link{min-height:120px;padding:18px 14px}.footer-policy-link a{font-size:.84rem}}
+    @media (max-width:680px){.footer-menu-grid,.footer-menu-grid.footer-without-office{grid-template-columns:1fr;gap:14px;padding-top:44px}.footer-address-column,.footer-policy-link,.footer-payment-column{grid-column:1/-1;width:100%}.footer-address-column{min-height:190px;padding:24px 16px}.footer-policy-link{min-height:120px;padding:18px 14px}.footer-policy-link a{font-size:.84rem}}
   </style>
 </head>
 <body class="home-page">
@@ -24020,7 +24021,8 @@ e9dpolwpdVA59qBX0OntYjxxz61o28WGzzntVW0kU447VoRsD25rSJk2f//Z
   <!-- footer -->
   <footer class="site-footer">
     <div class="shell">
-      <div class="footer-menu-grid">
+      <div class="footer-menu-grid footer-without-office">
+        <!-- Temporarily hidden from homepage; Registered Office section preserved here for later reuse.
         <div class="footer-address-column">
           <span class="footer-kicker">Registered Office</span>
           <address class="footer-address">
@@ -24033,6 +24035,7 @@ e9dpolwpdVA59qBX0OntYjxxz61o28WGzzntVW0kU447VoRsD25rSJk2f//Z
             <a class="footer-google-rating" href="https://www.google.com/maps/place/Mobile+Access/data=!4m2!3m1!1s0x0:0x56e9d06a9ba87dec#reviews" target="_blank" rel="noopener noreferrer" aria-label="Google rating 4.5 out of 5"><span class="google-g" aria-hidden="true">G</span><span><strong>4.5</strong> <span class="rating-stars" aria-hidden="true">★★★★★</span></span></a>
           </address>
         </div>
+        -->
         <div class="footer-col footer-policy-link">
           <a href="/refund-policy.html">Return Policy</a>
         </div>
