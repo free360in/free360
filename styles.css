@@ -315,3 +315,53 @@ a[href^="#content"],
   .track-page-card, #result { padding: 16px; }
   .result-row { align-items: flex-start; flex-direction: column; gap: 3px; }
 }
+
+
+/* Profile dropdown */
+.profile-menu {
+  position: relative;
+  display: inline-block;
+}
+.profile-menu summary {
+  cursor: pointer;
+  list-style: none;
+  color: #333;
+  font-size: 14px;
+  font-weight: 500;
+}
+.profile-menu summary::-webkit-details-marker { display: none; }
+.profile-menu summary::after {
+  content: "▾";
+  margin-left: 5px;
+  font-size: 11px;
+}
+.profile-menu-panel {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  z-index: 30;
+  min-width: 170px;
+  padding: 8px;
+  border: 1px solid #e5e5e5;
+  border-radius: 10px;
+  background: #fff;
+  box-shadow: 0 10px 24px rgba(17, 17, 17, .12);
+}
+.profile-menu-panel a {
+  display: block;
+  padding: 9px 10px;
+  border-radius: 7px;
+  color: #333;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.profile-menu-panel a:hover {
+  background: #f2f5f8;
+  text-decoration: none;
+}
+@media (max-width: 639px) {
+  .profile-menu-panel {
+    left: 0;
+    right: auto;
+  }
+}
