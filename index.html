@@ -24,9 +24,10 @@
     .brand-tagline .phone{color:#e62886}
     @media (max-width:639px){.brand-logo-image{height:30px;max-width:44vw}.brand-tagline{font-size:7px}}
     .footer-menu-grid{display:grid;grid-template-columns:1.2fr 1fr 1fr 1.35fr;gap:22px;padding:clamp(56px,7vw,84px) 0 34px;text-align:center}
-    .footer-address-column,.footer-policy-link{display:flex;align-items:center;justify-content:center;min-height:150px;padding:24px 18px;border:1px solid rgba(255,255,255,.13);border-radius:18px;background:linear-gradient(145deg,rgba(255,255,255,.07),rgba(255,255,255,.025));box-shadow:0 12px 32px rgba(0,0,0,.12);transition:transform .2s var(--ease),border-color .2s var(--ease),background .2s var(--ease)}
+    .footer-address-column{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:150px;padding:24px 18px;border:1px solid rgba(255,255,255,.13);border-radius:18px;background:linear-gradient(145deg,rgba(255,255,255,.07),rgba(255,255,255,.025));box-shadow:0 12px 32px rgba(0,0,0,.12);transition:transform .2s var(--ease),border-color .2s var(--ease),background .2s var(--ease)}
+    .footer-policy-link{display:flex;align-items:center;justify-content:center;min-height:112px;padding:18px 14px;border:1px solid rgba(255,255,255,.13);border-radius:18px;background:linear-gradient(145deg,rgba(255,255,255,.07),rgba(255,255,255,.025));box-shadow:0 12px 32px rgba(0,0,0,.12);transition:transform .2s var(--ease),border-color .2s var(--ease),background .2s var(--ease)}
     .footer-address-column:hover,.footer-policy-link:hover{transform:translateY(-3px);border-color:rgba(255,255,255,.24);background:rgba(255,255,255,.09)}
-    .footer-policy-link a{display:inline-flex;align-items:center;justify-content:center;gap:10px;color:rgba(255,255,255,.9);font-family:var(--ff-display);font-size:1.05rem;font-weight:700}
+    .footer-policy-link a{display:inline-flex;align-items:center;justify-content:center;gap:8px;color:rgba(255,255,255,.9);font-family:var(--ff-display);font-size:.96rem;font-weight:700}
     .footer-policy-link a::after{content:"↗";font-family:var(--ff-body);font-size:.9rem;color:rgba(255,255,255,.55);transition:transform .2s var(--ease),color .2s var(--ease)}
     .footer-policy-link a:hover{color:#fff}
     .footer-policy-link a:hover::after{color:#fff;transform:translate(2px,-2px)}
@@ -34,13 +35,14 @@
     .footer-address{margin:0;color:rgba(255,255,255,.66);font-size:.9rem;line-height:1.65;font-style:normal}
     .footer-address strong{color:#fff;font-weight:600}
     .footer-address span{font-family:var(--ff-mono);font-size:.68rem;letter-spacing:.05em;color:rgba(255,255,255,.82)}
-    .footer-map-link{display:inline-block;margin-top:8px;color:var(--cobalt);font-size:.78rem;font-weight:700}
+    .footer-map-link{display:inline-flex;align-items:center;gap:7px;margin-top:8px;color:var(--cobalt);font-size:.78rem;font-weight:700}
     .footer-map-link:hover{color:#fff}
+    .google-g{display:inline-grid;place-items:center;width:17px;height:17px;border-radius:50%;background:#fff;color:#4285f4;font-family:Arial,sans-serif;font-size:.78rem;font-weight:800;box-shadow:0 1px 4px rgba(0,0,0,.18)}
     .footer-payment-column{text-align:center;display:flex;align-items:center;justify-content:center}
     .footer-payment-card{text-align:center;width:100%}
     .payment-methods-image{display:block;width:100%;height:auto;max-width:520px;margin:0 auto;border-radius:16px;box-shadow:0 12px 28px rgba(0,0,0,.18)}
     .footer-bottom{justify-content:center;text-align:center;padding-top:20px;font-size:.78rem;color:rgba(255,255,255,.5)}
-    @media (max-width:680px){.footer-menu-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;padding-top:44px}.footer-address-column,.footer-payment-column{grid-column:1/-1}.footer-policy-link{min-height:96px;padding:16px 8px}.footer-policy-link a{font-size:.9rem}}
+    @media (max-width:680px){.footer-menu-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;padding-top:44px}.footer-address-column,.footer-payment-column{grid-column:1/-1}.footer-policy-link{min-height:78px;padding:12px 8px}.footer-policy-link a{font-size:.84rem}}
   </style>
 </head>
 <body class="home-page">
@@ -24020,7 +24022,7 @@ e9dpolwpdVA59qBX0OntYjxxz61o28WGzzntVW0kU447VoRsD25rSJk2f//Z
             Bangalore 560045<br>
             Karnataka, India<br>
             <span>Registered since 2019</span><br>
-            <a class="footer-map-link" href="https://www.google.com/search?q=mobile+acceass&oq=mobile+acceass&gs_lcrp=EgZjaHJvbWUyBggAEEUYOTIMCAEQABgNGLEDGIAEMgkIAhAAGA0YgAQyDwgDEAAYDRiDARixAxiABDIJCAQQABgNGIAEMgkIBRAAGA0YgAQyCQgGEAAYDRiABDIMCAcQABgNGIAEGLQHMgkICBAAGA0YgAQyCQgJEAAYDRiABDIJCAoQABgNGIAEMgkICxAAGA0YgAQyCQgMEAAYDRiABDIJCA0QABgNGIAEMgkIDhAAGA0YgATSAQg5OTYzajBqN6gCFLACAfEFTHqxwrFaWGo&client=tablet-android-samsung-ss&sourceid=chrome-mobile&source=chrome.ob&ie=UTF-8#sv=CAMS5gEauQEKBwoDdWRtEgAQARoQcHYtL2cvMTF5NXI5NndjOCohCg0vZy8xMXk1cjk2d2M4IgYKABACGAKJAex9qJtq0OlWMncKDW1vYmlsZSBhY2Nlc3NI6NrN9Ja9gIAIWhcQABABGAAYASINbW9iaWxlIGFjY2Vzc5IBGmNlbGxfcGhvbmVfYWNjZXNzb3J5X3N0b3JlqgEA6gEiCiAIChIcQ0lBQkloQ0d4ZTNBRnR3MnJlUVloSXlEdUpuSiAmKiQKDmxjbC1wbGFjZS10aWxlEhBwdi0vZy8xMXk1cjk2d2M4GAEwARgKIKym_ocD" target="_blank" rel="noopener noreferrer">View on Google Maps</a>
+            <a class="footer-map-link" href="https://www.google.com/search?q=mobile+acceass&oq=mobile+acceass&gs_lcrp=EgZjaHJvbWUyBggAEEUYOTIMCAEQABgNGLEDGIAEMgkIAhAAGA0YgAQyDwgDEAAYDRiDARixAxiABDIJCAQQABgNGIAEMgkIBRAAGA0YgAQyCQgGEAAYDRiABDIJCAoQABgNGIAEMgkIBRAAGA0YgAQyCQgGEAAYDRiABDIMCAcQABgNGIAEGLQHMgkICBAAGA0YgAQyCQgJEAAYgAQyCQgJEAAYgAQyCQgMEAAYDRiABDIJCA0QABgNGIAEMgkIDhAAGA0YgATSAQg5OTYzajBqN6gCFLACAfEFTHqxwrFaWGo&client=tablet-android-samsung-ss&sourceid=chrome-mobile&source=chrome.ob&ie=UTF-8" target="_blank" rel="noopener noreferrer"><span class="google-g" aria-hidden="true">G</span> View on Google Maps</a>
           </address>
         </div>
         <div class="footer-col footer-policy-link">
