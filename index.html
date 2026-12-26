@@ -1,50 +1,155 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Mini storefront — browse products, search, sort and add to cart." />
-  <title>My Store</title>
-  <link rel="stylesheet" href="styles.css" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FREE360 | Premium Mobile Cases & Accessories</title>
+  <meta name="description" content="Shop premium mobile cases, 360° skins, tempered glass and accessories at FREE360. Find your phone and style your device.">
+  <link rel="canonical" href="https://free360.in/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=DM+Mono:wght@400;500&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="shopfront-theme.css">
+  <link rel="stylesheet" href="home-shopfront.css">
 </head>
-<body>
+<body class="home-page">
+  <a class="skip-link" href="#main">Skip to content</a>
 
-    <header class="site-header" data-shopfront-header>
-  <a href="/" class="brand" aria-label="FREE360 home">FREE360</a>
-  <nav class="site-nav" aria-label="Main navigation">
-    <a href="/">Home</a>
-    <a href="/shop">Shop</a>
-    <a href="/brands.html">Brands</a>
-    <a href="/about.html">About</a>
-    <a href="/contact.html">Contact</a>
-    <a href="/privacy-policy.html">Privacy Policy</a>
-    <details class="profile-menu">
-      <summary>Profile</summary>
-      <div class="profile-menu-panel">
-        <a href="/cart.html">Cart</a>
-        <a href="/login.html">Login</a>
-        <a href="/dashboard.html">Dashboard</a>
-        <a href="/track-order.html">Track order</a>
+  <div class="announce" id="announce">
+    <div class="shell">
+      <span>Free 360° skin with every eligible case order</span>
+      <button class="announce-close" id="announceClose" type="button" aria-label="Dismiss announcement">×</button>
+    </div>
+  </div>
+
+  <header class="site-header" id="header">
+    <div class="shell nav-wrap">
+      <a class="brand" href="/" aria-label="FREE360 home"><span class="mark">F</span>FREE360</a>
+      <nav class="main-nav" id="nav" aria-label="Primary">
+        <a href="#collection">New In</a>
+        <a href="#shop">Shop</a>
+        <a href="/brands.html">Brands</a>
+        <a href="/about.html">About</a>
+        <a href="/contact.html">Contact</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="icon-btn" type="button" aria-label="Search products" onclick="document.getElementById('universalSearch')?.focus()">⌕</button>
+        <button class="icon-btn account-btn" id="accountButton" type="button" aria-label="My account"><span id="accountButtonText">Login</span></button>
+        <button class="icon-btn" id="cartOpen" type="button" aria-label="Shopping cart">🛒<span class="cart-count" id="cartCount">0</span></button>
+        <button class="icon-btn nav-toggle menu-btn" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false">☰</button>
       </div>
-    </details>
-  </nav>
-</header>
+    </div>
+  </header>
 
-  <main class="storefront" id="storefront">
-    <section class="product-grid" id="productGrid"></section>
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="shell hero-grid">
+        <div class="hero-copy">
+          <span class="eyebrow">FREE360 · Mobile protection, your style</span>
+          <h1 id="hero-title">Protect your phone. <span class="accent">Style every angle.</span></h1>
+          <p class="lead">Premium mobile cases, complimentary 360° skin and accessories made for the phone you carry every day.</p>
+          <div class="hero-cta">
+            <a href="#find-device" class="btn-e btn-cobalt btn-lg">Find my phone</a>
+            <a href="#collection" class="text-link">Shop new arrivals →</a>
+          </div>
+          <div class="hero-stats">
+            <div><span class="num">360°</span><span class="lbl">Skin with eligible cases</span></div>
+            <div><span class="num">100+</span><span class="lbl">Phone models</span></div>
+            <div><span class="num">India</span><span class="lbl">Delivery support</span></div>
+          </div>
+        </div>
+        <div class="hero-media">
+          <div class="frame"><div class="product-art" style="min-height:420px;display:grid;place-items:center;background:linear-gradient(145deg,#edf3f8,#cfe2f2);color:#24415f;font-size:82px">◈</div></div>
+          <span class="hero-drop-tag">Just dropped</span>
+          <div class="hero-badge"><span class="ring">✓</span><span><b>Free 360° skin</b><span>With every eligible case</span></span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="find-device" aria-labelledby="find-title">
+      <div class="shell device-panel">
+        <div class="section-head">
+          <span class="eyebrow">Device finder</span>
+          <h2 id="find-title">Find the right case for your phone.</h2>
+          <p>Search your brand or model and continue to compatible FREE360 products.</p>
+        </div>
+        <form class="universal-search" id="deviceFinder">
+          <div style="display:flex;gap:10px;align-items:center">
+            <input id="universalSearch" type="search" placeholder="Search brand or phone model..." aria-label="Search brand or phone model" autocomplete="off" aria-expanded="false">
+            <button class="btn-e btn-cobalt" type="submit">Find</button>
+            <button class="btn-e btn-ghost" id="searchClear" type="button" aria-label="Clear search">Clear</button>
+          </div>
+          <div class="search-dropdown" id="searchDropdown" hidden><div id="searchResults"></div></div>
+          <p class="device-message" id="deviceMessage" aria-live="polite"></p>
+          <div id="selectedDevice" class="selected-device" hidden><strong id="selectedDeviceName"></strong><button id="changeDevice" type="button" class="chip">Change device</button></div>
+        </form>
+      </div>
+    </section>
+
+    <section class="section" id="categories" aria-labelledby="categories-title">
+      <div class="shell">
+        <div class="section-head"><span class="eyebrow">Shop by category</span><h2 id="categories-title">Made for your everyday.</h2><p>Choose your protection, then make it yours.</p></div>
+        <div class="brand-strip" id="brandCarousel" aria-label="Phone brands">
+          <button class="brand-card" type="button" data-brand="Apple">Apple</button>
+          <button class="brand-card" type="button" data-brand="Samsung">Samsung</button>
+          <button class="brand-card" type="button" data-brand="Vivo">Vivo</button>
+          <button class="brand-card" type="button" data-brand="OnePlus">OnePlus</button>
+          <button class="brand-card" type="button" data-brand="Oppo">Oppo</button>
+          <button class="brand-card" type="button" data-brand="Motorola">Motorola</button>
+          <button class="brand-card" type="button" data-brand="Redmi">Redmi</button>
+          <button class="brand-card" type="button" data-brand="Realme">Realme</button>
+        </div>
+        <div class="model-collection" id="modelCollection" hidden>
+          <div style="display:flex;justify-content:space-between;gap:12px;align-items:center"><h3 id="selectedBrandTitle">Models</h3><button id="closeModels" type="button" class="chip">Close</button></div>
+          <div class="model-grid" id="modelGrid"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="shop" aria-labelledby="shop-title">
+      <div class="shell">
+        <div class="section-head"><span class="eyebrow">Shop FREE360</span><h2 id="shop-title">Protection that fits your phone.</h2><p>Browse selected cases and accessories. Compatibility should be confirmed before ordering.</p></div>
+        <div class="product-grid" id="productGrid">
+          <article class="product product-card" data-category="cases">
+            <div class="product-art">▣</div><div class="product-info"><span class="eyebrow">Cases</span><h3>Classic Protection Case</h3><p>Everyday protection with a clean FREE360 finish.</p><div class="product-foot"><strong class="price">₹499</strong><button class="add-btn btn-cobalt" type="button" data-name="Classic Protection Case" data-price="499" data-free360-add>Add to bag</button></div></div>
+          </article>
+          <article class="product product-card" data-category="cases">
+            <div class="product-art">◈</div><div class="product-info"><span class="eyebrow">Cases</span><h3>Midnight Premium Case</h3><p>Premium grip and a refined dark finish for everyday carry.</p><div class="product-foot"><strong class="price">₹799</strong><button class="add-btn btn-cobalt" type="button" data-name="Midnight Premium Case" data-price="799" data-free360-add>Add to bag</button></div></div>
+          </article>
+          <article class="product product-card" data-category="skins">
+            <div class="product-art">✦</div><div class="product-info"><span class="eyebrow">360° Skin</span><h3>360° Phone Skin</h3><p>Personalised protection for the phone you use every day.</p><div class="product-foot"><strong class="price">₹299</strong><button class="add-btn btn-cobalt" type="button" data-name="360° Phone Skin" data-price="299" data-free360-add>Add to bag</button></div></div>
+          </article>
+          <article class="product product-card" data-category="glass">
+            <div class="product-art">◇</div><div class="product-info"><span class="eyebrow">Screen protection</span><h3>Tempered Glass</h3><p>Clear screen protection, selected for compatible models.</p><div class="product-foot"><strong class="price">₹399</strong><button class="add-btn btn-cobalt" type="button" data-name="Tempered Glass" data-price="399" data-free360-add>Add to bag</button></div></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="shell"><div class="home-cta"><div><span class="eyebrow" style="color:#cfe2ff!important">A little extra. At no extra cost.</span><h2>Get a complimentary 360° skin with eligible case orders.</h2><p>Register your interest and we will confirm eligibility during checkout.</p></div><button id="freeSkinOpen" class="btn-e btn-primary" type="button">Claim your free skin</button></div></div>
+    </section>
   </main>
 
-  <script src="script.js" defer></script>
+  <div class="drawer-backdrop" id="backdrop"></div>
+  <aside class="drawer" id="cartDrawer" aria-hidden="true" aria-label="Shopping cart">
+    <div class="drawer-head"><h2>Your cart</h2><button id="cartClose" class="icon-btn" type="button" aria-label="Close cart">×</button></div>
+    <div id="cartItems" class="flex-grow-1"><p class="cart-empty">Your cart is currently empty.</p></div>
+    <div class="drawer-foot"><div style="display:flex;justify-content:space-between"><span>Subtotal</span><strong id="cartTotal">₹0</strong></div><button class="btn-e btn-primary" id="checkout" type="button" style="width:100%;margin-top:14px">Proceed to checkout</button></div>
+  </aside>
 
+  <footer class="site-footer" data-shopfront-footer>
+    <div class="shell"><div class="footer-top">
+      <div class="footer-brand"><a class="brand" href="/">FREE360</a><p>Make every angle yours. FREE360 is operated by Mobile Access.</p></div>
+      <div class="footer-col"><h4>Shop</h4><ul><li><a href="#shop">Shop cases</a></li><li><a href="#find-device">Find your phone</a></li><li><a href="/brands.html">Browse brands</a></li></ul></div>
+      <div class="footer-col"><h4>Help</h4><ul><li><a href="/track-order.html">Track order</a></li><li><a href="/contact.html">Contact</a></li><li><a href="mailto:support@free360.in">support@free360.in</a></li></ul></div>
+      <div class="footer-col"><h4>Company</h4><ul><li><a href="/about.html">About us</a></li><li><a href="/privacy-policy.html">Privacy policy</a></li><li><a href="/login.html">Login</a></li></ul></div>
+    </div><div class="footer-bottom">© 2026 FREE360. All rights reserved.</div></div>
+  </footer>
 
-<footer class="site-footer" data-shopfront-footer>
-  <div class="shell"><div class="footer-top">
-    <div class="footer-brand"><a class="brand" href="/">FREE360</a><p>Make every angle yours. FREE360 is operated by Mobile Access.</p></div>
-    <div class="footer-col"><h4>Shop</h4><ul><li><a href="/shop">Shop cases</a></li><li><a href="/#find-device">Find your phone</a></li><li><a href="/brands.html">Browse brands</a></li></ul></div>
-    <div class="footer-col"><h4>Help</h4><ul><li><a href="/track-order.html">Track order</a></li><li><a href="/contact.html">Contact</a></li><li><a href="mailto:support@free360.in">support@free360.in</a></li></ul></div>
-    <div class="footer-col"><h4>Company</h4><ul><li><a href="/about.html">About us</a></li><li><a href="/privacy-policy.html">Privacy policy</a></li><li><a href="/login.html">Login</a></li></ul></div>
-  </div><div class="footer-bottom">© 2026 FREE360. All rights reserved.</div></div>
-</footer>
+  <script src="shopfront-store.js" defer></script>
+  <script src="shopfront-adapter.js" defer></script>
 </body>
 </html>
