@@ -260,3 +260,8 @@ a[href^="#content"],
   .site-nav a { font-size: 13px; }
   .page-content .row, .page-content .benefit-grid { grid-template-columns: 1fr; }
 }
+
+/* Hide legacy announcement strip on storefront information pages */
+.announce, .announcement, .promo-bar, .announcement-bar {
+  display: none !important;
+}
