@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="132" viewBox="0 0 520 132" role="img" aria-labelledby="title desc">
+  <title id="title">Secure payment methods</title>
+  <desc id="desc">Credit card and UPI payment methods including Visa, Mastercard, RuPay and Paytm.</desc>
+  <rect width="520" height="132" rx="16" fill="#fff"/>
+  <text x="260" y="30" text-anchor="middle" font-family="DM Sans, Arial, sans-serif" font-size="18" font-weight="700" fill="#17181d">Secure payments</text>
+  <text x="260" y="50" text-anchor="middle" font-family="DM Sans, Arial, sans-serif" font-size="11" fill="#575862">Credit Card Payments · UPI Payments</text>
+  <g font-family="DM Sans, Arial, sans-serif" font-size="13" font-weight="700" text-anchor="middle">
+    <rect x="26" y="70" width="78" height="34" rx="7" fill="#f4f6fa" stroke="#e3ded4"/>
+    <text x="65" y="92" fill="#2743e6">UPI</text>
+    <rect x="114" y="70" width="78" height="34" rx="7" fill="#1434cb"/>
+    <text x="153" y="92" fill="#fff">VISA</text>
+    <rect x="202" y="70" width="98" height="34" rx="7" fill="#f4f6fa" stroke="#e3ded4"/>
+    <circle cx="238" cy="87" r="10" fill="#eb001b"/><circle cx="253" cy="87" r="10" fill="#f79e1b" fill-opacity=".9"/>
+    <text x="276" y="92" fill="#17181d" font-size="11">CARD</text>
+    <rect x="310" y="70" width="88" height="34" rx="7" fill="#f4f6fa" stroke="#e3ded4"/>
+    <text x="354" y="92" fill="#24415f">RuPay</text>
+    <rect x="408" y="70" width="86" height="34" rx="7" fill="#f4f6fa" stroke="#e3ded4"/>
+    <text x="451" y="92" fill="#168bd1">Paytm</text>
+  </g>
+</svg>
