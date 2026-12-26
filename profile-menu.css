@@ -1,0 +1,7 @@
+.profile-menu{position:relative;display:inline-flex;align-items:center}
+.profile-menu .profile-toggle{display:inline-grid}
+.profile-panel{position:absolute;right:0;top:calc(100% + 12px);z-index:1200;min-width:220px;padding:8px;background:#fff;border:1px solid var(--line,#e3ded4);border-radius:12px;box-shadow:0 14px 35px rgba(23,24,29,.16)}
+.profile-panel[hidden]{display:none!important}
+.profile-panel a{display:block;padding:11px 13px;border-radius:8px;color:var(--ink,#17181d)!important;font-size:.92rem;font-weight:600;white-space:nowrap}
+.profile-panel a:hover{background:#f1f3ff;color:var(--cobalt,#2743e6)!important}
+@media(max-width:620px){.profile-panel{position:fixed;right:14px;top:72px;min-width:210px}}
