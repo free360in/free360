@@ -1,49 +1,83 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>FREE360 | Premium Mobile Cases & Accessories</title>
-  <meta name="description" content="Shop premium mobile cases, 360° skins, tempered glass and accessories at FREE360. Find your phone and style your device.">
-  <link rel="canonical" href="https://free360.in/">
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FREE360 | Premium Mobile Cases, 360° Skins & Accessories</title>
+  <meta name="description" content="Shop premium mobile cases, complimentary 360° skins, tempered glass and accessories at FREE360. Find your phone and style your device.">
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=DM+Mono:wght@400;500&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
-  <link rel="stylesheet" href="shopfront-theme.css">
-  <link rel="stylesheet" href="home-shopfront.css">
+
+  
+  <link rel="stylesheet" href="/shopfront-assets/css/style.css">
 </head>
-<body class="home-page">
+<body>
   <a class="skip-link" href="#main">Skip to content</a>
 
+  <!-- announcement -->
   <div class="announce" id="announce">
     <div class="shell">
-      <span>Free 360° skin with every eligible case order</span>
-      <button class="announce-close" id="announceClose" type="button" aria-label="Dismiss announcement">×</button>
+      <span>Free 360° skin with every eligible case order &nbsp;·&nbsp; Premium phone protection</span>
+      <button class="announce-close" id="announceClose" aria-label="Dismiss announcement">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
     </div>
   </div>
 
+  <!-- header -->
   <header class="site-header" id="header">
     <div class="shell nav-wrap">
-      <a class="brand" href="/" aria-label="FREE360 home"><span class="mark">F</span>FREE360</a>
-      <nav class="main-nav" id="nav" aria-label="Primary">
+      <a class="brand" href="/" aria-label="FREE360 home"><span class="mark" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8l1.4-3.2A2 2 0 0 1 7.2 3.6h9.6a2 2 0 0 1 1.8 1.2L20 8M4 8h16v10.4A1.6 1.6 0 0 1 18.4 20H5.6A1.6 1.6 0 0 1 4 18.4V8zM9 12a3 3 0 0 0 6 0"/></svg></span>FREE360</a>
+
+      <nav class="main-nav" aria-label="Primary">
         <a href="#collection">New In</a>
-        <a href="#shop">Shop</a>
+        <a href="#categories">Shop</a>
         <a href="/brands.html">Brands</a>
         <a href="/about.html">About</a>
         <a href="/contact.html">Contact</a>
       </nav>
+
       <div class="nav-actions">
-        <button class="icon-btn" type="button" aria-label="Search products" onclick="document.getElementById('universalSearch')?.focus()">⌕</button>
-        <button class="icon-btn account-btn" id="accountButton" type="button" aria-label="My account"><span id="accountButtonText">Login</span></button>
-        <button class="icon-btn" id="cartOpen" type="button" aria-label="Shopping cart">🛒<span class="cart-count" id="cartCount">0</span></button>
-        <button class="icon-btn nav-toggle menu-btn" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false">☰</button>
+        <button class="icon-btn" aria-label="Search products">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+        </button>
+        <a class="icon-btn" aria-label="My account" href="/login.html"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></svg></a>
+        <button class="icon-btn" id="cartBtn" aria-label="Shopping cart, 2 items">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2 3h2.2l2.2 12.4A1.6 1.6 0 0 0 8 16.7h9.4a1.6 1.6 0 0 0 1.6-1.3L20.6 7H6"/></svg>
+          <span class="cart-count" id="cartCount" aria-hidden="true">2</span>
+        </button>
+        <button class="icon-btn nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false" aria-controls="drawer">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
       </div>
     </div>
   </header>
 
+  <!-- mobile drawer -->
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+  <aside class="drawer" id="drawer" aria-label="Mobile menu" aria-hidden="true">
+    <div class="drawer-head">
+      <span class="brand">FREE360</span>
+      <button class="icon-btn" id="drawerClose" aria-label="Close menu">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <nav aria-label="Mobile">
+      <a href="#collection">New In</a>
+      <a href="#categories">Shop</a>
+      <a href="/brands.html">Brands</a>
+      <a href="/about.html">About</a>
+      <a href="/contact.html">Contact</a>
+    </nav>
+    <div class="drawer-foot">
+      <a href="#collection" class="btn-e btn-cobalt btn-block">Shop the drop</a>
+    </div>
+  </aside>
+
   <main id="main">
+    <!-- hero -->
     <section class="hero" aria-labelledby="hero-title">
       <div class="shell hero-grid">
         <div class="hero-copy">
@@ -51,8 +85,10 @@
           <h1 id="hero-title">Protect your phone. <span class="accent">Style every angle.</span></h1>
           <p class="lead">Premium mobile cases, complimentary 360° skin and accessories made for the phone you carry every day.</p>
           <div class="hero-cta">
-            <a href="#find-device" class="btn-e btn-cobalt btn-lg">Find my phone</a>
-            <a href="#collection" class="text-link">Shop new arrivals →</a>
+            <a href="#collection" class="btn-e btn-cobalt btn-lg">Shop new arrivals</a>
+            <a href="#categories" class="text-link">Browse categories
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
           </div>
           <div class="hero-stats">
             <div><span class="num">360°</span><span class="lbl">Skin with eligible cases</span></div>
@@ -60,96 +96,469 @@
             <div><span class="num">India</span><span class="lbl">Delivery support</span></div>
           </div>
         </div>
-        <div class="hero-media">
-          <div class="frame"><div class="product-art" style="min-height:420px;display:grid;place-items:center;background:linear-gradient(145deg,#edf3f8,#cfe2f2);color:#24415f;font-size:82px">◈</div></div>
+        <div class="hero-media reveal">
+          <div class="frame">
+            <img src="/shopfront-assets/img/hero.jpg" alt="Person in a rust checked coat with a leather bag, walking a small dog past stone columns" width="1280" height="1600">
+          </div>
           <span class="hero-drop-tag">Just dropped</span>
-          <div class="hero-badge"><span class="ring">✓</span><span><b>Free 360° skin</b><span>With every eligible case</span></span></div>
+          <div class="hero-badge">
+            <span class="ring" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
+            </span>
+            <span><b>Free 30-day returns</b><span>Try it at home, no risk</span></span>
+          </div>
         </div>
       </div>
     </section>
 
-    <section class="section" id="find-device" aria-labelledby="find-title">
-      <div class="shell device-panel">
+    <!-- marquee -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <span>Premium phone cases</span><span>360° phone skins</span><span>Tempered glass</span><span>Free 360° skin</span><span>Made for your device</span>
+        <span>Premium phone cases</span><span>360° phone skins</span><span>Tempered glass</span><span>Free 360° skin</span><span>Made for your device</span>
+      </div>
+    </div>
+
+    <!-- categories -->
+    <section class="section" id="categories" aria-labelledby="cat-title">
+      <div class="shell">
         <div class="section-head">
-          <span class="eyebrow">Device finder</span>
-          <h2 id="find-title">Find the right case for your phone.</h2>
-          <p>Search your brand or model and continue to compatible FREE360 products.</p>
+          <span class="eyebrow">Shop by category</span>
+          <h2 id="cat-title">Find the right protection, faster.</h2>
+          <p>Choose your brand and find compatible FREE360 cases, skins and accessories.</p>
         </div>
-        <form class="universal-search" id="deviceFinder">
-          <div style="display:flex;gap:10px;align-items:center">
-            <input id="universalSearch" type="search" placeholder="Search brand or phone model..." aria-label="Search brand or phone model" autocomplete="off" aria-expanded="false">
-            <button class="btn-e btn-cobalt" type="submit">Find</button>
-            <button class="btn-e btn-ghost" id="searchClear" type="button" aria-label="Clear search">Clear</button>
+        <div class="cat-grid">
+          <a class="cat-card reveal" href="/shop">
+            <img src="/shopfront-assets/img/cat-shoes.jpg" alt="White low-top sneakers worn with black trousers on dark gravel" width="600" height="700" style="object-position:50% 75%">
+            <div class="cat-body">
+              <span class="kicker">100+ models</span>
+              <h3>Phone Cases</h3>
+              <span class="go">Shop sneakers
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+              </span>
+            </div>
+          </a>
+          <a class="cat-card reveal d1" href="#collection">
+            <img src="/shopfront-assets/img/cat-bags.jpg" alt="A leather backpack photographed in soft studio light" width="600" height="700">
+            <div class="cat-body">
+              <span class="kicker">360° protection</span>
+              <h3>360° Skins</h3>
+              <span class="go">Shop bags
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+              </span>
+            </div>
+          </a>
+          <a class="cat-card reveal d2" href="#collection">
+            <img src="/shopfront-assets/img/cat-apparel.jpg" alt="Folded knit sweaters in muted tones" width="600" height="700">
+            <div class="cat-body">
+              <span class="kicker">Everyday essentials</span>
+              <h3>Accessories</h3>
+              <span class="go">Shop apparel
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+              </span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- product grid -->
+    <section class="section" id="collection" style="padding-top:0" aria-labelledby="coll-title">
+      <div class="shell">
+        <div class="section-head">
+          <span class="eyebrow">New arrivals</span>
+          <h2 id="coll-title">Protection for every angle</h2>
+          <p>Browse selected FREE360 products and choose protection made for your phone.</p>
+        </div>
+
+        <div class="filter-bar" role="group" aria-label="Filter products by category">
+          <button class="chip active" data-filter="all">All</button>
+          <button class="chip" data-filter="sneakers">Cases</button>
+          <button class="chip" data-filter="bags">Bags</button>
+          <button class="chip" data-filter="apparel">Accessories</button>
+          <button class="chip" data-filter="accessories">Accessories</button>
+        </div>
+
+        <div class="product-grid" id="productGrid">
+          <!-- 1 -->
+          <article class="card-p reveal" data-category="sneakers">
+            <div class="card-p-media">
+              <span class="tag sale">Save 20%</span>
+              <button class="wishlist" aria-label="Add iPhone Premium Case to wishlist" aria-pressed="false">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.5-9.2-9C1.3 8 2.6 5 5.6 4.6c2-.3 3.4.9 4.4 2.4 1-1.5 2.4-2.7 4.4-2.4 3 .4 4.3 3.4 2.8 6.4C19 15.5 12 20 12 20z"/></svg>
+              </button>
+              <a href="/shop"><img src="/shopfront-assets/img/p1.jpg" alt="iPhone Premium Case sneaker in bone white" width="600" height="600" loading="lazy"></a>
+            </div>
+            <div class="card-p-body">
+              <span class="card-p-cat">Phone Cases</span>
+              <h3><a href="/shop">iPhone Premium Case</a></h3>
+              <div class="card-p-rate"><span class="stars" aria-hidden="true"></span> 4.9 <span>(312)</span></div>
+              <div class="card-p-foot">
+                <span class="price on-sale">₹499 <span class="was">₹699</span></span>
+                <button class="add-btn" data-add="iPhone Premium Case" aria-label="Add iPhone Premium Case to cart">
+                  <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>
+                </button>
+              </div>
+            </div>
+          </article>
+          <!-- 2 -->
+          <article class="card-p reveal d1" data-category="sneakers">
+            <div class="card-p-media">
+              <span class="tag new">New</span>
+              <button class="wishlist" aria-label="Add Samsung Shockproof Case to wishlist" aria-pressed="false">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.5-9.2-9C1.3 8 2.6 5 5.6 4.6c2-.3 3.4.9 4.4 2.4 1-1.5 2.4-2.7 4.4-2.4 3 .4 4.3 3.4 2.8 6.4C19 15.5 12 20 12 20z"/></svg>
+              </button>
+              <a href="/shop"><img src="/shopfront-assets/img/p2.jpg" alt="Samsung Shockproof Case running sneaker in white and orange" width="600" height="600" loading="lazy"></a>
+            </div>
+            <div class="card-p-body">
+              <span class="card-p-cat">Phone Cases</span>
+              <h3><a href="/shop">Samsung Shockproof Case</a></h3>
+              <div class="card-p-rate"><span class="stars" aria-hidden="true"></span> 4.8 <span>(96)</span></div>
+              <div class="card-p-foot">
+                <span class="price">₹799</span>
+                <button class="add-btn" data-add="Samsung Shockproof Case" aria-label="Add Samsung Shockproof Case to cart">
+                  <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>
+                </button>
+              </div>
+            </div>
+          </article>
+          <!-- 3 -->
+          <article class="card-p reveal d2" data-category="bags">
+            <div class="card-p-media">
+              <button class="wishlist" aria-label="Add 360° Phone Skin Wrap to wishlist" aria-pressed="false">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.5-9.2-9C1.3 8 2.6 5 5.6 4.6c2-.3 3.4.9 4.4 2.4 1-1.5 2.4-2.7 4.4-2.4 3 .4 4.3 3.4 2.8 6.4C19 15.5 12 20 12 20z"/></svg>
+              </button>
+              <a href="/shop"><img src="/shopfront-assets/img/p3.jpg" alt="Marlowe tan leather crossbody bag" width="600" height="600" loading="lazy"></a>
+            </div>
+            <div class="card-p-body">
+              <span class="card-p-cat">Bags</span>
+              <h3><a href="/shop">360° Phone Skin Wrap</a></h3>
+              <div class="card-p-rate"><span class="stars" aria-hidden="true"></span> 4.9 <span>(148)</span></div>
+              <div class="card-p-foot">
+                <span class="price">₹599</span>
+                <button class="add-btn" data-add="360° Phone Skin Wrap" aria-label="Add 360° Phone Skin Wrap to cart">
+                  <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>
+                </button>
+              </div>
+            </div>
+          </article>
+          <!-- 4 -->
+          <article class="card-p reveal d3" data-category="accessories">
+            <div class="card-p-media">
+              <button class="wishlist" aria-label="Add Tempered Glass Sunglasses to wishlist" aria-pressed="false">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.5-9.2-9C1.3 8 2.6 5 5.6 4.6c2-.3 3.4.9 4.4 2.4 1-1.5 2.4-2.7 4.4-2.4 3 .4 4.3 3.4 2.8 6.4C19 15.5 12 20 12 20z"/></svg>
+              </button>
+              <a href="/shop"><img src="/shopfront-assets/img/p4.jpg" alt="Tempered Glass sunglasses with green lenses and a gold frame" width="600" height="600" loading="lazy"></a>
+            </div>
+            <div class="card-p-body">
+              <span class="card-p-cat">Accessories</span>
+              <h3><a href="/shop">Tempered Glass</a></h3>
+              <div class="card-p-rate"><span class="stars" aria-hidden="true"></span> 4.7 <span>(53)</span></div>
+              <div class="card-p-foot">
+                <span class="price">₹399</span>
+                <button class="add-btn" data-add="Tempered Glass" aria-label="Add Tempered Glass to cart">
+                  <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>
+                </button>
+              </div>
+            </div>
+          </article>
+          <!-- 5 -->
+          <article class="card-p reveal" data-category="accessories">
+            <div class="card-p-media">
+              <button class="wishlist" aria-label="Add MagSafe Ring Case to wishlist" aria-pressed="false">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.5-9.2-9C1.3 8 2.6 5 5.6 4.6c2-.3 3.4.9 4.4 2.4 1-1.5 2.4-2.7 4.4-2.4 3 .4 4.3 3.4 2.8 6.4C19 15.5 12 20 12 20z"/></svg>
+              </button>
+              <a href="/shop"><img src="/shopfront-assets/img/p5.jpg" alt="Field Chrono wristwatch on a leather strap" width="600" height="600" loading="lazy"></a>
+            </div>
+            <div class="card-p-body">
+              <span class="card-p-cat">Accessories</span>
+              <h3><a href="/shop">MagSafe Ring Case</a></h3>
+              <div class="card-p-rate"><span class="stars" aria-hidden="true"></span> 5.0 <span>(71)</span></div>
+              <div class="card-p-foot">
+                <span class="price">₹899</span>
+                <button class="add-btn" data-add="MagSafe Ring Case" aria-label="Add MagSafe Ring Case to cart">
+                  <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>
+                </button>
+              </div>
+            </div>
+          </article>
+          <!-- 6 -->
+          <article class="card-p reveal d1" data-category="apparel">
+            <div class="card-p-media">
+              <span class="tag sale">Save 20%</span>
+              <button class="wishlist" aria-label="Add Vivo Slim Case to wishlist" aria-pressed="false">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.5-9.2-9C1.3 8 2.6 5 5.6 4.6c2-.3 3.4.9 4.4 2.4 1-1.5 2.4-2.7 4.4-2.4 3 .4 4.3 3.4 2.8 6.4C19 15.5 12 20 12 20z"/></svg>
+              </button>
+              <a href="/shop"><img src="/shopfront-assets/img/p6.jpg" alt="Vantage washed denim jacket" width="600" height="600" loading="lazy"></a>
+            </div>
+            <div class="card-p-body">
+              <span class="card-p-cat">Accessories</span>
+              <h3><a href="/shop">Vivo Slim Case</a></h3>
+              <div class="card-p-rate"><span class="stars" aria-hidden="true"></span> 4.6 <span>(88)</span></div>
+              <div class="card-p-foot">
+                <span class="price on-sale">₹599 <span class="was">₹799</span></span>
+                <button class="add-btn" data-add="Vivo Slim Case" aria-label="Add Vivo Slim Case to cart">
+                  <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>
+                </button>
+              </div>
+            </div>
+          </article>
+          <!-- 7 -->
+          <article class="card-p reveal d2" data-category="bags">
+            <div class="card-p-media">
+              <span class="tag new">New</span>
+              <button class="wishlist" aria-label="Add OnePlus Armor Case to wishlist" aria-pressed="false">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.5-9.2-9C1.3 8 2.6 5 5.6 4.6c2-.3 3.4.9 4.4 2.4 1-1.5 2.4-2.7 4.4-2.4 3 .4 4.3 3.4 2.8 6.4C19 15.5 12 20 12 20z"/></svg>
+              </button>
+              <a href="/shop"><img src="/shopfront-assets/img/p7.jpg" alt="Basecamp 22 litre canvas backpack in grey with tan leather straps, worn on a forest trail" width="600" height="600" loading="lazy"></a>
+            </div>
+            <div class="card-p-body">
+              <span class="card-p-cat">Bags</span>
+              <h3><a href="/shop">OnePlus Armor Case</a></h3>
+              <div class="card-p-rate"><span class="stars" aria-hidden="true"></span> 4.8 <span>(204)</span></div>
+              <div class="card-p-foot">
+                <span class="price">₹699</span>
+                <button class="add-btn" data-add="OnePlus Armor Case" aria-label="Add OnePlus Armor Case to cart">
+                  <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>
+                </button>
+              </div>
+            </div>
+          </article>
+          <!-- 8 -->
+          <article class="card-p reveal d3" data-category="apparel">
+            <div class="card-p-media">
+              <button class="wishlist" aria-label="Add Redmi Clear Case to wishlist" aria-pressed="false">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.5-9.2-9C1.3 8 2.6 5 5.6 4.6c2-.3 3.4.9 4.4 2.4 1-1.5 2.4-2.7 4.4-2.4 3 .4 4.3 3.4 2.8 6.4C19 15.5 12 20 12 20z"/></svg>
+              </button>
+              <a href="/shop"><img src="/shopfront-assets/img/p8.jpg" alt="Prospect ribbed knit beanie in amber" width="600" height="600" loading="lazy"></a>
+            </div>
+            <div class="card-p-body">
+              <span class="card-p-cat">Accessories</span>
+              <h3><a href="/shop">Redmi Clear Case</a></h3>
+              <div class="card-p-rate"><span class="stars" aria-hidden="true"></span> 4.7 <span>(140)</span></div>
+              <div class="card-p-foot">
+                <span class="price">₹299</span>
+                <button class="add-btn" data-add="Redmi Clear Case" aria-label="Add Redmi Clear Case to cart">
+                  <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>
+                </button>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div class="grid-cta">
+          <a href="/shop" class="btn-e btn-ghost btn-lg">View full catalog</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- promo / sale -->
+    <section class="promo" id="sale" aria-labelledby="sale-title">
+      <div class="promo-grid">
+        <div class="promo-media">
+          <img src="/shopfront-assets/img/promo.jpg" alt="Flat lay of jeans, a knit sweater, glasses and sandals" width="1200" height="1200" loading="lazy">
+        </div>
+        <div class="promo-copy">
+          <span class="eyebrow on-ink">FREE360 offer</span>
+          <h2 id="sale-title">A little <em>extra</em> with every eligible case order.</h2>
+          <p>Get a complimentary 360° skin with eligible case orders. Compatibility is confirmed before checkout.</p>
+          <div class="countdown" id="countdown" aria-hidden="true">
+            <div class="count-cell"><b data-c="days">02</b><span>Days</span></div>
+            <div class="count-cell"><b data-c="hours">08</b><span>Hrs</span></div>
+            <div class="count-cell"><b data-c="mins">45</b><span>Min</span></div>
+            <div class="count-cell"><b data-c="secs">30</b><span>Sec</span></div>
           </div>
-          <div class="search-dropdown" id="searchDropdown" hidden><div id="searchResults"></div></div>
-          <p class="device-message" id="deviceMessage" aria-live="polite"></p>
-          <div id="selectedDevice" class="selected-device" hidden><strong id="selectedDeviceName"></strong><button id="changeDevice" type="button" class="chip">Change device</button></div>
+          <div class="promo-code">
+            <span>Code</span>
+            <b id="promoCode">FREE360</b>
+            <button class="copy-code" id="copyCode" aria-label="Copy discount code FREE360">Copy</button>
+          </div>
+          <br>
+          <a href="#collection" class="btn-e btn-ghost on-ink btn-lg">Shop the sale</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- benefits -->
+    <section class="section benefits" aria-labelledby="ben-title">
+      <div class="shell">
+        <div class="section-head center">
+          <span class="eyebrow">Why FREE360</span>
+          <h2 id="ben-title">Protection that fits your everyday.</h2>
+        </div>
+        <div class="benefit-grid">
+          <div class="benefit reveal">
+            <span class="ic" aria-hidden="true">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M1 3h13v11H1zM14 7h4l3 3v4h-7z"/><circle cx="6" cy="18" r="1.8"/><circle cx="17.5" cy="18" r="1.8"/></svg>
+            </span>
+            <h3>Free 360° skin</h3>
+            <p>On every order over $75, delivered in 48 hours by courier &mdash; tracked door to door.</p>
+          </div>
+          <div class="benefit reveal d1">
+            <span class="ic" aria-hidden="true">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+            </span>
+            <h3>Easy support</h3>
+            <p>Need help with compatibility or an order? Our support team is here to help.</p>
+          </div>
+          <div class="benefit reveal d2">
+            <span class="ic" aria-hidden="true">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8 3v6c0 5-3.5 8.5-8 11-4.5-2.5-8-6-8-11V5z"/><path d="M9 12l2 2 4-4"/></svg>
+            </span>
+            <h3>Secure checkout</h3>
+            <p>Secure checkout with trusted payment options and protected order details.</p>
+          </div>
+          <div class="benefit reveal d3">
+            <span class="ic" aria-hidden="true">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.4 4.9 5.4.8-3.9 3.8.9 5.4L12 15.9 7.2 17.7l.9-5.4L4.2 8.5l5.4-.8z"/></svg>
+            </span>
+            <h3>Compatible by design</h3>
+            <p>Choose your phone model first so the right FREE360 product can be confirmed.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- reviews -->
+    <section class="section" id="reviews" aria-labelledby="rev-title">
+      <div class="shell">
+        <div class="section-head center">
+          <span class="eyebrow">4.9 out of 5 · 14,200 reviews</span>
+          <h2 id="rev-title">Made for your phone, chosen with confidence.</h2>
+        </div>
+        <div class="review-grid">
+          <figure class="review reveal">
+            <span class="stars" aria-label="Rated 5 out of 5"></span>
+            <blockquote>&ldquo;The Ember Runners are the first sneakers I&rsquo;ve bought online that fit true to size. Ordered Tuesday, wore them Thursday.&rdquo;</blockquote>
+            <figcaption class="review-by">
+              <span class="avatar" style="background:#2743e6" aria-hidden="true">MR</span>
+              <span><b>Maya R.</b><span>Portland, OR</span></span>
+              <span class="verified">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Verified
+              </span>
+            </figcaption>
+          </figure>
+          <figure class="review reveal d1">
+            <span class="stars" aria-label="Rated 5 out of 5"></span>
+            <blockquote>&ldquo;Packaging was gorgeous and the leather crossbody is even nicer in person. Returns are genuinely one-click &mdash; not that I needed it.&rdquo;</blockquote>
+            <figcaption class="review-by">
+              <span class="avatar" style="background:#ff5636" aria-hidden="true">DK</span>
+              <span><b>Devin K.</b><span>Austin, TX</span></span>
+              <span class="verified">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Verified
+              </span>
+            </figcaption>
+          </figure>
+          <figure class="review reveal d2">
+            <span class="stars" aria-label="Rated 5 out of 5"></span>
+            <blockquote>&ldquo;I&rsquo;ve ordered four times now. Fast delivery, honest sizing charts, and their support answered me in minutes. My default store.&rdquo;</blockquote>
+            <figcaption class="review-by">
+              <span class="avatar" style="background:#17181d" aria-hidden="true">SL</span>
+              <span><b>Sofia L.</b><span>Chicago, IL</span></span>
+              <span class="verified">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Verified
+              </span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- newsletter -->
+    <section class="section newsletter" aria-labelledby="news-title">
+      <div class="shell news-inner">
+        <div>
+          <span class="eyebrow on-ink">Join the list</span>
+          <h2 id="news-title">Get FREE360 updates.</h2>
+          <p class="lead">Get product updates, new model availability and FREE360 offers. Unsubscribe anytime.</p>
+        </div>
+        <form class="news-form" id="newsForm" novalidate>
+          <div class="field-row">
+            <label for="newsEmail" class="visually-hidden" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Email address</label>
+            <input type="email" id="newsEmail" name="email" placeholder="you@email.com" autocomplete="email" required>
+            <button type="submit" class="btn-e">Subscribe</button>
+          </div>
+          <p class="news-msg" id="newsMsg" role="status" aria-live="polite"></p>
+          <p class="news-note">By subscribing you agree to our privacy policy.</p>
         </form>
       </div>
     </section>
-
-    <section class="section" id="categories" aria-labelledby="categories-title">
-      <div class="shell">
-        <div class="section-head"><span class="eyebrow">Shop by category</span><h2 id="categories-title">Made for your everyday.</h2><p>Choose your protection, then make it yours.</p></div>
-        <div class="brand-strip" id="brandCarousel" aria-label="Phone brands">
-          <button class="brand-card" type="button" data-brand="Apple">Apple</button>
-          <button class="brand-card" type="button" data-brand="Samsung">Samsung</button>
-          <button class="brand-card" type="button" data-brand="Vivo">Vivo</button>
-          <button class="brand-card" type="button" data-brand="OnePlus">OnePlus</button>
-          <button class="brand-card" type="button" data-brand="Oppo">Oppo</button>
-          <button class="brand-card" type="button" data-brand="Motorola">Motorola</button>
-          <button class="brand-card" type="button" data-brand="Redmi">Redmi</button>
-          <button class="brand-card" type="button" data-brand="Realme">Realme</button>
-        </div>
-        <div class="model-collection" id="modelCollection" hidden>
-          <div style="display:flex;justify-content:space-between;gap:12px;align-items:center"><h3 id="selectedBrandTitle">Models</h3><button id="closeModels" type="button" class="chip">Close</button></div>
-          <div class="model-grid" id="modelGrid"></div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="shop" aria-labelledby="shop-title">
-      <div class="shell">
-        <div class="section-head"><span class="eyebrow">Shop FREE360</span><h2 id="shop-title">Protection that fits your phone.</h2><p>Browse selected cases and accessories. Compatibility should be confirmed before ordering.</p></div>
-        <div class="product-grid" id="productGrid">
-          <article class="product product-card" data-category="cases">
-            <div class="product-art">▣</div><div class="product-info"><span class="eyebrow">Cases</span><h3>Classic Protection Case</h3><p>Everyday protection with a clean FREE360 finish.</p><div class="product-foot"><strong class="price">₹499</strong><button class="add-btn btn-cobalt" type="button" data-name="Classic Protection Case" data-price="499" data-free360-add>Add to bag</button></div></div>
-          </article>
-          <article class="product product-card" data-category="cases">
-            <div class="product-art">◈</div><div class="product-info"><span class="eyebrow">Cases</span><h3>Midnight Premium Case</h3><p>Premium grip and a refined dark finish for everyday carry.</p><div class="product-foot"><strong class="price">₹799</strong><button class="add-btn btn-cobalt" type="button" data-name="Midnight Premium Case" data-price="799" data-free360-add>Add to bag</button></div></div>
-          </article>
-          <article class="product product-card" data-category="skins">
-            <div class="product-art">✦</div><div class="product-info"><span class="eyebrow">360° Skin</span><h3>360° Phone Skin</h3><p>Personalised protection for the phone you use every day.</p><div class="product-foot"><strong class="price">₹299</strong><button class="add-btn btn-cobalt" type="button" data-name="360° Phone Skin" data-price="299" data-free360-add>Add to bag</button></div></div>
-          </article>
-          <article class="product product-card" data-category="glass">
-            <div class="product-art">◇</div><div class="product-info"><span class="eyebrow">Screen protection</span><h3>Tempered Glass</h3><p>Clear screen protection, selected for compatible models.</p><div class="product-foot"><strong class="price">₹399</strong><button class="add-btn btn-cobalt" type="button" data-name="Tempered Glass" data-price="399" data-free360-add>Add to bag</button></div></div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="section">
-      <div class="shell"><div class="home-cta"><div><span class="eyebrow" style="color:#cfe2ff!important">A little extra. At no extra cost.</span><h2>Get a complimentary 360° skin with eligible case orders.</h2><p>Register your interest and we will confirm eligibility during checkout.</p></div><button id="freeSkinOpen" class="btn-e btn-primary" type="button">Claim your free skin</button></div></div>
-    </section>
   </main>
 
-  <div class="drawer-backdrop" id="backdrop"></div>
-  <aside class="drawer" id="cartDrawer" aria-hidden="true" aria-label="Shopping cart">
-    <div class="drawer-head"><h2>Your cart</h2><button id="cartClose" class="icon-btn" type="button" aria-label="Close cart">×</button></div>
-    <div id="cartItems" class="flex-grow-1"><p class="cart-empty">Your cart is currently empty.</p></div>
-    <div class="drawer-foot"><div style="display:flex;justify-content:space-between"><span>Subtotal</span><strong id="cartTotal">₹0</strong></div><button class="btn-e btn-primary" id="checkout" type="button" style="width:100%;margin-top:14px">Proceed to checkout</button></div>
-  </aside>
-
-  <footer class="site-footer" data-shopfront-footer>
-    <div class="shell"><div class="footer-top">
-      <div class="footer-brand"><a class="brand" href="/">FREE360</a><p>Make every angle yours. FREE360 is operated by Mobile Access.</p></div>
-      <div class="footer-col"><h4>Shop</h4><ul><li><a href="#shop">Shop cases</a></li><li><a href="#find-device">Find your phone</a></li><li><a href="/brands.html">Browse brands</a></li></ul></div>
-      <div class="footer-col"><h4>Help</h4><ul><li><a href="/track-order.html">Track order</a></li><li><a href="/contact.html">Contact</a></li><li><a href="mailto:support@free360.in">support@free360.in</a></li></ul></div>
-      <div class="footer-col"><h4>Company</h4><ul><li><a href="/about.html">About us</a></li><li><a href="/privacy-policy.html">Privacy policy</a></li><li><a href="/login.html">Login</a></li></ul></div>
-    </div><div class="footer-bottom">© 2026 FREE360. All rights reserved.</div></div>
+  <!-- footer -->
+  <footer class="site-footer">
+    <div class="shell">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a class="brand" href="/">
+            <span class="mark" aria-hidden="true">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8l1.4-3.2A2 2 0 0 1 7.2 3.6h9.6a2 2 0 0 1 1.8 1.2L20 8M4 8h16v10.4A1.6 1.6 0 0 1 18.4 20H5.6A1.6 1.6 0 0 1 4 18.4V8zM9 12a3 3 0 0 0 6 0"/></svg>
+            </span>
+            FREE360
+          </a>
+          <p>A modern storefront for sneakers, bags and apparel &mdash; curated by real buyers, shipped fast, backed by an honest return policy.</p>
+          <div class="pay-row" aria-label="Accepted payment methods">
+            <span class="pay-chip">VISA</span>
+            <span class="pay-chip">MC</span>
+            <span class="pay-chip">AMEX</span>
+            <span class="pay-chip">PAYPAL</span>
+            <span class="pay-chip">KLARNA</span>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Shop</h4>
+          <ul>
+            <li><a href="#collection">New arrivals</a></li>
+            <li><a href="/shop">Phone Cases</a></li>
+            <li><a href="#categories">Bags &amp; carry</a></li>
+            <li><a href="#categories">Accessories</a></li>
+            <li><a href="#sale">Sale</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Help</h4>
+          <ul>
+            <li><a href="#">Shipping &amp; delivery</a></li>
+            <li><a href="#">Returns &amp; refunds</a></li>
+            <li><a href="#">Size guide</a></li>
+            <li><a href="#">Track my order</a></li>
+            <li><a href="#">Contact us</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Company</h4>
+          <ul>
+            <li><a href="#">Our story</a></li>
+            <li><a href="#">Sustainability</a></li>
+            <li><a href="#">Careers</a></li>
+            <li><a href="#">Store locator</a></li>
+            <li><a href="#">Gift cards</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 FREE360. Free template by <a href="https://free360.in" rel="noopener">uiCookies</a>.</span>
+        <div class="socials">
+          <a href="#" aria-label="FREE360 on Instagram">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="3.6"/><circle cx="17.4" cy="6.6" r="1" fill="currentColor" stroke="none"/></svg>
+          </a>
+          <a href="#" aria-label="FREE360 on X">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 3h3l-6.6 7.6L21.8 21h-5.9l-4.6-6-5.3 6H3l7-8L2.6 3h6l4.2 5.5L17.5 3zm-1 16h1.6L7.6 4.7H5.9L16.5 19z"/></svg>
+          </a>
+          <a href="#" aria-label="FREE360 on TikTok">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M16 3c.3 2.1 1.5 3.7 3.6 4v2.6c-1.3 0-2.5-.4-3.6-1v5.9a5.7 5.7 0 1 1-5.7-5.7c.3 0 .6 0 .9.1v2.7a3 3 0 1 0 2.1 2.9V3H16z"/></svg>
+          </a>
+          <a href="#" aria-label="FREE360 on Pinterest">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-3.6 19.3c-.1-.8-.1-2 0-2.9l1.2-5s-.3-.6-.3-1.5c0-1.4.8-2.4 1.8-2.4.9 0 1.3.6 1.3 1.4 0 .9-.6 2.2-.9 3.4-.2 1 .5 1.8 1.5 1.8 1.8 0 3-2.3 3-5 0-2.1-1.4-3.6-3.9-3.6a4.5 4.5 0 0 0-4.7 4.5c0 .9.3 1.5.7 2 .2.2.2.3.1.5l-.2.9c-.1.3-.3.4-.6.2-1.2-.5-1.7-1.9-1.7-3.4 0-2.5 2.1-5.6 6.4-5.6 3.4 0 5.7 2.5 5.7 5.2 0 3.5-2 6.2-4.9 6.2-1 0-1.9-.5-2.2-1.1l-.6 2.4c-.2.8-.7 1.7-1.1 2.4A10 10 0 1 0 12 2z"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
   </footer>
 
-  <script src="shopfront-store.js" defer></script>
-  <script src="shopfront-adapter.js" defer></script>
+  <!-- toast host -->
+  <div class="toast-wrap" id="toastWrap" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="/shopfront-assets/js/main.js"></script>
 </body>
 </html>
