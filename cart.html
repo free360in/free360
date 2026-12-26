@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Review the items in your FREE360 cart." />
+  <title>Your Cart | FREE360</title>
+  <link rel="stylesheet" href="/styles.css?v=6" />
+</head>
+<body>
+  <header class="site-header">
+    <a href="/" class="brand">FREE360</a>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="/">Home</a><a href="/shop">Shop</a><a href="/track">Track order</a>
+      <a href="/cart" aria-current="page">Cart</a><a href="/about">About</a><a href="/contact">Contact</a>
+    </nav>
+  </header>
+  <main class="page-content">
+    <section class="section">
+      <div class="shell">
+        <div class="section-head"><h1>Your cart</h1><p>Review your selected items.</p></div>
+        <div id="cartPageItems" class="cart-page-items"></div>
+        <p class="cart-page-total">Subtotal <strong id="cartPageTotal">₹0</strong></p>
+        <a class="btn-primary" href="/">Continue shopping</a>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer"><div class="shell">© 2026 FREE360. All rights reserved.</div></footer>
+  <script>
+    const itemsNode = document.getElementById("cartPageItems");
+    const totalNode = document.getElementById("cartPageTotal");
+    function renderCartPage() {
+      let cart = [];
+      try { cart = JSON.parse(localStorage.getItem("cart") || "[]"); } catch {}
+      const products = [
+        { id: 1, name: "T-Shirt", price: 499 },
+        { id: 2, name: "Hoodie", price: 999 },
+        { id: 3, name: "Cap", price: 299 },
+        { id: 4, name: "Sneakers", price: 1499 },
+        { id: 5, name: "Backpack", price: 799 },
+        { id: 6, name: "Watch", price: 1999 }
+      ];
+      const valid = cart.filter(item => products.some(p => p.id === item.id) && item.qty > 0);
+      if (!valid.length) {
+        itemsNode.innerHTML = '<div class="cart-page-empty">Your cart is empty.</div>';
+        totalNode.textContent = "₹0";
+        return;
+      }
+      itemsNode.innerHTML = valid.map(item => {
+        const product = products.find(p => p.id === item.id);
+        return '<article class="cart-page-item"><div><strong>' + product.name + '</strong><p>₹' + product.price + ' × ' + item.qty + '</p></div><button type="button" data-remove="' + item.id + '">Remove</button></article>';
+      }).join("");
+      totalNode.textContent = "₹" + valid.reduce((sum, item) => sum + products.find(p => p.id === item.id).price * item.qty, 0).toLocaleString("en-IN");
+      itemsNode.querySelectorAll("[data-remove]").forEach(button => button.addEventListener("click", () => {
+        const next = valid.filter(item => item.id !== Number(button.dataset.remove));
+        localStorage.setItem("cart", JSON.stringify(next));
+        renderCartPage();
+      }));
+    }
+    renderCartPage();
+  </script>
+</body>
+</html>
