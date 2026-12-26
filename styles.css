@@ -150,3 +150,7 @@ body {
     order: 3;
   }
 }
+
+.promo-bar, .announcement-bar, .cart-drawer, .drawer, .modal, .popup {
+  display: none !important;
+}
