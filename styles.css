@@ -265,3 +265,53 @@ a[href^="#content"],
 .announce, .announcement, .promo-bar, .announcement-bar {
   display: none !important;
 }
+
+/* Track order storefront page */
+.track-page-card {
+  width: min(100%, 620px);
+  margin: 0 auto;
+  padding: 24px;
+  border: 1px solid #e5e5e5;
+  border-radius: 12px;
+  background: #fff;
+}
+.track-page-card label {
+  display: block;
+  margin: 0 0 6px;
+  font-weight: 700;
+}
+.track-page-card input {
+  width: 100%;
+  min-height: 46px;
+  margin: 0 0 16px;
+  padding: 10px 12px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  background: #fff;
+}
+.track-page-card button {
+  min-height: 44px;
+  padding: 10px 18px;
+  border: 1px solid #1c5d91;
+  border-radius: 8px;
+  background: #2677b8;
+  color: #fff;
+  font-weight: 700;
+}
+#result {
+  width: min(100%, 620px);
+  margin: 18px auto 0;
+  padding: 16px;
+  border-radius: 10px;
+  background: #fff;
+}
+#result:empty { display: none; }
+#result.success { border: 1px solid #b9dfcc; background: #edf9f3; }
+#result.error { border: 1px solid #efb7b7; background: #fff0f0; color: #a52525; }
+.result-title { margin-bottom: 10px; font-size: 18px; font-weight: 800; }
+.result-row { display: flex; justify-content: space-between; gap: 16px; padding: 9px 0; border-bottom: 1px solid #e5e5e5; }
+.result-row:last-child { border-bottom: 0; }
+@media (max-width: 600px) {
+  .track-page-card, #result { padding: 16px; }
+  .result-row { align-items: flex-start; flex-direction: column; gap: 3px; }
+}
