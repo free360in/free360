@@ -1,0 +1,29 @@
+FREE360 SHOPFRONT PAGE TEMPLATE
+=================================
+
+DEFAULT RULE
+Every new page must be created by copying:
+
+  templates/shopfront-page.html
+
+Do not start a new page from an old brand, auth, test, or product HTML file.
+
+WHAT THE TEMPLATE PROVIDES
+- The single shared Shopfront header.
+- The single shared Shopfront footer.
+- The shared Shopfront visual layer: /shopfront-theme.css
+- The fallback layout helper: /shopfront-layout.js
+- Root-relative navigation links that work from nested folders.
+
+HOW TO CREATE A PAGE
+1. Copy templates/shopfront-page.html to the required location.
+2. Change the <title>, description, and page content inside <main>.
+3. Keep the shared header, footer, CSS link, and layout script unchanged.
+4. Commit the new page to the repository.
+
+FALLBACK BEHAVIOUR
+If a new page accidentally omits the marked header or footer, shopfront-layout.js adds them automatically.
+Use data-shopfront-custom on <body> only for an intentionally custom internal page.
+
+SCOPE
+This template controls future pages. Existing pages should be migrated to this template/layout in a separate controlled pass so their page-specific forms, scripts, and checkout behaviour are preserved.
