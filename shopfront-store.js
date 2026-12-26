@@ -1,8 +1,8 @@
 'use strict';
 
 // =========================================
-// FREE360 — NEON PREMIUM UI REDESIGN V1
-// COMPLETE WEBSITE JAVASCRIPT
+// FREE360 SHOPFRONT STORE JAVASCRIPT
+// Functional cart, search, account and checkout logic
 // =========================================
 
 const $ = (selector, root = document) =>
