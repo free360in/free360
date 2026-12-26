@@ -30,12 +30,6 @@
 <link rel="stylesheet" href="/styles.css?v=7">
 </head>
 <body>
-<div class="announce" id="announce">
-    <div class="shell">
-      <span>Free 360° skin with every eligible case order</span>
-      <button class="announce-close" id="announceClose" aria-label="Dismiss announcement" type="button">×</button>
-    </div>
-  </div>
 <main id="main" class="page-content">
 <header class="site-header">
   <a href="/" class="brand">FREE360</a>
@@ -109,74 +103,7 @@
     <div class="footer-col"><h4>Company</h4><ul><li><a href="about.html">About us</a></li><li><a href="privacy-policy.html">Privacy policy</a></li></ul></div>
   </div><div class="footer-bottom"><span>© 2026 FREE360. Template by <a href="https://uicookies.com" rel="noopener">uiCookies</a>.</span></div></div></footer>
 
-<div class="modal bg-dark bg-opacity-50" id="checkoutModal" aria-hidden="true" hidden>
-    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable"><div class="modal-content"><div class="modal-body p-4">
-      <button class="btn-close float-end" id="checkoutClose" type="button" aria-label="Close checkout"></button>
-      <span class="eyebrow">Secure checkout</span><h2 id="checkoutTitle">Delivery details</h2>
-      <form id="checkoutForm">
-        <div id="savedAddressBox" class="mb-3" hidden><strong>Saved delivery addresses</strong><div id="savedAddressList"></div><p id="savedAddressText"></p><button type="button" class="chip" id="useSavedAddress">Use this address</button> <button type="button" class="chip" id="addNewAddress">Add new address</button> <button type="button" class="chip" id="saveAddressButton">Save address</button></div>
-        <div class="checkout-fields">
-          <label class="form-label d-block">Full name<input class="form-control" type="text" name="name" autocomplete="name" maxlength="80" required></label>
-          <label class="form-label d-block">Email address<input class="form-control" type="email" name="email" list="emailSuggestions" autocomplete="email" maxlength="160" required></label>
-          <label class="form-label d-block">Mobile number<input class="form-control" type="tel" name="phone" inputmode="numeric" autocomplete="tel-national" pattern="[6-9][0-9]{9}" maxlength="10" placeholder="10-digit mobile number" required></label>
-          <label class="form-label d-block">House / flat / door number &amp; floor<input class="form-control" type="text" name="houseFlat" autocomplete="address-line1" maxlength="140" required></label>
-          <label class="form-label d-block">Area / street<input class="form-control" type="text" name="area" autocomplete="address-line2" maxlength="150" required></label>
-          <label class="form-label d-block">Landmark (optional)<input class="form-control" type="text" name="landmark" maxlength="140"></label>
-          <label class="form-label d-block">State<input class="form-control" type="text" name="state" list="indiaStates" autocomplete="address-level1" required></label>
-          <label class="form-label d-block">City<input class="form-control" type="text" name="city" list="citySuggestions" autocomplete="address-level2" required></label>
-          <label class="form-label d-block">PIN code<input class="form-control" type="text" name="pincode" inputmode="numeric" autocomplete="postal-code" pattern="[1-9][0-9]{5}" maxlength="6" required></label>
-          <div id="deliveryModeBlock" class="mb-3"><label class="form-label" for="deliveryModeSelect">Delivery method</label><select class="form-select" name="deliveryMode" id="deliveryModeSelect"><option value="standard">Standard home delivery</option></select>
-            <p id="bengaluruOfferHint" aria-live="polite">Enter your delivery city, state and PIN to check local offers.</p><p id="bengaluruOrderEstimate" aria-live="polite"></p></div>
-          <label class="form-label d-block">Payment option<select class="form-select" name="advance" required><option value="30">₹30 Advance + Balance COD</option><option value="full">Full payment — pay total amount now</option></select></label>
-        </div>
-        <div class="mb-3"><strong>Payment information</strong><p>Pay ₹30 advance and the remaining balance on delivery, or pay the full amount online.</p><p>Payment gateway is currently in test mode.</p></div>
-        <button class="btn-e btn-cobalt btn-block" id="payNow" type="submit">Continue to payment →</button><p id="checkoutMessage" role="status" aria-live="polite"></p>
-      </form>
-    </div></div></div>
-  </div>
-  <datalist id="emailSuggestions"></datalist>
-<datalist id="indiaStates">
-
-  <option value="Andhra Pradesh">
-  <option value="Arunachal Pradesh">
-  <option value="Assam">
-  <option value="Bihar">
-  <option value="Chhattisgarh">
-  <option value="Goa">
-  <option value="Gujarat">
-  <option value="Haryana">
-  <option value="Himachal Pradesh">
-  <option value="Jharkhand">
-  <option value="Karnataka">
-  <option value="Kerala">
-  <option value="Madhya Pradesh">
-  <option value="Maharashtra">
-  <option value="Manipur">
-  <option value="Meghalaya">
-  <option value="Mizoram">
-  <option value="Nagaland">
-  <option value="Odisha">
-  <option value="Punjab">
-  <option value="Rajasthan">
-  <option value="Sikkim">
-  <option value="Tamil Nadu">
-  <option value="Telangana">
-  <option value="Tripura">
-  <option value="Uttar Pradesh">
-  <option value="Uttarakhand">
-  <option value="West Bengal">
-  <option value="Andaman and Nicobar Islands">
-  <option value="Chandigarh">
-  <option value="Dadra and Nagar Haveli and Daman and Diu">
-  <option value="Delhi">
-  <option value="Jammu and Kashmir">
-  <option value="Ladakh">
-  <option value="Lakshadweep">
-  <option value="Puducherry">
-
-</datalist>
-  <datalist id="citySuggestions"></datalist>
-  <script>
+<script>
 const form = document.getElementById("trackForm");
 const result = document.getElementById("result");
 const button = document.getElementById("trackBtn");
