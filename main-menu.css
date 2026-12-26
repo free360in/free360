@@ -1,10 +1,9 @@
 /* Left-side main menu for the FREE360 homepage */
 .home-page .nav-wrap{position:relative}
 .home-page .main-nav{display:none!important}
-.home-page .nav-toggle.menu-left{display:inline-grid!important;order:-1;flex:0 0 auto}
-.home-page .drawer{left:0;right:auto;transform:translateX(-110%);border-left:0;border-right:1px solid var(--line,#e3ded4);box-shadow:16px 0 40px rgba(23,24,29,.16)}
+.home-page .nav-toggle{display:inline-grid!important}
+.home-page .drawer{right:0;left:auto;transform:translateX(110%);border-right:0;border-left:1px solid var(--line,#e3ded4);box-shadow:-16px 0 40px rgba(23,24,29,.16)}
 .home-page .drawer.open{transform:translateX(0)}
 .home-page .drawer nav{display:flex;flex-direction:column;gap:4px;margin-top:18px}
 .home-page .drawer nav a{display:block;padding:12px 10px;border-radius:8px;color:var(--ink,#17181d)!important;font-weight:600}
 .home-page .drawer nav a:hover{background:#f1f3ff;color:var(--cobalt,#2743e6)!important}
-@media(min-width:1001px){.home-page .nav-toggle.menu-left{margin-right:4px}}
