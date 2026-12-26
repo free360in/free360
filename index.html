@@ -12,6 +12,7 @@
 
   
   <link rel="stylesheet" href="/shopfront-assets/css/style.css">
+  <link rel="stylesheet" href="/profile-menu.css">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -43,7 +44,17 @@
         <button class="icon-btn" aria-label="Search products">
           <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
         </button>
-        <a class="icon-btn" aria-label="My account" href="/login.html"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></svg></a>
+        <div class="profile-menu" id="profileMenu">
+          <button class="icon-btn profile-toggle" id="profileMenuToggle" type="button" aria-label="Open Profile menu" aria-haspopup="true" aria-expanded="false">
+            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></svg>
+          </button>
+          <div class="profile-panel" id="profileMenuPanel" hidden>
+            <a href="/login.html">Login / Account</a>
+            <a href="/cart.html">Cart</a>
+            <a href="/dashboard.html">Dashboard</a>
+            <a href="/track-order.html">Track Your Order</a>
+          </div>
+        </div>
         <button class="icon-btn" id="cartBtn" aria-label="Shopping cart, 2 items">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2 3h2.2l2.2 12.4A1.6 1.6 0 0 0 8 16.7h9.4a1.6 1.6 0 0 0 1.6-1.3L20.6 7H6"/></svg>
           <span class="cart-count" id="cartCount" aria-hidden="true">2</span>
@@ -24048,5 +24059,6 @@ e9dpolwpdVA59qBX0OntYjxxz61o28WGzzntVW0kU447VoRsD25rSJk2f//Z
   <div class="toast-wrap" id="toastWrap" aria-live="polite" aria-atomic="true"></div>
 
   <script src="/shopfront-assets/js/main.js"></script>
+  <script src="/profile-menu.js"></script>
 </body>
 </html>
