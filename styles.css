@@ -164,3 +164,31 @@ a[href^="#content"],
 .announcement-bar {
   display: none !important;
 }
+
+.page-content {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 24px 16px;
+}
+
+.page-content h1 {
+  font-size: 28px;
+  line-height: 1.2;
+  margin: 8px 0 16px;
+}
+
+.page-content h2 {
+  font-size: 22px;
+  margin: 24px 0 8px;
+}
+
+.page-content p {
+  line-height: 1.6;
+  color: #333;
+  margin: 0 0 14px;
+}
+
+.page-content a {
+  color: #111;
+  font-weight: 600;
+}
