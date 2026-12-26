@@ -84,3 +84,12 @@ body {
 .popup.open {
   display: block !important;
 }
+
+.cart-drawer:not(.open),
+.drawer:not(.open),
+.popup:not(.open),
+.modal:not(.open),
+.search-dropdown:not(.open),
+.mobile-nav:not(.open) {
+  display: none !important;
+}
