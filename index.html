@@ -23,10 +23,15 @@
     .brand-tagline .gift{color:#12b9d7}
     .brand-tagline .phone{color:#e62886}
     @media (max-width:639px){.brand-logo-image{height:30px;max-width:44vw}.brand-tagline{font-size:7px}}
-    .footer-menu-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px;padding:clamp(56px,7vw,84px) 0 44px;text-align:center}
+    .footer-menu-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px;padding:clamp(56px,7vw,84px) 0 44px;text-align:center}
     .footer-menu-grid .footer-col ul{align-items:center}
     .footer-menu-grid .footer-col a{display:inline-block}
-    @media (max-width:680px){.footer-menu-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:40px}}
+    .footer-payment-card{padding:20px;border:1px solid rgba(255,255,255,.12);border-radius:var(--radius);background:rgba(255,255,255,.06);text-align:center}
+    .footer-payment-card h4{margin-bottom:14px}
+    .footer-payment-card p{margin:14px 0 0;color:rgba(255,255,255,.66);font-size:.82rem;line-height:1.5}
+    .payment-badges{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+    .payment-badges span{display:inline-flex;align-items:center;justify-content:center;min-height:30px;padding:0 10px;border-radius:6px;background:rgba(255,255,255,.1);color:rgba(255,255,255,.85);font-family:var(--ff-mono);font-size:.64rem;letter-spacing:.05em}
+    @media (max-width:680px){.footer-menu-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:40px}.footer-payment-column{grid-column:1/-1}}
   </style>
 </head>
 <body class="home-page">
@@ -24011,6 +24016,17 @@ e9dpolwpdVA59qBX0OntYjxxz61o28WGzzntVW0kU447VoRsD25rSJk2f//Z
             <li><a href="/dashboard.html">Dashboard</a></li>
             <li><a href="/track-order.html">Track Your Order</a></li>
           </ul>
+        </div>
+        <div class="footer-payment-column">
+          <div class="footer-payment-card">
+            <h4>Secure Payments</h4>
+            <div class="payment-badges" aria-label="Secure checkout">
+              <span>Secure Checkout</span>
+              <span>Protected</span>
+              <span>COD</span>
+            </div>
+            <p>Payment options and availability are confirmed at checkout.</p>
+          </div>
         </div>
       </div>
     </div>
