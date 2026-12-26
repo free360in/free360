@@ -24,29 +24,32 @@
     .brand-tagline .phone{color:#e62886}
     @media (max-width:639px){.brand-logo-image{height:30px;max-width:44vw}.brand-tagline{font-size:7px}}
     .footer-menu-grid{display:grid;grid-template-columns:1.2fr 1fr 1fr 1.35fr;gap:22px;padding:clamp(56px,7vw,84px) 0 34px;text-align:center}
-    .footer-address-column{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:150px;padding:24px 18px;border:1px solid rgba(255,255,255,.13);border-radius:18px;background:linear-gradient(145deg,rgba(255,255,255,.07),rgba(255,255,255,.025));box-shadow:0 12px 32px rgba(0,0,0,.12);transition:transform .2s var(--ease),border-color .2s var(--ease),background .2s var(--ease)}
-    .footer-policy-link{display:flex;align-items:center;justify-content:center;min-height:112px;padding:18px 14px;border:1px solid rgba(255,255,255,.13);border-radius:18px;background:linear-gradient(145deg,rgba(255,255,255,.07),rgba(255,255,255,.025));box-shadow:0 12px 32px rgba(0,0,0,.12);transition:transform .2s var(--ease),border-color .2s var(--ease),background .2s var(--ease)}
+    .footer-address-column{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:180px;padding:26px 20px;border:1px solid rgba(255,255,255,.13);border-radius:20px;background:linear-gradient(145deg,rgba(255,255,255,.08),rgba(255,255,255,.025));box-shadow:0 14px 34px rgba(0,0,0,.14);transition:transform .2s var(--ease),border-color .2s var(--ease),background .2s var(--ease)}
+    .footer-policy-link{display:flex;align-items:center;justify-content:center;min-height:88px;padding:14px 12px;border:1px solid rgba(255,255,255,.13);border-radius:16px;background:linear-gradient(145deg,rgba(255,255,255,.07),rgba(255,255,255,.025));box-shadow:0 10px 26px rgba(0,0,0,.11);transition:transform .2s var(--ease),border-color .2s var(--ease),background .2s var(--ease)}
     .footer-address-column:hover,.footer-policy-link:hover{transform:translateY(-3px);border-color:rgba(255,255,255,.24);background:rgba(255,255,255,.09)}
-    .footer-policy-link a{display:inline-flex;align-items:center;justify-content:center;gap:8px;color:rgba(255,255,255,.9);font-family:var(--ff-display);font-size:.96rem;font-weight:700}
+    .footer-policy-link a{display:inline-flex;align-items:center;justify-content:center;gap:7px;color:rgba(255,255,255,.9);font-family:var(--ff-display);font-size:.88rem;font-weight:700}
     .footer-policy-link a::after{content:"↗";font-family:var(--ff-body);font-size:.9rem;color:rgba(255,255,255,.55);transition:transform .2s var(--ease),color .2s var(--ease)}
     .footer-policy-link a:hover{color:#fff}
     .footer-policy-link a:hover::after{color:#fff;transform:translate(2px,-2px)}
     .footer-kicker{display:block;margin-bottom:12px;color:rgba(255,255,255,.58);font-family:var(--ff-mono);font-size:.68rem;letter-spacing:.14em;text-transform:uppercase}
     .footer-address{margin:0;color:rgba(255,255,255,.66);font-size:.9rem;line-height:1.65;font-style:normal}
-    .footer-address strong{color:#fff;font-weight:600}
-    .footer-address span{font-family:var(--ff-mono);font-size:.68rem;letter-spacing:.05em;color:rgba(255,255,255,.82)}
-    .footer-map-link{display:inline-flex;align-items:center;gap:7px;margin-top:8px;color:var(--cobalt);font-size:.78rem;font-weight:700}
-    .footer-map-link:hover{color:#fff}
+    .footer-office-link{display:flex;flex-direction:column;align-items:center;gap:4px;color:inherit;text-decoration:none}
+    .footer-office-link strong{color:#fff;font-size:1.05rem;font-weight:700}
+    .footer-office-address{font-size:.88rem;line-height:1.6}
+    .footer-office-link:hover strong,.footer-office-link:hover .footer-office-address{text-decoration:underline;text-underline-offset:3px}
+    .footer-office-since{display:block;margin-top:7px;font-family:var(--ff-mono);font-size:.68rem;letter-spacing:.05em;color:rgba(255,255,255,.82)}
+    .footer-map-link{display:inline-flex;align-items:center;gap:7px;margin-top:10px;color:var(--cobalt);font-size:.78rem;font-weight:700;text-decoration:none}
+    .footer-map-link:hover{color:#fff;text-decoration:underline;text-underline-offset:3px}
     .google-g{display:inline-grid;place-items:center;width:17px;height:17px;border-radius:50%;background:#fff;color:#4285f4;font-family:Arial,sans-serif;font-size:.78rem;font-weight:800;box-shadow:0 1px 4px rgba(0,0,0,.18)}
-    .footer-google-rating{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:12px;color:rgba(255,255,255,.82);font-size:.78rem;line-height:1.4}
+    .footer-google-rating{display:inline-flex;align-items:center;justify-content:center;gap:8px;margin-top:11px;color:rgba(255,255,255,.82);font-size:.78rem;line-height:1.4;text-decoration:none}
+    .footer-google-rating:hover{color:#fff;text-decoration:underline;text-underline-offset:3px}
     .footer-google-rating strong{color:#fff;font-size:.9rem}
-    .footer-google-rating small{color:rgba(255,255,255,.58);font-size:.68rem}
     .rating-stars{color:#fbbc04;letter-spacing:.04em;font-size:.78rem}
     .footer-payment-column{text-align:center;display:flex;align-items:center;justify-content:center}
     .footer-payment-card{text-align:center;width:100%}
     .payment-methods-image{display:block;width:100%;height:auto;max-width:520px;margin:0 auto;border-radius:16px;box-shadow:0 12px 28px rgba(0,0,0,.18)}
     .footer-bottom{justify-content:center;text-align:center;padding-top:20px;font-size:.78rem;color:rgba(255,255,255,.5)}
-    @media (max-width:680px){.footer-menu-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;padding-top:44px}.footer-address-column,.footer-payment-column{grid-column:1/-1}.footer-policy-link{min-height:78px;padding:12px 8px}.footer-policy-link a{font-size:.84rem}}
+    @media (max-width:680px){.footer-menu-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;padding-top:44px}.footer-address-column,.footer-payment-column{grid-column:1/-1}.footer-address-column{min-height:190px;padding:24px 16px}.footer-policy-link{min-height:68px;padding:10px 8px}.footer-policy-link a{font-size:.8rem}}
   </style>
 </head>
 <body class="home-page">
@@ -24021,13 +24024,13 @@ e9dpolwpdVA59qBX0OntYjxxz61o28WGzzntVW0kU447VoRsD25rSJk2f//Z
         <div class="footer-address-column">
           <span class="footer-kicker">Registered Office</span>
           <address class="footer-address">
-            <strong>Mobile Access</strong><br>
-            27 Shampura Main Road<br>
-            Bangalore 560045<br>
-            Karnataka, India<br>
-            <span>Registered since 2019</span><br>
-            <a class="footer-map-link" href="https://www.google.com/search?q=mobile+acceass&oq=mobile+acceass&gs_lcrp=EgZjaHJvbWUyBggAEEUYOTIMCAEQABgNGLEDGIAEMgkIAhAAGA0YgAQyDwgDEAAYDRiDARixAxiABDIJCAQQABgNGIAEMgkIBRAAGA0YgAQyCQgGEAAYDRiABDIJCAoQABgNGIAEMgkIBRAAGA0YgAQyCQgGEAAYDRiABDIMCAcQABgNGIAEGLQHMgkICBAAGA0YgAQyCQgJEAAYgAQyCQgJEAAYgAQyCQgMEAAYDRiABDIJCA0QABgNGIAEMgkIDhAAGA0YgATSAQg5OTYzajBqN6gCFLACAfEFTHqxwrFaWGo&client=tablet-android-samsung-ss&sourceid=chrome-mobile&source=chrome.ob&ie=UTF-8" target="_blank" rel="noopener noreferrer"><span class="google-g" aria-hidden="true">G</span> View on Google Maps</a>
-            <div class="footer-google-rating" aria-label="Google rating 4.5 out of 5 from 21 reviews"><span class="google-g" aria-hidden="true">G</span><span><strong>4.5</strong> <span class="rating-stars" aria-hidden="true">★★★★★</span><small> · 21 Google reviews</small></span></div>
+            <a class="footer-office-link" href="https://www.google.com/maps/place/Mobile+Access/data=!4m2!3m1!1s0x0:0x56e9d06a9ba87dec" target="_blank" rel="noopener noreferrer">
+              <strong>Mobile Access</strong>
+              <span class="footer-office-address">27 Shampura Main Road<br>Bangalore 560045<br>Karnataka, India</span>
+            </a>
+            <span class="footer-office-since">Registered since 2019</span>
+            <a class="footer-map-link" href="https://www.google.com/maps/place/Mobile+Access/data=!4m2!3m1!1s0x0:0x56e9d06a9ba87dec" target="_blank" rel="noopener noreferrer"><span class="google-g" aria-hidden="true">G</span> Open Google listing</a>
+            <a class="footer-google-rating" href="https://www.google.com/maps/place/Mobile+Access/data=!4m2!3m1!1s0x0:0x56e9d06a9ba87dec#reviews" target="_blank" rel="noopener noreferrer" aria-label="Google rating 4.5 out of 5"><span class="google-g" aria-hidden="true">G</span><span><strong>4.5</strong> <span class="rating-stars" aria-hidden="true">★★★★★</span></span></a>
           </address>
         </div>
         <div class="footer-col footer-policy-link">
