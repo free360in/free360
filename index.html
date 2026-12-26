@@ -6,11 +6,12 @@
   <meta name="description" content="Mini storefront — browse products, search, sort and add to cart." />
   <title>My Store</title>
   <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="shopfront-theme.css">
 </head>
 <body>
 
-    <header class="site-header">
-  <a href="/" class="brand">FREE360</a>
+    <header class="site-header" data-shopfront-header>
+  <a href="/" class="brand" aria-label="FREE360 home">FREE360</a>
   <nav class="site-nav" aria-label="Main navigation">
     <a href="/">Home</a>
     <a href="/shop">Shop</a>
@@ -36,5 +37,14 @@
 
   <script src="script.js" defer></script>
 
+
+<footer class="site-footer" data-shopfront-footer>
+  <div class="shell"><div class="footer-top">
+    <div class="footer-brand"><a class="brand" href="/">FREE360</a><p>Make every angle yours. FREE360 is operated by Mobile Access.</p></div>
+    <div class="footer-col"><h4>Shop</h4><ul><li><a href="/shop">Shop cases</a></li><li><a href="/#find-device">Find your phone</a></li><li><a href="/brands.html">Browse brands</a></li></ul></div>
+    <div class="footer-col"><h4>Help</h4><ul><li><a href="/track-order.html">Track order</a></li><li><a href="/contact.html">Contact</a></li><li><a href="mailto:support@free360.in">support@free360.in</a></li></ul></div>
+    <div class="footer-col"><h4>Company</h4><ul><li><a href="/about.html">About us</a></li><li><a href="/privacy-policy.html">Privacy policy</a></li><li><a href="/login.html">Login</a></li></ul></div>
+  </div><div class="footer-bottom">© 2026 FREE360. All rights reserved.</div></div>
+</footer>
 </body>
 </html>
