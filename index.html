@@ -23,22 +23,24 @@
     .brand-tagline .gift{color:#12b9d7}
     .brand-tagline .phone{color:#e62886}
     @media (max-width:639px){.brand-logo-image{height:30px;max-width:44vw}.brand-tagline{font-size:7px}}
-    .footer-menu-grid{display:grid;grid-template-columns:1.2fr 1fr 1fr 1.35fr;gap:20px;padding:clamp(56px,7vw,84px) 0 34px;text-align:center}
-    .footer-address-column,.footer-policy-link{display:flex;align-items:center;justify-content:center;min-height:132px;padding:20px 14px;border:1px solid rgba(255,255,255,.11);border-radius:var(--radius);background:rgba(255,255,255,.035);position:relative;overflow:hidden}
-    .footer-address-column::before,.footer-policy-link::before{content:"";position:absolute;top:0;left:22%;right:22%;height:2px;background:var(--cobalt);opacity:.9}
-    .footer-policy-link a{display:inline-block;color:rgba(255,255,255,.86);font-family:var(--ff-display);font-size:1.05rem;font-weight:700}
-    .footer-policy-link a:hover{color:#fff;transform:translateY(-2px)}
+    .footer-menu-grid{display:grid;grid-template-columns:1.2fr 1fr 1fr 1.35fr;gap:22px;padding:clamp(56px,7vw,84px) 0 34px;text-align:center}
+    .footer-address-column,.footer-policy-link{display:flex;align-items:center;justify-content:center;min-height:150px;padding:24px 18px;border:1px solid rgba(255,255,255,.13);border-radius:18px;background:linear-gradient(145deg,rgba(255,255,255,.07),rgba(255,255,255,.025));box-shadow:0 12px 32px rgba(0,0,0,.12);transition:transform .2s var(--ease),border-color .2s var(--ease),background .2s var(--ease)}
+    .footer-address-column:hover,.footer-policy-link:hover{transform:translateY(-3px);border-color:rgba(255,255,255,.24);background:rgba(255,255,255,.09)}
+    .footer-policy-link a{display:inline-flex;align-items:center;justify-content:center;gap:10px;color:rgba(255,255,255,.9);font-family:var(--ff-display);font-size:1.05rem;font-weight:700}
+    .footer-policy-link a::after{content:"↗";font-family:var(--ff-body);font-size:.9rem;color:rgba(255,255,255,.55);transition:transform .2s var(--ease),color .2s var(--ease)}
+    .footer-policy-link a:hover{color:#fff}
+    .footer-policy-link a:hover::after{color:#fff;transform:translate(2px,-2px)}
     .footer-kicker{display:block;margin-bottom:12px;color:rgba(255,255,255,.58);font-family:var(--ff-mono);font-size:.68rem;letter-spacing:.14em;text-transform:uppercase}
     .footer-address{margin:0;color:rgba(255,255,255,.66);font-size:.9rem;line-height:1.65;font-style:normal}
     .footer-address strong{color:#fff;font-weight:600}
     .footer-address span{font-family:var(--ff-mono);font-size:.68rem;letter-spacing:.05em;color:rgba(255,255,255,.82)}
     .footer-map-link{display:inline-block;margin-top:8px;color:var(--cobalt);font-size:.78rem;font-weight:700}
     .footer-map-link:hover{color:#fff}
-    .footer-payment-column{text-align:center;display:flex;flex-direction:column;justify-content:center}
-    .footer-payment-card{text-align:center}
-    .payment-methods-image{display:block;width:100%;height:auto;max-width:520px;margin:0 auto}
+    .footer-payment-column{text-align:center;display:flex;align-items:center;justify-content:center}
+    .footer-payment-card{text-align:center;width:100%}
+    .payment-methods-image{display:block;width:100%;height:auto;max-width:520px;margin:0 auto;border-radius:16px;box-shadow:0 12px 28px rgba(0,0,0,.18)}
     .footer-bottom{justify-content:center;text-align:center;padding-top:20px;font-size:.78rem;color:rgba(255,255,255,.5)}
-    @media (max-width:680px){.footer-menu-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;padding-top:44px}.footer-address-column,.footer-payment-column{grid-column:1/-1}.footer-policy-link{min-height:92px;padding:16px 8px}.footer-policy-link a{font-size:.9rem}}
+    @media (max-width:680px){.footer-menu-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;padding-top:44px}.footer-address-column,.footer-payment-column{grid-column:1/-1}.footer-policy-link{min-height:96px;padding:16px 8px}.footer-policy-link a{font-size:.9rem}}
   </style>
 </head>
 <body class="home-page">
@@ -24028,7 +24030,6 @@ e9dpolwpdVA59qBX0OntYjxxz61o28WGzzntVW0kU447VoRsD25rSJk2f//Z
           <a href="/shipping-policy.html">Shipping Policy</a>
         </div>
         <div class="footer-payment-column">
-          <span class="footer-kicker">Payment Methods</span>
           <div class="footer-payment-card">
             <img class="payment-methods-image" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22520%22%20height%3D%22120%22%20viewBox%3D%220%200%20520%20120%22%20role%3D%22img%22%20aria-labelledby%3D%22title%20desc%22%3E%0A%20%20%3Ctitle%20id%3D%22title%22%3ESecure%20payment%20methods%3C%2Ftitle%3E%0A%20%20%3Cdesc%20id%3D%22desc%22%3ESecure%20payment%20methods%20including%20UPI%2C%20Visa%2C%20card%2C%20RuPay%20and%20Paytm.%3C%2Fdesc%3E%0A%20%20%3Crect%20width%3D%22520%22%20height%3D%22120%22%20rx%3D%2216%22%20fill%3D%22%23fff%22%2F%3E%0A%20%20%3Ctext%20x%3D%22260%22%20y%3D%2230%22%20text-anchor%3D%22middle%22%20font-family%3D%22DM%20Sans%2C%20Arial%2C%20sans-serif%22%20font-size%3D%2218%22%20font-weight%3D%22700%22%20fill%3D%22%2317181d%22%3ESecure%20payments%3C%2Ftext%3E%0A%20%20%3Cg%20transform%3D%22translate(0%2C-15)%22%20font-family%3D%22DM%20Sans%2C%20Arial%2C%20sans-serif%22%20font-size%3D%2213%22%20font-weight%3D%22700%22%20text-anchor%3D%22middle%22%3E%0A%20%20%20%20%3Crect%20x%3D%2226%22%20y%3D%2270%22%20width%3D%2278%22%20height%3D%2234%22%20rx%3D%227%22%20fill%3D%22%23f4f6fa%22%20stroke%3D%22%23e3ded4%22%2F%3E%0A%20%20%20%20%3Ctext%20x%3D%2265%22%20y%3D%2292%22%20fill%3D%22%232743e6%22%3EUPI%3C%2Ftext%3E%0A%20%20%20%20%3Crect%20x%3D%22114%22%20y%3D%2270%22%20width%3D%2278%22%20height%3D%2234%22%20rx%3D%227%22%20fill%3D%22%231434cb%22%2F%3E%0A%20%20%20%20%3Ctext%20x%3D%22153%22%20y%3D%2292%22%20fill%3D%22%23fff%22%3EVISA%3C%2Ftext%3E%0A%20%20%20%20%3Crect%20x%3D%22202%22%20y%3D%2270%22%20width%3D%2298%22%20height%3D%2234%22%20rx%3D%227%22%20fill%3D%22%23f4f6fa%22%20stroke%3D%22%23e3ded4%22%2F%3E%0A%20%20%20%20%3Ccircle%20cx%3D%22238%22%20cy%3D%2287%22%20r%3D%2210%22%20fill%3D%22%23eb001b%22%2F%3E%3Ccircle%20cx%3D%22253%22%20cy%3D%2287%22%20r%3D%2210%22%20fill%3D%22%23f79e1b%22%20fill-opacity%3D%22.9%22%2F%3E%0A%20%20%20%20%3Ctext%20x%3D%22276%22%20y%3D%2292%22%20fill%3D%22%2317181d%22%20font-size%3D%2211%22%3ECARD%3C%2Ftext%3E%0A%20%20%20%20%3Crect%20x%3D%22310%22%20y%3D%2270%22%20width%3D%2288%22%20height%3D%2234%22%20rx%3D%227%22%20fill%3D%22%23f4f6fa%22%20stroke%3D%22%23e3ded4%22%2F%3E%0A%20%20%20%20%3Ctext%20x%3D%22354%22%20y%3D%2292%22%20fill%3D%22%2324415f%22%3ERuPay%3C%2Ftext%3E%0A%20%20%20%20%3Crect%20x%3D%22408%22%20y%3D%2270%22%20width%3D%2286%22%20height%3D%2234%22%20rx%3D%227%22%20fill%3D%22%23f4f6fa%22%20stroke%3D%22%23e3ded4%22%2F%3E%0A%20%20%20%20%3Ctext%20x%3D%22451%22%20y%3D%2292%22%20fill%3D%22%23168bd1%22%3EPaytm%3C%2Ftext%3E%0A%20%20%3C%2Fg%3E%0A%3C%2Fsvg%3E" alt="Secure payments: Credit Card Payments and UPI Payments">
           </div>
