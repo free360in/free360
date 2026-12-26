@@ -23,12 +23,16 @@
     .brand-tagline .gift{color:#12b9d7}
     .brand-tagline .phone{color:#e62886}
     @media (max-width:639px){.brand-logo-image{height:30px;max-width:44vw}.brand-tagline{font-size:7px}}
-    .footer-menu-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px;padding:clamp(56px,7vw,84px) 0 44px;text-align:center}
+    .footer-menu-grid{display:grid;grid-template-columns:1.2fr 1fr 1fr 1.35fr;gap:40px;padding:clamp(56px,7vw,84px) 0 44px;text-align:center}
     .footer-menu-grid .footer-col ul{align-items:center}
     .footer-menu-grid .footer-col a{display:inline-block}
+    .footer-address-column h4{margin-bottom:16px}
+    .footer-address{margin:0;color:rgba(255,255,255,.66);font-size:.9rem;line-height:1.65;font-style:normal}
+    .footer-address strong{color:#fff;font-weight:600}
+    .footer-address span{font-family:var(--ff-mono);font-size:.68rem;letter-spacing:.05em;color:rgba(255,255,255,.82)}
     .footer-payment-card{text-align:center}
     .payment-methods-image{display:block;width:100%;height:auto;max-width:520px;margin:0 auto}
-    @media (max-width:680px){.footer-menu-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:40px}.footer-payment-column{grid-column:1/-1}}
+    @media (max-width:680px){.footer-menu-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}.footer-address-column,.footer-payment-column{grid-column:1/-1}}
   </style>
 </head>
 <body class="home-page">
@@ -24000,6 +24004,16 @@ e9dpolwpdVA59qBX0OntYjxxz61o28WGzzntVW0kU447VoRsD25rSJk2f//Z
   <footer class="site-footer">
     <div class="shell">
       <div class="footer-menu-grid">
+        <div class="footer-address-column">
+          <h4>Registered Office</h4>
+          <address class="footer-address">
+            <strong>Mobile Access</strong><br>
+            27 Shampura Main Road<br>
+            Bangalore 560045<br>
+            Karnataka, India<br>
+            <span>Registered since 2019</span>
+          </address>
+        </div>
         <div class="footer-col">
           <ul>
             <li><a href="/refund-policy.html">Return Policy</a></li>
