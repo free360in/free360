@@ -14,6 +14,7 @@
   <link rel="stylesheet" href="/shopfront-assets/css/style.css">
   <link rel="stylesheet" href="/profile-menu.css">
   <link rel="stylesheet" href="/main-menu.css">
+  <link rel="stylesheet" href="/category-search.css">
 </head>
 <body class="home-page">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -43,9 +44,18 @@
       </nav>
 
       <div class="nav-actions">
-        <button class="icon-btn" aria-label="Search products">
-          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
-        </button>
+        <div class="site-search" id="siteSearch">
+          <button class="icon-btn site-search-toggle" id="siteSearchToggle" type="button" aria-label="Search category pages" aria-haspopup="true">
+            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+          </button>
+          <div class="site-search-box" id="siteSearchBox" hidden>
+            <div class="site-search-input-wrap">
+              <input class="site-search-input" id="siteSearchInput" type="search" placeholder="Search phone model..." aria-label="Search category phone models" autocomplete="off">
+              <button class="site-search-clear" id="siteSearchClear" type="button" aria-label="Clear search" hidden>×</button>
+            </div>
+            <div class="site-search-results" id="siteSearchResults" role="listbox" hidden></div>
+          </div>
+        </div>
         <div class="profile-menu" id="profileMenu">
           <button class="icon-btn profile-toggle" id="profileMenuToggle" type="button" aria-label="Open Profile menu" aria-haspopup="true" aria-expanded="false">
             <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></svg>
@@ -24061,5 +24071,6 @@ e9dpolwpdVA59qBX0OntYjxxz61o28WGzzntVW0kU447VoRsD25rSJk2f//Z
 
   <script src="/shopfront-assets/js/main.js"></script>
   <script src="/profile-menu.js"></script>
+  <script src="/category-search.js"></script>
 </body>
 </html>
