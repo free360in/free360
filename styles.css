@@ -71,3 +71,16 @@ body {
 .mobile-nav.open {
   display: block !important;
 }
+
+.cart-drawer.open,
+.drawer.open,
+.modal.open {
+  display: flex !important;
+  flex-direction: column;
+}
+
+.mobile-nav.open,
+.search-dropdown.open,
+.popup.open {
+  display: block !important;
+}
