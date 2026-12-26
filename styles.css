@@ -53,3 +53,21 @@ body {
   background: #111;
   color: #fff;
 }
+
+/* Closed overlays by default */
+.cart-drawer,
+.drawer,
+.popup,
+.modal,
+.search-dropdown,
+.mobile-nav {
+  display: none !important;
+}
+
+/* Open state */
+.cart-drawer.open,
+.drawer.open,
+.modal.open,
+.mobile-nav.open {
+  display: block !important;
+}
