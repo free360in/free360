@@ -26,6 +26,20 @@
     .footer-menu-grid{display:grid;grid-template-columns:1.2fr 1fr 1fr 1.35fr;gap:22px;padding:clamp(56px,7vw,84px) 0 34px;text-align:center;align-items:start}
     .footer-menu-grid.footer-without-office{grid-template-columns:repeat(3,minmax(0,1fr))}
     .footer-menu-grid.footer-without-office .footer-policy-link{min-height:0;aspect-ratio:520 / 120}
+    .footer-office-banner{display:grid;grid-template-columns:1.05fr 1.55fr 1fr;align-items:center;margin:0 0 22px;padding:20px 24px;border:1px solid rgba(255,255,255,.13);border-radius:20px;background:linear-gradient(145deg,rgba(255,255,255,.08),rgba(255,255,255,.025));box-shadow:0 14px 34px rgba(0,0,0,.14)}
+    .footer-office-segment{min-height:74px;display:flex;align-items:center;gap:13px;padding:0 22px;color:rgba(255,255,255,.72);text-decoration:none}
+    .footer-office-segment+.footer-office-segment{border-left:1px solid rgba(255,255,255,.14)}
+    .footer-office-brand strong{display:block;color:#fff;font-family:var(--ff-display);font-size:1.12rem;font-weight:700}
+    .footer-office-brand small,.footer-office-rating small{display:block;margin-top:5px;color:rgba(255,255,255,.56);font-size:.7rem}
+    .footer-office-icon{display:grid;place-items:center;width:42px;height:42px;border:1px solid rgba(255,255,255,.17);border-radius:12px;color:#fff;font-size:1.35rem;background:rgba(255,255,255,.08)}
+    .footer-office-address{flex-direction:column;align-items:flex-start;gap:5px;line-height:1.5}
+    .footer-office-label{color:rgba(255,255,255,.58);font-family:var(--ff-mono);font-size:.66rem;letter-spacing:.14em;text-transform:uppercase}
+    .footer-office-address>span:last-child{font-size:.82rem;color:rgba(255,255,255,.78)}
+    .footer-office-rating{justify-content:center}
+    .footer-office-rating strong{color:#fff;font-size:1.08rem}
+    .footer-office-rating .rating-stars{margin-left:6px}
+    .footer-office-rating:hover strong,.footer-office-rating:hover small,.footer-office-brand:hover strong,.footer-office-address:hover>span:last-child{text-decoration:underline;text-underline-offset:3px}
+
     .footer-address-column{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:180px;padding:26px 20px;border:1px solid rgba(255,255,255,.13);border-radius:20px;background:linear-gradient(145deg,rgba(255,255,255,.08),rgba(255,255,255,.025));box-shadow:0 14px 34px rgba(0,0,0,.14);transition:transform .2s var(--ease),border-color .2s var(--ease),background .2s var(--ease)}
     .footer-policy-link{display:flex;align-items:center;justify-content:center;min-height:120px;padding:18px 14px;border:1px solid rgba(255,255,255,.13);border-radius:16px;background:linear-gradient(145deg,rgba(255,255,255,.07),rgba(255,255,255,.025));box-shadow:0 10px 26px rgba(0,0,0,.11);transition:transform .2s var(--ease),border-color .2s var(--ease),background .2s var(--ease)}
     .footer-address-column:hover,.footer-policy-link:hover{transform:translateY(-3px);border-color:rgba(255,255,255,.24);background:rgba(255,255,255,.09)}
@@ -51,7 +65,7 @@
     .footer-payment-card{text-align:center;width:100%}
     .payment-methods-image{display:block;width:100%;height:auto;max-width:520px;margin:0 auto;border-radius:16px;box-shadow:0 12px 28px rgba(0,0,0,.18)}
     .footer-bottom{justify-content:center;text-align:center;padding-top:20px;font-size:.78rem;color:rgba(255,255,255,.5)}
-    @media (max-width:680px){.footer-menu-grid,.footer-menu-grid.footer-without-office{grid-template-columns:1fr;gap:14px;padding-top:44px}.footer-address-column,.footer-policy-link,.footer-payment-column{grid-column:1/-1;width:100%}.footer-address-column{min-height:190px;padding:24px 16px}.footer-menu-grid.footer-without-office .footer-policy-link{min-height:0;aspect-ratio:520 / 120;padding:18px 14px}.footer-policy-link a{font-size:.84rem}}
+    @media (max-width:680px){.footer-office-banner{grid-template-columns:1fr;gap:0;margin-bottom:16px;padding:16px 18px}.footer-office-segment{justify-content:center;padding:14px 0;min-height:0;text-align:center}.footer-office-segment+.footer-office-segment{border-left:0;border-top:1px solid rgba(255,255,255,.14)}.footer-office-address{align-items:center}.footer-office-rating{justify-content:center}.footer-menu-grid,.footer-menu-grid.footer-without-office{grid-template-columns:1fr;gap:14px;padding-top:44px}.footer-address-column,.footer-policy-link,.footer-payment-column{grid-column:1/-1;width:100%}.footer-address-column{min-height:190px;padding:24px 16px}.footer-menu-grid.footer-without-office .footer-policy-link{min-height:0;aspect-ratio:520 / 120;padding:18px 14px}.footer-policy-link a{font-size:.84rem}}
   </style>
 </head>
 <body class="home-page">
@@ -24022,6 +24036,27 @@ e9dpolwpdVA59qBX0OntYjxxz61o28WGzzntVW0kU447VoRsD25rSJk2f//Z
   <!-- footer -->
   <footer class="site-footer">
     <div class="shell">
+      <div class="footer-office-banner">
+        <a class="footer-office-segment footer-office-brand" href="https://www.google.com/maps/place/Mobile+Access/data=!4m2!3m1!1s0x0:0x56e9d06a9ba87dec" target="_blank" rel="noopener noreferrer">
+          <span class="footer-office-icon" aria-hidden="true">▦</span>
+          <span>
+            <strong>Mobile Access</strong>
+            <small>Registered since 2019</small>
+          </span>
+        </a>
+        <a class="footer-office-segment footer-office-address" href="https://www.google.com/maps/place/Mobile+Access/data=!4m2!3m1!1s0x0:0x56e9d06a9ba87dec" target="_blank" rel="noopener noreferrer">
+          <span class="footer-office-label">Registered Office</span>
+          <span>27 Shampura Main Road · Bangalore 560045 · Karnataka, India</span>
+        </a>
+        <a class="footer-office-segment footer-office-rating" href="https://www.google.com/maps/place/Mobile+Access/data=!4m2!3m1!1s0x0:0x56e9d06a9ba87dec#reviews" target="_blank" rel="noopener noreferrer" aria-label="Google rating 4.5 out of 5, open reviews">
+          <span class="google-g" aria-hidden="true">G</span>
+          <span>
+            <strong>4.5</strong>
+            <span class="rating-stars" aria-hidden="true">★★★★★</span>
+            <small>Google Reviews ↗</small>
+          </span>
+        </a>
+      </div>
       <div class="footer-menu-grid footer-without-office">
         <!-- Temporarily hidden from homepage; Registered Office section preserved here for later reuse.
         <div class="footer-address-column">
