@@ -154,3 +154,13 @@ body {
 .promo-bar, .announcement-bar, .cart-drawer, .drawer, .modal, .popup {
   display: none !important;
 }
+
+/* Accessibility skip link + old promo bar hide */
+.skip-link,
+.skip-to-content,
+a[href^="#main"],
+a[href^="#content"],
+.promo-bar,
+.announcement-bar {
+  display: none !important;
+}
