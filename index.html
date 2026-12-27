@@ -157,6 +157,26 @@
       .free360-approved-footer .free360-social-icon{width:41px;height:41px;flex-basis:41px}
       .free360-approved-footer .free360-footer-trademark{font-size:.76rem}
     }
+    /* FREE360 mobile drawer: shipping/returns expandable menu item. */
+    body.home-page .drawer nav .free360-mobile-policy-menu{border-bottom:1px solid var(--line,#e3ded4)}
+    body.home-page .drawer nav .free360-mobile-policy-menu>summary{
+      display:flex;align-items:center;justify-content:space-between;gap:12px;
+      list-style:none;cursor:pointer;padding:12px 10px;border-radius:8px;
+      color:var(--ink,#17181d);font-weight:600;font-family:var(--ff-body);
+    }
+    body.home-page .drawer nav .free360-mobile-policy-menu>summary::-webkit-details-marker{display:none}
+    body.home-page .drawer nav .free360-mobile-policy-menu>summary::after{
+      content:"";width:8px;height:8px;flex:0 0 8px;margin-right:4px;
+      border-right:2px solid currentColor;border-bottom:2px solid currentColor;
+      transform:rotate(45deg);transition:transform .15s ease;
+    }
+    body.home-page .drawer nav .free360-mobile-policy-menu[open]>summary::after{transform:rotate(225deg)}
+    body.home-page .drawer nav .free360-mobile-policy-links{
+      display:flex;flex-direction:column;gap:0;padding:0 0 9px 16px;
+    }
+    body.home-page .drawer nav .free360-mobile-policy-links a{
+      font-size:.89rem;font-weight:500;padding:10px 10px;color:var(--ink,#17181d);
+    }
 </style>
   <link rel="stylesheet" href="/components/stay-connected.css?v=4">
 </head>
@@ -220,7 +240,18 @@
     </div>
     <nav aria-label="Mobile">
       <a href="/">Home</a>
-      <a href="/contact.html">Contact</a>
+      <a href="/#collection">Shop All Cases</a>
+      <a href="/brands.html">Shop by Brand</a>
+      <a href="/track-order.html">Track Your Order</a>
+      <a href="/about.html">About FREE360</a>
+      <details class="free360-mobile-policy-menu">
+        <summary>Shipping &amp; Returns</summary>
+        <div class="free360-mobile-policy-links">
+          <a href="/shipping-policy.html">Shipping Policy</a>
+          <a href="/refund-policy.html">Returns &amp; Refunds</a>
+        </div>
+      </details>
+      <a href="/contact.html">Contact &amp; Support</a>
       <a href="/privacy-policy.html">Privacy Policy</a>
     </nav>
     <div class="drawer-foot">
