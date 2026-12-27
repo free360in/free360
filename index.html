@@ -81,6 +81,26 @@
       .free360-footer-trust-block{padding:9px;gap:7px}
       .free360-footer-google{margin-left:6px;padding:10px 4px}
     }
+    /* Tablet-only: keep logo/trademark/tagline on the left, offer/socials on the right. */
+    @media(min-width:601px) and (max-width:950px){
+      .free360-approved-footer .free360-footer-intro{
+        display:grid;
+        grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+        grid-template-areas:"brand offer" "trademark offer" "tagline socials";
+        grid-template-rows:auto auto auto;
+        align-items:center;
+        justify-items:center;
+        column-gap:clamp(18px,3vw,40px);
+        row-gap:7px;
+        text-align:center;
+        padding:6px 0 12px;
+      }
+      .free360-approved-footer .free360-footer-brand{grid-area:brand;align-self:end}
+      .free360-approved-footer .free360-footer-brand-trademark{grid-area:trademark;margin:0}
+      .free360-approved-footer .free360-footer-tagline{grid-area:tagline;margin:3px 0 0}
+      .free360-approved-footer .free360-footer-offer{grid-area:offer;align-self:end;max-width:100%;font-size:.82rem}
+      .free360-approved-footer .free360-footer-social{grid-area:socials;align-self:start;justify-content:center;margin-top:12px}
+    }
     @media(max-width:600px){
       .free360-footer-top{display:flex;flex-direction:column;gap:0;padding-top:34px;padding-bottom:26px}
       .free360-footer-intro{text-align:center;padding-bottom:25px}
