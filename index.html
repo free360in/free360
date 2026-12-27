@@ -354,6 +354,23 @@
         font-size:clamp(.62rem,2.25vw,.76rem)!important;line-height:1.3!important
       }
     }
+
+    /* Match Registered Address and Trademark headings to Mobile Access */
+    body.home-page .footer-trust .footer-trust-address h2,
+    body.home-page .footer-trust .footer-trust-identity h2{
+      font-family:var(--ff-body),sans-serif!important;
+      font-size:1.4rem!important;line-height:1.22!important;
+      letter-spacing:-.02em!important;font-weight:700!important;
+      text-transform:none!important;color:#212329!important;
+      margin:0 0 9px!important
+    }
+    @media(max-width:680px){
+      body.home-page .footer-trust .footer-trust-address h2,
+      body.home-page .footer-trust .footer-trust-identity h2{
+        font-size:clamp(.78rem,2.8vw,1rem)!important;
+        line-height:1.2!important;margin-bottom:6px!important
+      }
+    }
 </style>
 </head>
 <body class="home-page">
@@ -24328,11 +24345,12 @@ e9dpolwpdVA59qBX0OntYjxxz61o28WGzzntVW0kU447VoRsD25rSJk2f//Z
           <h2>Mobile Access</h2>
           <p class="footer-trust-since">Registered since 2019</p>
         </section>
-        <section class="footer-trust-col footer-trust-address" aria-label="Store address">
+        <section class="footer-trust-col footer-trust-address" aria-label="Registered address">
+          <h2>Registered Address</h2>
           <address>27 Shampura Main Road</address>
         </section>
-        <section class="footer-trust-col footer-trust-identity" aria-label="Business information">
-          <p class="footer-trust-trademark">Trademark Registered HamdaanIT</p>
+        <section class="footer-trust-col footer-trust-identity" aria-label="Trademark">
+          <h2>Trademark HIMDANIT</h2>
         </section>
       </div>
     </div>
