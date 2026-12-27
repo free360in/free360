@@ -1,0 +1,41 @@
+/* FREE360 reusable Stay Connected — Shopfront footer, isolated styles */
+free360-stay-connected.free360-stay-connected {
+  display:flex;flex-direction:column;align-items:flex-start;
+  gap:11px;margin-top:22px;min-width:0;
+  font-family:var(--ff-body,"DM Sans",sans-serif);
+}
+free360-stay-connected .free360-stay-connected-heading{
+  margin:0;color:#eef5ff;font-size:.83rem;line-height:1.45;
+  letter-spacing:0;font-weight:600;max-width:36ch;
+}
+free360-stay-connected .free360-stay-connected-icons{
+  display:flex;align-items:center;justify-content:flex-start;
+  flex-wrap:wrap;gap:10px;
+}
+free360-stay-connected .free360-social-icon{
+  display:grid;place-items:center;flex:0 0 39px;width:39px;height:39px;
+  border-radius:11px;box-shadow:0 2px 5px rgba(0,0,0,.19);
+  overflow:hidden;color:#fff;text-decoration:none;
+}
+free360-stay-connected .free360-social-icon svg{width:30px;height:30px;display:block}
+free360-stay-connected .free360-social-whatsapp,
+.free360-approved-footer free360-stay-connected .free360-social-whatsapp{background:#25d366!important}
+free360-stay-connected .free360-social-instagram{background:linear-gradient(135deg,#515bd4 0%,#8134af 35%,#dd2a7b 65%,#feda77 100%)}
+free360-stay-connected .free360-social-facebook{background:#1877f2}
+free360-stay-connected .free360-social-youtube{background:#ff0033}
+free360-stay-connected .free360-social-pending{cursor:default}
+free360-stay-connected .free360-social-whatsapp:hover{filter:brightness(1.08)}
+@media(min-width:601px) and (max-width:950px){
+  .free360-approved-footer free360-stay-connected.free360-stay-connected{
+    grid-area:socials;align-self:start;align-items:center;text-align:center;
+    margin-top:12px;
+  }
+  free360-stay-connected .free360-stay-connected-icons{justify-content:center}
+}
+@media(max-width:600px){
+  .free360-approved-footer free360-stay-connected.free360-stay-connected{
+    align-items:center;text-align:center;
+  }
+  free360-stay-connected .free360-stay-connected-icons{justify-content:center}
+  free360-stay-connected .free360-social-icon{width:41px;height:41px;flex-basis:41px}
+}
