@@ -1196,3 +1196,34 @@ html:has(body[style*="overflow: hidden"]) {
 }
 /* Keeps the sticky header in place while the page is locked. */
 body[style*="overflow: hidden"] { overflow: clip !important; }
+
+
+/* FREE360 live Home Page alignment fixes — keep the Shopfront visual system authoritative. */
+body.home-page .main-nav{display:flex;align-items:center;gap:4px;margin-inline-start:14px}
+body.home-page .main-nav a{font-family:var(--ff-body);font-weight:500;font-size:.98rem;padding:9px 14px;color:var(--ink);text-decoration:none}
+body.home-page .main-nav a:hover{color:var(--cobalt)}
+body.home-page .nav-toggle{display:none}
+body.home-page .site-search-box{background:var(--paper);border-color:var(--line);border-radius:var(--radius);box-shadow:var(--shadow-lg)}
+body.home-page .site-search-input{font-family:var(--ff-body);border-color:var(--line);border-radius:var(--radius-sm);color:var(--ink);background:#fff}
+body.home-page .site-search-result:hover,body.home-page .site-search-result:focus{background:#eef0ff;color:var(--cobalt)!important}
+body.home-page .profile-panel{background:#fff;border-color:var(--line);border-radius:var(--radius);box-shadow:var(--shadow-lg)}
+body.home-page .profile-panel a{font-family:var(--ff-body);font-weight:500;color:var(--ink)!important}
+body.home-page .profile-panel a:hover{background:#eef0ff;color:var(--cobalt)!important}
+body.home-page #collection[style]{padding-top:clamp(64px,9vw,112px)!important}
+body.home-page .review{min-height:100%;padding:30px 28px}
+body.home-page .review-grid{align-items:stretch}
+body.home-page .review blockquote{margin-bottom:22px}
+body.home-page .site-footer{padding:clamp(56px,7vw,84px) 0 44px}
+body.home-page .footer-office-brand strong{font-family:var(--ff-display);font-size:1.12rem;font-weight:700}
+body.home-page .footer-office-brand small,body.home-page .footer-office-address>span:last-child{font-family:var(--ff-body);font-size:.82rem}
+body.home-page .footer-office-label{font-family:var(--ff-mono);font-size:.66rem}
+body.home-page .footer-policy-link a{font-family:var(--ff-body);font-size:.95rem;font-weight:600;color:rgba(255,255,255,.82)}
+@media(max-width:900px){
+  body.home-page .main-nav{display:none}
+  body.home-page .nav-toggle{display:grid}
+}
+@media(max-width:680px){
+  body.home-page .footer-office-banner{gap:24px;margin-bottom:0;padding:24px;border-radius:20px}
+  body.home-page .footer-office-segment{padding:12px 0}
+  body.home-page .footer-menu-grid,body.home-page .footer-menu-grid.footer-without-office,body.home-page .footer-menu-grid.footer-office-only{gap:24px;padding-top:24px}
+}
