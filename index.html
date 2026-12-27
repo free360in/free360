@@ -243,6 +243,42 @@
       body.home-page .footer-office-brand .footer-business-detail svg{width:12px;height:12px}
       body.home-page .footer-office-brand .footer-trademark{font-size:.58rem;margin-top:3px}
     }
+
+    /* Reference-inspired footer: three business columns, mobile responsive */
+    body.home-page .footer-trust{padding:22px 0!important;background:#fff!important;color:#292b30!important}
+    body.home-page .footer-trust .shell{max-width:1240px!important}
+    body.home-page .footer-trust-panel{display:grid;grid-template-columns:1fr 1fr 1fr;align-items:center;gap:0;border:1px solid #e5e7eb;border-radius:17px;background:#fff;padding:22px 24px;box-shadow:0 1px 6px rgba(20,20,20,.05)}
+    body.home-page .footer-trust-col{min-width:0;align-self:stretch;display:flex;flex-direction:column;justify-content:center;padding:2px clamp(10px,2.6vw,34px);font-family:var(--ff-body),sans-serif;text-align:left}
+    body.home-page .footer-trust-col + .footer-trust-col{border-left:1px solid #e8e8ec}
+    body.home-page .footer-trust h2{font-family:var(--ff-body),sans-serif;margin:0 0 9px;font-size:1.4rem;line-height:1.22;letter-spacing:-.02em;font-weight:700;color:#212329}
+    body.home-page .footer-trust h2 span{font-size:.9em;font-weight:400}
+    body.home-page .footer-trust p{margin:0 0 10px;color:#53565e;line-height:1.38;font-size:.92rem}
+    body.home-page .footer-trust .footer-trust-since{align-self:flex-start;background:#f6f6f8;border-radius:50px;padding:3px 9px}
+    body.home-page .footer-trust .footer-trust-info{color:#27292e}
+    body.home-page .footer-trust .footer-trust-trademark{margin-bottom:0}
+    body.home-page .footer-trust-address h2{color:#70737b;font-size:.72rem;letter-spacing:.13em;font-weight:600;margin-bottom:14px}
+    body.home-page .footer-trust address{font-size:.95rem;font-style:normal;line-height:1.43;color:#43464c}
+    body.home-page .footer-trust address strong{color:#202227;font-size:1.05rem;font-weight:700}
+    body.home-page .footer-trust-address>a{color:#3f80a7!important;text-decoration:none;font-size:.9rem;margin-top:14px;font-weight:500}
+    body.home-page .footer-trust-reviews{align-items:stretch}
+    body.home-page .footer-trust-review-card{display:flex;flex-direction:column;align-items:center;text-align:center;padding:17px 8px 15px;gap:7px;border-radius:15px;border:1px solid #e7e8ea;box-shadow:0 2px 7px rgba(0,0,0,.1);background:#fff;color:#212329!important;text-decoration:none}
+    body.home-page .footer-trust-review-head{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap}
+    body.home-page .footer-trust-google{display:grid;place-items:center;width:37px;height:37px;flex:none;border-radius:50%;border:1px solid #e5e7eb;font:bold 1.5rem Arial,sans-serif;color:#4285f4}
+    body.home-page .footer-trust-review-head strong{font-size:1.45rem;font-weight:750}
+    body.home-page .footer-trust-stars{color:#f7b500;font-size:1.15rem;letter-spacing:1px;white-space:nowrap}
+    body.home-page .footer-trust-review-link{font-size:1.03rem;color:#467a9e}
+    body.home-page .footer-trust-review-card small{font-size:.75rem;color:#878990}
+    @media(max-width:680px){
+      body.home-page .footer-trust{padding:14px 0!important}
+      body.home-page .footer-trust .shell{padding-inline:12px!important}
+      body.home-page .footer-trust-panel{grid-template-columns:1fr;gap:0;padding:10px 16px}
+      body.home-page .footer-trust-col{padding:15px 4px;text-align:center;align-items:center}
+      body.home-page .footer-trust-col+.footer-trust-col{border-left:0;border-top:1px solid #e8e8ec}
+      body.home-page .footer-trust h2{font-size:1.25rem}
+      body.home-page .footer-trust .footer-trust-since{align-self:center}
+      body.home-page .footer-trust-address h2{font-size:.75rem}
+      body.home-page .footer-trust-review-card{width:min(100%,350px)}
+    }
 </style>
 </head>
 <body class="home-page">
@@ -24208,6 +24244,32 @@ e9dpolwpdVA59qBX0OntYjxxz61o28WGzzntVW0kU447VoRsD25rSJk2f//Z
       </div>
     </section>
   </main>
+
+  <!-- Footer reference design: responsive business details -->
+  <footer class="site-footer footer-trust">
+    <div class="shell">
+      <div class="footer-trust-panel">
+        <section class="footer-trust-col footer-trust-business" aria-label="Mobile Access business information">
+          <h2><span aria-hidden="true">▯</span> Mobile Access</h2>
+          <p class="footer-trust-since">Registered since 2019</p>
+          <p class="footer-trust-info"><span aria-hidden="true">♢</span> Business information</p>
+          <p class="footer-trust-trademark">Trademark: HAMDANIT</p>
+        </section>
+        <section class="footer-trust-col footer-trust-address" aria-label="Store address">
+          <h2>STORE ADDRESS</h2>
+          <address><strong>27 Shampura Main Road</strong><br>Bangalore 560045<br>Karnataka, India</address>
+          <a href="https://www.google.com/maps/place/Mobile+Access/data=!4m2!3m1!1s0x0:0x56e9d06a9ba87dec" target="_blank" rel="noopener noreferrer">View on Google Maps ↗</a>
+        </section>
+        <section class="footer-trust-col footer-trust-reviews" aria-label="Google reviews">
+          <a class="footer-trust-review-card" href="https://www.google.com/maps/place/Mobile+Access/data=!4m2!3m1!1s0x0:0x56e9d06a9ba87dec#reviews" target="_blank" rel="noopener noreferrer">
+            <span class="footer-trust-review-head"><span class="footer-trust-google" aria-hidden="true">G</span><strong>4.5</strong><span class="footer-trust-stars" aria-label="Four and a half stars">★★★★½</span></span>
+            <span class="footer-trust-review-link">Google Reviews ↗</span>
+            <small>See customer reviews on Google</small>
+          </a>
+        </section>
+      </div>
+    </div>
+  </footer>
 
   <!-- toast host -->
   <div class="toast-wrap" id="toastWrap" aria-live="polite" aria-atomic="true"></div>
