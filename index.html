@@ -270,14 +270,64 @@
     body.home-page .footer-trust-review-card small{font-size:.75rem;color:#878990}
     @media(max-width:680px){
       body.home-page .footer-trust{padding:14px 0!important}
-      body.home-page .footer-trust .shell{padding-inline:12px!important}
-      body.home-page .footer-trust-panel{grid-template-columns:1fr;gap:0;padding:10px 16px}
-      body.home-page .footer-trust-col{padding:15px 4px;text-align:center;align-items:center}
-      body.home-page .footer-trust-col+.footer-trust-col{border-left:0;border-top:1px solid #e8e8ec}
-      body.home-page .footer-trust h2{font-size:1.25rem}
-      body.home-page .footer-trust .footer-trust-since{align-self:center}
-      body.home-page .footer-trust-address h2{font-size:.75rem}
-      body.home-page .footer-trust-review-card{width:min(100%,350px)}
+      body.home-page .footer-trust .shell{padding-inline:8px!important}
+      body.home-page .footer-trust-panel{
+        display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr) minmax(0,1fr)!important;
+        align-items:center!important;gap:0!important;padding:10px 5px!important;
+        width:100%!important;overflow:hidden!important
+      }
+      body.home-page .footer-trust-col{
+        min-width:0!important;padding:6px 5px!important;
+        text-align:center!important;align-items:center!important;
+        justify-content:center!important;overflow-wrap:anywhere!important
+      }
+      body.home-page .footer-trust-col+.footer-trust-col{
+        border-top:0!important;border-left:1px solid #e8e8ec!important
+      }
+      body.home-page .footer-trust h2{
+        font-size:clamp(.78rem,2.8vw,1rem)!important;
+        line-height:1.2!important;margin-bottom:6px!important
+      }
+      body.home-page .footer-trust p{
+        font-size:clamp(.62rem,2.25vw,.76rem)!important;
+        line-height:1.3!important;margin-bottom:6px!important
+      }
+      body.home-page .footer-trust .footer-trust-since{
+        align-self:center!important;padding:3px 4px!important
+      }
+      body.home-page .footer-trust-address h2{
+        font-size:clamp(.58rem,2vw,.72rem)!important;
+        letter-spacing:.03em!important;margin-bottom:8px!important
+      }
+      body.home-page .footer-trust address{
+        font-size:clamp(.62rem,2.25vw,.78rem)!important;line-height:1.32!important
+      }
+      body.home-page .footer-trust address strong{
+        font-size:clamp(.64rem,2.35vw,.8rem)!important
+      }
+      body.home-page .footer-trust-address>a{
+        font-size:clamp(.6rem,2.1vw,.74rem)!important;
+        margin-top:8px!important;line-height:1.25!important
+      }
+      body.home-page .footer-trust-review-card{
+        width:100%!important;min-width:0!important;padding:10px 3px!important;
+        gap:5px!important;border-radius:10px!important
+      }
+      body.home-page .footer-trust-review-head{gap:4px!important;flex-wrap:wrap!important}
+      body.home-page .footer-trust-google{
+        width:25px!important;height:25px!important;font-size:1rem!important
+      }
+      body.home-page .footer-trust-review-head strong{font-size:.9rem!important}
+      body.home-page .footer-trust-stars{
+        font-size:clamp(.6rem,2vw,.73rem)!important;
+        letter-spacing:0!important;white-space:normal!important
+      }
+      body.home-page .footer-trust-review-link{
+        font-size:clamp(.62rem,2.15vw,.78rem)!important;line-height:1.25!important
+      }
+      body.home-page .footer-trust-review-card small{
+        font-size:clamp(.55rem,1.8vw,.66rem)!important;line-height:1.2!important
+      }
     }
 </style>
 </head>
