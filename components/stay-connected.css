@@ -1,7 +1,7 @@
 /* FREE360 reusable Stay Connected — Shopfront footer, isolated styles */
 free360-stay-connected.free360-stay-connected {
   display:flex;flex-direction:column;align-items:center;
-  gap:12px;margin-top:22px;min-width:0;
+  gap:12px;margin-top:22px;min-width:0;width:100%;max-width:100%;
   padding:16px;
   border:1px solid #3b6582;
   border-radius:16px;
@@ -32,11 +32,11 @@ free360-stay-connected .free360-stay-connected-icons{
   flex-wrap:wrap;gap:10px;
 }
 free360-stay-connected .free360-social-icon{
-  display:grid;place-items:center;flex:0 0 39px;width:39px;height:39px;
+  display:grid;place-items:center;flex:0 0 46px;width:46px;height:46px;
   border-radius:11px;box-shadow:0 2px 5px rgba(0,0,0,.19);
   overflow:hidden;color:#fff;text-decoration:none;
 }
-free360-stay-connected .free360-social-icon svg{width:30px;height:30px;display:block}
+free360-stay-connected .free360-social-icon svg{width:34px;height:34px;display:block}
 free360-stay-connected .free360-social-whatsapp,
 .free360-approved-footer free360-stay-connected .free360-social-whatsapp{background:#25d366!important}
 free360-stay-connected .free360-social-instagram{background:linear-gradient(135deg,#515bd4 0%,#8134af 35%,#dd2a7b 65%,#feda77 100%)}
@@ -56,5 +56,5 @@ free360-stay-connected .free360-social-whatsapp:hover{filter:brightness(1.08)}
     align-items:center;text-align:center;
   }
   free360-stay-connected .free360-stay-connected-icons{justify-content:center}
-  free360-stay-connected .free360-social-icon{width:41px;height:41px;flex-basis:41px}
+  free360-stay-connected .free360-social-icon{width:49px;height:49px;flex-basis:49px}
 }
