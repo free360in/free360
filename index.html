@@ -224,6 +224,25 @@
       body.home-page .footer-office-rating .google-g{width:25px!important;height:25px!important;flex-basis:25px!important;font-size:.85rem!important}
       body.home-page .footer-office-rating small{font-size:.63rem!important}
     }
+
+    /* Mobile Access business identity: informational, not a verification claim. */
+    body.home-page .footer-office-brand .footer-business-detail{
+      display:inline-flex;justify-content:center;align-items:center;gap:5px;
+      margin-top:8px;font:500 .72rem/1.3 var(--ff-body);
+      color:rgba(255,255,255,.8);text-align:center
+    }
+    body.home-page .footer-office-brand .footer-business-detail svg{width:14px;height:14px;flex:none}
+    body.home-page .footer-office-brand .footer-trademark{
+      display:block;margin-top:4px;font:500 .7rem/1.35 var(--ff-body);
+      color:rgba(255,255,255,.65);text-align:center;overflow-wrap:anywhere
+    }
+    @media(max-width:680px){
+      body.home-page .footer-office-brand .footer-business-detail{
+        font-size:.61rem;gap:3px;margin-top:6px
+      }
+      body.home-page .footer-office-brand .footer-business-detail svg{width:12px;height:12px}
+      body.home-page .footer-office-brand .footer-trademark{font-size:.58rem;margin-top:3px}
+    }
 </style>
 </head>
 <body class="home-page">
@@ -24197,6 +24216,8 @@ e9dpolwpdVA59qBX0OntYjxxz61o28WGzzntVW0kU447VoRsD25rSJk2f//Z
         <a class="footer-office-segment footer-office-brand" href="https://www.google.com/maps/place/Mobile+Access/data=!4m2!3m1!1s0x0:0x56e9d06a9ba87dec" target="_blank" rel="noopener noreferrer">
           <strong>Mobile Access</strong>
           <small>Registered since 2019</small>
+          <span class="footer-business-detail"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/></svg> Business information</span>
+          <span class="footer-trademark">Trademark: HAMDANIT</span>
         </a>
         <a class="footer-office-segment footer-office-address" href="https://www.google.com/maps/place/Mobile+Access/data=!4m2!3m1!1s0x0:0x56e9d06a9ba87dec" target="_blank" rel="noopener noreferrer">
           
