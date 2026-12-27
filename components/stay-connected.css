@@ -10,9 +10,22 @@ free360-stay-connected.free360-stay-connected {
   text-align:center;
   font-family:var(--ff-body,"DM Sans",sans-serif);
 }
+free360-stay-connected .free360-stay-connected-copy{
+  display:flex;flex-direction:column;align-items:center;gap:7px;max-width:100%;
+}
 free360-stay-connected .free360-stay-connected-heading{
-  margin:0;color:#eef5ff;font-size:.83rem;line-height:1.45;
-  letter-spacing:0;font-weight:600;max-width:36ch;
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  margin:0;color:#61e8ec;font-size:clamp(.9rem,1.6vw,1.1rem);
+  line-height:1.35;letter-spacing:.03em;font-weight:800;
+  text-align:center;
+}
+free360-stay-connected .free360-offer-decor{
+  width:20px;height:20px;flex:0 0 20px;
+  color:#ffcc70;stroke:#ffcc70;
+}
+free360-stay-connected .free360-stay-connected-subheading{
+  margin:0;color:#fff;font-size:.83rem;line-height:1.5;
+  font-weight:600;text-align:center;
 }
 free360-stay-connected .free360-stay-connected-icons{
   display:flex;align-items:center;justify-content:flex-start;
