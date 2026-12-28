@@ -538,20 +538,24 @@
 /* FREE360 marketplace heading logo visibly larger */
 .f360r .f360r-market:not(.f360r-business) .f360r-market-heading-logo{
  width:clamp(82px,11vw,150px);
+ max-width:150px;
 }
 @media (max-width:1199px){
  .f360r .f360r-market:not(.f360r-business) .f360r-market-heading-logo{
   width:clamp(78px,14vw,125px);
+  max-width:125px;
  }
 }
 @media (max-width:699px){
  .f360r .f360r-market:not(.f360r-business) .f360r-market-heading-logo{
   width:clamp(68px,22vw,92px);
+  max-width:92px;
  }
 }
 @media (max-width:380px){
  .f360r .f360r-market:not(.f360r-business) .f360r-market-heading-logo{
   width:70px;
+  max-width:70px;
  }
 }
 
