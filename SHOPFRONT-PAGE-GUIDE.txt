@@ -2,28 +2,29 @@ FREE360 SHOPFRONT PAGE TEMPLATE
 =================================
 
 DEFAULT RULE
-Every new page must be created by copying:
+Every new public page must be created by copying:
 
   templates/shopfront-page.html
 
 Do not start a new page from an old brand, auth, test, or product HTML file.
 
 WHAT THE TEMPLATE PROVIDES
-- The single shared Shopfront header.
-- The single shared Shopfront footer.
-- The shared Shopfront visual layer: /shopfront-theme.css
-- The fallback layout helper: /shopfront-layout.js
+- The canonical FREE360 Shopfront header and mobile menu.
+- The canonical FREE360 footer.
+- Shared layout styling: /shared-layout.css
+- Shared layout loader: /shopfront-layout.js
+- Canonical markup partials: /components/shared-header.html and /components/shared-footer.html
 - Root-relative navigation links that work from nested folders.
 
 HOW TO CREATE A PAGE
 1. Copy templates/shopfront-page.html to the required location.
-2. Change the <title>, description, and page content inside <main>.
-3. Keep the shared header, footer, CSS link, and layout script unchanged.
-4. Commit the new page to the repository.
+2. Change only the <title>, description, and page content inside <main>.
+3. Keep the shared layout CSS link and layout script unchanged.
+4. Do not paste a separate header or footer into the new page.
+5. Commit the new page to the repository.
 
 FALLBACK BEHAVIOUR
-If a new page accidentally omits the marked header or footer, shopfront-layout.js adds them automatically.
-Use data-shopfront-custom on <body> only for an intentionally custom internal page.
+shopfront-layout.js loads the canonical header/footer automatically and replaces legacy page headers and footers when a page is opened. It also initializes the shared mobile menu, profile menu, footer accordions and Exclusive Offers action.
 
 SCOPE
-This template controls future pages. Existing pages should be migrated to this template/layout in a separate controlled pass so their page-specific forms, scripts, and checkout behaviour are preserved.
+All public HTML pages currently in the repository have been migrated to this shared layout loader. Backups remain untouched. Future pages should use the template so the same header and footer remain the default.
