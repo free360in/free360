@@ -550,3 +550,42 @@ body.free360-shared-page:not(.home-page) .brand-model-search {
     max-width: none;
   }
 }
+
+
+/* Universal Shopfront content contract for every non-home page. */
+body.free360-shared-page:not(.home-page){
+  background:var(--paper)!important;
+  color:var(--ink)!important;
+  font-family:var(--ff-body)!important;
+}
+body.free360-shared-page:not(.home-page) :where(main,.page-content,.brand-page-shell,.auth-main,.policy-main,#dashboard,.free360-test-page>.container){
+  color:var(--ink)!important;
+  font-family:var(--ff-body)!important;
+  background:transparent;
+}
+body.free360-shared-page:not(.home-page) :where(main,.page-content,.brand-page-shell,.auth-main,.policy-main,#dashboard) :is(h1,h2,h3,h4,h5){
+  color:var(--ink)!important;
+  font-family:var(--ff-display)!important;
+  font-weight:700;
+  letter-spacing:-.03em;
+}
+body.free360-shared-page:not(.home-page) :where(main,.page-content,.brand-page-shell,.auth-main,.policy-main,#dashboard) :is(p,small,.muted,.subtitle,.brand-page-intro,.policy-intro){
+  color:var(--ink-soft);
+  font-family:var(--ff-body);
+}
+body.free360-shared-page:not(.home-page) :where(.page-content,.brand-page-shell,.auth-main,.policy-main) :is(.section,.section-head,.brand-directory-hero,.brand-model-toolbar){
+  box-sizing:border-box;
+}
+body.free360-shared-page:not(.home-page) :where(.card-p,.auth-card,.track-page-card,.policy-card,.panel,.quick-card,.brand-directory-card,.brand-model-card){
+  background:var(--white)!important;
+  border-color:var(--line)!important;
+  box-shadow:var(--shadow-sm)!important;
+}
+body.free360-shared-page:not(.home-page) :where(input,select,textarea){
+  font-family:var(--ff-body)!important;
+  color:var(--ink)!important;
+  background:var(--white)!important;
+}
+body.free360-shared-page:not(.home-page) :where(button,.btn,.btn-e){
+  font-family:var(--ff-body)!important;
+}
