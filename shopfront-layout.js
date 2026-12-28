@@ -23,6 +23,17 @@
     body.classList.add('free360-test-page');
   }
 
+  var isHomePage = body.classList.contains('home-page') || normalizedPath==='/' || normalizedPath==='/index';
+  function removeLegacyThemeLayers(){
+    if(isHomePage)return;
+    var legacyThemeFiles=/(?:^|\/)(?:styles|brand-pages|free360-theme|site-layout-fix|shopfront-theme|soft-navy-mint|contact-theme|site-defaults)\.css(?:[?#]|$)/i;
+    Array.prototype.forEach.call(document.querySelectorAll('link[rel="stylesheet"][href]'),function(link){
+      var href=link.getAttribute('href')||'';
+      if(legacyThemeFiles.test(href))link.remove();
+    });
+  }
+  removeLegacyThemeLayers();
+
   function ensureStyle(href){
     var found=Array.prototype.some.call(document.querySelectorAll('link[rel="stylesheet"]'),function(link){
       return link.href===new URL(href,location.href).href;
