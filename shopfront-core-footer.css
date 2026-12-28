@@ -1,0 +1,85 @@
+/* Shopfront footer for the selected core pages only. */
+body.shopfront-core-page .shopfront-core-footer{
+  background:var(--ink);
+  color:rgba(255,255,255,.66);
+}
+body.shopfront-core-page .shopfront-core-footer,
+body.shopfront-core-page .shopfront-core-footer *{box-sizing:border-box}
+body.shopfront-core-page .shopfront-core-footer a{color:rgba(255,255,255,.82)}
+body.shopfront-core-page .shopfront-core-footer a:hover{color:#fff}
+body.shopfront-core-page .shopfront-core-footer .footer-top{
+  display:grid;
+  grid-template-columns:1.6fr 1fr 1fr 1fr;
+  gap:40px;
+  padding:clamp(56px,7vw,84px) 0 44px;
+}
+body.shopfront-core-page .shopfront-core-footer .footer-brand .brand{
+  display:inline-block;
+  color:#fff;
+  margin-bottom:16px;
+  font-family:var(--ff-display);
+  font-size:1.42rem;
+  font-weight:800;
+  letter-spacing:-.03em;
+}
+body.shopfront-core-page .shopfront-core-footer .footer-brand p{
+  max-width:38ch;
+  margin:0 0 12px;
+  color:rgba(255,255,255,.66);
+  font-size:.94rem;
+}
+body.shopfront-core-page .shopfront-core-footer .footer-brand .footer-trademark strong{color:#fff}
+body.shopfront-core-page .shopfront-core-footer .footer-trust{
+  color:rgba(255,255,255,.82)!important;
+  font-family:var(--ff-mono);
+  font-size:.72rem!important;
+  letter-spacing:.04em;
+  text-transform:uppercase;
+}
+body.shopfront-core-page .shopfront-core-footer .footer-col h4{
+  margin:0 0 16px;
+  color:#fff;
+  font-family:var(--ff-mono);
+  font-size:.74rem;
+  font-weight:500;
+  letter-spacing:.16em;
+  text-transform:uppercase;
+}
+body.shopfront-core-page .shopfront-core-footer .footer-col ul{
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+  list-style:none;
+  margin:0;
+  padding:0;
+}
+body.shopfront-core-page .shopfront-core-footer .footer-col a{font-size:.95rem}
+body.shopfront-core-page .shopfront-core-footer .footer-bottom{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:16px;
+  flex-wrap:wrap;
+  border-top:1px solid rgba(255,255,255,.1);
+  padding:24px 0;
+  color:rgba(255,255,255,.66);
+  font-size:.86rem;
+}
+body.shopfront-core-page .shopfront-core-footer .footer-bottom span:last-child{text-align:right}
+@media(max-width:900px){
+  body.shopfront-core-page .shopfront-core-footer .footer-top{grid-template-columns:1fr 1fr}
+  body.shopfront-core-page .shopfront-core-footer .footer-brand{grid-column:1/-1}
+}
+@media(max-width:620px){
+  body.shopfront-core-page .shopfront-core-footer .footer-top{
+    grid-template-columns:1fr;
+    gap:28px;
+    padding:48px 0 32px;
+  }
+  body.shopfront-core-page .shopfront-core-footer .footer-brand{grid-column:auto}
+  body.shopfront-core-page .shopfront-core-footer .footer-bottom{
+    align-items:flex-start;
+    flex-direction:column;
+  }
+  body.shopfront-core-page .shopfront-core-footer .footer-bottom span:last-child{text-align:left}
+}
