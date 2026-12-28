@@ -30,7 +30,7 @@
     link.dataset.free360LayoutStyle='1';
     document.head.appendChild(link);
   }
-  if(isCorePage){ensureStyle('/shopfront-core-pages.css?v=8');ensureStyle('/shopfront-core-footer.css?v=1');}
+  if(isCorePage){ensureStyle('/shopfront-core-pages.css?v=8');ensureStyle('/shopfront-core-footer.css?v=2');}
   var sharedStyle = document.querySelector('link[rel="stylesheet"][href*="/shared-layout.css"]');
   if (!body.classList.contains('home-page') && !document.querySelector('link[rel="stylesheet"][href*="/shopfront-assets/css/style.css"]')) {
     var themeStyle = document.createElement('link');
