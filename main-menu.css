@@ -279,3 +279,115 @@ body:is(.home-page,.free360-shared-page,.free360-menu-page) .drawer .drawer-offe
   body:is(.home-page,.free360-shared-page,.free360-menu-page) .drawer .drawer-offer:focus-visible .drawer-offer-gift,
   body:is(.home-page,.free360-shared-page,.free360-menu-page) .drawer .drawer-offer.is-opening .drawer-offer-gift{animation:none!important}
 }
+
+
+/* Final non-home sizing lock: mirror the homepage drawer geometry without changing colors or content. */
+@media (max-width:900px){
+  body.free360-shared-page:not(.home-page) #drawer.drawer{
+    position:fixed!important;
+    top:0!important;
+    right:0!important;
+    bottom:0!important;
+    left:auto!important;
+    box-sizing:border-box!important;
+    width:min(84vw,320px)!important;
+    padding:8px 22px 22px!important;
+    overflow-y:auto!important;
+  }
+  body.free360-shared-page:not(.home-page) #drawer.drawer .drawer-head{
+    position:absolute!important;
+    top:8px!important;
+    right:8px!important;
+    margin:0!important;
+    justify-content:flex-end!important;
+  }
+  body.free360-shared-page:not(.home-page) #drawer.drawer .drawer-offer{
+    box-sizing:border-box!important;
+    width:calc(100% - 12px)!important;
+    margin:0 25px 12px -13px!important;
+    padding:6px 28px 6px 12px!important;
+  }
+  body.free360-shared-page:not(.home-page) #drawer.drawer .drawer-offer-head{
+    display:flex!important;
+    align-items:center!important;
+    gap:12px!important;
+    flex-wrap:nowrap!important;
+  }
+  body.free360-shared-page:not(.home-page) #drawer.drawer .drawer-offer-head>div{
+    min-width:0!important;
+    flex:1 1 auto!important;
+  }
+  body.free360-shared-page:not(.home-page) #drawer.drawer .drawer-offer-gift{
+    flex:0 0 auto!important;
+    font-size:46px!important;
+  }
+  body.free360-shared-page:not(.home-page) #drawer.drawer .drawer-offer h2{
+    margin:0!important;
+    font-size:1.22rem!important;
+    line-height:1.05!important;
+    white-space:nowrap!important;
+  }
+  body.free360-shared-page:not(.home-page) #drawer.drawer .drawer-offer p{
+    margin:3px 0 5px!important;
+    font-size:.70rem!important;
+    line-height:1.35!important;
+  }
+  body.free360-shared-page:not(.home-page) #drawer.drawer nav{
+    gap:4px!important;
+    margin-top:18px!important;
+  }
+  body.free360-shared-page:not(.home-page) #drawer.drawer nav>a{
+    box-sizing:border-box!important;
+    padding:12px 10px!important;
+    font-family:var(--ff-display)!important;
+    font-size:1.5rem!important;
+    font-weight:600!important;
+    line-height:1.6!important;
+  }
+  body.free360-shared-page:not(.home-page) #drawer.drawer nav .free360-mobile-policy-menu>summary{
+    display:flex!important;
+    align-items:center!important;
+    justify-content:space-between!important;
+    gap:12px!important;
+    list-style:none!important;
+    cursor:pointer!important;
+    padding:12px 10px!important;
+    border-radius:8px!important;
+    color:#fff!important;
+    font-family:var(--ff-body)!important;
+    font-size:1rem!important;
+    font-weight:600!important;
+    line-height:1.6!important;
+  }
+  body.free360-shared-page:not(.home-page) #drawer.drawer nav .free360-mobile-policy-menu>summary::-webkit-details-marker{
+    display:none!important;
+  }
+  body.free360-shared-page:not(.home-page) #drawer.drawer nav .free360-mobile-policy-menu>summary::after{
+    content:""!important;
+    width:8px!important;
+    height:8px!important;
+    flex:0 0 8px!important;
+    margin-right:4px!important;
+    border-right:2px solid currentColor!important;
+    border-bottom:2px solid currentColor!important;
+    transform:rotate(45deg)!important;
+    transition:transform .15s ease!important;
+  }
+  body.free360-shared-page:not(.home-page) #drawer.drawer nav .free360-mobile-policy-menu[open]>summary::after{
+    transform:rotate(225deg)!important;
+  }
+  body.free360-shared-page:not(.home-page) #drawer.drawer nav .free360-mobile-policy-links{
+    display:flex!important;
+    flex-direction:column!important;
+    gap:0!important;
+    padding:0 0 9px 16px!important;
+  }
+  body.free360-shared-page:not(.home-page) #drawer.drawer nav .free360-mobile-policy-links>a{
+    box-sizing:border-box!important;
+    padding:10px!important;
+    font-family:var(--ff-body)!important;
+    font-size:.89rem!important;
+    font-weight:500!important;
+    line-height:1.6!important;
+  }
+}
