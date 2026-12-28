@@ -278,3 +278,27 @@
   padding-bottom:8px;
  }
 }
+
+/* FREE360 Marketplace heading larger horizontal type */
+.f360r .f360r-market-heading{
+ font-size:clamp(19px,2.4vw,36px);
+ letter-spacing:-.02em;
+}
+@media (max-width:1199px){
+ .f360r .f360r-market-heading{
+  font-size:clamp(24px,4.3vw,42px);
+  letter-spacing:-.015em;
+ }
+}
+@media (max-width:699px){
+ .f360r .f360r-market-heading{
+  font-size:clamp(19px,5.4vw,28px);
+  letter-spacing:-.025em;
+ }
+}
+@media (max-width:380px){
+ .f360r .f360r-market-heading{
+  font-size:19px;
+  letter-spacing:-.03em;
+ }
+}
