@@ -856,3 +856,76 @@
   font-size:62px;
  }
 }
+
+
+/* FREE360 gift icon animation */
+.f360r .f360r-offer .f360r-gift{
+ position:relative;
+ display:grid;
+ place-items:center;
+ transform-origin:50% 92%;
+ animation:f360-gift-idle 3.2s ease-in-out infinite;
+ cursor:pointer;
+}
+.f360r .f360r-offer .f360r-gift::before,
+.f360r .f360r-offer .f360r-gift::after{
+ position:absolute;
+ pointer-events:none;
+ color:#ffda18;
+ font-size:.32em;
+ line-height:1;
+ opacity:0;
+}
+.f360r .f360r-offer .f360r-gift::before{
+ content:"✦";
+ top:0;
+ left:2%;
+ transform:translate(-8px,10px) scale(.4);
+}
+.f360r .f360r-offer .f360r-gift::after{
+ content:"✦";
+ top:8%;
+ right:0;
+ transform:translate(8px,10px) scale(.4);
+}
+.f360r .f360r-offer:hover .f360r-gift,
+.f360r .f360r-offer:focus-visible .f360r-gift,
+.f360r .f360r-offer.is-opening .f360r-gift{
+ animation:f360-gift-open .52s cubic-bezier(.2,.9,.3,1) both;
+}
+.f360r .f360r-offer:hover .f360r-gift::before,
+.f360r .f360r-offer:hover .f360r-gift::after,
+.f360r .f360r-offer:focus-visible .f360r-gift::before,
+.f360r .f360r-offer:focus-visible .f360r-gift::after,
+.f360r .f360r-offer.is-opening .f360r-gift::before,
+.f360r .f360r-offer.is-opening .f360r-gift::after{
+ animation:f360-gift-sparkle .65s ease-out both;
+}
+@keyframes f360-gift-idle{
+ 0%,100%{transform:translateY(0) rotate(0deg)}
+ 45%{transform:translateY(-3px) rotate(-3deg)}
+ 55%{transform:translateY(-3px) rotate(3deg)}
+}
+@keyframes f360-gift-open{
+ 0%{transform:translateY(0) rotate(0deg) scale(1)}
+ 35%{transform:translateY(-10px) rotate(-8deg) scale(1.08)}
+ 62%{transform:translateY(-15px) rotate(7deg) scale(1.13)}
+ 100%{transform:translateY(0) rotate(0deg) scale(1)}
+}
+@keyframes f360-gift-sparkle{
+ 0%{opacity:0;transform:translate(0,10px) scale(.4)}
+ 30%{opacity:1}
+ 100%{opacity:0;transform:translate(15px,-28px) scale(1.15)}
+}
+@media (prefers-reduced-motion:reduce){
+ .f360r .f360r-offer .f360r-gift,
+ .f360r .f360r-offer:hover .f360r-gift,
+ .f360r .f360r-offer:focus-visible .f360r-gift,
+ .f360r .f360r-offer.is-opening .f360r-gift{
+  animation:none;
+ }
+ .f360r .f360r-offer .f360r-gift::before,
+ .f360r .f360r-offer .f360r-gift::after{
+  animation:none!important;
+ }
+}
