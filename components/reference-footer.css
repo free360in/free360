@@ -1343,8 +1343,8 @@
 
 /* Colorful, slightly larger social icons */
 .f360r .f360r-social-icon{
-  width:clamp(48px,4vw,66px)!important;
-  height:clamp(48px,4vw,66px)!important;
+  width:calc(clamp(48px,4vw,66px) - 1px)!important;
+  height:calc(clamp(48px,4vw,66px) - 1px)!important;
   border-radius:14px!important;
   border:0!important;
   box-shadow:0 6px 14px rgba(0,0,0,.22)!important;
@@ -1374,15 +1374,15 @@
 @media(max-width:699px){
   .f360r .f360r-social{gap:12px}
   .f360r .f360r-social-icon{
-    width:clamp(44px,13vw,54px)!important;
-    height:clamp(44px,13vw,54px)!important;
+    width:calc(clamp(44px,13vw,54px) - 1px)!important;
+    height:calc(clamp(44px,13vw,54px) - 1px)!important;
     border-radius:13px!important;
   }
 }
 @media(max-width:380px){
   .f360r .f360r-social-icon{
-    width:42px!important;
-    height:42px!important;
+    width:41px!important;
+    height:41px!important;
     border-radius:12px!important;
   }
 }
