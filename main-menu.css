@@ -151,3 +151,74 @@ body.home-page .drawer .icon-btn:focus-visible{
   background:transparent;
   border-color:transparent;
 }
+
+
+/* FREE360 drawer gift animation */
+body.home-page .drawer .drawer-offer-gift{
+ position:relative;
+ display:inline-block;
+ transform-origin:50% 92%;
+ animation:f360-drawer-gift-idle 3.2s ease-in-out infinite;
+}
+body.home-page .drawer .drawer-offer-gift::before,
+body.home-page .drawer .drawer-offer-gift::after{
+ position:absolute;
+ pointer-events:none;
+ color:#ffda18;
+ font-size:.42em;
+ line-height:1;
+ opacity:0;
+}
+body.home-page .drawer .drawer-offer-gift::before{
+ content:"✦";
+ top:0;
+ left:-6px;
+ transform:translate(-7px,8px) scale(.4);
+}
+body.home-page .drawer .drawer-offer-gift::after{
+ content:"✦";
+ top:5px;
+ right:-2px;
+ transform:translate(7px,8px) scale(.4);
+}
+body.home-page .drawer .drawer-offer:hover .drawer-offer-gift,
+body.home-page .drawer .drawer-offer:focus-visible .drawer-offer-gift,
+body.home-page .drawer .drawer-offer.is-opening .drawer-offer-gift{
+ animation:f360-drawer-gift-open .52s cubic-bezier(.2,.9,.3,1) both;
+}
+body.home-page .drawer .drawer-offer:hover .drawer-offer-gift::before,
+body.home-page .drawer .drawer-offer:hover .drawer-offer-gift::after,
+body.home-page .drawer .drawer-offer:focus-visible .drawer-offer-gift::before,
+body.home-page .drawer .drawer-offer:focus-visible .drawer-offer-gift::after,
+body.home-page .drawer .drawer-offer.is-opening .drawer-offer-gift::before,
+body.home-page .drawer .drawer-offer.is-opening .drawer-offer-gift::after{
+ animation:f360-drawer-gift-sparkle .65s ease-out both;
+}
+@keyframes f360-drawer-gift-idle{
+ 0%,100%{transform:translateY(0) rotate(0deg)}
+ 45%{transform:translateY(-2px) rotate(-3deg)}
+ 55%{transform:translateY(-2px) rotate(3deg)}
+}
+@keyframes f360-drawer-gift-open{
+ 0%{transform:translateY(0) rotate(0deg) scale(1)}
+ 35%{transform:translateY(-8px) rotate(-8deg) scale(1.08)}
+ 62%{transform:translateY(-12px) rotate(7deg) scale(1.13)}
+ 100%{transform:translateY(0) rotate(0deg) scale(1)}
+}
+@keyframes f360-drawer-gift-sparkle{
+ 0%{opacity:0;transform:translate(0,8px) scale(.4)}
+ 30%{opacity:1}
+ 100%{opacity:0;transform:translate(12px,-24px) scale(1.15)}
+}
+@media (prefers-reduced-motion:reduce){
+ body.home-page .drawer .drawer-offer-gift,
+ body.home-page .drawer .drawer-offer:hover .drawer-offer-gift,
+ body.home-page .drawer .drawer-offer:focus-visible .drawer-offer-gift,
+ body.home-page .drawer .drawer-offer.is-opening .drawer-offer-gift{
+  animation:none;
+ }
+ body.home-page .drawer .drawer-offer-gift::before,
+ body.home-page .drawer .drawer-offer-gift::after{
+  animation:none!important;
+ }
+}
