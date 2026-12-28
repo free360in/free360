@@ -37,6 +37,16 @@ body.free360-shared-page{
   --shared-ff-mono:"DM Mono",ui-monospace,"SFMono-Regular",monospace;
 }
 
+/* Hide legacy shells while shopfront-layout.js installs the canonical shell. */
+body.free360-shared-page > header:not([data-free360-shared-header]),
+body.free360-shared-page > main > header:not([data-free360-shared-header]),
+body.free360-shared-page > .brand-page-header,
+body.free360-shared-page > footer:not([data-free360-shared-footer]),
+body.free360-shared-page > main > footer:not([data-free360-shared-footer]),
+body.free360-shared-page > #drawer:not(.free360-shared-drawer){
+  display:none!important;
+}
+
 body.free360-shared-page .site-header{
   position:sticky;top:0;z-index:900;
   background:rgba(250,249,246,.82);

@@ -17,15 +17,26 @@ WHAT THE TEMPLATE PROVIDES
 - Canonical markup partials: /components/shared-header.html and /components/shared-footer.html
 - Root-relative navigation links that work from nested folders.
 
+ONE AUTHORITATIVE THEME
+The active theme is /shopfront-assets/css/style.css, with shared FREE360
+layout rules in /shared-layout.css. Do not add styles.css, old theme files,
+main-menu.css, a second header, a second mobile drawer, or a second footer to
+new pages. styles.css is retained only for a few page-content utility classes;
+it is not a theme file.
+
 HOW TO CREATE A PAGE
 1. Copy templates/shopfront-page.html to the required location.
 2. Change only the <title>, description, and page content inside <main>.
 3. Keep the shared layout CSS link and layout script unchanged.
 4. Do not paste a separate header or footer into the new page.
-5. Commit the new page to the repository.
+5. Keep data-free360-shared-header and data-free360-shared-footer exactly once.
+6. Commit the new page to the repository.
 
 FALLBACK BEHAVIOUR
 shopfront-layout.js loads the canonical header/footer automatically and replaces legacy page headers and footers when a page is opened. It also initializes the shared mobile menu, profile menu, footer accordions and Exclusive Offers action.
 
 SCOPE
-All public HTML pages currently in the repository have been migrated to this shared layout loader. Backups remain untouched. Future pages should use the template so the same header and footer remain the default.
+All public HTML pages currently in the repository use this shared layout loader.
+Old backup and test pages are not part of the production tree. Future pages
+should use the template so the same Shopfront header, mobile menu and footer
+remain the default.

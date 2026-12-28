@@ -1,0 +1,62 @@
+FREE360 THIRD-PARTY ASSET NOTES
+==============================
+
+Checked: 2026-12-28
+
+1. Shopfront template
+---------------------
+The active base stylesheet is:
+
+  shopfront-assets/css/style.css
+
+Its source header identifies the Shopfront template by uiCookies. The current
+uiCookies terms say the templates may be used for personal and commercial work,
+and attribution is optional, but the template files may not be redistributed as
+a template/theme product. Keep this notice in the repository and do not publish
+the repository as a downloadable template package.
+
+Official references:
+  https://uicookies.com/downloads/shopfront/
+  https://uicookies.com/license/
+
+2. Simple Icons brand images
+---------------------------
+Brand pages currently request logos from:
+
+  https://cdn.simpleicons.org/<brand>/24415f
+
+The Simple Icons project is released under CC0, but its notice says individual
+icons can carry their own terms and brand/trademark rights are separate from
+the icon artwork. The fallback initials in the HTML are intentional. Before a
+commercial launch, review the individual icon data and confirm that each brand
+logo is appropriate for the store's use. Do not treat this file as trademark
+permission.
+
+Official references:
+  https://github.com/simple-icons/simple-icons/blob/develop/LICENSE.md
+  https://github.com/simple-icons/simple-icons/blob/develop/DISCLAIMER.md
+
+3. Google Fonts
+---------------
+Pages load Bricolage Grotesque, DM Mono and DM Sans from Google Fonts. Google
+states that its fonts are released under open-source licenses and may be used
+in commercial projects. The site still depends on the external Google Fonts
+service at runtime; self-host the exact font files later if the project needs
+offline loading or a stricter privacy policy.
+
+Official reference:
+  https://developers.google.com/fonts
+
+4. External services and links
+-----------------------------
+Razorpay Checkout is loaded only on checkout-related pages. WhatsApp and Google
+Maps are external links. These are service integrations, not bundled assets;
+their account, brand, privacy, and production-use terms must be reviewed before
+accepting real orders.
+
+5. Project-owned content still needs a final human review
+---------------------------------------------------------
+This notice does not verify ownership of product photos, product copy, phone
+brand names, trademarks, prices, reviews, or business details. Replace any
+sample/demo content with content the business is authorized to publish before
+launch.

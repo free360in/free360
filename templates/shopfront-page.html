@@ -7,30 +7,94 @@
   <meta name="description" content="FREE360 mobile accessories and phone protection.">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/styles.css">
-  <link rel="stylesheet" href="/shared-layout.css?v=global-5">
-  <script src="/shopfront-layout.js?v=global-7" defer></script>
+  <link rel="stylesheet" href="/shopfront-assets/css/style.css?v=7ddb4ea">
+  <link rel="stylesheet" href="/shared-layout.css?v=global-7">
+  <script src="/shopfront-layout.js?v=global-18" defer></script>
+  <link rel="stylesheet" href="/profile-menu.css?v=global-3">
+  <link rel="stylesheet" href="/category-search.css?v=global-3">
+  <link rel="stylesheet" href="/components/reference-footer.css?v=37">
 </head>
-<body class="shopfront-page">
-<header class="site-header" data-shopfront-header>
-  <a href="/" class="brand" aria-label="FREE360 home">FREE360</a>
-  <nav class="site-nav" aria-label="Main navigation">
-    <a href="/">Home</a>
-    <a href="/shop">Shop</a>
-    <a href="/brands.html">Brands</a>
-    <a href="/about.html">About</a>
-    <a href="/contact.html">Contact</a>
-    <a href="/privacy-policy.html">Privacy Policy</a>
-    <details class="profile-menu">
-      <summary>Profile</summary>
-      <div class="profile-menu-panel">
-        <a href="/cart.html">Cart</a>
-        <a href="/login.html">Login</a>
-        <a href="/dashboard.html">Dashboard</a>
-        <a href="/track-order.html">Track order</a>
+<body class="shopfront-page free360-shared-page">
+<header class="site-header" id="header" data-free360-shared-header>
+    <div class="shell nav-wrap">
+
+      <a class="brand brand-logo-link" href="/" aria-label="FREE360 home"><span class="brand-lockup"><img class="brand-logo-image" src="/assets/free360-logo.png" alt="FREE360" width="110" height="30"><span class="brand-tagline" aria-label="A Gift to Protect Your Phone Completely"><span class="gift">A Gift</span> to protect your <span class="phone">Phone</span> Completely.</span></span></a>
+
+      <nav class="main-nav" aria-label="Primary">
+        <a href="/">Home</a>
+        <a href="/contact.html">Contact</a>
+        <a href="/privacy-policy.html">Privacy Policy</a>
+      </nav>
+
+      <div class="nav-actions">
+        <div class="site-search" id="siteSearch">
+          <button class="icon-btn site-search-toggle" id="siteSearchToggle" type="button" aria-label="Search category pages" aria-haspopup="true">
+            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+          </button>
+          <div class="site-search-box" id="siteSearchBox" hidden>
+            <div class="site-search-input-wrap">
+              <input class="site-search-input" id="siteSearchInput" type="search" placeholder="Search phone model..." aria-label="Search category phone models" autocomplete="off">
+              <button class="site-search-clear" id="siteSearchClear" type="button" aria-label="Clear search" hidden>×</button>
+            </div>
+            <div class="site-search-results" id="siteSearchResults" role="listbox" hidden></div>
+          </div>
+        </div>
+        <div class="profile-menu" id="profileMenu">
+          <button class="icon-btn profile-toggle" id="profileMenuToggle" type="button" aria-label="Open Profile menu" aria-haspopup="true" aria-expanded="false">
+            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></svg>
+          </button>
+          <div class="profile-panel" id="profileMenuPanel" hidden>
+            <a href="/login.html">Login / Account</a>
+            <a href="/dashboard.html">Dashboard</a>
+            <a href="/track-order.html">Track Your Order</a>
+          </div>
+        </div>
+        <a class="icon-btn" id="cartBtn" href="/cart.html" aria-label="Shopping cart, 2 items">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2 3h2.2l2.2 12.4A1.6 1.6 0 0 0 8 16.7h9.4a1.6 1.6 0 0 0 1.6-1.3L20.6 7H6"/></svg>
+          <span class="cart-count" id="cartCount" aria-hidden="true">2</span>
+        </a>
+        <button class="icon-btn nav-toggle" id="navToggle" type="button" aria-label="Open main menu" aria-expanded="false" aria-controls="drawer">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
       </div>
-    </details>
-  </nav>
-</header>
+    </div>
+  </header>
+<div class="drawer-backdrop" id="drawerBackdrop"></div>
+  <aside class="drawer free360-shared-drawer" id="drawer" aria-label="Mobile menu" aria-hidden="true">
+    <div class="drawer-head">
+      <button class="icon-btn" id="drawerClose" aria-label="Close menu">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <a class="drawer-offer" href="/#collection" aria-label="Explore Exclusive Offers">
+      <div class="drawer-offer-head">
+        <span class="drawer-offer-gift" aria-hidden="true">🎁</span>
+        <div>
+            <h2>Exclusive <em>Offers</em></h2>
+            <p>New arrivals, special deals<br>and more.</p>
+        </div>
+      </div>
+    </a>
+    <nav aria-label="Mobile">
+      <a href="/">Home</a>
+      <a href="/#collection">Shop All Cases</a>
+      <a href="/brands.html">Shop by Brand</a>
+      <a href="/track-order.html">Track Your Order</a>
+      <a href="/about.html">About FREE360</a>
+      <details class="free360-mobile-policy-menu">
+        <summary>Shipping &amp; Returns</summary>
+        <div class="free360-mobile-policy-links">
+          <a href="/shipping-policy.html">Shipping Policy</a>
+          <a href="/refund-policy.html">Returns &amp; Refunds</a>
+        </div>
+      </details>
+      <a href="/contact.html">Contact &amp; Support</a>
+      <a href="/privacy-policy.html">Privacy Policy</a>
+    </nav>
+    <div class="drawer-foot">
+      <a href="#collection" class="btn-e btn-cobalt btn-block">Shop the drop</a>
+    </div>
+  </aside>
 
 <main id="page-content" class="page-content">
   <!-- Add the new page content here. Keep the shared header and footer unchanged. -->
@@ -43,40 +107,150 @@
   </section>
 </main>
 
-<footer class="site-footer" data-shopfront-footer>
-  <div class="shell">
-    <div class="footer-top">
-      <div class="footer-brand">
-        <a class="brand" href="/">FREE360</a>
-        <p>Make every angle yours. FREE360 is operated by Mobile Access.</p>
+<footer class="f360r" aria-label="FREE360 store footer" data-free360-shared-footer>
+    <div class="f360r-shell">
+      <a class="f360r-offer" href="/#collection" aria-label="Explore Exclusive Offers">
+        <div class="f360r-gift" aria-hidden="true">🎁</div>
+        <span class="f360r-vrule" aria-hidden="true"></span>
+        <div class="f360r-offer-copy">
+          <h2>Exclusive <em>Offers</em></h2>
+          <p>New arrivals, special deals and more.</p>
+        </div>
+      </a>
+
+
+
+      <section class="f360r-market f360r-business" aria-label="Mobile Access store">
+        <div class="f360r-market-main">
+          <svg class="f360r-store-icon f360r-business-store-icon" viewBox="0 0 64 64" aria-hidden="true">
+            <path d="M10 27h44l-5-14H15Z"/>
+            <path d="M14 27v28h36V27M22 55V39h20v16M19 20v7M32 20v7M45 20v7"/>
+          </svg>
+          <span class="f360r-vrule" aria-hidden="true"></span>
+          <div class="f360r-market-info">
+            <h2 class="f360r-market-heading">
+              <a class="f360r-market-heading-logo-link" href="/" aria-label="FREE360 home">
+              <img class="f360r-market-heading-logo f360r-business-heading-logo" src="/assets/free360-logo.png" alt="FREE360" width="110" height="30">
+            </a>
+              <span>Our Physical Store</span>
+            </h2>
+            <p>Mobile Access · Established in 2019</p>
+          </div>
+          <div class="f360r-market-tiles f360r-business-tiles" aria-label="Mobile Access business details">
+            <div class="f360r-market-tile f360r-business-tile f360r-trademark-tile" aria-label="HAMDANIT registered trademark">
+              <span class="f360r-trademark-symbol" aria-hidden="true">™</span>
+              <div class="f360r-trademark-copy">
+                <span class="f360r-business-title">HAMDANIT</span>
+                <span class="f360r-trademark-subtitle">(Registered Trademark)</span>
+              </div>
+            </div>
+            <address class="f360r-market-tile f360r-business-tile f360r-business-address" aria-label="Mobile Access address">
+              <svg class="f360r-business-logo" viewBox="0 0 64 64" aria-hidden="true">
+                <path d="M32 56S48 40 48 27a16 16 0 1 0-32 0c0 13 16 29 16 29Z" fill="#e34b4b" stroke="#b82f39" stroke-width="2"/>
+                <circle cx="32" cy="27" r="6" fill="#fff"/>
+              </svg>
+              <span class="f360r-business-address-text">27 Shampura Main Road<br>Bangalore 560045</span>
+            </address>
+            <a class="f360r-market-tile f360r-business-tile" href="https://www.google.com/maps/search/?api=1&query=Mobile+Access%2C+Shampura+Main+Road%2C+Bengaluru+560045&query_place_id=ChIJ1WWzG50XrjsR7H2om2rQ6VY" target="_blank" rel="noopener noreferrer" aria-label="View Mobile Access Google Reviews">
+              <svg class="f360r-business-logo f360r-google-logo" viewBox="0 0 64 64" aria-hidden="true">
+                <path fill="#4285F4" d="M63.9 32.4c0-2.3-.2-4.5-.6-6.6H32v12.5h17.9c-.8 4-3.1 7.4-6.6 9.7v8.1h10.7c6.2-5.7 9.9-14.1 9.9-23.7Z"/>
+                <path fill="#34A853" d="M32 64c8.9 0 16.4-2.9 21.9-7.9l-10.7-8.1c-2.9 1.9-6.6 3.1-11.2 3.1-8.6 0-15.9-5.8-18.5-13.6H2.4v8.4C7.9 56.1 19.1 64 32 64Z"/>
+                <path fill="#FBBC05" d="M13.5 37.5c-.7-1.9-1.1-4-1.1-6.1s.4-4.2 1.1-6.1v-8.4H2.4C.9 19.8 0 23.8 0 28s.9 8.2 2.4 11.1l11.1-1.6Z"/>
+                <path fill="#EA4335" d="M32 12.7c4.8 0 9.1 1.6 12.5 4.7l9.4-9.4C48.4 2.9 40.9 0 32 0 19.1 0 7.9 7.9 2.4 19.1l11.1 8.4C16.1 18.5 23.4 12.7 32 12.7Z"/>
+              </svg>
+              <span class="f360r-business-title">Google Reviews</span>
+              <span class="f360r-business-subtitle">4.5 ★ Rating</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section class="f360r-market" aria-label="Our marketplaces">
+        <div class="f360r-market-main">
+          <svg class="f360r-store-icon" viewBox="0 0 64 64" aria-hidden="true"><path d="M10 28 16 13h32l6 15v7c-2 5-8 7-12 2-3 4-8 4-10 0-3 4-8 4-11 0-4 5-10 3-11-2v-7Z"/><path d="M16 40v12c0 2 2 3 4 3h25c2 0 3-2 3-3V40M27 55V43h10v12M10 28h44M21 28l3-15M32 28V13M43 28l-3-15"/></svg>
+          <span class="f360r-vrule" aria-hidden="true"></span>
+          <div class="f360r-market-info">
+            <h2 class="f360r-market-heading">
+            <a class="f360r-market-heading-logo-link" href="/" aria-label="FREE360 home">
+              <img class="f360r-market-heading-logo" src="/assets/free360-logo.png" alt="FREE360" width="110" height="30">
+            </a>
+            <span>Find</span>
+            <span>By HAMDANIT</span>
+          </h2>
+            <p>Also find FREE360 on your favorite online stores.</p>
+          </div>
+          <div class="f360r-market-tiles" aria-label="Amazon, Flipkart and Meesho">
+            <div class="f360r-market-tile" aria-label="Amazon">
+              <svg class="f360r-market-logo f360r-amazon-icon" viewBox="0 0 64 64" aria-hidden="true">
+                <text x="32" y="39" text-anchor="middle">a</text>
+                <path d="M11 47c12 8 29 8 42 0" fill="none" stroke="#ff9900" stroke-width="4" stroke-linecap="round"/>
+                <path d="m48 44 6 2-4 4" fill="none" stroke="#ff9900" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <span class="f360r-store-caption">Amazon</span>
+            </div>
+            <div class="f360r-market-tile" aria-label="Flipkart">
+              <svg class="f360r-market-logo f360r-flipkart-icon" viewBox="0 0 64 64" aria-hidden="true">
+                <path d="M16 23h32l-3 31H19Z" fill="#ffd21c" stroke="#1769d1" stroke-width="2"/>
+                <path d="M25 23c0-6 3-10 7-10s7 4 7 10" fill="none" stroke="#1769d1" stroke-width="3" stroke-linecap="round"/>
+                <text x="32" y="46" text-anchor="middle">f</text>
+              </svg>
+              <span class="f360r-store-caption">Flipkart</span>
+            </div>
+            <div class="f360r-market-tile" aria-label="Meesho">
+              <svg class="f360r-market-logo f360r-meesho-icon" viewBox="0 0 64 64" aria-hidden="true">
+                <path d="M15 23h34l-3 31H18Z" fill="#f43397" stroke="#d91f7f" stroke-width="2"/>
+                <path d="M25 23c0-6 3-10 7-10s7 4 7 10" fill="none" stroke="#d91f7f" stroke-width="3" stroke-linecap="round"/>
+                <text x="32" y="46" text-anchor="middle">m</text>
+              </svg>
+              <span class="f360r-store-caption">Meesho</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="f360r-columns">
+        <details class="f360r-group" open>
+          <summary>Quick Links <span class="f360r-chevron" aria-hidden="true"></span></summary>
+          <nav class="f360r-links" aria-label="Footer quick links">
+            <a href="/">Home</a>
+            <a href="/brands.html">Shop by Brand</a>
+            <a href="/track-order.html">Track Your Order</a>
+            <a href="/about.html">About FREE360</a>
+          </nav>
+        </details>
+        <details class="f360r-group" open>
+          <summary>Help &amp; Support <span class="f360r-chevron" aria-hidden="true"></span></summary>
+          <nav class="f360r-links" aria-label="Footer support links">
+            <a href="/contact.html">Contact &amp; Support</a>
+            <a href="/shipping-policy.html">Shipping Policy</a>
+            <a href="/refund-policy.html">Returns &amp; Refunds</a>
+            <a href="/privacy-policy.html">Privacy Policy</a>
+          </nav>
+        </details>
+
+
+      <section class="f360r-connect" aria-label="Connect with FREE360">
+          <h3>Connect With Us</h3>
+          <div class="f360r-social" aria-label="Social platforms">
+            <span class="f360r-social-icon f360r-insta" title="Instagram profile link coming soon" role="img" aria-label="Instagram"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="5" width="22" height="22" rx="7" fill="none" stroke="white" stroke-width="2.8"/><circle cx="16" cy="16" r="5.3" fill="none" stroke="white" stroke-width="2.8"/><circle cx="23.2" cy="8.8" r="1.7" fill="#fff"/></svg></span>
+            <span class="f360r-social-icon f360r-youtube" title="YouTube channel link coming soon" role="img" aria-label="YouTube"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="7" width="26" height="18" rx="6" fill="#fff"/><path d="m13 11 9 5-9 5z" fill="#e90000"/></svg></span>
+            <span class="f360r-social-icon f360r-facebook" title="Facebook page link coming soon" role="img" aria-label="Facebook"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="#fff" d="M19 29V17h4l.6-4.6H19v-2.7c0-1.4.4-2.3 2.3-2.3H24V3.3c-.4-.1-2.1-.3-4-.3-4 0-6.6 2.4-6.6 6.8v2.6H9V17h4.4v12H19Z"/></svg></span>
+            <a class="f360r-social-icon f360r-whatsapp" href="https://wa.me/918660531550?text=Hi%20FREE360%2C%20I%20have%20a%20query." target="_blank" rel="noopener noreferrer" title="FREE360 WhatsApp" aria-label="Contact FREE360 on WhatsApp"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="#fff" d="M16 3.2C9 3.2 3.3 8.8 3.3 15.8c0 2.2.6 4.4 1.7 6.3L3.3 29l7-1.8c1.8 1 3.8 1.5 5.9 1.5 7 0 12.7-5.7 12.7-12.7C28.9 8.9 23.1 3.2 16 3.2Zm0 23.2a10.5 10.5 0 0 1-5.4-1.5l-.4-.3-4.1 1.1 1.1-4-.3-.4a10.4 10.4 0 1 1 9.1 5.1Zm5.8-7.7c-.3-.2-1.8-.9-2.1-1-.3-.1-.5-.2-.7.2s-.8 1-1 1.2c-.2.2-.4.3-.7.1a8.6 8.6 0 0 1-4.2-3.7c-.2-.3 0-.5.1-.7l.5-.6.3-.5c.1-.2 0-.5 0-.7l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.2-1.2 2.9s1.2 3.3 1.4 3.5c.2.2 2.4 3.7 5.8 5.1.8.4 1.4.6 1.9.7.8.2 1.6.2 2.2.1.7-.1 1.8-.7 2.1-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.2-.6-.4Z"/></svg></a>
+          </div>
+        </section>
       </div>
-      <div class="footer-col">
-        <h4>Shop</h4>
-        <ul>
-          <li><a href="/shop">Shop cases</a></li>
-          <li><a href="/#find-device">Find your phone</a></li>
-          <li><a href="/brands.html">Browse brands</a></li>
-        </ul>
+
+      <div class="f360r-trust" aria-label="Shopping benefits">
+        <div class="f360r-trust-item"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="m32 4 24 9v19c0 15-10 24-24 28C18 56 8 47 8 32V13L32 4Z"/><path d="m21 31 8 8 16-17"/></svg><div><strong>Secure Shopping</strong><span>Your data is protected</span></div></div>
+        <div class="f360r-trust-item"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="3" y="15" width="34" height="31" rx="3"/><path d="M37 25h12l11 12v9H37V25ZM37 34h18"/><circle cx="17" cy="48" r="7"/><circle cx="49" cy="48" r="7"/></svg><div><strong>Reliable Delivery</strong><span>Across India</span></div></div>
+        <div class="f360r-trust-item"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M52 30a22 22 0 1 1-10-18M42 5v14h14"/><path d="M42 19 53 8M24 31c5-5 14-4 17 2M24 31l1-8M24 31l8 1"/></svg><div><strong>Easy Returns</strong><span>Hassle-free process</span></div></div>
+        <div class="f360r-trust-item"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M9 31a23 23 0 0 1 46 0M9 30H5v15h13V30H9ZM55 30h4v15H46V30h9ZM55 45c0 8-8 13-16 13h-8"/><rect x="25" y="55" width="14" height="6" rx="3"/></svg><div><strong>Customer Support</strong><span>We're here to help</span></div></div>
       </div>
-      <div class="footer-col">
-        <h4>Help</h4>
-        <ul>
-          <li><a href="/track-order.html">Track order</a></li>
-          <li><a href="/contact.html">Contact</a></li>
-          <li><a href="mailto:support@free360.in">support@free360.in</a></li>
-        </ul>
-      </div>
-      <div class="footer-col">
-        <h4>Company</h4>
-        <ul>
-          <li><a href="/about.html">About us</a></li>
-          <li><a href="/privacy-policy.html">Privacy policy</a></li>
-          <li><a href="/login.html">Login</a></li>
-        </ul>
+      <div class="f360r-legal">
+        <p>© 2019 – 2026 FREE360. All rights reserved.</p>
+        <p class="f360r-legal-end"><span class="f360r-india" aria-hidden="true">🇮🇳</span> An Indian Brand <span aria-hidden="true">│</span> Mobile Access</p>
       </div>
     </div>
-    <div class="footer-bottom">© 2026 FREE360. All rights reserved.</div>
-  </div>
-</footer>
+  </footer>
 </body>
 </html>
