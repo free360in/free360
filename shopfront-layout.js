@@ -7,12 +7,12 @@
 
   var corePageSlugs=['/','/index','/about','/contact','/login','/dashboard','/cart','/track-order','/privacy-policy','/shipping-policy','/refund-policy','/product-lavender','/product-midnight','/product-ocean','/change-email-test','/change-password-test','/email-otp-test','/logout-all-test','/mobile-otp-test','/password-reset-test','/profile-test'];
   var normalizedPath=location.pathname.replace(/\/+$/,'').replace(/\.html$/,'')||'/'
-  var isCorePage=!body.classList.contains('home-page') && corePageSlugs.indexOf(normalizedPath)!==-1;
+  var isCorePage=corePageSlugs.indexOf(normalizedPath)!==-1;
   if(isCorePage){
     body.classList.add('shopfront-core-page');
     var coreGuard=document.createElement('style');
     coreGuard.setAttribute('data-free360-core-guard','1');
-    coreGuard.textContent='body.shopfront-core-page>header:not([data-free360-shared-header]),body.shopfront-core-page main>header:not([data-free360-shared-header]),body.shopfront-core-page>footer:not([data-free360-shared-footer]),body.shopfront-core-page main>footer:not([data-free360-shared-footer]),body.shopfront-core-page>footer.f360r,body.shopfront-core-page .announce{display:none!important}';
+    coreGuard.textContent='body.shopfront-core-page>header:not([data-free360-shared-header]),body.shopfront-core-page main>header:not([data-free360-shared-header]),body.shopfront-core-page>footer:not([data-free360-shared-footer]),body.shopfront-core-page main>footer:not([data-free360-shared-footer]),body.shopfront-core-page .announce{display:none!important}';
     document.head.appendChild(coreGuard);
   }
   if (/(?:^|\/)[^/]+-test(?:\.html)?\/?$/i.test(location.pathname)) {
@@ -30,7 +30,7 @@
     link.dataset.free360LayoutStyle='1';
     document.head.appendChild(link);
   }
-  if(isCorePage){ensureStyle('/shopfront-core-pages.css?v=8');ensureStyle('/shopfront-core-footer.css?v=1');}
+  if(isCorePage)ensureStyle('/shopfront-core-pages.css?v=3');
   var sharedStyle = document.querySelector('link[rel="stylesheet"][href*="/shared-layout.css"]');
   if (!body.classList.contains('home-page') && !document.querySelector('link[rel="stylesheet"][href*="/shopfront-assets/css/style.css"]')) {
     var themeStyle = document.createElement('link');
@@ -46,7 +46,7 @@
   }
   ensureStyle('/profile-menu.css?v=global-3');
   ensureStyle('/category-search.css?v=global-3');
-  if(!isCorePage)ensureStyle('/components/reference-footer.css?v=36');
+  ensureStyle('/components/reference-footer.css?v=40');
 
   function fetchText(url){
     return fetch(url,{credentials:'same-origin',cache:'no-store'}).then(function(response){
@@ -122,11 +122,9 @@
     });
   }
 
-  if(isCorePage){document.querySelectorAll('footer[data-free360-shared-footer]').forEach(function(node){node.remove();});}
   var hasCanonicalHeader=!!document.querySelector('header[data-free360-shared-header]');
   var hasCanonicalFooter=!!document.querySelector('footer[data-free360-shared-footer]');
-  var footerPath=isCorePage?'/components/shopfront-core-footer.html':'/components/shared-footer.html';
-  Promise.all([fetchText('/components/shared-header.html'),fetchText(footerPath)])
+  Promise.all([fetchText('/components/shared-header.html'),fetchText('/components/shared-footer.html')])
     .then(function(parts){
       if(!hasCanonicalHeader){
         removeLegacyHeader();
