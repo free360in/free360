@@ -14,7 +14,7 @@
 
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&amp;family=DM+Mono:wght@400;500&amp;family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/shopfront-assets/css/style.css?v=7ddb4ea">
-  <link rel="stylesheet" href="/shopfront-core-pages.css?v=4">
+  <link rel="stylesheet" href="/shopfront-core-pages.css?v=5">
 
 
   
@@ -443,13 +443,34 @@
     <section id="section-delete" class="section p-0" hidden>
       <div class="panel card-p p-4 mb-3">
         <h2>Delete Account</h2>
-        <div class="notice alert alert-info">
-          Self-service account deletion is not available yet.
-          Contact customer support for assistance.
+        <p class="muted">You can permanently remove your FREE360 account from this page.</p>
+        <div class="notice alert alert-danger" role="alert">
+          <strong>This action cannot be undone.</strong>
+          Your account profile, login credentials, saved addresses and notification preferences will be removed.
+          Existing order or payment records may be retained without an active account for recordkeeping.
         </div>
-        <a class="btn-e btn-ghost" href="mailto:support@free360.in">
-          Contact Support
-        </a>
+        <form id="deleteAccountForm" class="account-danger-form" novalidate>
+          <div class="field mb-3">
+            <label for="deleteAccountPassword">Current Password</label>
+            <input class="form-control" id="deleteAccountPassword" type="password"
+              autocomplete="current-password" minlength="8" maxlength="128" required>
+          </div>
+          <div class="field mb-3">
+            <label for="deleteAccountConfirmation">Type DELETE to confirm</label>
+            <input class="form-control" id="deleteAccountConfirmation" type="text"
+              autocomplete="off" inputmode="text" maxlength="6" pattern="DELETE"
+              placeholder="DELETE" required>
+          </div>
+          <label class="delete-consent">
+            <input id="deleteAccountConsent" type="checkbox" required>
+            <span>I understand that this action permanently deletes my account.</span>
+          </label>
+          <button class="btn-e delete-account-button" id="deleteAccountButton" type="submit">
+            Delete my account permanently
+          </button>
+          <p id="deleteAccountStatus" class="muted" role="status" aria-live="polite"></p>
+        </form>
+        <p class="muted">If you need help before deleting your account, contact <a href="mailto:support@free360.in">support@free360.in</a>.</p>
       </div>
     </section>
 
@@ -1365,6 +1386,68 @@ $('passwordForm').addEventListener('submit', async event => {
 
   } finally {
     $('passwordForm').reset();
+    button.disabled = false;
+  }
+});
+
+
+$('deleteAccountForm').addEventListener('submit', async event => {
+  event.preventDefault();
+
+  if (!customer) return;
+
+  const password = $('deleteAccountPassword').value;
+  const confirmation = $('deleteAccountConfirmation').value.trim();
+  const consent = $('deleteAccountConsent').checked;
+  const button = $('deleteAccountButton');
+  const status = $('deleteAccountStatus');
+
+  if (password.length < 8 || password.length > 128) {
+    status.textContent = 'Please enter your current password.';
+    status.className = 'notice error';
+    return;
+  }
+
+  if (confirmation !== 'DELETE') {
+    status.textContent = 'Type DELETE exactly to confirm account deletion.';
+    status.className = 'notice error';
+    return;
+  }
+
+  if (!consent) {
+    status.textContent = 'Please confirm that you understand this action.';
+    status.className = 'notice error';
+    return;
+  }
+
+  if (!window.confirm(
+    'Permanently delete your FREE360 account and sign out? This cannot be undone.'
+  )) {
+    return;
+  }
+
+  button.disabled = true;
+  status.textContent = 'Deleting your account securely...';
+  status.className = 'muted';
+
+  try {
+    await api('delete-account', {
+      method: 'POST',
+      body: {
+        password,
+        confirmation
+      }
+    });
+
+    showGuest('Your FREE360 account has been permanently deleted.');
+
+  } catch (error) {
+    if (customer) {
+      status.textContent = error.message;
+      status.className = 'notice error';
+    }
+
+  } finally {
     button.disabled = false;
   }
 });

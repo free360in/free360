@@ -537,3 +537,41 @@ body.shopfront-core-page #dashboard .quick-card:hover{
     grid-template-columns:1fr;
   }
 }
+
+/* Account deletion form. */
+body.shopfront-core-page #section-delete .account-danger-form{
+  display:grid;
+  gap:16px;
+  max-width:620px;
+  margin-top:20px;
+}
+body.shopfront-core-page #section-delete .delete-consent{
+  display:flex!important;
+  align-items:flex-start;
+  gap:10px;
+  margin:0!important;
+  color:var(--ink);
+  font:400 .92rem/1.5 var(--ff-body)!important;
+}
+body.shopfront-core-page #section-delete .delete-consent input{
+  width:18px;
+  min-width:18px;
+  min-height:18px;
+  margin:3px 0 0;
+  accent-color:#b33e48;
+}
+body.shopfront-core-page #section-delete .delete-account-button{
+  width:100%;
+  border-color:#b33e48;
+  background:#b33e48;
+  color:var(--white)!important;
+}
+body.shopfront-core-page #section-delete .delete-account-button:hover{
+  border-color:#8e2f3a;
+  background:#8e2f3a;
+}
+body.shopfront-core-page #section-delete .notice.error{
+  border-color:#d77b83;
+  background:#fff0f1;
+  color:#7d2731;
+}
