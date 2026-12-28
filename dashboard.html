@@ -432,11 +432,38 @@
     <section id="section-mobile" class="section dashboard-section" hidden>
       <div class="panel dashboard-panel">
         <h2>Change Mobile Number</h2>
-        <div class="empty">
-          <div class="empty-icon">📱</div>
-          <h3>Coming Soon</h3>
-          <p>Secure mobile number verification is not available yet.</p>
-        </div>
+        <p class="muted">
+          Verify your new mobile number with MSG91, then confirm your current password.
+        </p>
+
+        <form id="mobileChangeForm" novalidate>
+          <div class="field">
+            <label for="changeMobileNumber">New Mobile Number</label>
+            <input class="dashboard-input" id="changeMobileNumber" type="tel"
+              inputmode="numeric" autocomplete="tel-national"
+              pattern="[6-9][0-9]{9}" maxlength="10"
+              placeholder="10-digit mobile number" required>
+          </div>
+
+          <button class="btn-e btn-ghost" id="sendChangeMobileOTP" type="button">
+            Verify New Number with OTP
+          </button>
+
+          <p id="mobileChangeVerificationStatus" class="muted"
+            role="status" aria-live="polite"></p>
+
+          <div class="field">
+            <label for="changeMobilePassword">Current Password</label>
+            <input class="dashboard-input" id="changeMobilePassword"
+              type="password" autocomplete="current-password"
+              minlength="8" maxlength="128" required>
+          </div>
+
+          <button class="btn-e btn-cobalt" id="changeMobileButton"
+            type="submit" disabled>
+            Change Mobile Number
+          </button>
+        </form>
       </div>
     </section>
 
@@ -485,6 +512,8 @@
   <a href="contact.html">Contact Support</a>
 </footer>
 
+<script src="/mobile-otp.js?v=2"></script>
+
 <script>
 'use strict';
 
@@ -500,6 +529,7 @@ let orderPage = 1;
 let activityPage = 1;
 let currentSection = 'overview';
 let securityAvailable = false;
+let mobileVerificationToken = "";
 
 const API = '/api/auth/';
 
@@ -568,6 +598,7 @@ function clearMessage() {
 function clearPrivateData() {
   customer = null;
   securityAvailable = false;
+  mobileVerificationToken = "";
 
   [
     'sidebarName',
@@ -599,6 +630,15 @@ function clearPrivateData() {
   $('saveNotifications').disabled = true;
   $('logoutAllButton').disabled = true;
   clearMessage();
+
+  if ($('mobileChangeVerificationStatus')) {
+    $('mobileChangeVerificationStatus').textContent = '';
+    $('mobileChangeVerificationStatus').className = 'muted';
+  }
+
+  if ($('changeMobileButton')) {
+    $('changeMobileButton').disabled = true;
+  }
 }
 
 function showGuest(text) {
