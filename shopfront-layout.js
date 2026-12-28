@@ -19,7 +19,7 @@
   ensureStyle('/shared-layout.css?v=global-4');
   ensureStyle('/profile-menu.css?v=global-3');
   ensureStyle('/category-search.css?v=global-3');
-  ensureStyle('/components/reference-footer.css?v=30');
+  ensureStyle('/components/reference-footer.css?v=26');
 
   function fetchText(url){
     return fetch(url,{credentials:'same-origin',cache:'no-store'}).then(function(response){
