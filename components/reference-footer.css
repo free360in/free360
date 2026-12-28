@@ -1265,3 +1265,40 @@
   font-size:8px;
  }
 }
+
+/* Final actionable gift treatment on the home Exclusive Offers card. */
+@keyframes f360-gift-action{
+  0%,100%{transform:translateY(0) rotate(0deg) scale(1)}
+  18%{transform:translateY(-4px) rotate(-7deg) scale(1.08)}
+  36%{transform:translateY(0) rotate(7deg) scale(1.12)}
+  54%{transform:translateY(-3px) rotate(-5deg) scale(1.08)}
+  72%{transform:translateY(0) rotate(3deg) scale(1.03)}
+}
+@keyframes f360-gift-open-fast{
+  0%{transform:translateY(0) rotate(0deg) scale(1)}
+  35%{transform:translateY(-12px) rotate(-10deg) scale(1.16)}
+  65%{transform:translateY(-15px) rotate(8deg) scale(1.22)}
+  100%{transform:translateY(0) rotate(0deg) scale(1)}
+}
+.f360r .f360r-offer .f360r-gift{
+  font-size:96px;
+  filter:drop-shadow(0 4px 7px rgba(0,0,0,.22));
+  animation:f360-gift-action 1.45s ease-in-out infinite;
+}
+.f360r .f360r-offer:hover .f360r-gift,
+.f360r .f360r-offer:focus-visible .f360r-gift,
+.f360r .f360r-offer.is-opening .f360r-gift{
+  animation:f360-gift-open-fast .42s cubic-bezier(.2,.9,.3,1) both;
+}
+@media(max-width:699px){
+  .f360r .f360r-offer .f360r-gift{font-size:84px}
+}
+@media(max-width:380px){
+  .f360r .f360r-offer .f360r-gift{font-size:72px}
+}
+@media(prefers-reduced-motion:reduce){
+  .f360r .f360r-offer .f360r-gift,
+  .f360r .f360r-offer:hover .f360r-gift,
+  .f360r .f360r-offer:focus-visible .f360r-gift,
+  .f360r .f360r-offer.is-opening .f360r-gift{animation:none!important}
+}
