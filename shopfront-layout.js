@@ -57,7 +57,7 @@
   }
   if (sharedStyle) sharedStyle.href = '/shared-layout.css?v=global-6';
   else ensureStyle('/shared-layout.css?v=global-6');
-  ensureStyle('/main-menu.css?v=shopfront-drawer-21');
+  ensureStyle('/main-menu.css?v=shopfront-drawer-22');
   if (!document.querySelector('link[href*="fonts.googleapis.com/css2"]')) {
     ensureStyle('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=DM+Mono:wght@400;500&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap');
   }
