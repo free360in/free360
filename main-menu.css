@@ -244,3 +244,38 @@ body.home-page .drawer .drawer-offer.is-opening .drawer-offer-gift::after{
     font-size:1.22rem;
   }
 }
+
+/* Final actionable gift treatment for the mobile drawer. */
+@keyframes f360-drawer-gift-action{
+  0%,100%{transform:translateY(0) rotate(0deg) scale(1)}
+  18%{transform:translateY(-3px) rotate(-7deg) scale(1.08)}
+  36%{transform:translateY(0) rotate(7deg) scale(1.12)}
+  54%{transform:translateY(-2px) rotate(-5deg) scale(1.08)}
+  72%{transform:translateY(0) rotate(3deg) scale(1.03)}
+}
+@keyframes f360-drawer-gift-open-fast{
+  0%{transform:translateY(0) rotate(0deg) scale(1)}
+  35%{transform:translateY(-10px) rotate(-10deg) scale(1.16)}
+  65%{transform:translateY(-13px) rotate(8deg) scale(1.22)}
+  100%{transform:translateY(0) rotate(0deg) scale(1)}
+}
+@media(max-width:900px){
+  body.home-page .drawer .drawer-offer-gift{
+    font-size:46px;
+    filter:drop-shadow(0 3px 6px rgba(0,0,0,.22));
+    animation:f360-drawer-gift-action 1.35s ease-in-out infinite;
+  }
+  body.home-page .drawer .drawer-offer-gift::before,
+  body.home-page .drawer .drawer-offer-gift::after{font-size:.5em}
+  body.home-page .drawer .drawer-offer:hover .drawer-offer-gift,
+  body.home-page .drawer .drawer-offer:focus-visible .drawer-offer-gift,
+  body.home-page .drawer .drawer-offer.is-opening .drawer-offer-gift{
+    animation:f360-drawer-gift-open-fast .42s cubic-bezier(.2,.9,.3,1) both;
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  body.home-page .drawer .drawer-offer-gift,
+  body.home-page .drawer .drawer-offer:hover .drawer-offer-gift,
+  body.home-page .drawer .drawer-offer:focus-visible .drawer-offer-gift,
+  body.home-page .drawer .drawer-offer.is-opening .drawer-offer-gift{animation:none!important}
+}
