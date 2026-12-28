@@ -1007,3 +1007,35 @@ body.shopfront-core-page:not(.home-page) :is(main,#dashboard,.center-card,.shopf
   color:var(--white)!important;
   border-color:var(--ink)!important;
 }
+
+/* Prevent product grids from retaining desktop min-content width on small screens. */
+body.free360-shared-page:not(.home-page) .pd-grid,
+body.shopfront-core-page:not(.home-page) .pd-grid{
+  box-sizing:border-box;
+  min-width:0;
+}
+body.free360-shared-page:not(.home-page) :is(.pd-gallery,.pd-info),
+body.shopfront-core-page:not(.home-page) :is(.pd-gallery,.pd-info){
+  min-width:0;
+  max-width:100%;
+}
+body.free360-shared-page:not(.home-page) .pd-main,
+body.shopfront-core-page:not(.home-page) .pd-main{
+  width:100%;
+  max-width:100%;
+}
+body.free360-shared-page:not(.home-page) .pd-info h1,
+body.shopfront-core-page:not(.home-page) .pd-info h1{
+  max-width:100%;
+  overflow-wrap:anywhere;
+}
+body.free360-shared-page:not(.home-page) .buy-row,
+body.shopfront-core-page:not(.home-page) .buy-row{
+  min-width:0;
+  max-width:100%;
+}
+body.free360-shared-page:not(.home-page) .buy-row .btn-e,
+body.shopfront-core-page:not(.home-page) .buy-row .btn-e{
+  min-width:0;
+  max-width:100%;
+}
