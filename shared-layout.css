@@ -206,7 +206,7 @@ body.free360-shared-page #drawer.free360-shared-drawer .drawer-offer{
   padding:14px;
   border:1px solid var(--shop-blue,#1769aa);
   border-radius:16px;
-  background:linear-gradient(135deg,var(--shop-slate-dark,#1a3048) 0%,var(--shop-slate,#24415f) 100%);
+  background:linear-gradient(135deg,#1a3048 0%,#24415f 100%);
   color:#fff!important;
   box-shadow:var(--shop-shadow,0 8px 24px rgba(20,35,50,.08));
 }
