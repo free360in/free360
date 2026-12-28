@@ -30,7 +30,7 @@
         var legacyThemeFiles=/(?:^|\/)(?:styles|brand-pages|free360-theme|site-layout-fix|shopfront-theme|soft-navy-mint|contact-theme|site-defaults|style)\.css(?:[?#]|$)|(?:^|\/)css\/(?:vendor\/bootstrap\.min|style)\.css(?:[?#]|$)/i;
     Array.prototype.forEach.call(document.querySelectorAll('link[rel="stylesheet"][href]'),function(link){
       var href=link.getAttribute('href')||'';
-      if(!\/\/shopfront-assets\/css\/style\\.css(?:[?#]|$)\/i.test(href) \&\& legacyThemeFiles.test(href))link.remove();
+      if(!/\/shopfront-assets\/css\/style\.css(?:[?#]|$)/i.test(href) && legacyThemeFiles.test(href))link.remove();
     });
   }
   removeLegacyThemeLayers();
