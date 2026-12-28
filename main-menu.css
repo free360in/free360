@@ -222,3 +222,16 @@ body.home-page .drawer .drawer-offer.is-opening .drawer-offer-gift::after{
   animation:none!important;
  }
 }
+
+/* Final mobile Exclusive Offers spacing reduction. */
+@media(max-width:900px){
+  body.home-page .drawer .drawer-offer{
+    padding-top:6px;
+    padding-bottom:6px;
+    padding-right:28px;
+  }
+  body.home-page .drawer .drawer-offer p{
+    margin-top:3px;
+    margin-bottom:5px;
+  }
+}
