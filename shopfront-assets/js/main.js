@@ -91,22 +91,58 @@
     var badge = document.getElementById("cartCount");
     if (!badge) return;
 
+    function storedCount() {
+      try {
+        var saved = JSON.parse(window.localStorage.getItem("cart") || "[]");
+        if (!Array.isArray(saved)) return 0;
+        return saved.reduce(function (sum, item) {
+          var qty = Number(item && item.qty);
+          return sum + (Number.isFinite(qty) && qty > 0 ? Math.floor(qty) : 0);
+        }, 0);
+      } catch (e) {
+        return 0;
+      }
+    }
+
     function currentCount() {
       var n = parseInt(badge.textContent, 10);
-      return isNaN(n) ? 0 : n;
+      return isNaN(n) ? 0 : Math.max(0, n);
     }
-    function setCount(n) {
-      badge.textContent = n;
+
+    function setCount(n, animate) {
+      n = Number(n);
+      n = Number.isFinite(n) ? Math.max(0, Math.floor(n)) : 0;
+      badge.textContent = String(n);
+      badge.hidden = n === 0;
+      badge.setAttribute("aria-hidden", n === 0 ? "true" : "false");
+
       var cartBtn = document.getElementById("cartBtn");
-      if (cartBtn) cartBtn.setAttribute("aria-label", "Shopping cart, " + n + " items");
-      badge.classList.remove("bump");
-      void badge.offsetWidth; /* restart animation */
-      badge.classList.add("bump");
+      if (cartBtn) {
+        cartBtn.setAttribute(
+          "aria-label",
+          n > 0 ? "Shopping cart, " + n + " items" : "Shopping cart, empty"
+        );
+      }
+
+      if (animate && n > 0) {
+        badge.classList.remove("bump");
+        void badge.offsetWidth;
+        badge.classList.add("bump");
+      }
     }
+
+    function syncStoredCount() {
+      setCount(storedCount(), false);
+    }
+
     function add(qty, name) {
-      setCount(currentCount() + qty);
+      setCount(currentCount() + qty, true);
       toast("Added " + (qty > 1 ? qty + " × " : "") + (name || "item") + " to cart");
     }
+
+    syncStoredCount();
+    window.addEventListener("storage", syncStoredCount);
+    window.addEventListener("free360-cart-updated", syncStoredCount);
 
     document.querySelectorAll("[data-add]").forEach(function (btn) {
       btn.addEventListener("click", function () {
@@ -120,6 +156,7 @@
       });
     });
   }
+
 
   /* ---- product filter ---- */
   function initFilter() {

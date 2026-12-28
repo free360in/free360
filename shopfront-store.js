@@ -102,7 +102,20 @@ function renderCart() {
   const items = $('#cartItems');
 
   if (count) {
-    count.textContent = String(cartQuantity());
+    const quantity = cartQuantity();
+    count.textContent = String(quantity);
+    count.hidden = quantity === 0;
+    count.setAttribute('aria-hidden', quantity === 0 ? 'true' : 'false');
+
+    const cartButton = $('#cartBtn');
+    if (cartButton) {
+      cartButton.setAttribute(
+        'aria-label',
+        quantity > 0
+          ? `Shopping cart, ${quantity} items`
+          : 'Shopping cart, empty'
+      );
+    }
   }
 
   if (total) {
