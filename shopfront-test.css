@@ -1,0 +1,61 @@
+/* Shopfront styling for the private test page content. */
+body.free360-shared-page.free360-test-page .container {
+  --primary: var(--ink);
+  --accent: var(--cobalt);
+  --muted: var(--ink-soft);
+  color: var(--ink);
+  font-family: var(--ff-body);
+}
+body.free360-shared-page.free360-test-page .container > :is(header,.header) {
+  color: var(--ink);
+}
+body.free360-shared-page.free360-test-page .container :is(.logo,h1,h2,h3) {
+  font-family: var(--ff-display);
+  color: var(--ink);
+}
+body.free360-shared-page.free360-test-page .container :is(.logo,.subtitle,h2) {
+  text-align: left;
+}
+body.free360-shared-page.free360-test-page .container .logo span {
+  color: var(--cobalt);
+}
+body.free360-shared-page.free360-test-page .container :is(.tagline,.profile-label) {
+  font-family: var(--ff-mono);
+  color: var(--ink-soft);
+}
+body.free360-shared-page.free360-test-page .container :is(.subtitle,.description,.note,.footer) {
+  color: var(--ink-soft);
+  text-align: left;
+}
+body.free360-shared-page.free360-test-page .container .badge {
+  background: var(--sand);
+  color: var(--cobalt-deep);
+  font-family: var(--ff-body);
+}
+body.free360-shared-page.free360-test-page .container button:is(.teal,#registerBtn:not(:disabled)) {
+  background: var(--cobalt);
+  color: var(--white);
+}
+body.free360-shared-page.free360-test-page .container button.secondary {
+  background: transparent;
+  color: var(--ink);
+  border-color: var(--line);
+}
+body.free360-shared-page.free360-test-page .container button.toggle {
+  width: auto;
+  min-height: 36px;
+  margin: 0;
+  padding: 6px 8px;
+  background: transparent;
+  border: 0;
+  color: var(--cobalt);
+}
+body.free360-shared-page.free360-test-page .container :is(.info,.status:not(.success):not(.error)) {
+  background: #eef0ff;
+  color: var(--cobalt-deep);
+  border-color: #cbd2ff;
+}
+body.free360-shared-page.free360-test-page .container input[readonly] {
+  background: var(--paper);
+  border-color: var(--line);
+}
