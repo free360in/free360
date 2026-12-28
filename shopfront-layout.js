@@ -5,14 +5,14 @@
   if(!body)return;
   body.classList.add('free360-shared-page');
 
-  var corePageSlugs=['/','/index','/about','/contact','/login','/dashboard','/cart','/track-order','/privacy-policy','/shipping-policy','/refund-policy','/product-lavender','/product-midnight','/product-ocean'];
+  var corePageSlugs=['/','/index','/about','/contact','/login','/dashboard','/cart','/track-order','/privacy-policy','/shipping-policy','/refund-policy','/product-lavender','/product-midnight','/product-ocean','/change-email-test','/change-password-test','/email-otp-test','/logout-all-test','/mobile-otp-test','/password-reset-test','/profile-test'];
   var normalizedPath=location.pathname.replace(/\/+$/,'').replace(/\.html$/,'')||'/'
   var isCorePage=corePageSlugs.indexOf(normalizedPath)!==-1;
   if(isCorePage){
     body.classList.add('shopfront-core-page');
     var coreGuard=document.createElement('style');
     coreGuard.setAttribute('data-free360-core-guard','1');
-    coreGuard.textContent='body.shopfront-core-page>header:not([data-free360-shared-header]),body.shopfront-core-page main>header:not([data-free360-shared-header]),body.shopfront-core-page>footer:not([data-free360-shared-footer]),body.shopfront-core-page main>footer:not([data-free360-shared-footer]),body.shopfront-core-page footer.f360r,body.shopfront-core-page .announce{display:none!important}';
+    coreGuard.textContent='body.shopfront-core-page>header:not([data-free360-shared-header]),body.shopfront-core-page main>header:not([data-free360-shared-header]),body.shopfront-core-page>footer:not([data-free360-shared-footer]),body.shopfront-core-page main>footer:not([data-free360-shared-footer]),body.shopfront-core-page>footer.f360r,body.shopfront-core-page .announce{display:none!important}';
     document.head.appendChild(coreGuard);
   }
   if (/(?:^|\/)[^/]+-test(?:\.html)?\/?$/i.test(location.pathname)) {
@@ -30,23 +30,23 @@
     link.dataset.free360LayoutStyle='1';
     document.head.appendChild(link);
   }
-  if(isCorePage)ensureStyle('/shopfront-core-pages.css?v=7');
+  if(isCorePage){ensureStyle('/shopfront-core-pages.css?v=8');ensureStyle('/shopfront-core-footer.css?v=2');}
   var sharedStyle = document.querySelector('link[rel="stylesheet"][href*="/shared-layout.css"]');
-  if (!document.querySelector('link[rel="stylesheet"][href*="/shopfront-assets/css/style.css"]')) {
+  if (!body.classList.contains('home-page') && !document.querySelector('link[rel="stylesheet"][href*="/shopfront-assets/css/style.css"]')) {
     var themeStyle = document.createElement('link');
     themeStyle.rel = 'stylesheet';
     themeStyle.href = '/shopfront-assets/css/style.css?v=7ddb4ea';
     if (sharedStyle) sharedStyle.parentNode.insertBefore(themeStyle, sharedStyle);
     else document.head.appendChild(themeStyle);
   }
-  if (sharedStyle) sharedStyle.href = '/shared-layout.css?v=global-8';
-  else ensureStyle('/shared-layout.css?v=global-8');
+  if (sharedStyle) sharedStyle.href = '/shared-layout.css?v=global-5';
+  else ensureStyle('/shared-layout.css?v=global-5');
   if (!document.querySelector('link[href*="fonts.googleapis.com/css2"]')) {
     ensureStyle('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=DM+Mono:wght@400;500&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap');
   }
   ensureStyle('/profile-menu.css?v=global-3');
   ensureStyle('/category-search.css?v=global-3');
-  ensureStyle('/components/reference-footer.css?v=38');
+  if(!isCorePage)ensureStyle('/components/reference-footer.css?v=36');
 
   function fetchText(url){
     return fetch(url,{credentials:'same-origin',cache:'no-store'}).then(function(response){
@@ -67,11 +67,9 @@
     return current && current.parentNode===document.body ? current : null;
   }
   function loadScriptOnce(src){
-    var requested=new URL(src,location.href);
+    var absolute=new URL(src,location.href).href;
     var exists=Array.prototype.some.call(document.scripts,function(script){
-      if(!script.src)return false;
-      var loaded=new URL(script.src,location.href);
-      return loaded.origin===requested.origin && loaded.pathname===requested.pathname;
+      return script.src===absolute;
     });
     if(exists)return Promise.resolve();
     return new Promise(function(resolve,reject){
@@ -124,19 +122,11 @@
     });
   }
 
-  function initSharedScripts(){
-    initFooterGroups();
-    initOfferOpening();
-    return Promise.all([
-      loadScriptOnce('/shopfront-assets/js/main.js'),
-      loadScriptOnce('/profile-menu.js?v=global-2'),
-      loadScriptOnce('/category-search.js?v=global-2')
-    ]);
-  }
-
+  if(isCorePage){document.querySelectorAll('footer[data-free360-shared-footer]').forEach(function(node){node.remove();});}
   var hasCanonicalHeader=!!document.querySelector('header[data-free360-shared-header]');
   var hasCanonicalFooter=!!document.querySelector('footer[data-free360-shared-footer]');
-  Promise.all([fetchText('/components/shared-header.html'),fetchText('/components/shared-footer.html')])
+  var footerPath=isCorePage?'/components/shopfront-core-footer.html':'/components/shared-footer.html';
+  Promise.all([fetchText('/components/shared-header.html'),fetchText(footerPath)])
     .then(function(parts){
       if(!hasCanonicalHeader){
         removeLegacyHeader();
@@ -148,10 +138,13 @@
         removeLegacyFooter();
         insertMarkup(parts[1],null);
       }
-      return initSharedScripts();
+      initFooterGroups();
+      initOfferOpening();
+      var scripts=[];
+      if(!hasCanonicalHeader||!hasCanonicalFooter)scripts.push(loadScriptOnce('/shopfront-assets/js/main.js'));
+      scripts.push(loadScriptOnce('/profile-menu.js?v=global-2'));
+      scripts.push(loadScriptOnce('/category-search.js?v=global-2'));
+      return Promise.all(scripts);
     })
-    .catch(function(error){
-      console.error('[FREE360 shared layout]',error);
-      initSharedScripts().catch(function(scriptError){console.error('[FREE360 shared scripts]',scriptError);});
-    });
+    .catch(function(error){console.error('[FREE360 shared layout]',error);});
 })();

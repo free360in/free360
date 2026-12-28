@@ -1,16 +1,10 @@
-/*
- * FREE360 page utilities only.
- *
- * The authoritative visual theme is loaded from
- * /shopfront-assets/css/style.css. Shared header, mobile drawer and footer
- * rules live in /shared-layout.css. This file must not redefine body,
- * header, navigation, drawer or overlay behavior.
- */
+* { box-sizing: border-box; }
 
-.storefront {
-  width: min(1100px, calc(100% - 32px));
-  margin: 0 auto;
-  padding: 16px 0;
+body {
+  margin: 0;
+  font-family: system-ui, Arial, sans-serif;
+  background: #f7f7f7;
+  color: #111;
 }
 
 .storefront {
@@ -58,6 +52,117 @@
   border: 1px solid #111;
   background: #111;
   color: #fff;
+}
+
+/* Closed overlays by default */
+.cart-drawer,
+.drawer,
+.popup,
+.modal,
+.search-dropdown,
+.mobile-nav {
+  display: none !important;
+}
+
+/* Open state */
+.cart-drawer.open,
+.drawer.open,
+.modal.open,
+.mobile-nav.open {
+  display: block !important;
+}
+
+.cart-drawer.open,
+.drawer.open,
+.modal.open {
+  display: flex !important;
+  flex-direction: column;
+}
+
+.mobile-nav.open,
+.search-dropdown.open,
+.popup.open {
+  display: block !important;
+}
+
+.cart-drawer:not(.open),
+.drawer:not(.open),
+.popup:not(.open),
+.modal:not(.open),
+.search-dropdown:not(.open),
+.mobile-nav:not(.open) {
+  display: none !important;
+}
+
+.site-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 12px 16px;
+  background: #fff;
+  border-bottom: 1px solid #e5e5e5;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.site-header .brand {
+  font-weight: 800;
+  font-size: 18px;
+  text-decoration: none;
+  color: #111;
+}
+
+.site-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  order: 3;
+  width: 100%;
+}
+
+.site-nav a {
+  text-decoration: none;
+  color: #333;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.site-nav a:hover {
+  color: #000;
+  text-decoration: underline;
+}
+
+.cart-badge {
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+@media (min-width: 640px) {
+  .site-nav {
+    order: 2;
+    width: auto;
+  }
+  .cart-badge {
+    order: 3;
+  }
+}
+
+.promo-bar, .announcement-bar, .cart-drawer, .drawer, .modal, .popup {
+  display: none !important;
+}
+
+/* Accessibility skip link + old promo bar hide */
+.skip-link,
+.skip-to-content,
+a[href^="#main"],
+a[href^="#content"],
+.promo-bar,
+.announcement-bar {
+  display: none !important;
 }
 
 .page-content {

@@ -1,5 +1,5 @@
 // ============================================
-// FREE360 PRIVATE DIAGNOSTIC SECURITY MIDDLEWARE
+// FREE360 PRIVATE TESTING SECURITY MIDDLEWARE
 // File: functions/_middleware.js
 // ============================================
 
@@ -11,10 +11,37 @@ export async function onRequest(context) {
     .pathname.replace(/\/+$/, "");
 
   // ==========================================
-  // PROTECTED DIAGNOSTIC ENDPOINTS
+  // PROTECTED TESTING PAGES AND APIs
   // ==========================================
 
   const protectedPaths = [
+
+    "/mobile-otp-test",
+    "/mobile-otp-test.html",
+
+
+
+
+    "/email-otp-test",
+    "/email-otp-test.html",
+
+    "/password-reset-test",
+    "/password-reset-test.html",
+
+    "/change-password-test",
+    "/change-password-test.html",
+
+    "/logout-all-test",
+    "/logout-all-test.html",
+
+    "/change-email-test",
+    "/change-email-test.html",
+
+    "/profile-test",
+    "/profile-test.html",
+
+    "/otp-test",
+    "/otp-test.html",
 
     "/api/auth/hash-test"
 
@@ -221,7 +248,7 @@ export async function onRequest(context) {
   }
 
   // ==========================================
-  // AUTHORIZED PRIVATE DIAGNOSTIC REQUEST
+  // AUTHORIZED PRIVATE TESTING REQUEST
   // ==========================================
 
   const response = await next();

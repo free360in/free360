@@ -5,16 +5,12 @@ WHAT TO UPLOAD
 1. Extract this ZIP on your computer.
 2. The website's main page is index.html.
 3. Keep the folders and files together exactly as extracted:
-   - index.html, shopfront-assets/css/style.css, shared-layout.css
-   - shopfront-layout.js, profile-menu.js, category-search.js
-   - styles.css (page-content utilities only), script.js
+   - index.html, styles.css, script.js
    - about.html, contact.html, privacy-policy.html
    - functions/ (backend endpoints)
    - migrations/ (D1 database schema)
    - wrangler.toml
 4. Do not rename index.html or move individual files out of their folders.
-5. Do not upload backup folders or test pages. New pages must be copied from
-   templates/shopfront-page.html so they use the canonical Shopfront layout.
 
 IMPORTANT CLOUDFLARE NOTE
 A simple Cloudflare Pages drag-and-drop/static upload publishes the website's static files, but does not by itself configure the D1 binding, apply the database migration, add Razorpay secrets, or guarantee that Pages Functions are deployed. The backend folder is included for the later Functions deployment step. Do not assume checkout or claim submissions are live just because the homepage is visible.
