@@ -38,7 +38,7 @@ body.shopfront-core-page:not(.home-page) .page-content{
   padding:0!important;
 }
 body.shopfront-core-page:not(.home-page) .page-content>.section{
-  padding:clamp(64px,9vw,112px) 0;
+  padding:clamp(64px,7.5vw,96px) 0;
 }
 body.shopfront-core-page:not(.home-page) :is(.page-content,.policy-main) .shell{
   width:100%;
@@ -81,12 +81,12 @@ body.shopfront-core-page:not(.home-page) :is(main,.policy-main,#dashboard,.free3
   color:var(--ink);
   font-family:var(--ff-display);
   font-weight:700;
-  letter-spacing:-.02em;
-  line-height:1.04;
+  letter-spacing:-.03em;
+  line-height:1.08;
 }
 body.shopfront-core-page:not(.home-page) :is(main,.policy-main,#dashboard,.free360-test-page>.container) h1{
-  font-size:clamp(2rem,4.4vw,3.1rem);
-  letter-spacing:-.02em;
+  font-size:clamp(2.35rem,5.2vw,4.5rem);
+  letter-spacing:-.045em;
 }
 body.shopfront-core-page:not(.home-page) :is(main,.policy-main,#dashboard,.free360-test-page>.container) h2{
   font-size:clamp(1.6rem,3.4vw,2.4rem);
@@ -122,13 +122,13 @@ body.shopfront-core-page:not(.home-page) :is(.btn-e,.btn-primary,.auth-btn.prima
   display:inline-flex;
   align-items:center;
   justify-content:center;
-  min-height:48px;
-  padding:15px 26px;
+  min-height:46px;
+  padding:13px 24px;
   border:1.5px solid var(--cobalt);
   border-radius:100px;
   background:var(--cobalt);
   color:var(--white)!important;
-  font:600 .96rem/1 var(--ff-body);
+  font:600 .96rem/1.2 var(--ff-body);
   text-decoration:none;
   cursor:pointer;
 }
@@ -149,7 +149,7 @@ body.shopfront-core-page:not(.home-page) .auth-main{
   width:100%;
   max-width:var(--core-container);
   margin:0 auto;
-  padding:clamp(64px,9vw,112px) clamp(18px,4vw,40px);
+  padding:clamp(64px,7.5vw,96px) clamp(18px,4vw,40px);
 }
 body.shopfront-core-page:not(.home-page) .auth-card,
 body.shopfront-core-page:not(.home-page) .track-page-card{
@@ -160,7 +160,7 @@ body.shopfront-core-page:not(.home-page) .track-page-card{
 body.shopfront-core-page:not(.home-page) .policy-main{
   width:100%;
   max-width:none;
-  padding:clamp(64px,9vw,112px) 0;
+  padding:clamp(64px,7.5vw,96px) 0;
 }
 body.shopfront-core-page:not(.home-page) .policy-card{
   width:min(100%,760px);
@@ -174,7 +174,7 @@ body.shopfront-core-page:not(.home-page) #dashboard:not([hidden]){
   width:100%;
   max-width:var(--core-container);
   margin:0 auto;
-  padding:clamp(64px,9vw,112px) clamp(18px,4vw,40px);
+  padding:clamp(64px,7.5vw,96px) clamp(18px,4vw,40px);
   align-items:start;
 }
 body.shopfront-core-page:not(.home-page) #dashboard .section{padding:0;}
@@ -214,10 +214,6 @@ body.shopfront-core-page:not(.home-page) .pd-info h1{
   font-size:clamp(2rem,4vw,2.9rem);
   letter-spacing:-.045em;
 }
-body.shopfront-core-page:not(.home-page) #main .pd-grid .pd-info h1{
-  font-size:clamp(2rem,4vw,2.9rem);
-  letter-spacing:-.045em;
-}
 body.shopfront-core-page:not(.home-page) .pd-main{
   min-height:clamp(360px,42vw,560px);
   border:1px solid var(--line);
@@ -226,7 +222,7 @@ body.shopfront-core-page:not(.home-page) .pd-main{
   color:var(--ink-soft);
 }
 body.shopfront-core-page:not(.home-page) > .section{
-  padding:clamp(64px,9vw,112px) 0;
+  padding:clamp(64px,7.5vw,96px) 0;
 }
 body.shopfront-core-page:not(.home-page) > .section>.shell{
   width:100%;
@@ -237,8 +233,8 @@ body.shopfront-core-page:not(.home-page) > .section>.shell{
 body.shopfront-core-page.free360-test-page>.container{
   width:100%;
   max-width:900px;
-  margin:clamp(64px,9vw,112px) auto;
-  padding:0 clamp(18px,4vw,40px);
+  margin:0 auto;
+  padding:clamp(48px,7.5vw,96px) clamp(18px,4vw,40px);
   background:transparent;
   border:0;
   border-radius:0;
@@ -246,7 +242,7 @@ body.shopfront-core-page.free360-test-page>.container{
 }
 body.shopfront-core-page.free360-test-page>div.container{
   width:min(calc(100% - 36px),560px);
-  margin:clamp(64px,9vw,112px) auto;
+  margin:clamp(48px,7.5vw,96px) auto;
   padding:clamp(24px,3.3vw,40px);
   background:var(--white);
   border:1px solid var(--line);
@@ -281,8 +277,8 @@ body.shopfront-core-page.free360-test-page .container :is(.logo,h1,h2,h3){
   }
   body.shopfront-core-page:not(.home-page) .page-content>.section,
   body.shopfront-core-page:not(.home-page) .policy-main{
-    padding-top:64px;
-    padding-bottom:64px;
+    padding-top:56px;
+    padding-bottom:56px;
   }
   body.shopfront-core-page:not(.home-page) :is(.page-content,.policy-main) .shell{
     padding-inline:18px;
@@ -294,44 +290,3 @@ body.shopfront-core-page.free360-test-page .container :is(.logo,h1,h2,h3){
     padding-inline:18px;
   }
 }
-
-/* Normalize the custom private test controls to Shopfront components. */
-body.shopfront-core-page.free360-test-page .container button:not(.toggle){
-  display:inline-flex;
-  align-items:center;
-  justify-content:center;
-  min-height:48px;
-  padding:15px 26px;
-  border:1.5px solid var(--cobalt)!important;
-  border-radius:100px!important;
-  background:var(--cobalt)!important;
-  color:var(--white)!important;
-  font:600 .96rem/1 var(--ff-body);
-  cursor:pointer;
-}
-body.shopfront-core-page.free360-test-page .container button.secondary{
-  background:transparent!important;
-  color:var(--ink)!important;
-  border-color:var(--ink)!important;
-}
-body.shopfront-core-page.free360-test-page .container button:is(.danger,.red){
-  background:var(--flare)!important;
-  border-color:var(--flare)!important;
-}
-body.shopfront-core-page.free360-test-page .container button.toggle{
-  min-height:36px;
-  padding:6px 8px;
-  border:0!important;
-  border-radius:0!important;
-  background:transparent!important;
-  color:var(--cobalt)!important;
-}
-body.shopfront-core-page.free360-test-page .container>.footer{
-  margin-top:28px;
-  padding:18px 0 0;
-  border-top:1px solid var(--line);
-  background:transparent!important;
-  color:var(--ink-soft)!important;
-  font:400 .86rem/1.5 var(--ff-body);
-}
-body.shopfront-core-page>footer.f360r{display:none!important}
