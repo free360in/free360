@@ -496,3 +496,23 @@
  outline:3px solid var(--f360-yellow);
  outline-offset:4px;
 }
+
+/* FREE360 Marketplace heading logo larger */
+.f360r .f360r-market-heading-logo{
+ width:clamp(68px,8.5vw,130px);
+}
+@media (max-width:1199px){
+ .f360r .f360r-market-heading-logo{
+  width:clamp(68px,12vw,112px);
+ }
+}
+@media (max-width:699px){
+ .f360r .f360r-market-heading-logo{
+  width:clamp(60px,18vw,82px);
+ }
+}
+@media (max-width:380px){
+ .f360r .f360r-market-heading-logo{
+  width:58px;
+ }
+}
