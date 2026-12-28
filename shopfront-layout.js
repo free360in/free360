@@ -16,7 +16,7 @@
     link.dataset.free360LayoutStyle='1';
     document.head.appendChild(link);
   }
-  ensureStyle('/shared-layout.css?v=global-2');
+  ensureStyle('/shared-layout.css?v=global-3');
   ensureStyle('/profile-menu.css?v=global-2');
   ensureStyle('/category-search.css?v=global-2');
   ensureStyle('/components/reference-footer.css?v=30');
