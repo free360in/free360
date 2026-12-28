@@ -476,3 +476,77 @@ body.free360-shared-page .f360r {
   --sf-line: var(--line);
   --sf-shadow: var(--shadow-sm);
 }
+
+
+/* Brand-page layout pieces consolidated from the retired legacy layer. */
+body.free360-shared-page:not(.home-page) :is(.brand-directory-card,.brand-model-card) {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  text-decoration: none;
+  transition: transform .18s ease, border-color .18s ease;
+}
+body.free360-shared-page:not(.home-page) :is(.brand-directory-card,.brand-model-card):hover {
+  transform: translateY(-2px);
+}
+body.free360-shared-page:not(.home-page) :is(.brand-directory-card,.brand-model-card) strong {
+  font-size: 18px;
+}
+body.free360-shared-page:not(.home-page) :is(.brand-directory-card,.brand-model-card) small {
+  color: var(--ink-soft);
+}
+body.free360-shared-page:not(.home-page) :is(.brand-directory-logo,.brand-page-logo-mark) {
+  display: grid;
+  place-items: center;
+  width: 58px;
+  height: 58px;
+  border-radius: 12px;
+  background: #f0f5fa;
+  overflow: hidden;
+}
+body.free360-shared-page:not(.home-page) :is(.brand-directory-logo,.brand-page-logo-mark) img {
+  width: 42px;
+  height: 42px;
+  object-fit: contain;
+}
+body.free360-shared-page:not(.home-page) .brand-logo-fallback {
+  font-weight: 800;
+  color: var(--cobalt);
+}
+body.free360-shared-page:not(.home-page) .brand-identity {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 26px 0 12px;
+}
+body.free360-shared-page:not(.home-page) .brand-identity-label {
+  font-size: 13px;
+  color: var(--ink-soft);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+}
+body.free360-shared-page:not(.home-page) .brand-page-title {
+  margin: 0;
+  color: var(--ink);
+  font-size: clamp(32px, 5vw, 56px);
+  letter-spacing: -.05em;
+}
+body.free360-shared-page:not(.home-page) .brand-model-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin: 24px 0;
+}
+body.free360-shared-page:not(.home-page) .brand-model-search {
+  max-width: 480px;
+}
+@media (max-width: 620px) {
+  body.free360-shared-page:not(.home-page) .brand-model-toolbar {
+    display: block;
+  }
+  body.free360-shared-page:not(.home-page) .brand-model-search {
+    margin-top: 12px;
+    max-width: none;
+  }
+}
