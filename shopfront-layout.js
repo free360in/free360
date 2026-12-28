@@ -1,19 +1,107 @@
-/* FREE360 shared Shopfront layout helper.
-   New pages should be copied from templates/shopfront-page.html.
-   This fallback keeps the common header/footer available if a page leaves
-   either placeholder out. Pages can opt out with data-shopfront-custom. */
-(function () {
-  const custom = document.body && document.body.hasAttribute("data-shopfront-custom");
-  if (custom) return;
+/* FREE360 canonical header/footer loader. */
+(function(){
+  'use strict';
+  var body=document.body;
+  if(!body)return;
+  body.classList.add('free360-shared-page');
 
-  const headerHTML = "<header class=\"site-header\" data-shopfront-header>\n  <a href=\"/\" class=\"brand\" aria-label=\"FREE360 home\">FREE360</a>\n  <nav class=\"site-nav\" aria-label=\"Main navigation\">\n    <a href=\"/\">Home</a>\n    <a href=\"/shop\">Shop</a>\n    <a href=\"/brands.html\">Brands</a>\n    <a href=\"/about.html\">About</a>\n    <a href=\"/contact.html\">Contact</a>\n    <a href=\"/privacy-policy.html\">Privacy Policy</a>\n    <details class=\"profile-menu\">\n      <summary>Profile</summary>\n      <div class=\"profile-menu-panel\">\n        <a href=\"/cart.html\">Cart</a>\n        <a href=\"/login.html\">Login</a>\n        <a href=\"/dashboard.html\">Dashboard</a>\n        <a href=\"/track-order.html\">Track order</a>\n      </div>\n    </details>\n  </nav>\n</header>";
-  const footerHTML = "<footer class=\"site-footer\" data-shopfront-footer>\n  <div class=\"shell\">\n    <div class=\"footer-top\">\n      <div class=\"footer-brand\">\n        <a class=\"brand\" href=\"/\">FREE360</a>\n        <p>Make every angle yours. FREE360 is operated by Mobile Access.</p>\n      </div>\n      <div class=\"footer-col\">\n        <h4>Shop</h4>\n        <ul>\n          <li><a href=\"/shop\">Shop cases</a></li>\n          <li><a href=\"/#find-device\">Find your phone</a></li>\n          <li><a href=\"/brands.html\">Browse brands</a></li>\n        </ul>\n      </div>\n      <div class=\"footer-col\">\n        <h4>Help</h4>\n        <ul>\n          <li><a href=\"/track-order.html\">Track order</a></li>\n          <li><a href=\"/contact.html\">Contact</a></li>\n          <li><a href=\"mailto:support@free360.in\">support@free360.in</a></li>\n        </ul>\n      </div>\n      <div class=\"footer-col\">\n        <h4>Company</h4>\n        <ul>\n          <li><a href=\"/about.html\">About us</a></li>\n          <li><a href=\"/privacy-policy.html\">Privacy policy</a></li>\n          <li><a href=\"/login.html\">Login</a></li>\n        </ul>\n      </div>\n    </div>\n    <div class=\"footer-bottom\">© 2026 FREE360. All rights reserved.</div>\n  </div>\n</footer>";
+  function ensureStyle(href){
+    var found=Array.prototype.some.call(document.querySelectorAll('link[rel="stylesheet"]'),function(link){
+      return link.href===new URL(href,location.href).href;
+    });
+    if(found)return;
+    var link=document.createElement('link');
+    link.rel='stylesheet';
+    link.href=href;
+    link.dataset.free360LayoutStyle='1';
+    document.head.appendChild(link);
+  }
+  ensureStyle('/shared-layout.css?v=global-2');
+  ensureStyle('/profile-menu.css?v=global-2');
+  ensureStyle('/category-search.css?v=global-2');
+  ensureStyle('/components/reference-footer.css?v=26');
 
-  if (!document.querySelector("[data-shopfront-header]")) {
-    document.body.insertAdjacentHTML("afterbegin", headerHTML);
+  function fetchText(url){
+    return fetch(url,{credentials:'same-origin',cache:'no-store'}).then(function(response){
+      if(!response.ok)throw new Error('Unable to load '+url+' ('+response.status+')');
+      return response.text();
+    });
+  }
+  function insertMarkup(markup, beforeNode){
+    var range=document.createRange();
+    range.selectNode(document.body);
+    var fragment=range.createContextualFragment(markup);
+    if(beforeNode)document.body.insertBefore(fragment,beforeNode);
+    else document.body.appendChild(fragment);
+  }
+  function loadScriptOnce(src){
+    var absolute=new URL(src,location.href).href;
+    var exists=Array.prototype.some.call(document.scripts,function(script){
+      return script.src===absolute;
+    });
+    if(exists)return Promise.resolve();
+    return new Promise(function(resolve,reject){
+      var script=document.createElement('script');
+      script.src=src;
+      script.dataset.free360LayoutScript='1';
+      script.onload=resolve;
+      script.onerror=reject;
+      document.body.appendChild(script);
+    });
+  }
+  function removeLegacyLayout(){
+    document.querySelectorAll('header').forEach(function(node){node.remove();});
+    document.querySelectorAll('footer').forEach(function(node){node.remove();});
+    document.querySelectorAll('.announce').forEach(function(node){node.remove();});
+    document.querySelectorAll('#drawer,#drawerBackdrop').forEach(function(node){node.remove();});
+  }
+  function initFooterGroups(){
+    var groups=Array.prototype.slice.call(document.querySelectorAll('.f360r .f360r-group'));
+    if(!groups.length)return;
+    var media=window.matchMedia('(max-width:699px)');
+    var update=function(){groups.forEach(function(group){group.open=!media.matches;});};
+    update();
+    if(media.addEventListener)media.addEventListener('change',update);
+    else if(media.addListener)media.addListener(update);
+  }
+  function initOfferOpening(){
+    document.querySelectorAll('.f360r-offer,.drawer-offer').forEach(function(card){
+      if(card.dataset.free360OfferBound)return;
+      card.dataset.free360OfferBound='1';
+      card.addEventListener('click',function(event){
+        if(event.defaultPrevented || (event.button!==0 && event.button!==undefined) ||
+          event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
+        var href=card.href;
+        if(!href)return;
+        event.preventDefault();
+        if(card.classList.contains('is-opening'))return;
+        card.classList.add('is-opening');
+        var reduced=window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        window.setTimeout(function(){window.location.href=href;},reduced?0:420);
+      });
+    });
   }
 
-  if (!document.querySelector("[data-shopfront-footer]")) {
-    document.body.insertAdjacentHTML("beforeend", footerHTML);
-  }
+  var hasCanonicalHeader=!!document.querySelector('header[data-free360-shared-header]');
+  var hasCanonicalFooter=!!document.querySelector('footer[data-free360-shared-footer]');
+  Promise.all([fetchText('/components/shared-header.html'),fetchText('/components/shared-footer.html')])
+    .then(function(parts){
+      if(!hasCanonicalHeader){
+        removeLegacyLayout();
+        var main=document.querySelector('main');
+        insertMarkup(parts[0],main||null);
+      }
+      if(!hasCanonicalFooter){
+        document.querySelectorAll('footer').forEach(function(node){node.remove();});
+        insertMarkup(parts[1],null);
+      }
+      initFooterGroups();
+      initOfferOpening();
+      var scripts=[];
+      if(!hasCanonicalHeader||!hasCanonicalFooter)scripts.push(loadScriptOnce('/shopfront-assets/js/main.js'));
+      scripts.push(loadScriptOnce('/profile-menu.js?v=global-2'));
+      scripts.push(loadScriptOnce('/category-search.js?v=global-2'));
+      return Promise.all(scripts);
+    })
+    .catch(function(error){console.error('[FREE360 shared layout]',error);});
 })();
