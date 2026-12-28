@@ -138,3 +138,16 @@ body.home-page .drawer nav .free360-mobile-policy-links a:hover{
 body.home-page .drawer nav .free360-mobile-policy-menu{
   border-bottom-color:rgba(220,230,244,.28);
 }
+
+
+/* Match the close button to the drawer background */
+body.home-page .drawer .icon-btn{
+  background:transparent;
+  border-color:transparent;
+  box-shadow:none;
+}
+body.home-page .drawer .icon-btn:hover,
+body.home-page .drawer .icon-btn:focus-visible{
+  background:transparent;
+  border-color:transparent;
+}
