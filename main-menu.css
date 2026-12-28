@@ -235,3 +235,12 @@ body.home-page .drawer .drawer-offer.is-opening .drawer-offer-gift::after{
     margin-bottom:5px;
   }
 }
+
+/* Keep the mobile Exclusive Offers heading on a single line. */
+@media(max-width:900px){
+  body.home-page .drawer .drawer-offer-head{gap:12px;flex-wrap:nowrap}
+  body.home-page .drawer .drawer-offer h2{
+    white-space:nowrap;
+    font-size:1.22rem;
+  }
+}
