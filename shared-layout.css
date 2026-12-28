@@ -378,3 +378,288 @@ body.free360-shared-page #drawer.free360-shared-drawer .drawer-offer.is-opening 
   body.free360-shared-page #drawer.free360-shared-drawer .drawer-offer:focus-visible .drawer-offer-gift,
   body.free360-shared-page #drawer.free360-shared-drawer .drawer-offer.is-opening .drawer-offer-gift{animation:none}
 }
+
+
+/* Exact approved homepage drawer rules for non-home shared pages. */
+/* Left-side main menu for the FREE360 homepage */
+body.free360-shared-page:not(.home-page) .nav-wrap{position:relative}
+body.free360-shared-page:not(.home-page) .main-nav{display:none!important}
+body.free360-shared-page:not(.home-page) .nav-toggle{display:inline-grid!important}
+body.free360-shared-page:not(.home-page) .drawer{right:0;left:auto;transform:translateX(110%);border-right:0;border-left:1px solid var(--line,#e3ded4);box-shadow:-16px 0 40px rgba(23,24,29,.16)}
+body.free360-shared-page:not(.home-page) .drawer.open{transform:translateX(0)}
+body.free360-shared-page:not(.home-page) .drawer nav{display:flex;flex-direction:column;gap:4px;margin-top:18px}
+body.free360-shared-page:not(.home-page) .drawer nav a{display:block;padding:12px 10px;border-radius:8px;color:var(--ink,#17181d)!important;font-weight:600}
+body.free360-shared-page:not(.home-page) .drawer nav a:hover{background:#f1f3ff;color:var(--cobalt,#2743e6)!important}
+
+/* FREE360 desktop Shopfront navigation fix. */
+@media(min-width:901px){body.free360-shared-page:not(.home-page) .main-nav{display:flex!important}body.free360-shared-page:not(.home-page) .nav-toggle{display:none!important}}
+@media(max-width:900px){body.free360-shared-page:not(.home-page) .main-nav{display:none!important}body.free360-shared-page:not(.home-page) .nav-toggle{display:inline-grid!important}}
+
+/* FREE360 mobile header width fix — keep all controls inside the viewport. */
+@media(max-width:620px){
+  body.free360-shared-page:not(.home-page) .site-header .nav-wrap{gap:8px;min-width:0}
+  body.free360-shared-page:not(.home-page) .brand-logo-link{flex:1 1 auto;min-width:0;max-width:calc(100% - 160px)}
+  body.free360-shared-page:not(.home-page) .brand-lockup{min-width:0;max-width:100%}
+  body.free360-shared-page:not(.home-page) .brand-logo-image{height:26px;max-width:100%;width:auto}
+  body.free360-shared-page:not(.home-page) .brand-tagline{display:block;max-width:100%;overflow:hidden;text-overflow:clip;font-size:6.5px}
+  body.free360-shared-page:not(.home-page) .nav-actions{flex:0 0 auto;min-width:160px;gap:0;margin-left:auto}
+  body.free360-shared-page:not(.home-page) .nav-actions .site-search,
+  body.free360-shared-page:not(.home-page) .nav-actions .profile-menu,
+  body.free360-shared-page:not(.home-page) .nav-actions #cartBtn,
+  body.free360-shared-page:not(.home-page) .nav-actions .nav-toggle{flex:0 0 40px;width:40px}
+  body.free360-shared-page:not(.home-page) .nav-actions .icon-btn{--sz:40px;width:40px;height:40px}
+}
+@media(max-width:340px){
+  body.free360-shared-page:not(.home-page) .brand-logo-link{max-width:calc(100% - 152px)}
+  body.free360-shared-page:not(.home-page) .nav-actions{min-width:152px}
+  body.free360-shared-page:not(.home-page) .nav-actions .site-search,
+  body.free360-shared-page:not(.home-page) .nav-actions .profile-menu,
+  body.free360-shared-page:not(.home-page) .nav-actions #cartBtn,
+  body.free360-shared-page:not(.home-page) .nav-actions .nav-toggle{flex-basis:38px;width:38px}
+  body.free360-shared-page:not(.home-page) .nav-actions .icon-btn{--sz:38px;width:38px;height:38px}
+  body.free360-shared-page:not(.home-page) .brand-logo-image{height:24px}
+  body.free360-shared-page:not(.home-page) .brand-tagline{font-size:6px}
+}
+
+
+/* Shopfront-style mobile drawer sizing. */
+@media (max-width:900px){
+  body.free360-shared-page:not(.home-page) .drawer{width:min(84vw,320px)}
+}
+
+
+/* Keep the mobile menu header focused on navigation. */
+body.free360-shared-page:not(.home-page) .drawer-head{justify-content:flex-end}
+
+
+/* Compact Exclusive Offers card at the top of the mobile menu. */
+body.free360-shared-page:not(.home-page) .drawer .drawer-offer{
+  display:block;
+  text-decoration:none;
+  cursor:pointer;
+  margin:0 0 14px;
+  padding:14px;
+  border:1px solid var(--shop-blue,#1769aa);
+  border-radius:16px;
+  background:linear-gradient(135deg,#1a3048 0%,#24415f 100%);
+  color:#fff!important;
+  box-shadow:var(--shop-shadow,0 8px 24px rgba(20,35,50,.08));
+}
+body.free360-shared-page:not(.home-page) .drawer .drawer-offer-head{display:flex;align-items:center;gap:10px}
+body.free360-shared-page:not(.home-page) .drawer .drawer-offer-gift{font-size:34px;line-height:1;flex:0 0 auto}
+body.free360-shared-page:not(.home-page) .drawer .drawer-offer-kicker{display:block;color:#b8c9e2;font-family:var(--ff-mono,monospace);font-size:.58rem;letter-spacing:.15em;text-transform:uppercase;margin-bottom:3px}
+body.free360-shared-page:not(.home-page) .drawer .drawer-offer h2{margin:0;color:#fff;font-family:var(--ff-display,Arial,sans-serif);font-size:1.48rem;line-height:1.05;letter-spacing:-.02em}
+body.free360-shared-page:not(.home-page) .drawer .drawer-offer h2 em{font-style:normal;color:var(--shop-orange,#ef7d22)}
+body.free360-shared-page:not(.home-page) .drawer .drawer-offer p{margin:9px 0 12px;color:var(--shop-page,#f7f8fa);font-family:var(--ff-body,Arial,sans-serif);font-size:.8rem;line-height:1.35}
+body.free360-shared-page:not(.home-page) .drawer .drawer-offer>a{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:9px 13px;border-radius:999px;background:#ffd21c;color:#041628!important;font-family:var(--ff-body,Arial,sans-serif);font-size:.76rem;font-weight:800;text-decoration:none}
+body.free360-shared-page:not(.home-page) .drawer .drawer-offer>a:hover{background:#ffe951;color:#041628!important}
+
+
+/* Keep the offers card compact and close to the menu top. */
+body.free360-shared-page:not(.home-page) .drawer-head{margin-bottom:6px}
+body.free360-shared-page:not(.home-page) .drawer .drawer-offer{width:calc(100% - 12px);margin:0 auto 12px;padding:12px}
+body.free360-shared-page:not(.home-page) .drawer .drawer-offer-gift{font-size:31px}
+body.free360-shared-page:not(.home-page) .drawer .drawer-offer h2{font-size:1.36rem}
+body.free360-shared-page:not(.home-page) .drawer .drawer-offer p{margin:7px 0 10px;font-size:.76rem}
+body.free360-shared-page:not(.home-page) .drawer .drawer-offer>a{padding:8px 12px;font-size:.73rem}
+
+
+/* Pull the offers card closer to the very top of the drawer. */
+@media(max-width:900px){
+  body.free360-shared-page:not(.home-page) .drawer{padding-top:8px}
+  body.free360-shared-page:not(.home-page) .drawer-head{margin-bottom:0}
+}
+
+
+/* Let the offers card start near the drawer edge; keep close control overlaid. */
+@media(max-width:900px){
+  body.free360-shared-page:not(.home-page) .drawer{padding-top:8px;position:fixed}
+  body.free360-shared-page:not(.home-page) .drawer-head{position:absolute;top:8px;right:8px;z-index:3;margin:0}
+  body.free360-shared-page:not(.home-page) .drawer .drawer-offer{margin-top:0;padding-right:52px}
+}
+
+
+/* Final spacing: shorter card, tighter left start without changing its width. */
+@media(max-width:900px){
+  body.free360-shared-page:not(.home-page) .drawer .drawer-offer{
+    padding-top:8px;
+    padding-bottom:8px;
+    /* Move the offer card further left without changing its width. */
+    margin-left:-13px;
+    margin-right:25px;
+  }
+  body.free360-shared-page:not(.home-page) .drawer .drawer-offer p{margin-top:4px;margin-bottom:7px;font-size:.70rem}
+  body.free360-shared-page:not(.home-page) .drawer .drawer-offer>a{padding:6px 10px;font-size:.68rem}
+  body.free360-shared-page:not(.home-page) .drawer .drawer-offer-head{gap:20px}
+  body.free360-shared-page:not(.home-page) .drawer .drawer-offer-gift{font-size:40px;transform:scaleX(1.15);transform-origin:left center}
+}
+
+
+/* FREE360 dark mobile drawer */
+body.free360-shared-page:not(.home-page) .drawer{
+  background:linear-gradient(135deg,#1a3048 0%,#24415f 100%);
+  color:#fff;
+  border-left:1px solid rgba(112,223,255,.65);
+}
+body.free360-shared-page:not(.home-page) .drawer .icon-btn{
+  color:#fff;
+  background:rgba(255,255,255,.12);
+  border-color:rgba(255,255,255,.28);
+}
+body.free360-shared-page:not(.home-page) .drawer nav a,
+body.free360-shared-page:not(.home-page) .drawer nav .free360-mobile-policy-menu > summary,
+body.free360-shared-page:not(.home-page) .drawer nav .free360-mobile-policy-links a{
+  color:#fff !important;
+  border-color:rgba(220,230,244,.28);
+}
+body.free360-shared-page:not(.home-page) .drawer nav a:hover,
+body.free360-shared-page:not(.home-page) .drawer nav .free360-mobile-policy-menu > summary:hover,
+body.free360-shared-page:not(.home-page) .drawer nav .free360-mobile-policy-links a:hover{
+  background:rgba(112,223,255,.15);
+  color:#ffda18 !important;
+}
+body.free360-shared-page:not(.home-page) .drawer nav .free360-mobile-policy-menu{
+  border-bottom-color:rgba(220,230,244,.28);
+}
+
+
+/* Match the close button to the drawer background */
+body.free360-shared-page:not(.home-page) .drawer .icon-btn{
+  background:transparent;
+  border-color:transparent;
+  box-shadow:none;
+}
+body.free360-shared-page:not(.home-page) .drawer .icon-btn:hover,
+body.free360-shared-page:not(.home-page) .drawer .icon-btn:focus-visible{
+  background:transparent;
+  border-color:transparent;
+}
+
+
+/* FREE360 drawer gift animation */
+body.free360-shared-page:not(.home-page) .drawer .drawer-offer-gift{
+ position:relative;
+ display:inline-block;
+ transform-origin:50% 92%;
+ animation:f360-drawer-gift-idle 3.2s ease-in-out infinite;
+}
+body.free360-shared-page:not(.home-page) .drawer .drawer-offer-gift::before,
+body.free360-shared-page:not(.home-page) .drawer .drawer-offer-gift::after{
+ position:absolute;
+ pointer-events:none;
+ color:#ffda18;
+ font-size:.42em;
+ line-height:1;
+ opacity:0;
+}
+body.free360-shared-page:not(.home-page) .drawer .drawer-offer-gift::before{
+ content:"✦";
+ top:0;
+ left:-6px;
+ transform:translate(-7px,8px) scale(.4);
+}
+body.free360-shared-page:not(.home-page) .drawer .drawer-offer-gift::after{
+ content:"✦";
+ top:5px;
+ right:-2px;
+ transform:translate(7px,8px) scale(.4);
+}
+body.free360-shared-page:not(.home-page) .drawer .drawer-offer:hover .drawer-offer-gift,
+body.free360-shared-page:not(.home-page) .drawer .drawer-offer:focus-visible .drawer-offer-gift,
+body.free360-shared-page:not(.home-page) .drawer .drawer-offer.is-opening .drawer-offer-gift{
+ animation:f360-drawer-gift-open .52s cubic-bezier(.2,.9,.3,1) both;
+}
+body.free360-shared-page:not(.home-page) .drawer .drawer-offer:hover .drawer-offer-gift::before,
+body.free360-shared-page:not(.home-page) .drawer .drawer-offer:hover .drawer-offer-gift::after,
+body.free360-shared-page:not(.home-page) .drawer .drawer-offer:focus-visible .drawer-offer-gift::before,
+body.free360-shared-page:not(.home-page) .drawer .drawer-offer:focus-visible .drawer-offer-gift::after,
+body.free360-shared-page:not(.home-page) .drawer .drawer-offer.is-opening .drawer-offer-gift::before,
+body.free360-shared-page:not(.home-page) .drawer .drawer-offer.is-opening .drawer-offer-gift::after{
+ animation:f360-drawer-gift-sparkle .65s ease-out both;
+}
+@keyframes f360-drawer-gift-idle{
+ 0%,100%{transform:translateY(0) rotate(0deg)}
+ 45%{transform:translateY(-2px) rotate(-3deg)}
+ 55%{transform:translateY(-2px) rotate(3deg)}
+}
+@keyframes f360-drawer-gift-open{
+ 0%{transform:translateY(0) rotate(0deg) scale(1)}
+ 35%{transform:translateY(-8px) rotate(-8deg) scale(1.08)}
+ 62%{transform:translateY(-12px) rotate(7deg) scale(1.13)}
+ 100%{transform:translateY(0) rotate(0deg) scale(1)}
+}
+@keyframes f360-drawer-gift-sparkle{
+ 0%{opacity:0;transform:translate(0,8px) scale(.4)}
+ 30%{opacity:1}
+ 100%{opacity:0;transform:translate(12px,-24px) scale(1.15)}
+}
+@media (prefers-reduced-motion:reduce){
+ body.free360-shared-page:not(.home-page) .drawer .drawer-offer-gift,
+ body.free360-shared-page:not(.home-page) .drawer .drawer-offer:hover .drawer-offer-gift,
+ body.free360-shared-page:not(.home-page) .drawer .drawer-offer:focus-visible .drawer-offer-gift,
+ body.free360-shared-page:not(.home-page) .drawer .drawer-offer.is-opening .drawer-offer-gift{
+  animation:none;
+ }
+ body.free360-shared-page:not(.home-page) .drawer .drawer-offer-gift::before,
+ body.free360-shared-page:not(.home-page) .drawer .drawer-offer-gift::after{
+  animation:none!important;
+ }
+}
+
+/* Final mobile Exclusive Offers spacing reduction. */
+@media(max-width:900px){
+  body.free360-shared-page:not(.home-page) .drawer .drawer-offer{
+    padding-top:6px;
+    padding-bottom:6px;
+    padding-right:28px;
+  }
+  body.free360-shared-page:not(.home-page) .drawer .drawer-offer p{
+    margin-top:3px;
+    margin-bottom:5px;
+  }
+}
+
+/* Keep the mobile Exclusive Offers heading on a single line. */
+@media(max-width:900px){
+  body.free360-shared-page:not(.home-page) .drawer .drawer-offer-head{gap:12px;flex-wrap:nowrap}
+  body.free360-shared-page:not(.home-page) .drawer .drawer-offer h2{
+    white-space:nowrap;
+    font-size:1.22rem;
+  }
+}
+
+/* Final actionable gift treatment for the mobile drawer. */
+@keyframes f360-drawer-gift-action{
+  0%,100%{transform:translateY(0) rotate(0deg) scale(1)}
+  18%{transform:translateY(-3px) rotate(-7deg) scale(1.08)}
+  36%{transform:translateY(0) rotate(7deg) scale(1.12)}
+  54%{transform:translateY(-2px) rotate(-5deg) scale(1.08)}
+  72%{transform:translateY(0) rotate(3deg) scale(1.03)}
+}
+@keyframes f360-drawer-gift-open-fast{
+  0%{transform:translateY(0) rotate(0deg) scale(1)}
+  35%{transform:translateY(-10px) rotate(-10deg) scale(1.16)}
+  65%{transform:translateY(-13px) rotate(8deg) scale(1.22)}
+  100%{transform:translateY(0) rotate(0deg) scale(1)}
+}
+@media(max-width:900px){
+  body.free360-shared-page:not(.home-page) .drawer .drawer-offer-gift{
+    font-size:46px;
+    filter:drop-shadow(0 3px 6px rgba(0,0,0,.22));
+    animation:f360-drawer-gift-action 1.35s ease-in-out infinite;
+  }
+  body.free360-shared-page:not(.home-page) .drawer .drawer-offer-gift::before,
+  body.free360-shared-page:not(.home-page) .drawer .drawer-offer-gift::after{font-size:.5em}
+  body.free360-shared-page:not(.home-page) .drawer .drawer-offer:hover .drawer-offer-gift,
+  body.free360-shared-page:not(.home-page) .drawer .drawer-offer:focus-visible .drawer-offer-gift,
+  body.free360-shared-page:not(.home-page) .drawer .drawer-offer.is-opening .drawer-offer-gift{
+    animation:f360-drawer-gift-open-fast .42s cubic-bezier(.2,.9,.3,1) both;
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  body.free360-shared-page:not(.home-page) .drawer .drawer-offer-gift,
+  body.free360-shared-page:not(.home-page) .drawer .drawer-offer:hover .drawer-offer-gift,
+  body.free360-shared-page:not(.home-page) .drawer .drawer-offer:focus-visible .drawer-offer-gift,
+  body.free360-shared-page:not(.home-page) .drawer .drawer-offer.is-opening .drawer-offer-gift{animation:none!important}
+}
+
