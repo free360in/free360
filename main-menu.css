@@ -103,8 +103,8 @@ body.home-page .drawer .drawer-offer>a{padding:8px 12px;font-size:.73rem}
     margin-left:-13px;
     margin-right:25px;
   }
-  body.home-page .drawer .drawer-offer p{margin-top:5px;margin-bottom:8px}
-  body.home-page .drawer .drawer-offer>a{padding-top:7px;padding-bottom:7px}
+  body.home-page .drawer .drawer-offer p{margin-top:4px;margin-bottom:7px;font-size:.70rem}
+  body.home-page .drawer .drawer-offer>a{padding:6px 10px;font-size:.68rem}
   body.home-page .drawer .drawer-offer-head{gap:16px}
   body.home-page .drawer .drawer-offer-gift{font-size:36px}
 }
