@@ -43,3 +43,7 @@ body.home-page .drawer nav a:hover{background:#f1f3ff;color:var(--cobalt,#2743e6
 @media (max-width:900px){
   body.home-page .drawer{width:min(84vw,320px)}
 }
+
+
+/* Keep the mobile menu header focused on navigation. */
+body.home-page .drawer-head{justify-content:flex-end}
