@@ -92,3 +92,16 @@ body.home-page .drawer .drawer-offer>a{padding:8px 12px;font-size:.73rem}
   body.home-page .drawer-head{position:absolute;top:8px;right:8px;z-index:3;margin:0}
   body.home-page .drawer .drawer-offer{margin-top:0;padding-right:52px}
 }
+
+
+/* Final spacing: shorter card, tighter left start without changing its width. */
+@media(max-width:900px){
+  body.home-page .drawer .drawer-offer{
+    padding-top:8px;
+    padding-bottom:8px;
+    margin-left:3px;
+    margin-right:9px;
+  }
+  body.home-page .drawer .drawer-offer p{margin-top:5px;margin-bottom:8px}
+  body.home-page .drawer .drawer-offer>a{padding-top:7px;padding-bottom:7px}
+}
