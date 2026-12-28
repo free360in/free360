@@ -46,8 +46,13 @@
     var range=document.createRange();
     range.selectNode(document.body);
     var fragment=range.createContextualFragment(markup);
-    if(beforeNode)document.body.insertBefore(fragment,beforeNode);
+    if(beforeNode && beforeNode.parentNode)beforeNode.parentNode.insertBefore(fragment,beforeNode);
     else document.body.appendChild(fragment);
+  }
+  function topLevelNode(node){
+    var current=node;
+    while(current && current.parentNode && current.parentNode!==document.body)current=current.parentNode;
+    return current && current.parentNode===document.body ? current : null;
   }
   function loadScriptOnce(src){
     var absolute=new URL(src,location.href).href;
@@ -112,7 +117,7 @@
       if(!hasCanonicalHeader){
         removeLegacyHeader();
         var main=document.querySelector('main') || document.querySelector('body > .container');
-        insertMarkup(parts[0],main||null);
+        insertMarkup(parts[0],topLevelNode(main));
       }
       if(!hasCanonicalFooter){
         removeLegacyFooter();
