@@ -645,3 +645,116 @@ body.shopfront-core-page:not(.home-page) :is(.btn-e.btn-ghost,.btn-e.btn-outline
     margin-bottom:24px;
   }
 }
+
+
+/* Saved address management. */
+body.shopfront-core-page #dashboard .address-section-heading{
+  display:flex;
+  align-items:flex-start;
+  justify-content:space-between;
+  gap:18px;
+  margin-bottom:22px;
+}
+body.shopfront-core-page #dashboard .address-section-heading h2{
+  margin:0;
+}
+body.shopfront-core-page #dashboard .address-section-heading p{
+  margin:8px 0 0;
+}
+body.shopfront-core-page #dashboard .address-form{
+  margin:0 0 28px;
+  padding:20px;
+  border:1px solid var(--line);
+  border-radius:var(--radius-sm);
+  background:var(--sand);
+}
+body.shopfront-core-page #dashboard .address-form h3{
+  margin:0 0 18px;
+  font-size:1.15rem;
+}
+body.shopfront-core-page #dashboard .address-form-grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:0 16px;
+}
+body.shopfront-core-page #dashboard .address-field-wide{
+  grid-column:1/-1;
+}
+body.shopfront-core-page #dashboard .address-default-choice{
+  display:flex!important;
+  align-items:flex-start;
+  gap:10px;
+  margin:2px 0 18px!important;
+  color:var(--ink);
+  font:400 .92rem/1.5 var(--ff-body)!important;
+}
+body.shopfront-core-page #dashboard .address-default-choice input{
+  width:18px;
+  min-width:18px;
+  min-height:18px;
+  margin:3px 0 0;
+  accent-color:var(--cobalt);
+}
+body.shopfront-core-page #dashboard .address-form-actions{
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+}
+body.shopfront-core-page #dashboard .address-list{
+  display:grid;
+  gap:14px;
+}
+body.shopfront-core-page #dashboard .address-card{
+  padding:18px;
+  border:1px solid var(--line);
+  border-radius:var(--radius-sm);
+  background:var(--white);
+}
+body.shopfront-core-page #dashboard .address-card.is-default{
+  border-color:var(--cobalt);
+  box-shadow:0 0 0 2px rgba(20,93,153,.1);
+}
+body.shopfront-core-page #dashboard .address-card-top{
+  display:flex;
+  align-items:flex-start;
+  justify-content:space-between;
+  gap:14px;
+}
+body.shopfront-core-page #dashboard .address-card h3{
+  margin:0;
+  font-size:1.05rem;
+}
+body.shopfront-core-page #dashboard .address-card p{
+  margin:6px 0 0;
+}
+body.shopfront-core-page #dashboard .address-card-actions{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  margin-top:16px;
+}
+body.shopfront-core-page #dashboard .address-card-actions .btn-e{
+  min-height:38px;
+  padding:9px 14px;
+  font-size:.82rem;
+}
+@media(max-width:620px){
+  body.shopfront-core-page #dashboard .address-section-heading{
+    display:grid;
+  }
+  body.shopfront-core-page #dashboard .address-section-heading .btn-e{
+    width:100%;
+  }
+  body.shopfront-core-page #dashboard .address-form-grid{
+    grid-template-columns:1fr;
+  }
+  body.shopfront-core-page #dashboard .address-field-wide{
+    grid-column:auto;
+  }
+  body.shopfront-core-page #dashboard .address-card-top{
+    display:grid;
+  }
+  body.shopfront-core-page #dashboard .address-card-actions .btn-e{
+    flex:1 1 auto;
+  }
+}
