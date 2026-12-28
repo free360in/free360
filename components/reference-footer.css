@@ -1340,3 +1340,49 @@
     font-size:25px;
   }
 }
+
+/* Colorful, slightly larger social icons */
+.f360r .f360r-social-icon{
+  width:clamp(48px,4vw,66px)!important;
+  height:clamp(48px,4vw,66px)!important;
+  border-radius:14px!important;
+  border:0!important;
+  box-shadow:0 6px 14px rgba(0,0,0,.22)!important;
+  transition:transform .18s ease,filter .18s ease,box-shadow .18s ease!important;
+}
+.f360r .f360r-social-icon svg{
+  width:78%!important;
+  height:78%!important;
+}
+.f360r .f360r-insta{
+  background:linear-gradient(135deg,#515bd4 0%,#8134af 35%,#dd2a7b 65%,#feda77 100%)!important;
+}
+.f360r .f360r-youtube{
+  background:#ff0033!important;
+}
+.f360r .f360r-facebook{
+  background:#1877f2!important;
+}
+.f360r .f360r-whatsapp{
+  background:#25d366!important;
+}
+.f360r .f360r-social-icon:hover{
+  transform:translateY(-3px) scale(1.04);
+  filter:brightness(1.08);
+  box-shadow:0 9px 18px rgba(0,0,0,.28)!important;
+}
+@media(max-width:699px){
+  .f360r .f360r-social{gap:12px}
+  .f360r .f360r-social-icon{
+    width:clamp(44px,13vw,54px)!important;
+    height:clamp(44px,13vw,54px)!important;
+    border-radius:13px!important;
+  }
+}
+@media(max-width:380px){
+  .f360r .f360r-social-icon{
+    width:42px!important;
+    height:42px!important;
+    border-radius:12px!important;
+  }
+}
