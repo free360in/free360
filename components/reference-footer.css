@@ -167,10 +167,25 @@
 }
 /* FREE360 Marketplace heading refinement */
 .f360r .f360r-market-heading:before,
-.f360r .f360r-market-heading:after{display:none!important;content:none!important}
+.f360r .f360r-market-heading:after{
+ display:none!important;
+ content:none!important;
+ width:0!important;
+ margin:0!important;
+ border:0!important;
+}
+.f360r .f360r-market-heading{
+ white-space:nowrap;
+ font-size:clamp(18px,1.9vw,30px);
+ letter-spacing:-.055em;
+ line-height:1.1;
+}
+@media (min-width:1200px){
+ .f360r .f360r-market-main{grid-template-columns:105px 2px minmax(330px,1.2fr) minmax(390px,1.1fr)}
+}
 @media (max-width:1199px){
- .f360r .f360r-market-heading{white-space:nowrap;font-size:clamp(22px,3.6vw,36px)}
+ .f360r .f360r-market-heading{font-size:clamp(22px,3.6vw,36px);letter-spacing:-.04em}
 }
 @media (max-width:699px){
- .f360r .f360r-market-heading{white-space:nowrap;font-size:clamp(18px,5vw,29px);letter-spacing:-.04em}
+ .f360r .f360r-market-heading{font-size:clamp(18px,5vw,29px);letter-spacing:-.045em}
 }
