@@ -483,3 +483,17 @@ body:is(.home-page,.free360-shared-page,.free360-menu-page) #drawer.drawer nav .
   background:#f5f3ee!important;
   color:#2743e6!important;
 }
+
+/* Final shared menu cleanup: remove legacy link lines and keep one font family. */
+body:is(.home-page,.free360-shared-page,.free360-menu-page) #drawer.drawer nav>a,
+body:is(.home-page,.free360-shared-page,.free360-menu-page) #drawer.drawer nav .free360-mobile-policy-menu>summary,
+body:is(.home-page,.free360-shared-page,.free360-menu-page) #drawer.drawer nav .free360-mobile-policy-links>a{
+  border-top:0!important;
+  border-bottom:0!important;
+  text-decoration:none!important;
+  font-family:var(--ff-display,"Bricolage Grotesque","DM Sans",system-ui,sans-serif)!important;
+}
+body:is(.home-page,.free360-shared-page,.free360-menu-page) #drawer.drawer nav .free360-mobile-policy-menu{
+  border-top:0!important;
+  border-bottom:0!important;
+}
