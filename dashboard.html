@@ -1078,6 +1078,32 @@ async function loadOrders(page) {
 
     card.append(top);
 
+    const previewPayment = order.paymentSummary || order.payment || order;
+    const metadata = element('div', null, 'order-meta');
+
+    metadata.append(
+      element(
+        'span',
+        'Payment: ' +
+          (order.paymentStatusLabel ||
+           order.paymentStatus ||
+           'Status unavailable'),
+        'badge'
+      ),
+      element(
+        'span',
+        'Total: ' +
+          money(
+            previewPayment.totalPaise ??
+            order.totalPaise ??
+            order.subtotalPaise
+          ),
+        'order-total'
+      )
+    );
+
+    card.append(metadata);
+
     const items = Array.isArray(order.items) ? order.items : [];
 
     items.forEach(item => {
@@ -1136,6 +1162,84 @@ async function loadOrders(page) {
   }
 }
 
+
+function escapeOrderHtml(value) {
+  return String(value ?? '').replace(/[&<>"']/g, character => ({
+    '&': '&amp;',
+    '<': '&lt;',
+    '>': '&gt;',
+    '"': '&quot;',
+    "'": '&#39;'
+  }[character]));
+}
+
+function printOrderSummary(order) {
+  const popup = window.open('', '_blank');
+
+  if (!popup) {
+    message('Please allow pop-ups to print your order summary.', 'error');
+    return;
+  }
+
+  const items = Array.isArray(order.items) ? order.items : [];
+  const payment = order.paymentSummary || {};
+  const delivery = order.deliveryAddress || {};
+
+  const itemRows = items.map(item => [
+    '<tr><td>',
+    escapeOrderHtml(item.productName || 'Product'),
+    '</td><td>',
+    escapeOrderHtml(item.quantity ?? 1),
+    '</td><td>',
+    escapeOrderHtml(money(item.totalPaise)),
+    '</td></tr>'
+  ].join('')).join('');
+
+  const address = [
+    delivery.houseFlat,
+    delivery.area,
+    delivery.landmark,
+    delivery.city,
+    delivery.state,
+    delivery.pincode
+  ].filter(Boolean).join(', ');
+
+  const html = [
+    '<!doctype html><html lang="en"><head>',
+    '<meta charset="UTF-8">',
+    '<meta name="viewport" content="width=device-width, initial-scale=1">',
+    '<title>FREE360 Order Summary</title>',
+    '<style>body{font-family:Arial,sans-serif;color:#17232b;margin:32px;line-height:1.5}',
+    'h1{color:#073b4c;margin-bottom:4px}h2{font-size:18px;color:#073b4c;margin-top:28px}',
+    '.muted{color:#66757d}table{width:100%;border-collapse:collapse;margin-top:12px}',
+    'th,td{border-bottom:1px solid #dce4e7;padding:10px;text-align:left}',
+    '.summary{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 24px}',
+    '@media(max-width:600px){body{margin:18px}.summary{grid-template-columns:1fr}}</style>',
+    '</head><body><h1>FREE360</h1>',
+    '<p class="muted">STYLE YOUR DEVICE · Order Summary</p>',
+    '<div class="summary">',
+    '<strong>Order ID</strong><span>', escapeOrderHtml(order.orderId || ''), '</span>',
+    '<strong>Order Date</strong><span>', escapeOrderHtml(dateText(order.createdAt)), '</span>',
+    '<strong>Order Status</strong><span>', escapeOrderHtml(order.orderStatusLabel || order.orderStatus || ''), '</span>',
+    '<strong>Payment Status</strong><span>', escapeOrderHtml(order.paymentStatusLabel || order.paymentStatus || ''), '</span>',
+    '</div><h2>Items</h2><table><thead><tr><th>Product</th><th>Qty</th><th>Total</th></tr></thead><tbody>',
+    itemRows || '<tr><td colspan="3">No item details available</td></tr>',
+    '</tbody></table><h2>Payment</h2><div class="summary">',
+    '<strong>Total</strong><span>', escapeOrderHtml(money(payment.totalPaise)), '</span>',
+    '<strong>Amount Paid</strong><span>', escapeOrderHtml(money(payment.paidPaise)), '</span>',
+    '<strong>Remaining Balance</strong><span>', escapeOrderHtml(money(payment.balancePaise)), '</span>',
+    '</div><h2>Delivery Address</h2><p>',
+    escapeOrderHtml(address || 'Not available'),
+    '</p><p class="muted">Generated from your FREE360 customer account.</p>',
+    '</body></html>'
+  ].join('');
+
+  popup.document.write(html);
+  popup.document.close();
+  popup.focus();
+  popup.setTimeout(() => popup.print(), 200);
+}
+
 async function loadOrderDetails(id) {
   const data = await api(
     'order-details?orderId=' + encodeURIComponent(id)
@@ -1163,6 +1267,18 @@ async function loadOrderDetails(id) {
   const payment =
     order.paymentSummary || data.paymentSummary || {};
 
+  appendRow(
+    container,
+    'Payment Status',
+    order.paymentStatusLabel || order.paymentStatus || 'Not available'
+  );
+
+  appendRow(
+    container,
+    'Payment Method',
+    order.paymentModeLabel || order.paymentMode || 'Not available'
+  );
+
   appendRow(container, 'Order Total', money(payment.totalPaise));
   appendRow(container, 'Amount Paid', money(payment.paidPaise));
   appendRow(container, 'Remaining Balance', money(payment.balancePaise));
@@ -1180,8 +1296,51 @@ async function loadOrderDetails(id) {
     });
   }
 
+  const delivery = order.deliveryAddress || data.deliveryAddress || {};
+  const fullAddress = [
+    delivery.houseFlat,
+    delivery.area,
+    delivery.landmark,
+    delivery.city,
+    delivery.state,
+    delivery.pincode
+  ].filter(Boolean).join(', ');
+
+  if (fullAddress) {
+    appendRow(container, 'Delivery Address', fullAddress);
+  }
+
+  if (order.customer?.phone) {
+    appendRow(container, 'Contact Mobile', order.customer.phone);
+  }
+
   const tracking = order.tracking || data.tracking || {};
+  const timeline = Array.isArray(tracking.timeline)
+    ? tracking.timeline
+    : [];
   const history = tracking.history || [];
+
+  if (timeline.length) {
+    container.append(element('h3', 'Order Timeline'));
+
+    timeline.forEach(event => {
+      const detail = [
+        event.description,
+        event.completedAt ? dateText(event.completedAt) : ''
+      ].filter(Boolean).join(' · ');
+
+      appendRow(
+        container,
+        event.label || event.status || 'Order update',
+        detail || 'No update recorded',
+        event.current
+          ? 'Current'
+          : event.completed
+            ? 'Completed'
+            : 'Pending'
+      );
+    });
+  }
 
   if (Array.isArray(history) && history.length) {
     container.append(element('h3', 'Tracking History'));
@@ -1195,9 +1354,20 @@ async function loadOrderDetails(id) {
     });
   }
 
+  const printButton = element(
+    'button',
+    'Print / Save Order Summary',
+    'btn-e btn-cobalt'
+  );
+  printButton.type = 'button';
+  printButton.addEventListener('click', () => {
+    printOrderSummary(order);
+  });
+
+  container.append(printButton);
   container.append(element(
     'p',
-    'Invoice download is not available yet.',
+    'Use the print window to save this order summary as a PDF.',
     'muted'
   ));
 
