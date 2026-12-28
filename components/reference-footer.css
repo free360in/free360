@@ -150,3 +150,18 @@
  .f360r .f360r-social-icon{width:31px;height:31px}
 }
 
+
+/* FREE360 Marketplace brand icons */
+.f360r .f360r-market-tile{flex-direction:column;gap:8px;min-height:128px;padding:13px 10px 12px}
+.f360r .f360r-market-logo{width:56px;height:56px;display:block;flex:none}
+.f360r .f360r-market-logo text{font-family:Arial,sans-serif;font-size:34px;font-weight:800;text-anchor:middle}
+.f360r .f360r-amazon-icon text{fill:#111}
+.f360r .f360r-flipkart-icon text{fill:#1769d1}
+.f360r .f360r-meesho-icon text{fill:#fff}
+.f360r .f360r-store-caption{display:block;border:0;padding:0;color:#091628;font-size:clamp(15px,1.4vw,20px);font-weight:800;line-height:1.1}
+@media (max-width:699px){
+ .f360r .f360r-market-tile{gap:7px;min-height:118px;padding:13px 6px 11px}
+ .f360r .f360r-market-logo{width:50px;height:50px}
+ .f360r .f360r-market-logo text{font-size:30px}
+ .f360r .f360r-store-caption{font-size:clamp(14px,3.7vw,21px)}
+}
