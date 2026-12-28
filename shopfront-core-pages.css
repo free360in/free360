@@ -758,3 +758,37 @@ body.shopfront-core-page #dashboard .address-card-actions .btn-e{
     flex:1 1 auto;
   }
 }
+
+
+/* Guest account actions: all actions use one consistent Shopfront size and grid. */
+body.shopfront-core-page:not(.home-page) #guestScreen .guest-actions{
+  display:grid!important;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:12px;
+  width:100%;
+  margin-top:24px;
+}
+body.shopfront-core-page:not(.home-page) #guestScreen .guest-actions>:is(a,button){
+  display:flex!important;
+  align-items:center;
+  justify-content:center;
+  box-sizing:border-box;
+  width:100%!important;
+  min-width:0!important;
+  min-height:46px!important;
+  margin:0!important;
+  padding:13px 16px!important;
+  border-radius:100px!important;
+  font:600 .96rem/1.2 var(--ff-body)!important;
+  text-align:center;
+  white-space:nowrap;
+}
+@media(max-width:480px){
+  body.shopfront-core-page:not(.home-page) #guestScreen .guest-actions{
+    gap:10px;
+  }
+  body.shopfront-core-page:not(.home-page) #guestScreen .guest-actions>:is(a,button){
+    padding-inline:10px!important;
+    font-size:.88rem!important;
+  }
+}
