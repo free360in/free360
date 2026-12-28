@@ -39,14 +39,14 @@
     if (sharedStyle) sharedStyle.parentNode.insertBefore(themeStyle, sharedStyle);
     else document.head.appendChild(themeStyle);
   }
-  if (sharedStyle) sharedStyle.href = '/shared-layout.css?v=global-7';
-  else ensureStyle('/shared-layout.css?v=global-7');
+  if (sharedStyle) sharedStyle.href = '/shared-layout.css?v=global-8';
+  else ensureStyle('/shared-layout.css?v=global-8');
   if (!document.querySelector('link[href*="fonts.googleapis.com/css2"]')) {
     ensureStyle('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=DM+Mono:wght@400;500&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap');
   }
   ensureStyle('/profile-menu.css?v=global-3');
   ensureStyle('/category-search.css?v=global-3');
-  ensureStyle('/components/reference-footer.css?v=37');
+  ensureStyle('/components/reference-footer.css?v=38');
 
   function fetchText(url){
     return fetch(url,{credentials:'same-origin',cache:'no-store'}).then(function(response){
