@@ -139,8 +139,9 @@
     });
   }
 
-  var hasCanonicalHeader=!!document.querySelector('header[data-free360-shared-header]');
-  var hasCanonicalFooter=!!document.querySelector('footer[data-free360-shared-footer]');
+  /* Always rebuild the shared shell from the canonical Home components. */
+  var hasCanonicalHeader=false;
+  var hasCanonicalFooter=false;
   Promise.all([fetchText('/components/shared-header.html'),fetchText('/components/shared-footer.html')])
     .then(function(parts){
       if(!hasCanonicalHeader){
