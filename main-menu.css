@@ -37,3 +37,9 @@ body.home-page .drawer nav a:hover{background:#f1f3ff;color:var(--cobalt,#2743e6
   body.home-page .brand-logo-image{height:24px}
   body.home-page .brand-tagline{font-size:6px}
 }
+
+
+/* Shopfront-style mobile drawer sizing. */
+@media (max-width:900px){
+  body.home-page .drawer{width:min(84vw,320px)}
+}
