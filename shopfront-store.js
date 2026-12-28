@@ -88,6 +88,7 @@ function saveCart() {
       CART_KEY,
       JSON.stringify(cart)
     );
+    window.dispatchEvent(new Event('free360-cart-updated'));
   } catch {}
 }
 

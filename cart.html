@@ -42,38 +42,79 @@
   </main>
   <footer class="site-footer"><div class="shell">© 2026 FREE360. All rights reserved.</div></footer>
   <script>
+    const CART_KEY = "free360_cart";
+    const MAX_QTY = 5;
     const itemsNode = document.getElementById("cartPageItems");
     const totalNode = document.getElementById("cartPageTotal");
+
+    function escapeHTML(value) {
+      return String(value).replace(/[&<>"']/g, function (char) {
+        return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[char];
+      });
+    }
+
+    function readCart() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(CART_KEY) || "[]");
+        if (!Array.isArray(saved)) return [];
+        return saved.filter(item =>
+          item &&
+          typeof item.name === "string" &&
+          Number.isFinite(Number(item.price)) &&
+          Number.isInteger(Number(item.qty)) &&
+          Number(item.qty) > 0
+        ).map(item => ({
+          name: item.name,
+          price: Math.max(0, Number(item.price)),
+          qty: Math.min(MAX_QTY, Number(item.qty))
+        }));
+      } catch {
+        return [];
+      }
+    }
+
+    function money(value) {
+      return "₹" + Number(value || 0).toLocaleString("en-IN");
+    }
+
     function renderCartPage() {
-      let cart = [];
-      try { cart = JSON.parse(localStorage.getItem("cart") || "[]"); } catch {}
-      const products = [
-        { id: 1, name: "T-Shirt", price: 499 },
-        { id: 2, name: "Hoodie", price: 999 },
-        { id: 3, name: "Cap", price: 299 },
-        { id: 4, name: "Sneakers", price: 1499 },
-        { id: 5, name: "Backpack", price: 799 },
-        { id: 6, name: "Watch", price: 1999 }
-      ];
-      const valid = cart.filter(item => products.some(p => p.id === item.id) && item.qty > 0);
-      if (!valid.length) {
+      const cart = readCart();
+
+      if (!cart.length) {
         itemsNode.innerHTML = '<div class="cart-page-empty">Your cart is empty.</div>';
         totalNode.textContent = "₹0";
         return;
       }
-      itemsNode.innerHTML = valid.map(item => {
-        const product = products.find(p => p.id === item.id);
-        return '<article class="cart-page-item"><div><strong>' + product.name + '</strong><p>₹' + product.price + ' × ' + item.qty + '</p></div><button type="button" data-remove="' + item.id + '">Remove</button></article>';
-      }).join("");
-      totalNode.textContent = "₹" + valid.reduce((sum, item) => sum + products.find(p => p.id === item.id).price * item.qty, 0).toLocaleString("en-IN");
-      itemsNode.querySelectorAll("[data-remove]").forEach(button => button.addEventListener("click", () => {
-        const next = valid.filter(item => item.id !== Number(button.dataset.remove));
-        localStorage.setItem("cart", JSON.stringify(next));
-        window.dispatchEvent(new Event("free360-cart-updated"));
-        renderCartPage();
-      }));
+
+      itemsNode.innerHTML = cart.map((item, index) =>
+        '<article class="cart-page-item">' +
+          '<div><strong>' + escapeHTML(item.name) + '</strong>' +
+          '<p>' + money(item.price) + ' × ' + item.qty + '</p></div>' +
+          '<div><strong>' + money(item.price * item.qty) + '</strong><br><br>' +
+          '<button type="button" data-remove="' + index + '">Remove</button></div>' +
+        '</article>'
+      ).join("");
+
+      totalNode.textContent = money(
+        cart.reduce((sum, item) => sum + item.price * item.qty, 0)
+      );
+
+      itemsNode.querySelectorAll("[data-remove]").forEach(button => {
+        button.addEventListener("click", () => {
+          const index = Number(button.dataset.remove);
+          const next = readCart();
+          if (!Number.isInteger(index) || !next[index]) return;
+          next.splice(index, 1);
+          localStorage.setItem(CART_KEY, JSON.stringify(next));
+          window.dispatchEvent(new Event("free360-cart-updated"));
+          renderCartPage();
+        });
+      });
     }
+
     renderCartPage();
+    window.addEventListener("storage", renderCartPage);
+    window.addEventListener("free360-cart-updated", renderCartPage);
   </script>
 </body>
 </html>

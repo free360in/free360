@@ -91,22 +91,30 @@
     var badge = document.getElementById("cartCount");
     if (!badge) return;
 
-    function storedCount() {
+    var CART_KEY = "free360_cart";
+    var MAX_QTY = 5;
+
+    function readCart() {
       try {
-        var saved = JSON.parse(window.localStorage.getItem("cart") || "[]");
-        if (!Array.isArray(saved)) return 0;
-        return saved.reduce(function (sum, item) {
-          var qty = Number(item && item.qty);
-          return sum + (Number.isFinite(qty) && qty > 0 ? Math.floor(qty) : 0);
-        }, 0);
+        var saved = JSON.parse(window.localStorage.getItem(CART_KEY) || "[]");
+        if (!Array.isArray(saved)) return [];
+        return saved.filter(function (item) {
+          return item &&
+            typeof item.name === "string" &&
+            Number.isFinite(Number(item.price)) &&
+            Number.isFinite(Number(item.qty)) &&
+            Number(item.qty) > 0;
+        });
       } catch (e) {
-        return 0;
+        return [];
       }
     }
 
-    function currentCount() {
-      var n = parseInt(badge.textContent, 10);
-      return isNaN(n) ? 0 : Math.max(0, n);
+    function storedCount() {
+      return readCart().reduce(function (sum, item) {
+        var qty = Number(item && item.qty);
+        return sum + (Number.isFinite(qty) && qty > 0 ? Math.floor(qty) : 0);
+      }, 0);
     }
 
     function setCount(n, animate) {
@@ -131,18 +139,63 @@
       }
     }
 
-    function syncStoredCount() {
-      setCount(storedCount(), false);
+    function syncStoredCount(animate) {
+      setCount(storedCount(), Boolean(animate));
     }
 
-    function add(qty, name) {
-      setCount(currentCount() + qty, true);
+    function getPrice(btn) {
+      var raw = btn.getAttribute("data-price");
+      if (!raw) {
+        var card = btn.closest(".card-p, article, .product-card");
+        var priceNode = card && card.querySelector(".price, .pd-price .now");
+        raw = priceNode ? priceNode.textContent : "";
+      }
+      var match = String(raw || "").replace(/,/g, "").match(/₹\s*([0-9]+(?:\.[0-9]+)?)/);
+      return match ? Number(match[1]) : NaN;
+    }
+
+    function saveItem(name, price, qty) {
+      if (!name || !Number.isFinite(price) || price < 0) return false;
+
+      try {
+        var saved = readCart();
+        var existing = saved.find(function (item) {
+          return item.name === name && Number(item.price) === price;
+        });
+
+        if (existing) {
+          existing.qty = Math.min(
+            MAX_QTY,
+            Math.max(1, Number(existing.qty) || 0) + qty
+          );
+        } else {
+          saved.push({
+            name: name,
+            price: price,
+            qty: Math.min(MAX_QTY, Math.max(1, qty))
+          });
+        }
+
+        window.localStorage.setItem(CART_KEY, JSON.stringify(saved));
+        window.dispatchEvent(new Event("free360-cart-updated"));
+        return true;
+      } catch (e) {
+        return false;
+      }
+    }
+
+    function add(qty, name, price) {
+      if (!saveItem(name, price, qty)) {
+        toast("This item could not be added to cart");
+        return;
+      }
+      syncStoredCount(true);
       toast("Added " + (qty > 1 ? qty + " × " : "") + (name || "item") + " to cart");
     }
 
-    syncStoredCount();
-    window.addEventListener("storage", syncStoredCount);
-    window.addEventListener("free360-cart-updated", syncStoredCount);
+    syncStoredCount(false);
+    window.addEventListener("storage", function () { syncStoredCount(false); });
+    window.addEventListener("free360-cart-updated", function () { syncStoredCount(false); });
 
     document.querySelectorAll("[data-add]").forEach(function (btn) {
       btn.addEventListener("click", function () {
@@ -152,7 +205,7 @@
           var qv = document.getElementById("qtyVal");
           if (qv) qty = parseInt(qv.textContent, 10) || 1;
         }
-        add(qty, name);
+        add(qty, name, getPrice(btn));
       });
     });
   }
