@@ -82,7 +82,7 @@
  .f360r .f360r-market-main{display:flex;flex-direction:column;gap:22px}
  .f360r .f360r-market-main>.f360r-store-icon,.f360r .f360r-market-main>.f360r-vrule{display:none}
  .f360r .f360r-market-heading{text-align:center;font-size:clamp(29px,3.7vw,42px)}
- .f360r .f360r-market-heading:before,.f360r .f360r-market-heading:after{content:"";display:inline-block;vertical-align:middle;width:12vw;max-width:180px;border-bottom:2px solid #dce6f4;margin:0 28px 9px}
+ .f360r .f360r-market-heading:before,.f360r .f360r-market-heading:after{content:none;display:none}
  .f360r .f360r-market-info p{display:none}
  .f360r .f360r-market-tiles{width:100%;gap:22px}
  .f360r .f360r-market-tile{min-height:115px;gap:14px}
@@ -109,7 +109,7 @@
  .f360r .f360r-market-main{display:flex;flex-direction:column;gap:19px}
  .f360r .f360r-store-icon,.f360r .f360r-market-main>.f360r-vrule{display:none}
  .f360r .f360r-market-heading{font-size:clamp(27px,6.1vw,43px);text-align:center;white-space:normal}
- .f360r .f360r-market-heading:before,.f360r .f360r-market-heading:after{content:"";display:inline-block;border-top:2px solid #f7fbff;width:clamp(24px,8vw,85px);vertical-align:middle;margin:0 13px 10px}
+ .f360r .f360r-market-heading:before,.f360r .f360r-market-heading:after{content:none;display:none}
  .f360r .f360r-market-info p{display:none}
  .f360r .f360r-market-tiles{width:100%;gap:10px}
  .f360r .f360r-market-tile{flex-direction:column;gap:8px;border-radius:17px;padding:13px 6px 11px;min-height:118px}
@@ -188,4 +188,36 @@
 }
 @media (max-width:699px){
  .f360r .f360r-market-heading{font-size:clamp(18px,5vw,29px);letter-spacing:-.045em}
+}
+/* FREE360 Marketplace logo heading */
+.f360r .f360r-market-heading{
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ flex-wrap:nowrap;
+ white-space:nowrap;
+ gap:clamp(5px,.65vw,12px);
+ font-size:clamp(16px,1.9vw,30px);
+ letter-spacing:-.045em;
+ line-height:1;
+}
+.f360r .f360r-market-heading-logo{
+ display:block;
+ width:clamp(54px,7vw,110px);
+ height:auto;
+ max-width:110px;
+ object-fit:contain;
+ flex:0 1 auto;
+}
+@media (max-width:1199px){
+ .f360r .f360r-market-heading{font-size:clamp(20px,3.6vw,36px);gap:clamp(6px,1vw,10px)}
+ .f360r .f360r-market-heading-logo{width:clamp(60px,10vw,92px)}
+}
+@media (max-width:699px){
+ .f360r .f360r-market-heading{font-size:clamp(16px,4.7vw,24px);gap:5px;letter-spacing:-.05em}
+ .f360r .f360r-market-heading-logo{width:clamp(54px,16vw,70px)}
+}
+@media (max-width:380px){
+ .f360r .f360r-market-heading{font-size:16px;gap:4px;letter-spacing:-.055em}
+ .f360r .f360r-market-heading-logo{width:52px}
 }
