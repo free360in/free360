@@ -59,8 +59,12 @@
   <p class="muted">
     Please sign in to access your customer account.
   </p>
-  <a class="btn-e btn-cobalt" href="index.html">Back to Store</a>
-  <button class="btn-e btn-ghost" id="retryGuest">Retry</button>
+  <div class="guest-actions" aria-label="Account actions">
+    <a class="btn-e btn-cobalt" href="login.html">Sign In</a>
+    <a class="btn-e btn-ghost" href="login.html?mode=signup">Create Account</a>
+    <a class="btn-e btn-outline" href="index.html">Back to Store</a>
+    <button class="btn-e btn-ghost" id="retryGuest">Retry</button>
+  </div>
 </div>
 
 <div id="errorScreen" class="center-card dashboard-screen" hidden>
