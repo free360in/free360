@@ -7,7 +7,7 @@
 
   var corePageSlugs=['/','/index','/about','/contact','/login','/dashboard','/cart','/track-order','/privacy-policy','/shipping-policy','/refund-policy','/product-lavender','/product-midnight','/product-ocean','/change-email-test','/change-password-test','/email-otp-test','/logout-all-test','/mobile-otp-test','/password-reset-test','/profile-test'];
   var normalizedPath=location.pathname.replace(/\/+$/,'').replace(/\.html$/,'')||'/'
-  var isCorePage=corePageSlugs.indexOf(normalizedPath)!==-1;
+  var isCorePage=!body.classList.contains('home-page') && corePageSlugs.indexOf(normalizedPath)!==-1;
   if(isCorePage){
     body.classList.add('shopfront-core-page');
     var coreGuard=document.createElement('style');
