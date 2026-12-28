@@ -4,6 +4,7 @@
   var body=document.body;
   if(!body)return;
   body.classList.add('free360-shared-page');
+  body.classList.add('free360-menu-page');
 
   var corePageSlugs=['/','/index','/about','/contact','/login','/dashboard','/cart','/track-order','/privacy-policy','/shipping-policy','/refund-policy','/product-lavender','/product-midnight','/product-ocean','/change-email-test','/change-password-test','/email-otp-test','/logout-all-test','/mobile-otp-test','/password-reset-test','/profile-test'];
   var normalizedPath=location.pathname.replace(/\/+$/,'').replace(/\.html$/,'')||'/'
@@ -56,6 +57,7 @@
   }
   if (sharedStyle) sharedStyle.href = '/shared-layout.css?v=global-6';
   else ensureStyle('/shared-layout.css?v=global-6');
+  ensureStyle('/main-menu.css?v=shopfront-drawer-21');
   if (!document.querySelector('link[href*="fonts.googleapis.com/css2"]')) {
     ensureStyle('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=DM+Mono:wght@400;500&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap');
   }
