@@ -84,3 +84,11 @@ body.home-page .drawer .drawer-offer>a{padding:8px 12px;font-size:.73rem}
   body.home-page .drawer{padding-top:8px}
   body.home-page .drawer-head{margin-bottom:0}
 }
+
+
+/* Let the offers card start near the drawer edge; keep close control overlaid. */
+@media(max-width:900px){
+  body.home-page .drawer{padding-top:8px;position:fixed}
+  body.home-page .drawer-head{position:absolute;top:8px;right:8px;z-index:3;margin:0}
+  body.home-page .drawer .drawer-offer{margin-top:0;padding-right:52px}
+}
