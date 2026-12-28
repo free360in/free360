@@ -29,7 +29,7 @@
 .f360r .f360r-meesho-logo{color:#dc0c7e;font-size:clamp(21px,2.35vw,37px);font-weight:800;letter-spacing:-.055em}
 .f360r .f360r-store-caption{display:none}
 .f360r .f360r-market-soon{display:none}
-.f360r .f360r-columns{order:3;display:grid;grid-template-columns:1.25fr .94fr .97fr .99fr;gap:38px;border-top:2px solid var(--f360-line);border-bottom:2px solid var(--f360-line);padding:37px 10px 39px;margin:0}
+.f360r .f360r-columns{order:3;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:38px;border-top:2px solid var(--f360-line);border-bottom:2px solid var(--f360-line);padding:37px 10px 39px;margin:0}
 .f360r .f360r-brand{min-width:0}
 .f360r .f360r-brandname{font-family:Arial,"DM Sans",sans-serif;font-style:italic;font-weight:900;letter-spacing:-.075em;white-space:nowrap;line-height:1;font-size:clamp(38px,4.4vw,66px)}
 .f360r .f360r-brandname .f360r-free{color:#fff}
@@ -65,7 +65,7 @@
 @media (min-width:700px) and (max-width:1100px){
  .f360r .f360r-shell{padding:36px 35px 29px}
  .f360r .f360r-offer{display:none}
- .f360r .f360r-columns{order:1;border-top:0;padding:18px 10px 30px;grid-template-columns:1.12fr .92fr .92fr 1.02fr;gap:22px}
+ .f360r .f360r-columns{order:1;border-top:0;padding:18px 10px 30px;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
  .f360r .f360r-brandname{font-size:clamp(30px,3.5vw,46px)}
  .f360r .f360r-brandline{font-size:clamp(8px,1.15vw,15px);letter-spacing:.25em}
  .f360r .f360r-brand-desc{font-size:clamp(14px,1.5vw,19px)}
