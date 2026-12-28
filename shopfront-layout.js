@@ -14,6 +14,10 @@
     coreGuard.setAttribute('data-free360-core-guard','1');
     coreGuard.textContent='body.shopfront-core-page>header:not([data-free360-shared-header]),body.shopfront-core-page main>header:not([data-free360-shared-header]),body.shopfront-core-page>footer:not([data-free360-shared-footer]),body.shopfront-core-page main>footer:not([data-free360-shared-footer]),body.shopfront-core-page .announce{display:none!important}';
     document.head.appendChild(coreGuard);
+    var footerVisibilityGuard=document.createElement('style');
+    footerVisibilityGuard.setAttribute('data-free360-footer-visibility','1');
+    footerVisibilityGuard.textContent='body.shopfront-core-page>footer[data-free360-shared-footer].f360r{display:block!important;visibility:visible!important;opacity:1!important}';
+    document.head.appendChild(footerVisibilityGuard);
   }
   if (/(?:^|\/)[^/]+-test(?:\.html)?\/?$/i.test(location.pathname)) {
     body.classList.add('free360-test-page');
