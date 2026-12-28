@@ -792,3 +792,99 @@ body.shopfront-core-page:not(.home-page) #guestScreen .guest-actions>:is(a,butto
     font-size:.88rem!important;
   }
 }
+
+
+/* Customer order history. */
+body.shopfront-core-page #dashboard .order-card{
+  display:grid;
+  gap:14px;
+  padding:18px;
+  border:1px solid var(--line);
+  border-radius:var(--radius-sm);
+  background:var(--white);
+}
+body.shopfront-core-page #dashboard .order-top{
+  display:flex;
+  align-items:flex-start;
+  justify-content:space-between;
+  gap:14px;
+}
+body.shopfront-core-page #dashboard .order-id{
+  color:var(--ink-soft);
+  font:600 .78rem/1.3 var(--ff-mono);
+  overflow-wrap:anywhere;
+}
+body.shopfront-core-page #dashboard .order-card h3{
+  margin:6px 0 0;
+  font-size:1.05rem;
+}
+body.shopfront-core-page #dashboard .order-meta{
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:8px;
+}
+body.shopfront-core-page #dashboard .order-total{
+  color:var(--ink);
+  font:700 1rem/1.2 var(--ff-display);
+}
+body.shopfront-core-page #dashboard .order-bottom{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:14px;
+  padding-top:12px;
+  border-top:1px solid var(--line);
+}
+body.shopfront-core-page #dashboard .order-bottom .btn{
+  min-height:40px;
+  padding:10px 16px;
+  border:1px solid var(--ink);
+  border-radius:100px;
+  background:transparent;
+  color:var(--ink);
+  font:600 .86rem/1.2 var(--ff-body);
+  cursor:pointer;
+}
+body.shopfront-core-page #dashboard .order-bottom .btn:hover{
+  background:var(--ink);
+  color:var(--white);
+}
+body.shopfront-core-page #dashboard .info-row{
+  display:flex;
+  align-items:flex-start;
+  justify-content:space-between;
+  gap:16px;
+  padding:12px 0;
+  border-bottom:1px solid var(--line);
+}
+body.shopfront-core-page #dashboard .info-row:last-child{
+  border-bottom:0;
+}
+body.shopfront-core-page #dashboard .info-row strong,
+body.shopfront-core-page #dashboard .info-row small{
+  display:block;
+}
+body.shopfront-core-page #dashboard .info-row small{
+  margin-top:4px;
+  color:var(--ink-soft);
+}
+body.shopfront-core-page #dashboard .pagination{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:14px;
+  margin-top:22px;
+}
+@media(max-width:620px){
+  body.shopfront-core-page #dashboard .order-top,
+  body.shopfront-core-page #dashboard .order-bottom{
+    display:grid;
+  }
+  body.shopfront-core-page #dashboard .order-bottom .btn{
+    width:100%;
+  }
+  body.shopfront-core-page #dashboard .info-row{
+    display:grid;
+  }
+}
