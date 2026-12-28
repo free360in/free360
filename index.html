@@ -13,7 +13,7 @@
   
   <link rel="stylesheet" href="/shopfront-assets/css/style.css?v=7ddb4ea">
   <link rel="stylesheet" href="/profile-menu.css">
-  <link rel="stylesheet" href="/main-menu.css?v=shopfront-drawer-14">
+  <link rel="stylesheet" href="/main-menu.css?v=shopfront-drawer-15">
   <link rel="stylesheet" href="/category-search.css">
   <style>
     .brand-logo-link{display:inline-flex;align-items:center;flex:0 0 auto;text-decoration:none}
@@ -24188,6 +24188,30 @@ e9dpolwpdVA59qBX0OntYjxxz61o28WGzzntVW0kU447VoRsD25rSJk2f//Z
       update();
       if(mobile.addEventListener)mobile.addEventListener('change',update);
       else if(mobile.addListener)mobile.addListener(update);
+    })();
+  </script>
+
+  <script id="offer-opening-animation">
+    (function(){
+      const cards = document.querySelectorAll('.f360r-offer, .drawer-offer');
+      cards.forEach(function(card){
+        card.addEventListener('click', function(event){
+          if(event.defaultPrevented || (event.button !== 0 && event.button !== undefined) ||
+             event.metaKey || event.ctrlKey || event.shiftKey || event.altKey){
+            return;
+          }
+          const href = card.href;
+          if(!href) return;
+          event.preventDefault();
+          if(card.classList.contains('is-opening')) return;
+          card.classList.add('is-opening');
+          const reduced = window.matchMedia &&
+            window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          window.setTimeout(function(){
+            window.location.href = href;
+          }, reduced ? 0 : 420);
+        });
+      });
     })();
   </script>
 
