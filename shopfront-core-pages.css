@@ -214,7 +214,7 @@ body.shopfront-core-page:not(.home-page) .pd-info h1{
   font-size:clamp(2rem,4vw,2.9rem);
   letter-spacing:-.045em;
 }
-body.shopfront-core-page:not(.home-page) .pd-grid .pd-info h1{
+body.shopfront-core-page:not(.home-page) #main .pd-grid .pd-info h1{
   font-size:clamp(2rem,4vw,2.9rem);
   letter-spacing:-.045em;
 }
