@@ -7,7 +7,10 @@ import {
   json,
   generateToken,
   hashToken,
-  isSameOrigin
+  isSameOrigin,
+  readSessionCookie,
+  normalizePhone,
+  isValidPhone
 } from "./auth-utils.js";
 
 // Limit public provider verification calls using a keyed hash of the edge client IP.
@@ -41,6 +44,101 @@ async function reserveVerificationAttempt(request, env) {
     "WHERE window_start <= excluded.window_start - 600 OR hits < 30 " +
     "RETURNING hits"
   ).bind(keyHash).first();
+}
+
+
+async function createChangePhoneVerification(
+  env,
+  providerId,
+  phone,
+  session,
+  sessionHash
+) {
+  const verificationToken = generateToken();
+  const tokenHash = await hashToken(verificationToken);
+  const expiresAt = new Date(
+    Date.now() + 10 * 60 * 1000
+  ).toISOString();
+
+  const saved = await env.DB.prepare(`
+    INSERT INTO auth_verification_tokens (
+      id,
+      token_hash,
+      user_id,
+      session_id,
+      channel,
+      destination,
+      purpose,
+      expires_at
+    )
+
+    SELECT ?, ?, ?, ?, 'mobile', ?, 'change_phone', ?
+
+    WHERE EXISTS (
+      SELECT 1
+      FROM user_sessions
+      INNER JOIN users
+        ON users.id = user_sessions.user_id
+      WHERE user_sessions.id = ?
+      AND user_sessions.user_id = ?
+      AND user_sessions.token_hash = ?
+      AND user_sessions.revoked_at IS NULL
+      AND datetime(user_sessions.expires_at)
+          > datetime('now')
+      AND users.account_status = 'active'
+    )
+
+    AND NOT EXISTS (
+      SELECT 1
+      FROM users
+      WHERE phone = ?
+      AND id != ?
+    )
+  `).bind(
+    providerId,
+    tokenHash,
+    session.id,
+    session.session_id,
+    phone,
+    expiresAt,
+    session.session_id,
+    session.id,
+    sessionHash,
+    phone,
+    session.id
+  ).run();
+
+  if (saved.meta.changes !== 1) {
+    return json({
+      success: false,
+      error: "Mobile number could not be verified. Please try again."
+    }, 409);
+  }
+
+  await env.DB.prepare(`
+    UPDATE auth_verification_tokens
+    SET consumed_at = CURRENT_TIMESTAMP
+    WHERE user_id = ?
+    AND session_id = ?
+    AND channel = 'mobile'
+    AND purpose = 'change_phone'
+    AND id != ?
+    AND consumed_at IS NULL
+  `).bind(
+    session.id,
+    session.session_id,
+    providerId
+  ).run();
+
+  return json({
+    success: true,
+    verified: true,
+    phone,
+    purpose: "change_phone",
+    verificationToken,
+    expiresIn: 600,
+    message: "New mobile number verified successfully."
+  });
 }
 
 export async function onRequestPost({ request, env }) {
@@ -104,13 +202,92 @@ export async function onRequestPost({ request, env }) {
       body?.purpose || "signup"
     ).trim();
 
+    const requestedPhone = normalizePhone(
+      body?.newPhone
+    );
+
     // VALIDATE PURPOSE
 
-    if (!["signup", "login"].includes(purpose)) {
+    if (!["signup", "login", "change_phone"].includes(purpose)) {
       return json({
         success: false,
         error: "Invalid verification purpose."
       }, 400);
+    }
+
+
+    let changePhoneSession = null;
+    let changePhoneSessionHash = null;
+
+    if (purpose === "change_phone") {
+      if (!isValidPhone(requestedPhone)) {
+        return json({
+          success: false,
+          error: "Enter a valid new mobile number."
+        }, 400);
+      }
+
+      const sessionToken = readSessionCookie(request);
+
+      if (!sessionToken) {
+        return json({
+          success: false,
+          error: "Please log in first."
+        }, 401);
+      }
+
+      changePhoneSessionHash = await hashToken(sessionToken);
+
+      changePhoneSession = await env.DB.prepare(`
+        SELECT
+          users.id,
+          users.phone,
+          user_sessions.id AS session_id
+        FROM user_sessions
+        INNER JOIN users
+          ON users.id = user_sessions.user_id
+        WHERE user_sessions.token_hash = ?
+        AND user_sessions.revoked_at IS NULL
+        AND datetime(user_sessions.expires_at)
+            > datetime('now')
+        AND users.account_status = 'active'
+        LIMIT 1
+      `).bind(changePhoneSessionHash).first();
+
+      if (!changePhoneSession) {
+        return json({
+          success: false,
+          error: "Session expired. Please sign in again."
+        }, 401);
+      }
+
+      if (
+        changePhoneSession.phone &&
+        normalizePhone(changePhoneSession.phone) === requestedPhone
+      ) {
+        return json({
+          success: false,
+          error: "New mobile number must be different from your current number."
+        }, 400);
+      }
+
+      const existingPhone = await env.DB.prepare(`
+        SELECT id
+        FROM users
+        WHERE phone = ?
+        AND id != ?
+        LIMIT 1
+      `).bind(
+        requestedPhone,
+        changePhoneSession.id
+      ).first();
+
+      if (existingPhone) {
+        return json({
+          success: false,
+          error: "This mobile number cannot be used."
+        }, 409);
+      }
     }
 
     // VALIDATE ACCESS TOKEN
@@ -195,6 +372,23 @@ export async function onRequestPost({ request, env }) {
     }
 
     const phone = identifier.slice(2);
+
+    if (purpose === "change_phone") {
+      if (phone !== requestedPhone) {
+        return json({
+          success: false,
+          error: "The verified mobile number does not match the requested number."
+        }, 400);
+      }
+
+      return createChangePhoneVerification(
+        env,
+        providerId,
+        phone,
+        changePhoneSession,
+        changePhoneSessionHash
+      );
+    }
 
     // FIND EXISTING CUSTOMER
 
