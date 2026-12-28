@@ -486,3 +486,13 @@
   font-size:51px;
  }
 }
+
+
+/* FREE360 Exclusive Offers clickable card */
+.f360r .f360r-offer{
+ cursor:pointer;
+}
+.f360r .f360r-offer:focus-visible{
+ outline:3px solid var(--f360-yellow);
+ outline-offset:4px;
+}
