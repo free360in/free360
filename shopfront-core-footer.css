@@ -28,25 +28,6 @@ body.shopfront-core-page .shopfront-core-footer .footer-brand p{
   color:rgba(255,255,255,.66);
   font-size:.94rem;
 }
-body.shopfront-core-page .shopfront-core-footer .footer-brand .footer-brand-relation{
-  margin-top:-8px;
-  color:rgba(255,255,255,.9);
-  font-family:var(--ff-mono);
-  font-size:.82rem;
-  letter-spacing:.04em;
-  text-transform:uppercase;
-}
-body.shopfront-core-page .shopfront-core-footer .footer-brand-relation strong{color:#fff}
-body.shopfront-core-page .shopfront-core-footer .footer-registered-mark{
-  color:#fff;
-  font-size:.62em;
-  line-height:0;
-  vertical-align:super;
-}
-body.shopfront-core-page .shopfront-core-footer .footer-business-link{
-  color:#fff;
-  text-underline-offset:3px;
-}
 body.shopfront-core-page .shopfront-core-footer .footer-brand .footer-trademark strong{color:#fff}
 body.shopfront-core-page .shopfront-core-footer .footer-trust{
   color:rgba(255,255,255,.82)!important;
@@ -85,33 +66,6 @@ body.shopfront-core-page .shopfront-core-footer .footer-bottom{
   font-size:.86rem;
 }
 body.shopfront-core-page .shopfront-core-footer .footer-bottom span:last-child{text-align:right}
-body.shopfront-core-page .shopfront-core-footer .footer-help{
-  display:inline-flex;
-  align-items:center;
-  justify-content:flex-end;
-  gap:8px;
-  flex-wrap:wrap;
-}
-body.shopfront-core-page .shopfront-core-footer .footer-whatsapp-help{
-  display:inline-flex;
-  align-items:center;
-  gap:5px;
-  color:#fff;
-  font-weight:600;
-  text-decoration:none;
-}
-body.shopfront-core-page .shopfront-core-footer .footer-whatsapp-icon{
-  width:1.2em;
-  height:1.2em;
-  flex:0 0 auto;
-}
-body.shopfront-core-page .shopfront-core-footer .footer-payment-note{
-  margin:0;
-  border-top:1px solid rgba(255,255,255,.1);
-  padding:14px 0 22px;
-  color:rgba(255,255,255,.58);
-  font-size:.78rem;
-}
 @media(max-width:900px){
   body.shopfront-core-page .shopfront-core-footer .footer-top{grid-template-columns:1fr 1fr}
   body.shopfront-core-page .shopfront-core-footer .footer-brand{grid-column:1/-1}
@@ -128,7 +82,4 @@ body.shopfront-core-page .shopfront-core-footer .footer-payment-note{
     flex-direction:column;
   }
   body.shopfront-core-page .shopfront-core-footer .footer-bottom span:last-child{text-align:left}
-  body.shopfront-core-page .shopfront-core-footer .footer-help{
-    justify-content:flex-start;
-  }
 }
