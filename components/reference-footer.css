@@ -428,3 +428,55 @@
   font-size:9px;
  }
 }
+
+/* FREE360 Mobile Access card refinements */
+.f360r .f360r-business-logo.f360r-google-logo{
+ width:38px;
+ height:38px;
+}
+.f360r .f360r-business-title{
+ font-size:clamp(16px,1.5vw,22px);
+ font-weight:900;
+}
+.f360r .f360r-business-subtitle{
+ font-size:clamp(13px,1.1vw,17px);
+ font-weight:800;
+}
+@media (max-width:1199px){
+ .f360r .f360r-business-logo.f360r-google-logo{
+  width:34px;
+  height:34px;
+ }
+ .f360r .f360r-business-title{
+  font-size:clamp(15px,2vw,20px);
+ }
+ .f360r .f360r-business-subtitle{
+  font-size:clamp(12px,1.6vw,16px);
+ }
+}
+@media (max-width:699px){
+ .f360r .f360r-business-logo.f360r-google-logo{
+  width:32px;
+  height:32px;
+ }
+ .f360r .f360r-business-title{
+  font-size:clamp(11px,3.4vw,16px);
+  font-weight:900;
+ }
+ .f360r .f360r-business-subtitle{
+  font-size:clamp(10px,3vw,14px);
+  font-weight:800;
+ }
+}
+@media (max-width:380px){
+ .f360r .f360r-business-logo.f360r-google-logo{
+  width:30px;
+  height:30px;
+ }
+ .f360r .f360r-business-title{
+  font-size:11px;
+ }
+ .f360r .f360r-business-subtitle{
+  font-size:9px;
+ }
+}
