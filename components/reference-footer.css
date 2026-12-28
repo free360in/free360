@@ -1202,3 +1202,34 @@
   font-size:9px;
  }
 }
+
+/* Final cascade guard for requested footer spacing and caption color */
+.f360r.f360r .f360r-business .f360r-market-heading,
+.f360r.f360r .f360r-market:not(.f360r-business) .f360r-market-heading{
+ column-gap:clamp(24px,2vw,30px)!important;
+}
+.f360r.f360r .f360r-trademark-tile .f360r-trademark-subtitle{
+ color:#8b98a5!important;
+ font-size:12px;
+ font-weight:500;
+ line-height:1.15;
+ white-space:nowrap;
+}
+@media (max-width:699px){
+ .f360r.f360r .f360r-business .f360r-market-heading,
+ .f360r.f360r .f360r-market:not(.f360r-business) .f360r-market-heading{
+  column-gap:12px!important;
+ }
+ .f360r.f360r .f360r-trademark-tile .f360r-trademark-subtitle{
+  font-size:10px;
+ }
+}
+@media (max-width:380px){
+ .f360r.f360r .f360r-business .f360r-market-heading,
+ .f360r.f360r .f360r-market:not(.f360r-business) .f360r-market-heading{
+  column-gap:10px!important;
+ }
+ .f360r.f360r .f360r-trademark-tile .f360r-trademark-subtitle{
+  font-size:9px;
+ }
+}
