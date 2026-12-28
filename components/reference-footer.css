@@ -223,8 +223,9 @@
 }
 /* FREE360 Marketplace heading scale and underline */
 .f360r .f360r-market-heading{
- width:fit-content;
- max-width:100%;
+ width:auto;
+ max-width:none;
+ margin-inline:16px;
  font-size:clamp(17px,2.1vw,32px);
  border-bottom:2px solid #dce6f4;
  padding-bottom:7px;
