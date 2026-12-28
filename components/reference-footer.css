@@ -430,29 +430,7 @@
 }
 
 
-/* FREE360 Google Reviews card */
-.f360r .f360r-business-logo.f360r-google-logo{
- width:40px;
- height:40px;
-}
+/* FREE360 Google Reviews rating */
 .f360r .f360r-business-tile[href] .f360r-business-subtitle{
  color:#d99500;
-}
-@media (max-width:1199px){
- .f360r .f360r-business-logo.f360r-google-logo{
-  width:36px;
-  height:36px;
- }
-}
-@media (max-width:699px){
- .f360r .f360r-business-logo.f360r-google-logo{
-  width:34px;
-  height:34px;
- }
-}
-@media (max-width:380px){
- .f360r .f360r-business-logo.f360r-google-logo{
-  width:32px;
-  height:32px;
- }
 }
