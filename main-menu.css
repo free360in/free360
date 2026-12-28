@@ -68,3 +68,12 @@ body.home-page .drawer .drawer-offer h2 em{font-style:normal;color:#ffd21c}
 body.home-page .drawer .drawer-offer p{margin:9px 0 12px;color:#f0f4fa;font-family:var(--ff-body,Arial,sans-serif);font-size:.8rem;line-height:1.35}
 body.home-page .drawer .drawer-offer>a{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:9px 13px;border-radius:999px;background:#ffd21c;color:#041628!important;font-family:var(--ff-body,Arial,sans-serif);font-size:.76rem;font-weight:800;text-decoration:none}
 body.home-page .drawer .drawer-offer>a:hover{background:#ffe951;color:#041628!important}
+
+
+/* Keep the offers card compact and close to the menu top. */
+body.home-page .drawer-head{margin-bottom:6px}
+body.home-page .drawer .drawer-offer{width:calc(100% - 12px);margin:0 auto 12px;padding:12px}
+body.home-page .drawer .drawer-offer-gift{font-size:31px}
+body.home-page .drawer .drawer-offer h2{font-size:1.36rem}
+body.home-page .drawer .drawer-offer p{margin:7px 0 10px;font-size:.76rem}
+body.home-page .drawer .drawer-offer>a{padding:8px 12px;font-size:.73rem}
