@@ -46,7 +46,7 @@
   }
   ensureStyle('/profile-menu.css?v=global-3');
   ensureStyle('/category-search.css?v=global-3');
-  ensureStyle('/components/reference-footer.css?v=35');
+  ensureStyle('/components/reference-footer.css?v=36');
 
   function fetchText(url){
     return fetch(url,{credentials:'same-origin',cache:'no-store'}).then(function(response){
