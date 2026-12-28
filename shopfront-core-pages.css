@@ -237,8 +237,8 @@ body.shopfront-core-page:not(.home-page) > .section>.shell{
 body.shopfront-core-page.free360-test-page>.container{
   width:100%;
   max-width:900px;
-  margin:0 auto;
-  padding:clamp(48px,7.5vw,96px) clamp(18px,4vw,40px);
+  margin:clamp(64px,9vw,112px) auto;
+  padding:0 clamp(18px,4vw,40px);
   background:transparent;
   border:0;
   border-radius:0;
