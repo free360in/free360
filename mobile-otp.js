@@ -2,7 +2,7 @@
 
 // ============================================
 // FREE360 CUSTOMER ACCOUNT SYSTEM V1
-// MOBILE OTP - SIGNUP + LOGIN
+// MOBILE OTP - SIGNUP + LOGIN + CHANGE MOBILE
 // ============================================
 
 (function () {
@@ -83,7 +83,8 @@
   window.openMobileOTP = async function (
     onVerified,
     onError,
-    purpose = "signup"
+    purpose = "signup",
+    expectedPhone = ""
   ) {
 
     if (widgetLoading) return;
@@ -102,8 +103,16 @@
 
     // VALIDATE PURPOSE
 
-    if (!["signup", "login"].includes(purpose)) {
+    if (!["signup", "login", "change_phone"].includes(purpose)) {
       fail("Invalid verification purpose.");
+      return;
+    }
+
+    if (
+      purpose === "change_phone" &&
+      !/^[6-9]\d{9}$/.test(expectedPhone)
+    ) {
+      fail("Enter a valid new mobile number.");
       return;
     }
 
@@ -172,7 +181,10 @@
 
               body: JSON.stringify({
                 accessToken,
-                purpose
+                purpose,
+                ...(purpose === "change_phone"
+                  ? { newPhone: expectedPhone }
+                  : {})
               })
 
             }
@@ -311,6 +323,25 @@
       onVerified,
       onError,
       "login"
+    );
+
+  };
+
+  // ==========================================
+  // CHANGE MOBILE MODE
+  // ==========================================
+
+  window.openMobileChangePhoneOTP = function (
+    newPhone,
+    onVerified,
+    onError
+  ) {
+
+    return window.openMobileOTP(
+      onVerified,
+      onError,
+      "change_phone",
+      String(newPhone || "").replace(/\D/g, "")
     );
 
   };
