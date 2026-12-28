@@ -117,7 +117,8 @@
       if(!hasCanonicalHeader){
         removeLegacyHeader();
         var main=document.querySelector('main') || document.querySelector('body > .container');
-        insertMarkup(parts[0],topLevelNode(main));
+        var beforeNode=document.querySelector('#dashboard') ? document.body.firstElementChild : topLevelNode(main);
+        insertMarkup(parts[0],beforeNode);
       }
       if(!hasCanonicalFooter){
         removeLegacyFooter();
