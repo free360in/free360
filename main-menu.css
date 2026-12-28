@@ -391,3 +391,52 @@ body:is(.home-page,.free360-shared-page,.free360-menu-page) .drawer .drawer-offe
     line-height:1.6!important;
   }
 }
+
+
+/* Canonical shared Shipping & Returns menu rules. */
+body:is(.home-page,.free360-shared-page,.free360-menu-page) .drawer nav .free360-mobile-policy-menu{
+  border-bottom:1px solid rgba(220,230,244,.28);
+}
+body:is(.home-page,.free360-shared-page,.free360-menu-page) .drawer nav .free360-mobile-policy-menu>summary{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  list-style:none;
+  cursor:pointer;
+  padding:12px 10px;
+  border-radius:8px;
+  color:#fff!important;
+  font-family:var(--ff-body);
+  font-weight:600;
+}
+body:is(.home-page,.free360-shared-page,.free360-menu-page) .drawer nav .free360-mobile-policy-menu>summary::-webkit-details-marker{
+  display:none;
+}
+body:is(.home-page,.free360-shared-page,.free360-menu-page) .drawer nav .free360-mobile-policy-menu>summary::after{
+  content:"";
+  width:8px;
+  height:8px;
+  flex:0 0 8px;
+  margin-right:4px;
+  border-right:2px solid currentColor;
+  border-bottom:2px solid currentColor;
+  transform:rotate(45deg);
+  transition:transform .15s ease;
+}
+body:is(.home-page,.free360-shared-page,.free360-menu-page) .drawer nav .free360-mobile-policy-menu[open]>summary::after{
+  transform:rotate(225deg);
+}
+body:is(.home-page,.free360-shared-page,.free360-menu-page) .drawer nav .free360-mobile-policy-links{
+  display:flex;
+  flex-direction:column;
+  gap:0;
+  padding:0 0 9px 16px;
+}
+body:is(.home-page,.free360-shared-page,.free360-menu-page) .drawer nav .free360-mobile-policy-links>a{
+  padding:10px;
+  color:#fff!important;
+  font-family:var(--ff-body);
+  font-size:.89rem;
+  font-weight:500;
+}
