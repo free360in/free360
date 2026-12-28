@@ -49,11 +49,13 @@
       document.body.appendChild(script);
     });
   }
-  function removeLegacyLayout(){
+  function removeLegacyHeader(){
     document.querySelectorAll('header').forEach(function(node){node.remove();});
-    document.querySelectorAll('footer').forEach(function(node){node.remove();});
     document.querySelectorAll('.announce').forEach(function(node){node.remove();});
     document.querySelectorAll('#drawer,#drawerBackdrop').forEach(function(node){node.remove();});
+  }
+  function removeLegacyFooter(){
+    document.querySelectorAll('footer').forEach(function(node){node.remove();});
   }
   function initFooterGroups(){
     var groups=Array.prototype.slice.call(document.querySelectorAll('.f360r .f360r-group'));
@@ -87,12 +89,12 @@
   Promise.all([fetchText('/components/shared-header.html'),fetchText('/components/shared-footer.html')])
     .then(function(parts){
       if(!hasCanonicalHeader){
-        removeLegacyLayout();
+        removeLegacyHeader();
         var main=document.querySelector('main');
         insertMarkup(parts[0],main||null);
       }
       if(!hasCanonicalFooter){
-        document.querySelectorAll('footer').forEach(function(node){node.remove();});
+        removeLegacyFooter();
         insertMarkup(parts[1],null);
       }
       initFooterGroups();
