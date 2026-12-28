@@ -978,3 +978,139 @@
   font-size:14px;
  }
 }
+
+
+/* FREE360 footer — Shopfront visual system */
+.f360r{
+ --sf-slate:#24415f;
+ --sf-slate-dark:#1a3048;
+ --sf-blue:#1769aa;
+ --sf-blue-dark:#115183;
+ --sf-orange:#ef7d22;
+ --sf-orange-dark:#c85d13;
+ --sf-page:#f7f8fa;
+ --sf-card:#fff;
+ --sf-ink:#17202a;
+ --sf-muted:#68737d;
+ --sf-line:#e1e6eb;
+ --sf-shadow:0 8px 24px rgba(20,35,50,.08);
+ background:var(--sf-slate-dark)!important;
+ color:#dce8f4!important;
+ font-family:"DM Sans",Manrope,Arial,sans-serif;
+}
+.f360r,
+.f360r *{
+ font-family:"DM Sans",Manrope,Arial,sans-serif;
+}
+.f360r h2,
+.f360r h3,
+.f360r .f360r-market-heading,
+.f360r .f360r-offer-copy h2{
+ font-family:"Bricolage Grotesque","DM Sans",Manrope,Arial,sans-serif;
+}
+.f360r .f360r-shell{
+ background:transparent!important;
+}
+.f360r .f360r-offer,
+.f360r .f360r-market{
+ background:linear-gradient(135deg,var(--sf-slate),var(--sf-slate-dark))!important;
+ border:1px solid var(--sf-blue)!important;
+ border-radius:12px!important;
+ box-shadow:var(--sf-shadow)!important;
+ color:#fff!important;
+}
+.f360r .f360r-offer{
+ text-decoration:none;
+}
+.f360r .f360r-offer:hover,
+.f360r .f360r-offer:focus-visible,
+.f360r .f360r-market:hover{
+ border-color:var(--sf-orange)!important;
+}
+.f360r .f360r-offer-copy h2,
+.f360r .f360r-market-heading{
+ color:#fff!important;
+}
+.f360r .f360r-offer-copy h2 em,
+.f360r .f360r-market-heading em{
+ color:var(--sf-orange)!important;
+}
+.f360r .f360r-offer-copy p,
+.f360r .f360r-market-info p{
+ color:#dce8f4!important;
+}
+.f360r .f360r-vrule{
+ background:rgba(255,255,255,.35)!important;
+}
+.f360r .f360r-market-tile{
+ background:var(--sf-card)!important;
+ border:1px solid var(--sf-line)!important;
+ border-radius:12px!important;
+ box-shadow:var(--sf-shadow)!important;
+ color:var(--sf-ink)!important;
+}
+.f360r .f360r-market-tile,
+.f360r .f360r-market-tile *,
+.f360r .f360r-business-title,
+.f360r .f360r-business-address-text,
+.f360r .f360r-store-caption{
+ color:var(--sf-ink)!important;
+}
+.f360r .f360r-business-subtitle{
+ color:var(--sf-muted)!important;
+}
+.f360r .f360r-columns{
+ border-top:1px solid rgba(255,255,255,.2)!important;
+ border-bottom:1px solid rgba(255,255,255,.2)!important;
+}
+.f360r .f360r-brandname{
+ color:#fff!important;
+}
+.f360r .f360r-brandname .f360r-free{
+ color:#fff!important;
+}
+.f360r .f360r-brandname .f360r-360{
+ color:var(--sf-orange)!important;
+}
+.f360r .f360r-brandname sup,
+.f360r .f360r-brandline{
+ color:#ffb36d!important;
+}
+.f360r .f360r-brand-desc{
+ color:#dce8f4!important;
+}
+.f360r .f360r-group summary,
+.f360r .f360r-connect h3{
+ color:#fff!important;
+}
+.f360r .f360r-links a{
+ color:#dce8f4!important;
+}
+.f360r .f360r-links a:hover{
+ color:#ffb36d!important;
+}
+.f360r .f360r-social-icon{
+ background:rgba(255,255,255,.1)!important;
+ border:1px solid rgba(255,255,255,.25)!important;
+ color:#fff!important;
+}
+.f360r .f360r-social-icon:hover{
+ background:var(--sf-blue)!important;
+ border-color:var(--sf-blue)!important;
+}
+.f360r .f360r-trust{
+ border-top:1px solid rgba(255,255,255,.2)!important;
+}
+.f360r .f360r-trust-item strong{
+ color:#fff!important;
+}
+.f360r .f360r-trust-item span{
+ color:#b9c9d8!important;
+}
+.f360r .f360r-legal{
+ border-top:1px solid rgba(255,255,255,.2)!important;
+ color:#b9c9d8!important;
+}
+.f360r .f360r-legal p{
+ color:#b9c9d8!important;
+}
