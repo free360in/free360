@@ -575,3 +575,73 @@ body.shopfront-core-page #section-delete .notice.error{
   background:#fff0f1;
   color:#7d2731;
 }
+
+
+/* Final non-home responsive cleanup. This block is intentionally scoped away from the Home page. */
+body.shopfront-core-page:not(.home-page) :is(.btn-e.btn-ghost,.btn-e.btn-outline,.btn-ghost,.btn-outline):not(.btn-cobalt):not(.btn-primary){
+  background:transparent!important;
+  color:var(--ink)!important;
+  border-color:var(--ink)!important;
+}
+body.shopfront-core-page:not(.home-page) :is(.btn-e.btn-ghost,.btn-e.btn-outline,.btn-ghost,.btn-outline):not(.btn-cobalt):not(.btn-primary):hover{
+  background:var(--ink)!important;
+  color:var(--white)!important;
+  border-color:var(--ink)!important;
+}
+
+@media(max-width:700px){
+  body.shopfront-core-page:not(.home-page) .page-content>.section,
+  body.shopfront-core-page:not(.home-page) .policy-main{
+    padding-top:24px!important;
+  }
+  body.shopfront-core-page:not(.home-page) .shell.section-tight{
+    padding-top:24px!important;
+  }
+  body.shopfront-core-page:not(.home-page) .pd-grid{
+    display:grid!important;
+    grid-template-columns:minmax(0,1fr)!important;
+    width:100%!important;
+    max-width:100%!important;
+    min-width:0!important;
+    padding-inline:18px!important;
+    gap:28px!important;
+  }
+  body.shopfront-core-page:not(.home-page) :is(.pd-gallery,.pd-info){
+    width:100%!important;
+    max-width:100%!important;
+    min-width:0!important;
+  }
+  body.shopfront-core-page:not(.home-page) .pd-main{
+    width:100%!important;
+    max-width:100%!important;
+    min-height:0!important;
+    aspect-ratio:1/1;
+  }
+  body.shopfront-core-page:not(.home-page) .pd-info h1{
+    display:block;
+    width:100%;
+    max-width:100%;
+    min-width:0;
+    white-space:normal!important;
+    overflow-wrap:anywhere;
+    word-break:normal;
+    font-size:clamp(2rem,9vw,3rem)!important;
+    line-height:1.05;
+  }
+  body.shopfront-core-page:not(.home-page) .buy-row{
+    width:100%!important;
+    max-width:100%;
+    min-width:0;
+    flex-wrap:wrap;
+  }
+  body.shopfront-core-page:not(.home-page) .buy-row .btn-e{
+    width:100%!important;
+    max-width:100%;
+    min-width:0;
+    flex:1 1 100%!important;
+  }
+  body.shopfront-core-page:not(.home-page) .center-card{
+    margin-top:24px;
+    margin-bottom:24px;
+  }
+}
