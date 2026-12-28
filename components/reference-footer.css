@@ -246,3 +246,35 @@
 @media (max-width:380px){
  .f360r .f360r-market-heading{font-size:17px}
 }
+
+/* FREE360 Marketplace compact card height */
+.f360r .f360r-market{
+ padding-top:20px;
+ padding-bottom:20px;
+}
+.f360r .f360r-market-tile{
+ min-height:112px;
+}
+@media (max-width:1199px){
+ .f360r .f360r-market{
+  padding-top:18px;
+  padding-bottom:16px;
+ }
+ .f360r .f360r-market-tile{
+  min-height:104px;
+ }
+}
+@media (max-width:699px){
+ .f360r .f360r-market{
+  padding-top:16px;
+  padding-bottom:13px;
+ }
+ .f360r .f360r-market-main{
+  gap:13px;
+ }
+ .f360r .f360r-market-tile{
+  min-height:98px;
+  padding-top:8px;
+  padding-bottom:8px;
+ }
+}
