@@ -1302,3 +1302,28 @@
   .f360r .f360r-offer:focus-visible .f360r-gift,
   .f360r .f360r-offer.is-opening .f360r-gift{animation:none!important}
 }
+
+
+/* Final Exclusive Offers typography scale */
+.f360r .f360r-offer .f360r-offer-copy h2{
+  font-size:clamp(28px,3.05vw,42px);
+}
+.f360r .f360r-offer .f360r-offer-copy p{
+  font-size:clamp(15px,1.45vw,20px);
+}
+@media (max-width:699px){
+  .f360r .f360r-offer .f360r-offer-copy h2{
+    font-size:clamp(24px,6vw,32px);
+  }
+  .f360r .f360r-offer .f360r-offer-copy p{
+    font-size:clamp(14px,3.8vw,18px);
+  }
+}
+@media (max-width:380px){
+  .f360r .f360r-offer .f360r-offer-copy h2{
+    font-size:24px;
+  }
+  .f360r .f360r-offer .f360r-offer-copy p{
+    font-size:15px;
+  }
+}
