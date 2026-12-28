@@ -260,12 +260,90 @@
 
     <section id="section-addresses" class="section dashboard-section" hidden>
       <div class="panel dashboard-panel">
-        <h2>Saved Addresses</h2>
-        <div class="empty">
-          <div class="empty-icon">📍</div>
-          <h3>Coming Soon</h3>
-          <p>Save and manage your delivery addresses.</p>
-          <span class="badge orange">Integration Pending</span>
+        <div class="address-section-heading">
+          <div>
+            <h2>Saved Addresses</h2>
+            <p class="muted">
+              Add delivery addresses once and reuse them during checkout.
+            </p>
+          </div>
+          <button class="btn-e btn-ghost" id="addAddressButton" type="button">
+            + Add New Address
+          </button>
+        </div>
+
+        <form id="addressForm" class="address-form" novalidate>
+          <h3 id="addressFormTitle">Add a delivery address</h3>
+
+          <div class="address-form-grid">
+            <div class="field">
+              <label for="addressFullName">Full Name</label>
+              <input class="dashboard-input" id="addressFullName"
+                type="text" maxlength="100" autocomplete="name" required>
+            </div>
+
+            <div class="field">
+              <label for="addressPhone">Mobile Number</label>
+              <input class="dashboard-input" id="addressPhone"
+                type="tel" inputmode="numeric" maxlength="10"
+                pattern="[6-9][0-9]{9}" autocomplete="tel-national" required>
+            </div>
+
+            <div class="field address-field-wide">
+              <label for="addressHouseFlat">House / Flat / Door Number</label>
+              <input class="dashboard-input" id="addressHouseFlat"
+                type="text" maxlength="200" autocomplete="address-line1" required>
+            </div>
+
+            <div class="field address-field-wide">
+              <label for="addressArea">Area / Street</label>
+              <input class="dashboard-input" id="addressArea"
+                type="text" maxlength="200" autocomplete="address-line2" required>
+            </div>
+
+            <div class="field address-field-wide">
+              <label for="addressLandmark">Landmark <span class="muted">(optional)</span></label>
+              <input class="dashboard-input" id="addressLandmark"
+                type="text" maxlength="150" autocomplete="off">
+            </div>
+
+            <div class="field">
+              <label for="addressCity">City</label>
+              <input class="dashboard-input" id="addressCity"
+                type="text" maxlength="100" autocomplete="address-level2" required>
+            </div>
+
+            <div class="field">
+              <label for="addressState">State</label>
+              <input class="dashboard-input" id="addressState"
+                type="text" maxlength="100" autocomplete="address-level1" required>
+            </div>
+
+            <div class="field">
+              <label for="addressPincode">PIN Code</label>
+              <input class="dashboard-input" id="addressPincode"
+                type="text" inputmode="numeric" maxlength="6"
+                pattern="[1-9][0-9]{5}" autocomplete="postal-code" required>
+            </div>
+          </div>
+
+          <label class="address-default-choice">
+            <input id="addressIsDefault" type="checkbox">
+            <span>Make this my default delivery address</span>
+          </label>
+
+          <div class="address-form-actions">
+            <button class="btn-e btn-cobalt" id="saveAddressAccountButton" type="submit">
+              Save Address
+            </button>
+            <button class="btn-e btn-ghost" id="cancelAddressEdit" type="button" hidden>
+              Cancel Edit
+            </button>
+          </div>
+        </form>
+
+        <div id="addressList" class="address-list">
+          <p class="muted">Your saved addresses will appear here.</p>
         </div>
       </div>
     </section>
@@ -530,6 +608,8 @@ let activityPage = 1;
 let currentSection = 'overview';
 let securityAvailable = false;
 let mobileVerificationToken = "";
+let savedAddresses = [];
+let editingAddressId = "";
 
 const API = '/api/auth/';
 
@@ -599,6 +679,8 @@ function clearPrivateData() {
   customer = null;
   securityAvailable = false;
   mobileVerificationToken = "";
+  savedAddresses = [];
+  editingAddressId = "";
 
   [
     'sidebarName',
@@ -836,6 +918,10 @@ async function openSection(name) {
     if (name === 'orders') {
       $('orderDetailPanel').hidden = true;
       await loadOrders(1);
+    }
+
+    if (name === 'addresses') {
+      await loadAddresses();
     }
 
     if (name === 'notifications') {
@@ -1430,6 +1516,347 @@ $('passwordForm').addEventListener('submit', async event => {
   }
 });
 
+
+
+function addressPayload() {
+  return {
+    fullName: $('addressFullName').value.trim(),
+    phone: $('addressPhone').value.replace(/\D/g, ''),
+    houseFlat: $('addressHouseFlat').value.trim(),
+    area: $('addressArea').value.trim(),
+    landmark: $('addressLandmark').value.trim(),
+    city: $('addressCity').value.trim(),
+    state: $('addressState').value.trim(),
+    pincode: $('addressPincode').value.replace(/\D/g, ''),
+    isDefault: $('addressIsDefault').checked
+  };
+}
+
+function resetAddressForm() {
+  editingAddressId = '';
+  $('addressForm').reset();
+  $('addressFormTitle').textContent = 'Add a delivery address';
+  $('cancelAddressEdit').hidden = true;
+}
+
+function renderAddresses() {
+  const list = $('addressList');
+  list.replaceChildren();
+
+  if (!savedAddresses.length) {
+    list.append(
+      element('p', 'No saved addresses yet. Add your first delivery address above.', 'muted')
+    );
+    return;
+  }
+
+  savedAddresses.forEach(address => {
+    const card = element(
+      'article',
+      null,
+      'address-card' + (address.isDefault ? ' is-default' : '')
+    );
+
+    const top = element('div', null, 'address-card-top');
+    const title = element('div');
+    title.append(
+      element('h3', address.fullName),
+      element('p', '+91 ' + address.phone + ' · ' + address.city + ', ' + address.state)
+    );
+
+    top.append(title);
+
+    if (address.isDefault) {
+      top.append(element('span', 'Default', 'badge green'));
+    }
+
+    const details = element('p', [
+      address.houseFlat,
+      address.area,
+      address.landmark
+    ].filter(Boolean).join(', '));
+
+    const actions = element('div', null, 'address-card-actions');
+
+    const editButton = element('button', 'Edit', 'btn-e btn-ghost');
+    editButton.type = 'button';
+    editButton.addEventListener('click', () => {
+      editingAddressId = address.id;
+      $('addressFullName').value = address.fullName || '';
+      $('addressPhone').value = address.phone || '';
+      $('addressHouseFlat').value = address.houseFlat || '';
+      $('addressArea').value = address.area || '';
+      $('addressLandmark').value = address.landmark || '';
+      $('addressCity').value = address.city || '';
+      $('addressState').value = address.state || '';
+      $('addressPincode').value = address.pincode || '';
+      $('addressIsDefault').checked = address.isDefault === true;
+      $('addressFormTitle').textContent = 'Edit delivery address';
+      $('cancelAddressEdit').hidden = false;
+      $('addressForm').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+
+    actions.append(editButton);
+
+    if (!address.isDefault) {
+      const defaultButton = element('button', 'Make Default', 'btn-e btn-ghost');
+      defaultButton.type = 'button';
+      defaultButton.addEventListener('click', async () => {
+        defaultButton.disabled = true;
+
+        try {
+          await api('addresses', {
+            method: 'POST',
+            body: {
+              action: 'set_default',
+              addressId: address.id
+            }
+          });
+
+          await loadAddresses();
+          message('Default address updated.', 'success');
+        } catch (error) {
+          message(error.message, 'error');
+          defaultButton.disabled = false;
+        }
+      });
+
+      actions.append(defaultButton);
+    }
+
+    const deleteButton = element('button', 'Delete', 'btn-e btn-ghost');
+    deleteButton.type = 'button';
+    deleteButton.addEventListener('click', async () => {
+      if (!window.confirm('Delete this saved address?')) return;
+
+      deleteButton.disabled = true;
+
+      try {
+        await api('addresses', {
+          method: 'POST',
+          body: {
+            action: 'delete',
+            addressId: address.id
+          }
+        });
+
+        await loadAddresses();
+        message('Address deleted.', 'success');
+      } catch (error) {
+        message(error.message, 'error');
+        deleteButton.disabled = false;
+      }
+    });
+
+    actions.append(deleteButton);
+    card.append(top, details, actions);
+    list.append(card);
+  });
+}
+
+async function loadAddresses() {
+  const list = $('addressList');
+  list.replaceChildren(element('p', 'Loading saved addresses...', 'muted'));
+
+  try {
+    const data = await api('addresses');
+    savedAddresses = Array.isArray(data.addresses)
+      ? data.addresses
+      : [];
+    renderAddresses();
+  } catch (error) {
+    list.replaceChildren(
+      element('p', error.message || 'Unable to load saved addresses.', 'notice error')
+    );
+  }
+}
+
+$('addressPhone').addEventListener('input', () => {
+  $('addressPhone').value =
+    $('addressPhone').value.replace(/\D/g, '').slice(0, 10);
+});
+
+$('addressPincode').addEventListener('input', () => {
+  $('addressPincode').value =
+    $('addressPincode').value.replace(/\D/g, '').slice(0, 6);
+});
+
+$('addAddressButton').addEventListener('click', () => {
+  resetAddressForm();
+  $('addressFullName').focus();
+  $('addressForm').scrollIntoView({ behavior: 'smooth', block: 'start' });
+});
+
+$('cancelAddressEdit').addEventListener('click', () => {
+  resetAddressForm();
+});
+
+$('addressForm').addEventListener('submit', async event => {
+  event.preventDefault();
+
+  if (!customer) return;
+
+  if (!$('addressForm').checkValidity()) {
+    $('addressForm').reportValidity();
+    return;
+  }
+
+  const button = $('saveAddressAccountButton');
+  const action = editingAddressId ? 'update' : 'add';
+  const body = {
+    action,
+    ...addressPayload()
+  };
+
+  if (editingAddressId) {
+    body.addressId = editingAddressId;
+  }
+
+  button.disabled = true;
+  clearMessage();
+
+  try {
+    await api('addresses', {
+      method: 'POST',
+      body
+    });
+
+    resetAddressForm();
+    await loadAddresses();
+    message(
+      action === 'update'
+        ? 'Address updated successfully.'
+        : 'Address saved successfully.',
+      'success'
+    );
+  } catch (error) {
+    message(error.message, 'error');
+  } finally {
+    button.disabled = false;
+  }
+});
+
+
+$('sendChangeMobileOTP').addEventListener('click', () => {
+  if (!customer) return;
+
+  const button = $('sendChangeMobileOTP');
+  const status = $('mobileChangeVerificationStatus');
+  const newPhone = $('changeMobileNumber').value
+    .replace(/\D/g, '');
+
+  if (!/^[6-9]\d{9}$/.test(newPhone)) {
+    status.textContent = 'Enter a valid 10-digit mobile number.';
+    status.className = 'notice error';
+    return;
+  }
+
+  if (
+    customer.phone &&
+    String(customer.phone).replace(/\D/g, '') === newPhone
+  ) {
+    status.textContent =
+      'New mobile number must be different from your current number.';
+    status.className = 'notice error';
+    return;
+  }
+
+  if (
+    typeof window.openMobileChangePhoneOTP !== 'function'
+  ) {
+    status.textContent = 'Mobile verification is loading. Please try again.';
+    status.className = 'notice error';
+    return;
+  }
+
+  mobileVerificationToken = '';
+  $('changeMobileButton').disabled = true;
+  button.disabled = true;
+  status.textContent = 'Opening secure MSG91 verification...';
+  status.className = 'muted';
+
+  try {
+    window.openMobileChangePhoneOTP(
+      newPhone,
+      result => {
+        mobileVerificationToken = result.verificationToken;
+        status.textContent =
+          'New mobile number verified. Enter your current password to continue.';
+        status.className = 'notice success';
+        $('changeMobileButton').disabled = false;
+        button.disabled = false;
+      },
+      error => {
+        mobileVerificationToken = '';
+        status.textContent =
+          error || 'Mobile verification failed. Please try again.';
+        status.className = 'notice error';
+        $('changeMobileButton').disabled = true;
+        button.disabled = false;
+      }
+    );
+  } catch (error) {
+    mobileVerificationToken = '';
+    status.textContent =
+      error.message || 'Unable to open mobile verification.';
+    status.className = 'notice error';
+    button.disabled = false;
+  }
+});
+
+$('mobileChangeForm').addEventListener('submit', async event => {
+  event.preventDefault();
+
+  if (!customer) return;
+
+  const newPhone = $('changeMobileNumber').value
+    .replace(/\D/g, '');
+  const currentPassword = $('changeMobilePassword').value;
+
+  if (!/^[6-9]\d{9}$/.test(newPhone)) {
+    message('Enter a valid 10-digit mobile number.', 'error');
+    return;
+  }
+
+  if (!/^[a-f0-9]{64}$/.test(mobileVerificationToken)) {
+    message('Verify your new mobile number first.', 'error');
+    return;
+  }
+
+  if (
+    typeof currentPassword !== 'string' ||
+    currentPassword.length < 8 ||
+    currentPassword.length > 128
+  ) {
+    message('Enter your current password.', 'error');
+    return;
+  }
+
+  const button = $('changeMobileButton');
+  button.disabled = true;
+  clearMessage();
+
+  try {
+    await api('change-phone', {
+      method: 'POST',
+      body: {
+        newPhone,
+        currentPassword,
+        verificationToken: mobileVerificationToken
+      }
+    });
+
+    showGuest(
+      'Mobile number changed successfully. Please sign in again.'
+    );
+
+  } catch (error) {
+    if (customer) {
+      message(error.message, 'error');
+      button.disabled = false;
+    }
+  }
+});
 
 $('deleteAccountForm').addEventListener('submit', async event => {
   event.preventDefault();
