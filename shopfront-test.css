@@ -59,3 +59,153 @@ body.free360-shared-page.free360-test-page .container input[readonly] {
   background: var(--paper);
   border-color: var(--line);
 }
+
+
+/* Full Shopfront override for legacy inline test-page styles. */
+body.free360-shared-page.free360-test-page{
+  background:var(--paper)!important;
+  color:var(--ink)!important;
+  font-family:var(--ff-body)!important;
+  padding:0!important;
+}
+body.free360-shared-page.free360-test-page :is(.container, .container *){
+  font-family:var(--ff-body);
+}
+body.free360-shared-page.free360-test-page>.container{
+  width:min(calc(100% - 36px),900px)!important;
+  max-width:none!important;
+  margin:clamp(42px,6vw,80px) auto!important;
+  padding:clamp(24px,3.4vw,40px)!important;
+  background:transparent!important;
+  border:0!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+}
+body.free360-shared-page.free360-test-page>div.container{
+  width:min(calc(100% - 36px),620px)!important;
+  background:var(--white)!important;
+  border:1px solid var(--line)!important;
+  border-radius:var(--radius)!important;
+  box-shadow:var(--shadow-sm)!important;
+}
+body.free360-shared-page.free360-test-page .container>:is(header,.header){
+  margin:0 0 28px!important;
+  padding:0!important;
+  background:transparent!important;
+  color:var(--ink)!important;
+  text-align:left!important;
+}
+body.free360-shared-page.free360-test-page .container .logo{
+  color:var(--ink)!important;
+  font-family:var(--ff-display)!important;
+  font-size:clamp(2rem,5vw,3rem)!important;
+  font-weight:800!important;
+  letter-spacing:-.04em!important;
+  text-align:left!important;
+}
+body.free360-shared-page.free360-test-page .container .logo span{
+  color:var(--cobalt)!important;
+}
+body.free360-shared-page.free360-test-page .container :is(h1,h2,h3){
+  color:var(--ink)!important;
+  font-family:var(--ff-display)!important;
+  letter-spacing:-.03em!important;
+}
+body.free360-shared-page.free360-test-page .container :is(.tagline,.subtitle,.description,.note,.footer,.header p){
+  color:var(--ink-soft)!important;
+  text-align:left!important;
+}
+body.free360-shared-page.free360-test-page .container .badge{
+  background:var(--sand)!important;
+  color:var(--cobalt-deep)!important;
+  border:1px solid var(--line)!important;
+}
+body.free360-shared-page.free360-test-page .container .card{
+  margin:0 0 18px!important;
+  padding:clamp(20px,3vw,30px)!important;
+  background:var(--white)!important;
+  border:1px solid var(--line)!important;
+  border-radius:var(--radius)!important;
+  box-shadow:var(--shadow-sm)!important;
+}
+body.free360-shared-page.free360-test-page .container :is(input,select,textarea){
+  box-sizing:border-box!important;
+  width:100%!important;
+  min-height:48px!important;
+  padding:12px 14px!important;
+  border:1px solid #c9c5bc!important;
+  border-radius:var(--radius-sm)!important;
+  background:var(--white)!important;
+  color:var(--ink)!important;
+  font:400 1rem/1.4 var(--ff-body)!important;
+}
+body.free360-shared-page.free360-test-page .container :is(input,select,textarea):focus{
+  outline:0!important;
+  border-color:var(--cobalt)!important;
+  box-shadow:0 0 0 3px rgba(39,67,230,.14)!important;
+}
+body.free360-shared-page.free360-test-page .container button:not(.toggle):not(.btn-link){
+  width:100%!important;
+  min-height:46px!important;
+  margin-top:14px!important;
+  padding:12px 20px!important;
+  border:1.5px solid var(--cobalt)!important;
+  border-radius:100px!important;
+  background:var(--cobalt)!important;
+  color:var(--white)!important;
+  font:600 .96rem/1.2 var(--ff-body)!important;
+}
+body.free360-shared-page.free360-test-page .container button.teal,
+body.free360-shared-page.free360-test-page .container button.secondary{
+  background:var(--cobalt)!important;
+  border-color:var(--cobalt)!important;
+  color:var(--white)!important;
+}
+body.free360-shared-page.free360-test-page .container button.danger,
+body.free360-shared-page.free360-test-page .container button.red{
+  background:#b33e48!important;
+  border-color:#b33e48!important;
+  color:var(--white)!important;
+}
+body.free360-shared-page.free360-test-page .container button.toggle{
+  width:auto!important;
+  min-height:36px!important;
+  margin:0!important;
+  padding:6px 8px!important;
+  border:0!important;
+  background:transparent!important;
+  color:var(--cobalt)!important;
+}
+body.free360-shared-page.free360-test-page .container :is(.message,.status,.info,.warning){
+  border:1px solid var(--line)!important;
+  border-radius:12px!important;
+  background:var(--sand)!important;
+  color:var(--ink)!important;
+}
+body.free360-shared-page.free360-test-page .container :is(.success){
+  background:#edf9f0!important;
+  color:#23733c!important;
+  border-color:#abd9bd!important;
+}
+body.free360-shared-page.free360-test-page .container :is(.error){
+  background:#fff0f1!important;
+  color:#7d2731!important;
+  border-color:#e2a0a6!important;
+}
+body.free360-shared-page.free360-test-page .container :is(.info){
+  background:#eef0ff!important;
+  color:var(--cobalt-deep)!important;
+  border-color:#cbd2ff!important;
+}
+body.free360-shared-page.free360-test-page .container input[readonly]{
+  background:var(--paper)!important;
+  border-color:var(--line)!important;
+}
+@media(max-width:620px){
+  body.free360-shared-page.free360-test-page>.container,
+  body.free360-shared-page.free360-test-page>div.container{
+    width:min(calc(100% - 24px),620px)!important;
+    margin:24px auto!important;
+    padding:20px!important;
+  }
+}

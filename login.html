@@ -25,20 +25,20 @@
   <!-- Reusable icons matching the requested envelope and secure phone design. -->
   <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden">
     <symbol id="icon-email" viewBox="0 0 64 64">
-      <path fill="#e8ad00" d="M3 24 32 3l29 21v34a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/>
-      <rect x="12" y="10" width="40" height="39" rx="4" fill="#fff7cf"/>
-      <path d="M21 20h22M21 27h22M25 34h14" stroke="#536879" stroke-width="3.5" stroke-linecap="round"/>
-      <path fill="#ffd545" d="m3 25 29 21 29-21v33a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/>
-      <path fill="#ffe47a" d="m3 25 25 19L3 58Z"/>
+      <path fill="#2743e6" d="M3 24 32 3l29 21v34a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/>
+      <rect x="12" y="10" width="40" height="39" rx="4" fill="#faf9f6"/>
+      <path d="M21 20h22M21 27h22M25 34h14" stroke="#575862" stroke-width="3.5" stroke-linecap="round"/>
+      <path fill="#1b31b5" d="m3 25 29 21 29-21v33a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/>
+      <path fill="#ff5636" d="m3 25 25 19L3 58Z"/>
     </symbol>
     <symbol id="icon-phone" viewBox="0 0 64 64">
-      <circle cx="32" cy="32" r="30" fill="#e3eafa"/>
-      <rect x="15" y="7" width="33" height="51" rx="7" fill="#5265ff"/>
+      <circle cx="32" cy="32" r="30" fill="#ece6da"/>
+      <rect x="15" y="7" width="33" height="51" rx="7" fill="#2743e6"/>
       <rect x="19" y="12" width="25" height="40" rx="3" fill="#fff"/>
-      <path d="M26 28v-4a6 6 0 0 1 12 0v4" fill="none" stroke="#5265ff" stroke-width="4"/>
-      <rect x="23" y="27" width="18" height="15" rx="3" fill="#ff9c00"/>
+      <path d="M26 28v-4a6 6 0 0 1 12 0v4" fill="none" stroke="#2743e6" stroke-width="4"/>
+      <rect x="23" y="27" width="18" height="15" rx="3" fill="#ff5636"/>
       <path d="M32 32v5" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
-      <circle cx="49" cy="15" r="10" fill="#00bfa5"/>
+      <circle cx="49" cy="15" r="10" fill="#1b31b5"/>
       <path d="m44 15 3 3 6-7" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
     </symbol>
     <symbol id="icon-facebook" viewBox="0 0 24 24">
@@ -62,85 +62,85 @@
     <a class="auth-logo brand" href="/index.html">FREE<span>360</span><small>STYLE YOUR DEVICE</small></a>
     <a class="auth-back btn-e btn-ghost" href="/index.html">&#8592; Back to Store</a>
   </header>
-  <main class="auth-main container py-5">
-    <section class="auth-card card-p p-4 mx-auto col-md-8 col-lg-6" aria-label="Account access">
+  <main class="auth-main">
+    <section class="auth-card" aria-label="Account access">
       <noscript><p class="auth-message">Please enable JavaScript to access your account.</p></noscript>
       <div id="loading" role="status">Checking your account...</div>
       <div id="authContent" hidden>
         <h1 class="auth-title" id="authTitle">Welcome Back</h1>
         <p class="auth-subtitle" id="authSubtitle">Sign in to continue your order.</p>
-        <div class="auth-tabs d-flex flex-wrap gap-2 my-3" id="authTabs" aria-label="Account action">
+        <div class="auth-tabs" id="authTabs" aria-label="Account action">
           <button class="auth-tab chip active" id="loginTab" type="button" aria-pressed="true">Login</button>
           <button class="auth-tab chip" id="signupTab" type="button" aria-pressed="false">Create Account</button>
         </div>
-        <div class="auth-methods d-flex flex-wrap gap-2 mb-3" id="authMethods" aria-label="Sign-in method">
+        <div class="auth-methods" id="authMethods" aria-label="Sign-in method">
           <button class="auth-method chip active" id="emailMethod" type="button" aria-pressed="true"><svg class="auth-icon" width="20" height="20" aria-hidden="true"><use href="#icon-email"/></svg>Email Address</button>
           <button class="auth-method chip" id="mobileMethod" type="button" aria-pressed="false"><svg class="auth-icon" width="20" height="20" aria-hidden="true"><use href="#icon-phone"/></svg>Mobile Number</button>
         </div>
         <p id="message" class="auth-message" role="status" aria-live="polite" hidden></p>
         <form id="loginForm" class="auth-form" method="post">
-          <div class="auth-field mb-3" id="loginEmailField">
+          <div class="auth-field" id="loginEmailField">
             <label for="loginEmail">Email Address</label>
-            <input class="form-control" id="loginEmail" type="email" autocomplete="username" maxlength="254" placeholder="Enter registered email" required>
+            <input class="auth-input" id="loginEmail" type="email" autocomplete="username" maxlength="254" placeholder="Enter registered email" required>
           </div>
-          <div class="auth-field mb-3" id="loginPhoneField" hidden>
+          <div class="auth-field" id="loginPhoneField" hidden>
             <label for="loginPhone">Mobile Number</label>
-            <input class="form-control" id="loginPhone" type="tel" inputmode="numeric" autocomplete="username" maxlength="10" pattern="[6-9][0-9]{9}" placeholder="Enter 10-digit mobile number" disabled>
+            <input class="auth-input" id="loginPhone" type="tel" inputmode="numeric" autocomplete="username" maxlength="10" pattern="[6-9][0-9]{9}" placeholder="Enter 10-digit mobile number" disabled>
           </div>
-          <div class="auth-field mb-3">
+          <div class="auth-field">
             <label for="loginPassword">Password</label>
-            <div class="auth-password d-flex align-items-center gap-2"><input class="form-control" id="loginPassword" type="password" autocomplete="current-password" maxlength="128" required><button class="auth-link btn btn-link" type="button" data-toggle="loginPassword">Show</button></div>
+            <div class="auth-password"><input class="auth-input" id="loginPassword" type="password" autocomplete="current-password" maxlength="128" required><button class="auth-link" type="button" data-toggle="loginPassword">Show</button></div>
           </div>
-          <div class="auth-actions"><button class="auth-link btn btn-link" id="forgotButton" type="button">Forgot Password?</button></div>
-          <button class="auth-btn primary btn-e btn-cobalt mb-2" type="submit">Login</button>
+          <div class="auth-actions"><button class="auth-link" id="forgotButton" type="button">Forgot Password?</button></div>
+          <button class="auth-btn primary btn-e btn-cobalt" type="submit">Login</button>
         </form>
         <form id="signupForm" class="auth-form" method="post" hidden>
-          <div class="auth-field mb-3" id="signupEmailField">
+          <div class="auth-field" id="signupEmailField">
             <label for="signupEmail">Email Address</label>
-            <input class="form-control" id="signupEmail" type="email" autocomplete="email" maxlength="254" placeholder="Enter email address" required>
+            <input class="auth-input" id="signupEmail" type="email" autocomplete="email" maxlength="254" placeholder="Enter email address" required>
           </div>
-          <div class="auth-field mb-3" id="signupPhoneField" hidden>
+          <div class="auth-field" id="signupPhoneField" hidden>
             <label for="signupPhone">Mobile Number</label>
-            <input class="form-control" id="signupPhone" type="tel" inputmode="numeric" autocomplete="tel-national" maxlength="10" pattern="[6-9][0-9]{9}" placeholder="Enter 10-digit mobile number" disabled>
+            <input class="auth-input" id="signupPhone" type="tel" inputmode="numeric" autocomplete="tel-national" maxlength="10" pattern="[6-9][0-9]{9}" placeholder="Enter 10-digit mobile number" disabled>
           </div>
-          <button class="auth-btn btn-e btn-ghost mb-2" id="sendEmailCode" type="button">Send Verification Code</button>
-          <button class="auth-btn btn-e btn-ghost mb-2" id="verifyPhone" type="button" hidden>Verify Mobile Number</button>
-          <div class="auth-field mb-3" id="signupCodeField" hidden>
+          <button class="auth-btn btn-e btn-ghost" id="sendEmailCode" type="button">Send Verification Code</button>
+          <button class="auth-btn btn-e btn-ghost" id="verifyPhone" type="button" hidden>Verify Mobile Number</button>
+          <div class="auth-field" id="signupCodeField" hidden>
             <label for="signupCode">Email Verification Code</label>
-            <input class="form-control" id="signupCode" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}">
-            <button class="auth-btn btn-e btn-ghost mb-2" type="button" id="verifyEmail">Verify Email</button>
-            <button class="auth-link btn btn-link" type="button" id="resendEmail">Resend code</button>
+            <input class="auth-input" id="signupCode" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}">
+            <button class="auth-btn btn-e btn-ghost" type="button" id="verifyEmail">Verify Email</button>
+            <button class="auth-link" type="button" id="resendEmail">Resend code</button>
           </div>
           <p class="auth-verified" id="signupVerified" hidden>Verified</p>
-          <div class="auth-field mb-3">
+          <div class="auth-field">
             <label for="signupPassword">Create Password</label>
-            <div class="auth-password d-flex align-items-center gap-2"><input class="form-control" id="signupPassword" type="password" autocomplete="new-password" minlength="8" maxlength="128" required><button class="auth-link btn btn-link" type="button" data-toggle="signupPassword">Show</button></div>
+            <div class="auth-password"><input class="auth-input" id="signupPassword" type="password" autocomplete="new-password" minlength="8" maxlength="128" required><button class="auth-link" type="button" data-toggle="signupPassword">Show</button></div>
           </div>
-          <div class="auth-field mb-3">
+          <div class="auth-field">
             <label for="signupConfirm">Confirm Password</label>
-            <div class="auth-password d-flex align-items-center gap-2"><input class="form-control" id="signupConfirm" type="password" autocomplete="new-password" minlength="8" maxlength="128" required><button class="auth-link btn btn-link" type="button" data-toggle="signupConfirm">Show</button></div>
+            <div class="auth-password"><input class="auth-input" id="signupConfirm" type="password" autocomplete="new-password" minlength="8" maxlength="128" required><button class="auth-link" type="button" data-toggle="signupConfirm">Show</button></div>
           </div>
           <label class="auth-consent"><input class="form-check-input" id="consent" type="checkbox" required><span>I have read the <a href="/privacy-policy.html" target="_blank" rel="noopener noreferrer">Privacy Policy</a>.</span></label>
-          <button class="auth-btn primary btn-e btn-cobalt mb-2" id="createAccount" type="submit" disabled>Create Account</button>
+          <button class="auth-btn primary btn-e btn-cobalt" id="createAccount" type="submit" disabled>Create Account</button>
         </form>
         <form id="recoveryForm" class="auth-form" method="post" hidden>
-          <div class="auth-field mb-3"><label for="recoveryEmail">Registered Email Address</label><input class="form-control" id="recoveryEmail" type="email" autocomplete="email" maxlength="254" required></div>
-          <button class="auth-btn btn-e btn-ghost mb-2" id="sendRecovery" type="button">Send Password Reset Code</button>
-          <div class="auth-field mb-3" id="recoveryCodeField" hidden>
+          <div class="auth-field"><label for="recoveryEmail">Registered Email Address</label><input class="auth-input" id="recoveryEmail" type="email" autocomplete="email" maxlength="254" required></div>
+          <button class="auth-btn btn-e btn-ghost" id="sendRecovery" type="button">Send Password Reset Code</button>
+          <div class="auth-field" id="recoveryCodeField" hidden>
             <label for="recoveryCode">Verification Code</label>
-            <input class="form-control" id="recoveryCode" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}">
-            <button class="auth-btn btn-e btn-ghost mb-2" id="verifyRecovery" type="button">Verify Code</button>
+            <input class="auth-input" id="recoveryCode" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}">
+            <button class="auth-btn btn-e btn-ghost" id="verifyRecovery" type="button">Verify Code</button>
           </div>
           <div id="resetFields" class="auth-form" hidden>
-            <div class="auth-field mb-3"><label for="resetPassword">New Password</label><input class="form-control" id="resetPassword" type="password" autocomplete="new-password" minlength="8" maxlength="128" disabled required></div>
-            <div class="auth-field mb-3"><label for="resetConfirm">Confirm New Password</label><input class="form-control" id="resetConfirm" type="password" autocomplete="new-password" minlength="8" maxlength="128" disabled required></div>
-            <button class="auth-btn primary btn-e btn-cobalt mb-2" type="submit">Reset Password</button>
+            <div class="auth-field"><label for="resetPassword">New Password</label><input class="auth-input" id="resetPassword" type="password" autocomplete="new-password" minlength="8" maxlength="128" disabled required></div>
+            <div class="auth-field"><label for="resetConfirm">Confirm New Password</label><input class="auth-input" id="resetConfirm" type="password" autocomplete="new-password" minlength="8" maxlength="128" disabled required></div>
+            <button class="auth-btn primary btn-e btn-cobalt" type="submit">Reset Password</button>
           </div>
-          <button class="auth-link btn btn-link" id="backToLogin" type="button">Back to Login</button>
+          <button class="auth-link" id="backToLogin" type="button">Back to Login</button>
         </form>
         <section id="socialSection" aria-label="Social sign-in options">
           <p class="auth-social-title">MORE WAYS TO SIGN IN OR CREATE AN ACCOUNT</p>
-          <div class="auth-socials d-flex flex-wrap gap-2">
+          <div class="auth-socials">
             <button class="auth-social chip" type="button" data-provider="facebook" disabled><svg class="auth-icon" width="20" height="20" aria-hidden="true"><use href="#icon-facebook"/></svg>Facebook</button>
             <button class="auth-social chip" type="button" data-provider="instagram" disabled><svg class="auth-icon" width="20" height="20" aria-hidden="true"><use href="#icon-instagram"/></svg>Instagram</button>
             <button class="auth-social chip" type="button" data-provider="google" disabled><svg class="auth-icon" width="20" height="20" aria-hidden="true"><use href="#icon-google"/></svg>Gmail</button>
@@ -149,12 +149,12 @@
       </div>
     </section>
   </main>
-  <dialog id="nameDialog" class="auth-dialog p-4" aria-labelledby="nameTitle">
+  <dialog id="nameDialog" class="auth-dialog" aria-labelledby="nameTitle">
     <h2 id="nameTitle">Enter Your Full Name</h2>
     <form id="nameForm" class="auth-form" method="post">
-      <div class="auth-field mb-3"><label for="fullName">Full Name</label><input class="form-control" id="fullName" type="text" autocomplete="name" placeholder="Enter your full name" minlength="2" maxlength="100" required></div>
-      <button class="auth-btn primary btn-e btn-cobalt mb-2" type="submit">Continue</button>
-      <button class="auth-link btn btn-link" id="cancelName" type="button">Cancel</button>
+      <div class="auth-field"><label for="fullName">Full Name</label><input class="auth-input" id="fullName" type="text" autocomplete="name" placeholder="Enter your full name" minlength="2" maxlength="100" required></div>
+      <button class="auth-btn primary btn-e btn-cobalt" type="submit">Continue</button>
+      <button class="auth-link" id="cancelName" type="button">Cancel</button>
     </form>
   </dialog>
   <footer class="auth-footer site-footer p-4 d-flex flex-wrap justify-content-center gap-3" aria-label="Main menu">

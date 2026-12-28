@@ -37,7 +37,7 @@
         <span class="eyebrow">Order confirmed</span><h1>Payment Successful!</h1>
         <p id="thankYouMessage"></p>
       </div>
-      <div class="card-p p-4">
+      <div class="card-p order-confirmation-card">
         <p>Order ID: <strong id="thankYouOrderId">—</strong></p>
         <p>Status: <strong id="thankYouStatus">Confirmed</strong></p>
         <p>Payment method: <strong id="thankYouPaymentMode">—</strong></p>
@@ -54,11 +54,11 @@
     Enter your order details to check your order and payment status.
   </p>
 
-  <form class="track-page-card" id="trackForm">
+  <form class="track-page-card shopfront-form" id="trackForm">
 
-    <label class="form-label" for="orderId">Order ID</label>
+    <label class="shopfront-field" for="orderId">Order ID</label>
 
-    <input class="form-control mb-3"
+    <input class="shopfront-input"
       type="text"
       id="orderId"
       placeholder="Enter your Order ID"
@@ -66,9 +66,9 @@
       required
     >
 
-    <label class="form-label" for="mobile">Registered Mobile Number</label>
+    <label class="shopfront-field" for="mobile">Registered Mobile Number</label>
 
-    <input class="form-control mb-3"
+    <input class="shopfront-input"
       type="tel"
       id="mobile"
       placeholder="Enter your 10-digit mobile number"

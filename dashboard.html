@@ -47,13 +47,13 @@
   </nav>
 </header>
 
-<div id="loadingScreen" class="center-card container py-5">
+<div id="loadingScreen" class="center-card dashboard-screen">
   <div class="loading"></div>
   <h3>Loading your account</h3>
   <p class="muted">Please wait...</p>
 </div>
 
-<div id="guestScreen" class="center-card container py-5" hidden>
+<div id="guestScreen" class="center-card dashboard-screen" hidden>
   <div class="empty-icon">🔐</div>
   <h2>Welcome to FREE360</h2>
   <p class="muted">
@@ -63,15 +63,15 @@
   <button class="btn-e btn-ghost" id="retryGuest">Retry</button>
 </div>
 
-<div id="errorScreen" class="center-card container py-5" hidden>
+<div id="errorScreen" class="center-card dashboard-screen" hidden>
   <h2>Unable to load account</h2>
   <p id="startupError" class="muted"></p>
   <button class="btn-e btn-cobalt" id="retryLoad">Try Again</button>
 </div>
 
-<div id="dashboard" class="layout container py-4" hidden>
+<div id="dashboard" class="layout dashboard-layout" hidden>
 
-  <aside class="sidebar card-p p-4 mb-4">
+  <aside class="sidebar dashboard-sidebar">
 
     <div class="user-card">
       <div class="avatar" id="avatar">F</div>
@@ -83,7 +83,7 @@
 
     <div class="nav-label">MY ACCOUNT</div>
 
-    <div class="nav-group d-flex flex-wrap gap-2 mb-3">
+    <div class="nav-group">
       <button class="nav-btn chip active" data-section="overview">
         <span class="nav-icon">⌂</span> Overview
       </button>
@@ -111,7 +111,7 @@
 
     <div class="nav-label">PREFERENCES & SECURITY</div>
 
-    <div class="nav-group d-flex flex-wrap gap-2 mb-3">
+    <div class="nav-group">
       <button class="nav-btn chip" data-section="notifications">
         <span class="nav-icon">♧</span> Notifications
       </button>
@@ -135,7 +135,7 @@
 
     <div class="nav-label">ACCOUNT ACTIONS</div>
 
-    <div class="nav-group d-flex flex-wrap gap-2 mb-3">
+    <div class="nav-group">
       <button class="nav-btn chip danger" id="logoutButton">
         <span class="nav-icon">↪</span> Logout
       </button>
@@ -149,9 +149,9 @@
 
   <main>
 
-    <div id="globalMessage" class="notice alert alert-info" role="status" hidden></div>
+    <div id="globalMessage" class="notice dashboard-message" role="status" hidden></div>
 
-    <section id="section-overview" class="section active p-0">
+    <section id="section-overview" class="section dashboard-section active">
 
       <div class="welcome">
         <div class="eyebrow">YOUR PERSONAL SPACE</div>
@@ -162,7 +162,7 @@
         <a class="btn-e btn-cobalt" href="index.html">Explore Collection →</a>
       </div>
 
-      <div class="stats d-flex flex-wrap gap-4 my-4">
+      <div class="stats">
         <div class="stat">
           <strong id="totalOrders">—</strong>
           <span>Total Orders</span>
@@ -181,27 +181,27 @@
 
       <h2>Quick Actions</h2>
 
-      <div class="quick-grid d-flex flex-wrap gap-3">
+      <div class="quick-grid">
 
-        <button class="quick-card card-p p-3" data-section="orders">
+        <button class="quick-card" data-section="orders">
           <div class="quick-icon">📦</div>
           <h3>My Orders</h3>
           <p>View your purchases and payment details.</p>
         </button>
 
-        <button class="quick-card card-p p-3" data-section="profile">
+        <button class="quick-card" data-section="profile">
           <div class="quick-icon">👤</div>
           <h3>My Profile</h3>
           <p>Manage your personal information.</p>
         </button>
 
-        <button class="quick-card card-p p-3" data-section="security">
+        <button class="quick-card" data-section="security">
           <div class="quick-icon">🛡️</div>
           <h3>Account Security</h3>
           <p>Review account activity and sessions.</p>
         </button>
 
-        <button class="quick-card card-p p-3" data-section="notifications">
+        <button class="quick-card" data-section="notifications">
           <div class="quick-icon">🔔</div>
           <h3>Notifications</h3>
           <p>Manage communication preferences.</p>
@@ -210,27 +210,27 @@
       </div>
     </section>
 
-    <section id="section-profile" class="section p-0" hidden>
-      <div class="panel card-p p-4 mb-3">
+    <section id="section-profile" class="section dashboard-section" hidden>
+      <div class="panel dashboard-panel">
         <h2>My Profile</h2>
 
         <form id="profileForm">
-          <div class="field mb-3">
+          <div class="field">
             <label for="fullName">Full Name</label>
-            <input class="form-control" id="fullName" type="text"
+            <input class="dashboard-input" id="fullName" type="text"
               minlength="2" maxlength="100"
               autocomplete="name" required>
           </div>
 
-          <div class="field mb-3">
+          <div class="field">
             <label for="profileEmail">Email Address</label>
-            <input class="form-control" id="profileEmail" type="email" disabled>
+            <input class="dashboard-input" id="profileEmail" type="email" disabled>
             <p><span id="emailBadge" class="badge">Not verified</span></p>
           </div>
 
-          <div class="field mb-3">
+          <div class="field">
             <label for="profilePhone">Mobile Number</label>
-            <input class="form-control" id="profilePhone" type="tel" disabled>
+            <input class="dashboard-input" id="profilePhone" type="tel" disabled>
             <p><span id="phoneBadge" class="badge">Not verified</span></p>
           </div>
 
@@ -239,8 +239,8 @@
       </div>
     </section>
 
-    <section id="section-orders" class="section p-0" hidden>
-      <div class="panel card-p p-4 mb-3">
+    <section id="section-orders" class="section dashboard-section" hidden>
+      <div class="panel dashboard-panel">
         <h2>My Orders</h2>
         <div id="ordersList"></div>
 
@@ -251,15 +251,15 @@
         </div>
       </div>
 
-      <div id="orderDetailPanel" class="panel card-p p-4 mb-3" hidden>
+      <div id="orderDetailPanel" class="panel dashboard-panel" hidden>
         <h2>Order Details</h2>
         <div id="orderDetails"></div>
         <button class="btn-e btn-ghost" id="closeOrderDetails">Close Details</button>
       </div>
     </section>
 
-    <section id="section-addresses" class="section p-0" hidden>
-      <div class="panel card-p p-4 mb-3">
+    <section id="section-addresses" class="section dashboard-section" hidden>
+      <div class="panel dashboard-panel">
         <h2>Saved Addresses</h2>
         <div class="empty">
           <div class="empty-icon">📍</div>
@@ -270,8 +270,8 @@
       </div>
     </section>
 
-    <section id="section-devices" class="section p-0" hidden>
-      <div class="panel card-p p-4 mb-3">
+    <section id="section-devices" class="section dashboard-section" hidden>
+      <div class="panel dashboard-panel">
         <h2>My Devices</h2>
         <div class="empty">
           <div class="empty-icon">📱</div>
@@ -282,11 +282,11 @@
       </div>
     </section>
 
-    <section id="section-notifications" class="section p-0" hidden>
-      <div class="panel card-p p-4 mb-3">
+    <section id="section-notifications" class="section dashboard-section" hidden>
+      <div class="panel dashboard-panel">
         <h2>Notification Preferences</h2>
 
-        <div class="notice alert alert-info">
+        <div class="notice dashboard-message">
           Preferences can be saved. Automatic notification delivery is not active yet.
         </div>
 
@@ -298,7 +298,7 @@
               <small id="emailEligibility">Checking availability...</small>
             </div>
             <label class="switch">
-              <input class="form-check-input" type="checkbox" id="emailEnabled"
+              <input class="dashboard-checkbox" type="checkbox" id="emailEnabled"
                 aria-label="Email notifications" disabled>
               <span class="slider"></span>
             </label>
@@ -310,7 +310,7 @@
               <small id="smsEligibility">Checking availability...</small>
             </div>
             <label class="switch">
-              <input class="form-check-input" type="checkbox" id="smsEnabled"
+              <input class="dashboard-checkbox" type="checkbox" id="smsEnabled"
                 aria-label="SMS notifications" disabled>
               <span class="slider"></span>
             </label>
@@ -322,7 +322,7 @@
               <small>Separate WhatsApp verification pending</small>
             </div>
             <label class="switch">
-              <input class="form-check-input" type="checkbox" id="whatsappEnabled"
+              <input class="dashboard-checkbox" type="checkbox" id="whatsappEnabled"
                 aria-label="WhatsApp notifications" disabled>
               <span class="slider"></span>
             </label>
@@ -346,14 +346,14 @@
       </div>
     </section>
 
-    <section id="section-security" class="section p-0" hidden>
+    <section id="section-security" class="section dashboard-section" hidden>
 
-      <div class="panel card-p p-4 mb-3">
+      <div class="panel dashboard-panel">
         <h2>Security Overview</h2>
         <div id="securitySummary"></div>
       </div>
 
-      <div class="panel card-p p-4 mb-3">
+      <div class="panel dashboard-panel">
         <h2>Active Sessions</h2>
         <div id="sessionList"></div>
 
@@ -366,7 +366,7 @@
         </button>
       </div>
 
-      <div class="panel card-p p-4 mb-3">
+      <div class="panel dashboard-panel">
         <h2>Recent Security Activity</h2>
         <div id="activityList"></div>
 
@@ -379,33 +379,33 @@
 
     </section>
 
-    <section id="section-password" class="section p-0" hidden>
-      <div class="panel card-p p-4 mb-3">
+    <section id="section-password" class="section dashboard-section" hidden>
+      <div class="panel dashboard-panel">
         <h2>Change Password</h2>
 
-        <div class="notice alert alert-info">
+        <div class="notice dashboard-message">
           Changing your password will sign you out of your active sessions.
         </div>
 
         <form id="passwordForm">
 
-          <div class="field mb-3">
+          <div class="field">
             <label for="currentPassword">Current Password</label>
-            <input class="form-control" id="currentPassword" type="password"
+            <input class="dashboard-input" id="currentPassword" type="password"
               autocomplete="current-password"
               minlength="8" maxlength="128" required>
           </div>
 
-          <div class="field mb-3">
+          <div class="field">
             <label for="newPassword">New Password</label>
-            <input class="form-control" id="newPassword" type="password"
+            <input class="dashboard-input" id="newPassword" type="password"
               autocomplete="new-password"
               minlength="8" maxlength="128" required>
           </div>
 
-          <div class="field mb-3">
+          <div class="field">
             <label for="confirmPassword">Confirm New Password</label>
-            <input class="form-control" id="confirmPassword" type="password"
+            <input class="dashboard-input" id="confirmPassword" type="password"
               autocomplete="new-password"
               minlength="8" maxlength="128" required>
           </div>
@@ -418,8 +418,8 @@
       </div>
     </section>
 
-    <section id="section-email" class="section p-0" hidden>
-      <div class="panel card-p p-4 mb-3">
+    <section id="section-email" class="section dashboard-section" hidden>
+      <div class="panel dashboard-panel">
         <h2>Change Email Address</h2>
         <div class="empty">
           <div class="empty-icon">✉️</div>
@@ -429,8 +429,8 @@
       </div>
     </section>
 
-    <section id="section-mobile" class="section p-0" hidden>
-      <div class="panel card-p p-4 mb-3">
+    <section id="section-mobile" class="section dashboard-section" hidden>
+      <div class="panel dashboard-panel">
         <h2>Change Mobile Number</h2>
         <div class="empty">
           <div class="empty-icon">📱</div>
@@ -440,24 +440,24 @@
       </div>
     </section>
 
-    <section id="section-delete" class="section p-0" hidden>
-      <div class="panel card-p p-4 mb-3">
+    <section id="section-delete" class="section dashboard-section" hidden>
+      <div class="panel dashboard-panel">
         <h2>Delete Account</h2>
         <p class="muted">You can permanently remove your FREE360 account from this page.</p>
-        <div class="notice alert alert-danger" role="alert">
+        <div class="notice error" role="alert">
           <strong>This action cannot be undone.</strong>
           Your account profile, login credentials, saved addresses and notification preferences will be removed.
           Existing order or payment records may be retained without an active account for recordkeeping.
         </div>
         <form id="deleteAccountForm" class="account-danger-form" novalidate>
-          <div class="field mb-3">
+          <div class="field">
             <label for="deleteAccountPassword">Current Password</label>
-            <input class="form-control" id="deleteAccountPassword" type="password"
+            <input class="dashboard-input" id="deleteAccountPassword" type="password"
               autocomplete="current-password" minlength="8" maxlength="128" required>
           </div>
-          <div class="field mb-3">
+          <div class="field">
             <label for="deleteAccountConfirmation">Type DELETE to confirm</label>
-            <input class="form-control" id="deleteAccountConfirmation" type="text"
+            <input class="dashboard-input" id="deleteAccountConfirmation" type="text"
               autocomplete="off" inputmode="text" maxlength="6" pattern="DELETE"
               placeholder="DELETE" required>
           </div>

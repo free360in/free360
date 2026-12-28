@@ -62,7 +62,7 @@
         <span class="eyebrow">Order confirmed</span><h1>Payment Successful!</h1>
         <p id="thankYouMessage"></p>
       </div>
-      <div class="card-p p-4">
+      <div class="card-p order-confirmation-card">
         <p>Order ID: <strong id="thankYouOrderId">—</strong></p>
         <p>Status: <strong id="thankYouStatus">Confirmed</strong></p>
         <p>Payment method: <strong id="thankYouPaymentMode">—</strong></p>
@@ -76,15 +76,15 @@
     <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span class="sep">/</span>
       <a href="index.html#shop">Mobile cases</a><span class="sep">/</span><span class="cur">Ocean Wave Case</span></nav>
     <div class="pd-grid">
-      <div class="pd-gallery"><div class="pd-main d-flex align-items-center justify-content-center">Product image coming soon</div></div>
+      <div class="pd-gallery"><div class="pd-main product-image-placeholder">Product image coming soon</div></div>
       <div class="pd-info"><span class="pd-cat">Premium mobile case</span><h1>Ocean Wave Case</h1>
         <div class="pd-price"><span class="now">₹499</span></div>
-        <div id="selectedDevice" class="mb-3" hidden><span id="selectedDeviceName"></span> <a href="index.html#find-device">Change phone</a></div>
+        <div id="selectedDevice" class="selected-device" hidden><span id="selectedDeviceName"></span> <a href="index.html#find-device">Change phone</a></div>
         <p class="pd-desc">Please confirm that the case is compatible with your phone model before ordering.</p>
-        <div class="card-p p-4 mb-4"><span class="eyebrow">FREE360 offer</span><h2>Complimentary 360° skin</h2>
+        <div class="card-p product-offer"><span class="eyebrow">FREE360 offer</span><h2>Complimentary 360° skin</h2>
           <p>Included with eligible case orders, subject to availability and device compatibility.</p></div>
         <div class="buy-row"><button class="btn-e btn-cobalt" type="button" data-free360-add data-name="Ocean Wave Case" data-price="499">Add to cart</button></div>
-        <div class="pd-meta"><div class="row"><span>Delivery options are confirmed at checkout.</span></div></div>
+        <div class="pd-meta"><div class="product-meta-row"><span>Delivery options are confirmed at checkout.</span></div></div>
       </div>
     </div>
   </section>
@@ -99,48 +99,48 @@
   <div class="drawer-backdrop" id="backdrop"></div>
   <aside class="drawer" id="cartDrawer" aria-hidden="true" aria-label="Shopping cart">
     <div class="drawer-head"><h2>Your cart</h2><button id="cartClose" class="icon-btn" type="button" aria-label="Close cart">×</button></div>
-    <div class="flex-grow-1" id="cartItems"><p>Your cart is currently empty.</p></div>
-    <div class="drawer-foot"><div class="d-flex justify-content-between"><span>Subtotal</span><strong id="cartTotal">₹0</strong></div>
+    <div class="cart-items" id="cartItems"><p>Your cart is currently empty.</p></div>
+    <div class="drawer-foot"><div class="cart-subtotal"><span>Subtotal</span><strong id="cartTotal">₹0</strong></div>
       <p>Complimentary skin eligibility and shipping are confirmed at checkout.</p>
-      <button class="btn-e btn-cobalt btn-block" id="checkout" type="button">Proceed to checkout</button>
+      <button class="btn-e btn-cobalt shopfront-full-button" id="checkout" type="button">Proceed to checkout</button>
       <p>Online payments are currently in testing.</p>
     </div>
   </aside>
-  <div class="modal bg-dark bg-opacity-50" id="claimModal" aria-hidden="true" hidden>
-    <div class="modal-dialog modal-dialog-centered"><div class="modal-content"><div class="modal-body p-4">
-      <button class="btn-close float-end" id="claimClose" type="button" aria-label="Close"></button>
+  <div class="shopfront-modal" id="claimModal" aria-hidden="true" hidden>
+    <div class="shopfront-modal-dialog"><div class="shopfront-modal-content"><div class="shopfront-modal-body">
+      <button class="shopfront-modal-close" id="claimClose" type="button" aria-label="Close">×</button>
       <span class="eyebrow">FREE360 offer</span><h2 id="claimTitle">Claim your free 360° skin</h2><p>Register your interest in the FREE360 offer.</p>
       <form id="claimForm">
-        <label class="form-label" for="claimName">Full name</label><input class="form-control mb-3" id="claimName" name="name" type="text" maxlength="80" autocomplete="name" required>
-        <label class="form-label" for="claimEmail">Email address</label><input class="form-control mb-3" id="claimEmail" name="email" type="email" maxlength="160" autocomplete="email" required>
-        <label class="d-block mb-2"><input type="checkbox" name="privacyConsent" required> I agree to the <a href="privacy-policy.html">Privacy Policy</a>.</label>
-        <label class="d-block mb-3"><input type="checkbox" name="marketingConsent"> Send me offers and product updates.</label>
+        <label class="shopfront-field" for="claimName">Full name</label><input class="shopfront-input" id="claimName" name="name" type="text" maxlength="80" autocomplete="name" required>
+        <label class="shopfront-field" for="claimEmail">Email address</label><input class="shopfront-input" id="claimEmail" name="email" type="email" maxlength="160" autocomplete="email" required>
+        <label class="form-consent"><input type="checkbox" name="privacyConsent" required> I agree to the <a href="privacy-policy.html">Privacy Policy</a>.</label>
+        <label class="form-consent"><input type="checkbox" name="marketingConsent"> Send me offers and product updates.</label>
         <button class="btn-e btn-cobalt" type="submit">Claim your free skin</button><p id="claimStatus" role="status" aria-live="polite"></p>
       </form>
     </div></div></div>
   </div>
-  <div class="modal bg-dark bg-opacity-50" id="checkoutModal" aria-hidden="true" hidden>
-    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable"><div class="modal-content"><div class="modal-body p-4">
-      <button class="btn-close float-end" id="checkoutClose" type="button" aria-label="Close checkout"></button>
+  <div class="shopfront-modal" id="checkoutModal" aria-hidden="true" hidden>
+    <div class="shopfront-modal-dialog"><div class="shopfront-modal-content"><div class="shopfront-modal-body">
+      <button class="shopfront-modal-close" id="checkoutClose" type="button" aria-label="Close checkout">×</button>
       <span class="eyebrow">Secure checkout</span><h2 id="checkoutTitle">Delivery details</h2>
       <form id="checkoutForm">
-        <div id="savedAddressBox" class="mb-3" hidden><strong>Saved delivery addresses</strong><div id="savedAddressList"></div><p id="savedAddressText"></p><button type="button" class="chip" id="useSavedAddress">Use this address</button> <button type="button" class="chip" id="addNewAddress">Add new address</button> <button type="button" class="chip" id="saveAddressButton">Save address</button></div>
+        <div id="savedAddressBox" class="saved-address-box" hidden><strong>Saved delivery addresses</strong><div id="savedAddressList"></div><p id="savedAddressText"></p><button type="button" class="chip" id="useSavedAddress">Use this address</button> <button type="button" class="chip" id="addNewAddress">Add new address</button> <button type="button" class="chip" id="saveAddressButton">Save address</button></div>
         <div class="checkout-fields">
-          <label class="form-label d-block">Full name<input class="form-control" type="text" name="name" autocomplete="name" maxlength="80" required></label>
-          <label class="form-label d-block">Email address<input class="form-control" type="email" name="email" list="emailSuggestions" autocomplete="email" maxlength="160" required></label>
-          <label class="form-label d-block">Mobile number<input class="form-control" type="tel" name="phone" inputmode="numeric" autocomplete="tel-national" pattern="[6-9][0-9]{9}" maxlength="10" placeholder="10-digit mobile number" required></label>
-          <label class="form-label d-block">House / flat / door number &amp; floor<input class="form-control" type="text" name="houseFlat" autocomplete="address-line1" maxlength="140" required></label>
-          <label class="form-label d-block">Area / street<input class="form-control" type="text" name="area" autocomplete="address-line2" maxlength="150" required></label>
-          <label class="form-label d-block">Landmark (optional)<input class="form-control" type="text" name="landmark" maxlength="140"></label>
-          <label class="form-label d-block">State<input class="form-control" type="text" name="state" list="indiaStates" autocomplete="address-level1" required></label>
-          <label class="form-label d-block">City<input class="form-control" type="text" name="city" list="citySuggestions" autocomplete="address-level2" required></label>
-          <label class="form-label d-block">PIN code<input class="form-control" type="text" name="pincode" inputmode="numeric" autocomplete="postal-code" pattern="[1-9][0-9]{5}" maxlength="6" required></label>
-          <div id="deliveryModeBlock" class="mb-3"><label class="form-label" for="deliveryModeSelect">Delivery method</label><select class="form-select" name="deliveryMode" id="deliveryModeSelect"><option value="standard">Standard home delivery</option></select>
+          <label class="shopfront-field">Full name<input class="shopfront-input" type="text" name="name" autocomplete="name" maxlength="80" required></label>
+          <label class="shopfront-field">Email address<input class="shopfront-input" type="email" name="email" list="emailSuggestions" autocomplete="email" maxlength="160" required></label>
+          <label class="shopfront-field">Mobile number<input class="shopfront-input" type="tel" name="phone" inputmode="numeric" autocomplete="tel-national" pattern="[6-9][0-9]{9}" maxlength="10" placeholder="10-digit mobile number" required></label>
+          <label class="shopfront-field">House / flat / door number &amp; floor<input class="shopfront-input" type="text" name="houseFlat" autocomplete="address-line1" maxlength="140" required></label>
+          <label class="shopfront-field">Area / street<input class="shopfront-input" type="text" name="area" autocomplete="address-line2" maxlength="150" required></label>
+          <label class="shopfront-field">Landmark (optional)<input class="shopfront-input" type="text" name="landmark" maxlength="140"></label>
+          <label class="shopfront-field">State<input class="shopfront-input" type="text" name="state" list="indiaStates" autocomplete="address-level1" required></label>
+          <label class="shopfront-field">City<input class="shopfront-input" type="text" name="city" list="citySuggestions" autocomplete="address-level2" required></label>
+          <label class="shopfront-field">PIN code<input class="shopfront-input" type="text" name="pincode" inputmode="numeric" autocomplete="postal-code" pattern="[1-9][0-9]{5}" maxlength="6" required></label>
+          <div id="deliveryModeBlock" class="checkout-delivery"><label class="shopfront-field" for="deliveryModeSelect">Delivery method</label><select class="shopfront-select" name="deliveryMode" id="deliveryModeSelect"><option value="standard">Standard home delivery</option></select>
             <p id="bengaluruOfferHint" aria-live="polite">Enter your delivery city, state and PIN to check local offers.</p><p id="bengaluruOrderEstimate" aria-live="polite"></p></div>
-          <label class="form-label d-block">Payment option<select class="form-select" name="advance" required><option value="30">₹30 Advance + Balance COD</option><option value="full">Full payment — pay total amount now</option></select></label>
+          <label class="shopfront-field">Payment option<select class="shopfront-select" name="advance" required><option value="30">₹30 Advance + Balance COD</option><option value="full">Full payment — pay total amount now</option></select></label>
         </div>
-        <div class="mb-3"><strong>Payment information</strong><p>Pay ₹30 advance and the remaining balance on delivery, or pay the full amount online.</p><p>Payment gateway is currently in test mode.</p></div>
-        <button class="btn-e btn-cobalt btn-block" id="payNow" type="submit">Continue to payment →</button><p id="checkoutMessage" role="status" aria-live="polite"></p>
+        <div class="checkout-note"><strong>Payment information</strong><p>Pay ₹30 advance and the remaining balance on delivery, or pay the full amount online.</p><p>Payment gateway is currently in test mode.</p></div>
+        <button class="btn-e btn-cobalt shopfront-full-button" id="payNow" type="submit">Continue to payment →</button><p id="checkoutMessage" role="status" aria-live="polite"></p>
       </form>
     </div></div></div>
   </div>
