@@ -1114,3 +1114,52 @@
 .f360r .f360r-legal p{
  color:#b9c9d8!important;
 }
+/* FREE360 Mobile Access trademark tile */
+.f360r .f360r-business .f360r-market-heading{
+ column-gap:clamp(10px,1.2vw,18px)!important;
+}
+.f360r .f360r-trademark-tile{
+ flex-direction:column;
+ gap:7px;
+}
+.f360r .f360r-trademark-symbol{
+ display:grid;
+ place-items:center;
+ width:50px;
+ height:50px;
+ flex:none;
+ border:3px solid #1769d1;
+ border-radius:50%;
+ color:#1769d1;
+ font-family:Arial,sans-serif;
+ font-size:22px;
+ font-weight:800;
+ line-height:1;
+}
+.f360r .f360r-trademark-tile .f360r-business-title{
+ letter-spacing:.02em;
+}
+@media (max-width:699px){
+ .f360r .f360r-business .f360r-market-heading{
+  column-gap:8px!important;
+ }
+ .f360r .f360r-trademark-tile{
+  gap:5px;
+ }
+ .f360r .f360r-trademark-symbol{
+  width:40px;
+  height:40px;
+  border-width:2px;
+  font-size:18px;
+ }
+}
+@media (max-width:380px){
+ .f360r .f360r-business .f360r-market-heading{
+  column-gap:6px!important;
+ }
+ .f360r .f360r-trademark-symbol{
+  width:36px;
+  height:36px;
+  font-size:16px;
+ }
+}
