@@ -10,8 +10,9 @@ Do not start a new page from an old brand, auth, test, or product HTML file.
 
 WHAT THE TEMPLATE PROVIDES
 - The canonical FREE360 Shopfront header and mobile menu.
+- Shared Shopfront typography, spacing, cards, forms and responsive content styles.
 - The canonical FREE360 footer.
-- Shared layout styling: /shared-layout.css
+- Shared layout styling: /shared-layout.css (includes /shopfront-content.css)
 - Shared layout loader: /shopfront-layout.js
 - Canonical markup partials: /components/shared-header.html and /components/shared-footer.html
 - Root-relative navigation links that work from nested folders.
