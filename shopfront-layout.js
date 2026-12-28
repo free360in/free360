@@ -27,10 +27,10 @@
   var isHomePage = body.classList.contains('home-page') || normalizedPath==='/' || normalizedPath==='/index';
   function removeLegacyThemeLayers(){
     if(isHomePage)return;
-    var legacyThemeFiles=/(?:^|\/)(?:styles|brand-pages|free360-theme|site-layout-fix|shopfront-theme|soft-navy-mint|contact-theme|site-defaults)\.css(?:[?#]|$)/i;
+        var legacyThemeFiles=/(?:^|\/)(?:styles|brand-pages|free360-theme|site-layout-fix|shopfront-theme|soft-navy-mint|contact-theme|site-defaults|style)\.css(?:[?#]|$)|(?:^|\/)css\/(?:vendor\/bootstrap\.min|style)\.css(?:[?#]|$)/i;
     Array.prototype.forEach.call(document.querySelectorAll('link[rel="stylesheet"][href]'),function(link){
       var href=link.getAttribute('href')||'';
-      if(legacyThemeFiles.test(href))link.remove();
+      if(!\/\/shopfront-assets\/css\/style\\.css(?:[?#]|$)\/i.test(href) \&\& legacyThemeFiles.test(href))link.remove();
     });
   }
   removeLegacyThemeLayers();
@@ -46,7 +46,7 @@
     link.dataset.free360LayoutStyle='1';
     document.head.appendChild(link);
   }
-  if(isCorePage)ensureStyle('/shopfront-core-pages.css?v=3');
+  if(isCorePage)ensureStyle('/shopfront-core-pages.css?v=4');
   var sharedStyle = document.querySelector('link[rel="stylesheet"][href*="/shared-layout.css"]');
   if (!body.classList.contains('home-page') && !document.querySelector('link[rel="stylesheet"][href*="/shopfront-assets/css/style.css"]')) {
     var themeStyle = document.createElement('link');
