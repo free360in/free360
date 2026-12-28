@@ -171,7 +171,8 @@
     const nextValues = new URLSearchParams(location.search).getAll('next');
     const checkout = nextValues.length === 1 && nextValues[0] === 'checkout';
     const destination = checkout ? '/index.html' : '/dashboard.html';
-    let mode = 'login', method = 'email', busy = false;
+    const requestedMode = new URLSearchParams(location.search).get('mode');
+    let mode = requestedMode === 'signup' ? 'signup' : 'login', method = 'email', busy = false;
     let emailProof = null, phoneProof = null, emailChallenge = null, recoveryProof = null, recoveryChallenge = null;
     const emailValue = id => $(id).value.trim().toLowerCase();
     const phoneValue = id => $(id).value.trim();
