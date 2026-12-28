@@ -30,7 +30,7 @@
     link.dataset.free360LayoutStyle='1';
     document.head.appendChild(link);
   }
-  if(isCorePage)ensureStyle('/shopfront-core-pages.css?v=3');
+  if(isCorePage)ensureStyle('/shopfront-core-pages.css?v=4');
   var sharedStyle = document.querySelector('link[rel="stylesheet"][href*="/shared-layout.css"]');
   if (!body.classList.contains('home-page') && !document.querySelector('link[rel="stylesheet"][href*="/shopfront-assets/css/style.css"]')) {
     var themeStyle = document.createElement('link');
