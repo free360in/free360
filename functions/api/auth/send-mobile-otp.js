@@ -91,7 +91,7 @@ export async function onRequestPost({ request, env }) {
 
     if (
       !/^[6-9]\d{9}$/.test(phone) ||
-      !["signup", "login"].includes(purpose) ||
+      !["signup", "login", "forgot_password"].includes(purpose) ||
       typeof captchaToken !== "string" ||
       !captchaToken ||
       captchaToken.length > 2048
