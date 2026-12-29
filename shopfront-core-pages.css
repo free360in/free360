@@ -1014,8 +1014,46 @@ body.shopfront-core-page #dashboard .account-shortcut .shortcut-icon{
 body.shopfront-core-page:not(.home-page) #dashboard:not([hidden]){
   padding-top:clamp(12px,2.5vw,28px);
   grid-template-areas:
+    "dashboard-profile dashboard-profile"
     "dashboard-top-stats dashboard-top-stats"
     "dashboard-sidebar dashboard-main";
+}
+body.shopfront-core-page #dashboard > .dashboard-profile-bar{
+  grid-area:dashboard-profile;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:16px;
+  min-width:0;
+}
+body.shopfront-core-page #dashboard > .dashboard-profile-bar .user-card{
+  display:flex;
+  align-items:center;
+  gap:14px;
+  min-width:0;
+  margin:0;
+}
+body.shopfront-core-page #dashboard > .dashboard-profile-bar .user-card > div:last-child{
+  min-width:0;
+}
+body.shopfront-core-page #dashboard > .dashboard-profile-bar .user-card h3,
+body.shopfront-core-page #dashboard > .dashboard-profile-bar .user-card p{
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+}
+body.shopfront-core-page #dashboard .dashboard-profile-actions{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  flex:0 0 auto;
+}
+body.shopfront-core-page #dashboard .dashboard-profile-action{
+  width:auto;
+  min-width:0;
+  min-height:40px;
+  padding:9px 12px;
+  white-space:nowrap;
 }
 body.shopfront-core-page #dashboard > .dashboard-top-stats{
   grid-area:dashboard-top-stats;
@@ -1032,8 +1070,27 @@ body.shopfront-core-page #dashboard > main{
   body.shopfront-core-page:not(.home-page) #dashboard:not([hidden]){
     grid-template-columns:1fr;
     grid-template-areas:
+      "dashboard-profile"
       "dashboard-top-stats"
       "dashboard-sidebar"
       "dashboard-main";
+  }
+}
+@media(max-width:620px){
+  body.shopfront-core-page #dashboard > .dashboard-profile-bar{
+    align-items:center;
+    gap:10px;
+  }
+  body.shopfront-core-page #dashboard .dashboard-profile-actions{
+    width:116px;
+    flex:0 0 116px;
+    flex-direction:column;
+    gap:6px;
+  }
+  body.shopfront-core-page #dashboard .dashboard-profile-action{
+    width:100%;
+    min-height:36px;
+    padding:8px 9px;
+    font-size:.74rem;
   }
 }
