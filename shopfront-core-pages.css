@@ -1014,9 +1014,15 @@ body.shopfront-core-page #dashboard .account-shortcut .shortcut-icon{
 body.shopfront-core-page:not(.home-page) #dashboard:not([hidden]){
   padding-top:clamp(12px,2.5vw,28px);
   grid-template-areas:
+    "dashboard-welcome dashboard-welcome"
     "dashboard-profile dashboard-profile"
     "dashboard-top-stats dashboard-top-stats"
     "dashboard-sidebar dashboard-main";
+}
+body.shopfront-core-page #dashboard > .dashboard-welcome{
+  grid-area:dashboard-welcome;
+  margin:0;
+  min-width:0;
 }
 body.shopfront-core-page #dashboard > .dashboard-profile-bar{
   grid-area:dashboard-profile;
@@ -1071,6 +1077,7 @@ body.shopfront-core-page #dashboard > main{
   body.shopfront-core-page:not(.home-page) #dashboard:not([hidden]){
     grid-template-columns:1fr;
     grid-template-areas:
+      "dashboard-welcome"
       "dashboard-profile"
       "dashboard-top-stats"
       "dashboard-sidebar"
