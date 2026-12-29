@@ -1,80 +1,80 @@
 /
-  Cache-Control: public, max-age=60, stale-while-revalidate=86400
+  Cache-Control: public, max-age=60, stale-while-revalidate=300
 
 /index.html
-  Cache-Control: public, max-age=60, stale-while-revalidate=86400
+  Cache-Control: public, max-age=60, stale-while-revalidate=300
 
 /about
-  Cache-Control: public, max-age=60, stale-while-revalidate=86400
+  Cache-Control: public, max-age=60, stale-while-revalidate=300
 
 /about.html
-  Cache-Control: public, max-age=60, stale-while-revalidate=86400
+  Cache-Control: public, max-age=60, stale-while-revalidate=300
 
 /contact
-  Cache-Control: public, max-age=60, stale-while-revalidate=86400
+  Cache-Control: public, max-age=60, stale-while-revalidate=300
 
 /contact.html
-  Cache-Control: public, max-age=60, stale-while-revalidate=86400
+  Cache-Control: public, max-age=60, stale-while-revalidate=300
 
 /brands
-  Cache-Control: public, max-age=60, stale-while-revalidate=86400
+  Cache-Control: public, max-age=60, stale-while-revalidate=300
 
 /brands.html
-  Cache-Control: public, max-age=60, stale-while-revalidate=86400
+  Cache-Control: public, max-age=60, stale-while-revalidate=300
 
 /privacy-policy
-  Cache-Control: public, max-age=60, stale-while-revalidate=86400
+  Cache-Control: public, max-age=60, stale-while-revalidate=300
 
 /privacy-policy.html
-  Cache-Control: public, max-age=60, stale-while-revalidate=86400
+  Cache-Control: public, max-age=60, stale-while-revalidate=300
 
 /shipping-policy
-  Cache-Control: public, max-age=60, stale-while-revalidate=86400
+  Cache-Control: public, max-age=60, stale-while-revalidate=300
 
 /shipping-policy.html
-  Cache-Control: public, max-age=60, stale-while-revalidate=86400
+  Cache-Control: public, max-age=60, stale-while-revalidate=300
 
 /refund-policy
-  Cache-Control: public, max-age=60, stale-while-revalidate=86400
+  Cache-Control: public, max-age=60, stale-while-revalidate=300
 
 /refund-policy.html
-  Cache-Control: public, max-age=60, stale-while-revalidate=86400
+  Cache-Control: public, max-age=60, stale-while-revalidate=300
 
 /track-order
-  Cache-Control: public, max-age=60, stale-while-revalidate=86400
+  Cache-Control: public, max-age=60, stale-while-revalidate=300
 
 /track-order.html
-  Cache-Control: public, max-age=60, stale-while-revalidate=86400
+  Cache-Control: public, max-age=60, stale-while-revalidate=300
 
 /product-lavender
-  Cache-Control: public, max-age=60, stale-while-revalidate=86400
+  Cache-Control: public, max-age=60, stale-while-revalidate=300
 
 /product-lavender.html
-  Cache-Control: public, max-age=60, stale-while-revalidate=86400
+  Cache-Control: public, max-age=60, stale-while-revalidate=300
 
 /product-midnight
-  Cache-Control: public, max-age=60, stale-while-revalidate=86400
+  Cache-Control: public, max-age=60, stale-while-revalidate=300
 
 /product-midnight.html
-  Cache-Control: public, max-age=60, stale-while-revalidate=86400
+  Cache-Control: public, max-age=60, stale-while-revalidate=300
 
 /product-ocean
-  Cache-Control: public, max-age=60, stale-while-revalidate=86400
+  Cache-Control: public, max-age=60, stale-while-revalidate=300
 
 /product-ocean.html
-  Cache-Control: public, max-age=60, stale-while-revalidate=86400
+  Cache-Control: public, max-age=60, stale-while-revalidate=300
 
 /brands/*
-  Cache-Control: public, max-age=60, stale-while-revalidate=86400
+  Cache-Control: public, max-age=60, stale-while-revalidate=300
 
 /components/shared-header
-  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
+  Cache-Control: public, max-age=3600, stale-while-revalidate=300
 
 /components/shared-header.html
-  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
+  Cache-Control: public, max-age=3600, stale-while-revalidate=300
 
 /components/shared-footer
-  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
+  Cache-Control: public, max-age=3600, stale-while-revalidate=300
 
 /components/shared-footer.html
-  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
+  Cache-Control: public, max-age=3600, stale-while-revalidate=300
