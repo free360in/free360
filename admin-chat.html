@@ -194,17 +194,22 @@
         });
       }
 
+      function refreshChat(silent){
+        if(autoRefreshBusy||!keyInput.value.trim())return Promise.resolve(null);
+        autoRefreshBusy=true;
+        return loadList(silent).then(function(data){
+          if(data&&activeId)return loadMessages(activeId,true);
+          return data;
+        }).finally(function(){
+          autoRefreshBusy=false;
+        });
+      }
+
       function startAutoRefresh(){
         if(autoRefreshTimer)return;
         autoRefreshTimer=setInterval(function(){
-          if(autoRefreshBusy||!keyInput.value.trim())return;
-          autoRefreshBusy=true;
-          loadList(true).then(function(data){
-            if(data&&activeId)return loadMessages(activeId,true);
-          }).finally(function(){
-            autoRefreshBusy=false;
-          });
-        },5000);
+          refreshChat(true);
+        },3000);
       }
 
       function loadList(silent){
@@ -257,8 +262,14 @@
         });
       }
 
-      connectButton.addEventListener("click",loadList);
-      refreshButton.addEventListener("click",loadList);
+      connectButton.addEventListener("click",function(){loadList(false);});
+      refreshButton.addEventListener("click",function(){refreshChat(false);});
+      window.addEventListener("focus",function(){
+        if(keyInput.value.trim())refreshChat(true);
+      });
+      document.addEventListener("visibilitychange",function(){
+        if(!document.hidden&&keyInput.value.trim())refreshChat(true);
+      });
 
       form.addEventListener("submit",function(event){
         event.preventDefault();
