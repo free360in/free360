@@ -179,3 +179,27 @@ body.free360-shared-page #dashboard .quick-card p{
     grid-template-columns:1fr;
   }
 }
+
+/* Colorful dashboard shortcut icons. */
+body.free360-shared-page #dashboard .account-shortcut .shortcut-icon{
+  display:block;
+  width:24px;
+  height:24px;
+  margin-bottom:5px;
+  font-size:0;
+  line-height:1;
+}
+body.free360-shared-page #dashboard .account-shortcut .shortcut-icon svg{
+  display:block;
+  width:24px;
+  height:24px;
+  fill:none;
+  stroke:currentColor;
+  stroke-width:1.9;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+}
+body.free360-shared-page #dashboard .account-shortcut .shortcut-icon--orders{color:#f26b38;}
+body.free360-shared-page #dashboard .account-shortcut .shortcut-icon--profile{color:#2864e8;}
+body.free360-shared-page #dashboard .account-shortcut .shortcut-icon--security{color:#18a889;}
+body.free360-shared-page #dashboard .account-shortcut .shortcut-icon--notifications{color:#f2a51a;}
