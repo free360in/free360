@@ -38,7 +38,7 @@ body.shopfront-core-page:not(.home-page) .page-content{
   padding:0!important;
 }
 body.shopfront-core-page:not(.home-page) .page-content>.section{
-  padding:clamp(40px,6vw,72px) 0;
+  padding:clamp(32px,4.5vw,56px) 0;
 }
 body.shopfront-core-page:not(.home-page) :is(.page-content,.policy-main) .shell{
   width:100%;
@@ -149,7 +149,7 @@ body.shopfront-core-page:not(.home-page) .auth-main{
   width:100%;
   max-width:var(--core-container);
   margin:0 auto;
-  padding:clamp(40px,6vw,72px) clamp(18px,4vw,40px);
+  padding:clamp(32px,4.5vw,56px) clamp(18px,4vw,40px);
 }
 body.shopfront-core-page:not(.home-page) .auth-card,
 body.shopfront-core-page:not(.home-page) .track-page-card{
@@ -160,7 +160,7 @@ body.shopfront-core-page:not(.home-page) .track-page-card{
 body.shopfront-core-page:not(.home-page) .policy-main{
   width:100%;
   max-width:none;
-  padding:clamp(40px,6vw,72px) 0;
+  padding:clamp(32px,4.5vw,56px) 0;
 }
 body.shopfront-core-page:not(.home-page) .policy-card{
   width:min(100%,760px);
@@ -174,7 +174,7 @@ body.shopfront-core-page:not(.home-page) #dashboard:not([hidden]){
   width:100%;
   max-width:var(--core-container);
   margin:0 auto;
-  padding:clamp(40px,6vw,72px) clamp(18px,4vw,40px);
+  padding:clamp(32px,4.5vw,56px) clamp(18px,4vw,40px);
   align-items:start;
 }
 body.shopfront-core-page:not(.home-page) #dashboard .section{padding:0;}
@@ -222,7 +222,7 @@ body.shopfront-core-page:not(.home-page) .pd-main{
   color:var(--ink-soft);
 }
 body.shopfront-core-page:not(.home-page) > .section{
-  padding:clamp(40px,6vw,72px) 0;
+  padding:clamp(32px,4.5vw,56px) 0;
 }
 body.shopfront-core-page:not(.home-page) > .section>.shell{
   width:100%;
@@ -908,4 +908,9 @@ body.shopfront-core-page #dashboard .pagination{
   body.shopfront-core-page #dashboard .info-row{
     display:grid;
   }
+}
+
+/* Keep the first product block close to the shared Shopfront header. */
+body.shopfront-core-page:not(.home-page) > main > section.shell.section-tight:has(.pd-grid) {
+  padding-top: clamp(28px, 4vw, 48px);
 }
