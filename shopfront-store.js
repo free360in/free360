@@ -2404,7 +2404,7 @@ function renderOrderUpdateChoice() {
   panel.innerHTML = [
     '<span class="eyebrow">Order updates</span>',
     '<h2 id="thankYouNotificationsTitle">Where do you want to receive updates?</h2>',
-    '<p>Choose how you want to receive future order status updates. You can change this later from Account &gt; Notifications.</p>',
+    '<p>Choose where you want to receive order updates and occasional FREE360 offers. You can change this later from Account &gt; Notifications.</p>',
     '<div class="order-updates-options">',
     '  <label class="order-updates-option" for="thankYouEmailUpdates">',
     '    <input type="checkbox" id="thankYouEmailUpdates">',
@@ -2416,7 +2416,7 @@ function renderOrderUpdateChoice() {
     '  </label>',
     '  <label class="order-updates-option is-disabled" for="thankYouWhatsAppUpdates">',
     '    <input type="checkbox" id="thankYouWhatsAppUpdates" disabled>',
-    '    <span><strong>WhatsApp</strong><small id="thankYouWhatsAppNote">Checking availability...</small></span>',
+    '    <span><strong>WhatsApp updates &amp; offers</strong><small id="thankYouWhatsAppNote">Checking availability...</small></span>',
     '  </label>',
     '</div>',
     '<div class="order-updates-actions">',
@@ -2576,7 +2576,7 @@ function renderOrderUpdateChoice() {
       }
 
       status.textContent =
-        'Saved. Future order status updates will use your selected channels.';
+        'Saved. Your selected channels will be used for eligible order updates and occasional offers.';
 
     } catch (error) {
       status.textContent =
