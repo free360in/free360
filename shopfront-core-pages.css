@@ -491,15 +491,26 @@ body.shopfront-core-page #dashboard .notice{
 body.shopfront-core-page #dashboard .stats{
   display:grid;
   grid-template-columns:repeat(3,minmax(0,1fr));
-  gap:14px;
+  gap:0;
+  overflow:hidden;
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  background:var(--white);
 }
 body.shopfront-core-page #dashboard .stat{
   display:grid;
+  align-content:center;
   gap:4px;
   padding:18px;
-  border:1px solid var(--line);
-  border-radius:var(--radius-sm);
-  background:var(--white);
+  min-width:0;
+  border:0;
+  border-right:1px solid var(--line);
+  border-radius:0;
+  background:transparent;
+  text-align:center;
+}
+body.shopfront-core-page #dashboard .stat:last-child{
+  border-right:0;
 }
 body.shopfront-core-page #dashboard .stat strong{
   color:var(--ink);
@@ -529,9 +540,18 @@ body.shopfront-core-page #dashboard .quick-card:hover{
   body.shopfront-core-page #dashboard .sidebar{
     position:static;
   }
-  body.shopfront-core-page #dashboard .stats,
   body.shopfront-core-page #dashboard .quick-grid{
     grid-template-columns:1fr;
+  }
+  body.shopfront-core-page #dashboard .stat{
+    padding:16px 8px;
+  }
+  body.shopfront-core-page #dashboard .stat strong{
+    font-size:1.35rem;
+  }
+  body.shopfront-core-page #dashboard .stat span{
+    font-size:.72rem;
+    line-height:1.25;
   }
 }
 
