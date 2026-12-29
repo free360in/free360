@@ -1386,3 +1386,19 @@
     border-radius:12px!important;
   }
 }
+
+
+/* Responsive spacing fix for FREE360 Find By HAMDANIT heading. */
+.f360r .f360r-market-heading{
+  column-gap:clamp(9px,1.1vw,16px)!important;
+}
+@media (max-width:699px){
+  .f360r .f360r-market-heading{
+    column-gap:8px!important;
+  }
+}
+@media (max-width:380px){
+  .f360r .f360r-market-heading{
+    column-gap:7px!important;
+  }
+}
