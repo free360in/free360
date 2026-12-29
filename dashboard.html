@@ -433,7 +433,7 @@
 
         <div class="notice dashboard-message">
           Email order updates are available for verified accounts when enabled below.
-          WhatsApp order updates and occasional offers require provider setup and your permission.
+          SMS and WhatsApp order updates require provider setup. Promotional messages use your saved permission.
         </div>
 
         <form id="notificationForm">
@@ -1510,7 +1510,8 @@ async function loadNotifications() {
   $('whatsappEnabled').checked = preferences.whatsappEnabled === true;
 
   $('emailEnabled').disabled = !emailEligible;
-  $('smsEnabled').disabled = !smsEligible;
+  $('smsEnabled').disabled =
+    !smsEligible || !smsAvailable;
   $('whatsappEnabled').disabled =
     !whatsappEligible || !whatsappAvailable;
 
