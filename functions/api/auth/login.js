@@ -13,6 +13,7 @@ import {
   getSessionExpiry,
   createSessionCookie
 } from "./auth-utils.js";
+import { recordAdminActivity } from "./admin-events.js";
 
 export async function onRequestPost({ request, env }) {
   try {
@@ -196,6 +197,8 @@ export async function onRequestPost({ request, env }) {
         error: "Login could not be completed."
       }, 401);
     }
+
+    await recordAdminActivity(env, user.id, "login");
 
     // SUCCESS RESPONSE
 
