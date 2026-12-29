@@ -357,32 +357,74 @@ body.free360-shared-page #dashboard > .dashboard-profile-bar {
   gap: 12px;
   flex-wrap: wrap;
   margin: 0;
+  min-width: 0;
 }
 
 body.free360-shared-page #dashboard > .dashboard-profile-bar .user-card {
+  display: flex;
+  align-items: center;
+  flex-wrap: nowrap;
   flex: 1 1 auto;
   min-width: 0;
+  min-height: 72px;
   margin: 0;
+  padding: 14px 18px;
+  box-sizing: border-box;
+  border: 1px solid var(--line);
+  border-inline-start: 4px solid var(--cobalt);
+  border-radius: 14px;
+  background: var(--white);
+  box-shadow: var(--shadow-sm);
   justify-content: flex-start;
+  text-align: left;
+}
+
+body.free360-shared-page #dashboard > .dashboard-profile-bar .user-card > div:last-child {
+  min-width: 0;
+  margin-inline-start: 2px;
+  text-align: left;
+}
+
+body.free360-shared-page #dashboard > .dashboard-profile-bar .user-card h3 {
+  margin: 0 0 4px;
+  color: var(--ink);
+  font-size: clamp(1.2rem, 2.2vw, 1.55rem);
+  font-weight: 700;
+  line-height: 1.15;
+  text-align: left;
+}
+
+body.free360-shared-page #dashboard > .dashboard-profile-bar .user-card p {
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: .94rem;
+  line-height: 1.35;
   text-align: left;
 }
 
 body.free360-shared-page #dashboard .dashboard-profile-actions {
   display: flex;
-  align-items: center;
-  justify-content: flex-end;
-  gap: 8px;
-  flex: 0 0 auto;
-  width: auto;
-  margin: 0 0 0 auto;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: center;
+  gap: 6px;
+  flex: 0 0 156px;
+  width: 156px;
+  min-width: 0;
+  margin: 0;
   flex-wrap: nowrap;
 }
 
 body.free360-shared-page #dashboard .dashboard-profile-action {
+  display: flex;
+  align-items: center;
+  justify-content: center;
   flex: 0 0 auto;
-  width: auto;
-  min-height: 40px;
-  padding: 9px 12px;
+  width: 100%;
+  min-width: 0;
+  min-height: 36px;
+  padding: 8px 10px;
+  box-sizing: border-box;
   white-space: nowrap;
 }
 
@@ -392,8 +434,28 @@ body.free360-shared-page #dashboard > .dashboard-account-shortcuts {
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 6px;
   width: 100%;
+  max-width: 100%;
+  min-width: 0;
   margin: 0;
+  box-sizing: border-box;
+  overflow: hidden;
   flex: none;
+}
+
+body.free360-shared-page #dashboard > .dashboard-account-shortcuts .account-shortcut {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+body.free360-shared-page #dashboard > .dashboard-account-shortcuts .account-shortcut > span:last-child {
+  display: block;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 body.free360-shared-page #dashboard > .dashboard-sidebar {
@@ -425,13 +487,24 @@ body.free360-shared-page #dashboard > .dashboard-sidebar > .nav-label:first-chil
     gap: 8px;
   }
 
+  body.free360-shared-page #dashboard > .dashboard-profile-bar .user-card {
+    min-height: 64px;
+    padding: 12px 14px;
+  }
+
+  body.free360-shared-page #dashboard > .dashboard-profile-bar .user-card h3 {
+    font-size: 1.2rem;
+  }
+
   body.free360-shared-page #dashboard .dashboard-profile-actions {
+    flex-basis: 148px;
+    width: 148px;
     gap: 6px;
   }
 
   body.free360-shared-page #dashboard .dashboard-profile-action {
-    min-height: 36px;
-    padding: 8px 9px;
+    min-height: 34px;
+    padding: 7px 8px;
     font-size: .74rem;
   }
 }
@@ -439,11 +512,8 @@ body.free360-shared-page #dashboard > .dashboard-sidebar > .nav-label:first-chil
 @media (max-width: 400px) {
   body.free360-shared-page #dashboard .dashboard-profile-actions {
     width: 100%;
+    flex: 1 1 100%;
     margin-left: 0;
     justify-content: flex-start;
-  }
-
-  body.free360-shared-page #dashboard .dashboard-profile-action {
-    flex: 1 1 0;
   }
 }
