@@ -4,7 +4,7 @@
 // ============================================
 
 // Email delivery uses the existing Resend configuration when available.
-// SMS and WhatsApp remain disabled until provider setup and verification.
+// SMS and WhatsApp become available after MSG91 template/provider setup.
 
 import {
   json,
