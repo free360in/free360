@@ -13,6 +13,7 @@ import {
   isValidPassword,
   isSameOrigin
 } from "./auth-utils.js";
+import { recordAdminActivity } from "./admin-events.js";
 
 export async function onRequestPost({ request, env }) {
 
@@ -397,6 +398,8 @@ export async function onRequestPost({ request, env }) {
       }, 409);
 
     }
+
+    await recordAdminActivity(env, userId, "registration");
 
     // ========================================
     // SUCCESS RESPONSE
