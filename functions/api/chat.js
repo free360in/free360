@@ -21,6 +21,10 @@ function validUserId(value) {
   return typeof value === "string" && /^[a-f0-9-]{20,100}$/i.test(value);
 }
 
+function validActivityId(value) {
+  return typeof value === "string" && /^[a-f0-9-]{20,100}$/i.test(value);
+}
+
 function messageView(row) {
   if (!row) return null;
 
@@ -263,6 +267,23 @@ async function adminList(env) {
       u.email,
       u.phone,
       (
+        SELECT MAX(l.created_at)
+        FROM user_security_logs l
+        WHERE l.user_id = u.id
+          AND l.event_type IN (
+            'login_success',
+            'mobile_login_success',
+            'mobile_otp_login_success'
+          )
+      ) AS last_seen_at,
+      EXISTS (
+        SELECT 1
+        FROM user_sessions s
+        WHERE s.user_id = u.id
+          AND s.revoked_at IS NULL
+          AND datetime(s.expires_at) > datetime('now')
+      ) AS active_session,
+      (
         SELECT m.body
         FROM chat_messages m
         WHERE m.conversation_id = c.id
@@ -287,9 +308,49 @@ async function adminList(env) {
     LEFT JOIN chat_conversations c
       ON c.user_id = u.id
     WHERE u.account_status = 'active'
-    ORDER BY datetime(COALESCE(c.last_message_at, c.updated_at, u.created_at)) DESC
+    ORDER BY datetime(COALESCE(
+      c.last_message_at,
+      (
+        SELECT MAX(l.created_at)
+        FROM user_security_logs l
+        WHERE l.user_id = u.id
+          AND l.event_type IN (
+            'login_success',
+            'mobile_login_success',
+            'mobile_otp_login_success'
+          )
+      ),
+      u.created_at
+    )) DESC
     LIMIT 500
   `).all();
+
+  let activities = [];
+  try {
+    const activityResult = await env.DB.prepare(`
+      SELECT
+        a.id,
+        a.event_type,
+        a.created_at,
+        u.id AS user_id,
+        u.full_name,
+        u.email,
+        u.phone
+      FROM admin_activity_events a
+      INNER JOIN users u
+        ON u.id = a.user_id
+      WHERE a.admin_read_at IS NULL
+        AND u.account_status = 'active'
+      ORDER BY datetime(a.created_at) DESC
+      LIMIT 100
+    `).all();
+
+    activities = activityResult.results || [];
+  } catch (error) {
+    console.error("FREE360_ADMIN_ACTIVITY_LIST_ERROR", {
+      errorType: error?.name || "UnknownError"
+    });
+  }
 
   return json({
     success: true,
@@ -303,7 +364,18 @@ async function adminList(env) {
       lastSender: row.last_sender || "",
       unreadCount: Number(row.unread_from_customer || 0),
       updatedAt: row.updated_at,
-      lastMessageAt: row.last_message_at
+      lastMessageAt: row.last_message_at,
+      lastSeenAt: row.last_seen_at || "",
+      activeSession: Number(row.active_session || 0) === 1
+    })),
+    activities: activities.map(row => ({
+      id: row.id,
+      eventType: row.event_type,
+      createdAt: row.created_at,
+      userId: row.user_id,
+      fullName: row.full_name,
+      email: row.email,
+      phone: row.phone
     }))
   });
 }
@@ -449,6 +521,32 @@ async function adminSend(env, conversationId, value) {
   }, 201);
 }
 
+
+async function adminReadActivity(env, activityId) {
+  if (!validActivityId(activityId)) {
+    return json({ success: false, error: "Activity not found." }, 404);
+  }
+
+  await env.DB.prepare(`
+    UPDATE admin_activity_events
+    SET admin_read_at = CURRENT_TIMESTAMP
+    WHERE id = ?
+      AND admin_read_at IS NULL
+  `).bind(activityId).run();
+
+  return json({ success: true });
+}
+
+async function adminReadAllActivities(env) {
+  await env.DB.prepare(`
+    UPDATE admin_activity_events
+    SET admin_read_at = CURRENT_TIMESTAMP
+    WHERE admin_read_at IS NULL
+  `).run();
+
+  return json({ success: true });
+}
+
 async function readRequestBody(request) {
   try {
     const body = await request.json();
@@ -508,6 +606,14 @@ export async function onRequestPost({ request, env }) {
 
       if (body.action === "read") {
         return adminRead(env, body.conversationId);
+      }
+
+      if (body.action === "readActivity") {
+        return adminReadActivity(env, body.activityId);
+      }
+
+      if (body.action === "readAllActivities") {
+        return adminReadAllActivities(env);
       }
 
       return adminSend(env, body.conversationId, body.body);
