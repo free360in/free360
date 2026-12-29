@@ -7,9 +7,11 @@
   body.classList.add('free360-shared-page');
   body.classList.add('free360-menu-page');
 
-  var corePageSlugs=['/','/index','/about','/contact','/login','/dashboard','/cart','/track-order','/privacy-policy','/shipping-policy','/refund-policy','/product-lavender','/product-midnight','/product-ocean','/change-email-test','/change-password-test','/email-otp-test','/logout-all-test','/mobile-otp-test','/password-reset-test','/profile-test'];
-  var normalizedPath=location.pathname.replace(/\/+$/,'').replace(/\.html$/,'')||'/'
-  var isCorePage=corePageSlugs.indexOf(normalizedPath)!==-1;
+  var normalizedPath=location.pathname.replace(/\/+$/,'').replace(/\.html$/,'')||'/';
+  var isHomePage = body.classList.contains('home-page') || normalizedPath==='/' || normalizedPath==='/index';
+  var corePageSlugs=['/about','/contact','/login','/dashboard','/cart','/track-order','/privacy-policy','/shipping-policy','/refund-policy','/product-lavender','/product-midnight','/product-ocean','/change-email-test','/change-password-test','/email-otp-test','/logout-all-test','/mobile-otp-test','/password-reset-test','/profile-test'];
+  // The homepage has its own Shopfront shell and must not receive core-page overrides.
+  var isCorePage=!isHomePage && corePageSlugs.indexOf(normalizedPath)!==-1;
   if(isCorePage){
     body.classList.add('shopfront-core-page');
     var coreGuard=document.createElement('style');
@@ -25,7 +27,6 @@
     body.classList.add('free360-test-page');
   }
 
-  var isHomePage = body.classList.contains('home-page') || normalizedPath==='/' || normalizedPath==='/index';
   function removeLegacyThemeLayers(){
     if(isHomePage)return;
         var legacyThemeFiles=/(?:^|\/)(?:styles|brand-pages|free360-theme|site-layout-fix|shopfront-theme|soft-navy-mint|contact-theme|site-defaults|style)\.css(?:[?#]|$)|(?:^|\/)css\/(?:vendor\/bootstrap\.min|style)\.css(?:[?#]|$)/i;
@@ -70,6 +71,40 @@
   setCanonicalStyle(/\/shopfront-assets\/css\/style\.css(?:[?#]|$)/i,'/shopfront-assets/css/style.css?v=7ddb4eb',sharedStyle);
   setCanonicalStyle(/\/shared-layout\.css(?:[?#]|$)/i,'/shared-layout.css?v=global-15');
   setCanonicalStyle(/\/main-menu\.css(?:[?#]|$)/i,'/main-menu.css?v=shopfront-drawer-29');
+
+  function findCanonicalStyle(pattern){
+    var found=null;
+    Array.prototype.some.call(document.querySelectorAll('link[rel="stylesheet"][href]'),function(link){
+      if(pattern.test(link.getAttribute('href')||'')){
+        found=link;
+        return true;
+      }
+      return false;
+    });
+    return found;
+  }
+
+  function normalizeCanonicalCascade(){
+    var theme=findCanonicalStyle(/\/shopfront-assets\/css\/style\.css(?:[?#]|$)/i);
+    var core=findCanonicalStyle(/\/shopfront-core-pages\.css(?:[?#]|$)/i);
+    var shared=findCanonicalStyle(/\/shared-layout\.css(?:[?#]|$)/i);
+    if(theme && shared)shared.parentNode.insertBefore(theme,core||shared);
+    if(core && shared)shared.parentNode.insertBefore(core,shared);
+
+    var tail=shared;
+    [findCanonicalStyle(/\/profile-menu\.css(?:[?#]|$)/i),
+     findCanonicalStyle(/\/category-search\.css(?:[?#]|$)/i),
+     findCanonicalStyle(/\/components\/reference-footer\.css(?:[?#]|$)/i)]
+      .forEach(function(style){
+        if(style && tail && tail.parentNode){
+          tail.parentNode.insertBefore(style,tail.nextSibling);
+          tail=style;
+        }
+      });
+  }
+
+  // One cascade for every page: base theme -> core page rules -> shared shell -> menu/footer layers.
+  normalizeCanonicalCascade();
   if (!document.querySelector('link[href*="fonts.googleapis.com/css2"]')) {
     ensureStyle('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=DM+Mono:wght@400;500&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap');
   }
@@ -82,7 +117,7 @@
    * navigation does not wait for two origin requests on every page load.
    * A background refresh keeps the cache current without blocking the shell.
    */
-  var SHELL_CACHE_VERSION='2026-12-29-speed-1';
+  var SHELL_CACHE_VERSION='2026-12-30-layout-root-1';
 
   function readShellCache(url){
     try{
@@ -236,14 +271,24 @@
   Promise.all([fetchText('/components/shared-header.html'),fetchText('/components/shared-footer.html')])
     .then(function(parts){
       if(!hasCanonicalHeader){
-        removeLegacyHeader();
         var main=document.querySelector('main') || document.querySelector('body > .container');
-        var beforeNode=document.querySelector('#dashboard') ? document.body.firstElementChild : topLevelNode(main);
+        var beforeNode=topLevelNode(main);
+        removeLegacyHeader();
+
+        // Never use a legacy header as the anchor after removing it. On the
+        // dashboard that used to append the canonical header below the content.
+        if(!beforeNode || !beforeNode.parentNode){
+          beforeNode=Array.prototype.slice.call(document.body.children).find(function(node){
+            return node.tagName!=='FOOTER';
+          }) || null;
+        }
         insertMarkup(parts[0],beforeNode);
+        hasCanonicalHeader=true;
       }
       if(!hasCanonicalFooter){
         removeLegacyFooter();
         insertMarkup(parts[1],null);
+        hasCanonicalFooter=true;
       }
       initFooterGroups();
       initBrandAndProductTrust();
