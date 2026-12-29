@@ -203,12 +203,12 @@ export async function onRequestPost({ request, env }) {
     ).trim();
 
     const requestedPhone = normalizePhone(
-      body?.newPhone
+      body?.newPhone || body?.phone
     );
 
     // VALIDATE PURPOSE
 
-    if (!["signup", "login", "change_phone"].includes(purpose)) {
+    if (!["signup", "login", "change_phone", "forgot_password"].includes(purpose)) {
       return json({
         success: false,
         error: "Invalid verification purpose."
@@ -288,6 +288,16 @@ export async function onRequestPost({ request, env }) {
           error: "This mobile number cannot be used."
         }, 409);
       }
+    }
+
+    if (
+      purpose === "forgot_password" &&
+      !isValidPhone(requestedPhone)
+    ) {
+      return json({
+        success: false,
+        error: "Enter a valid mobile number."
+      }, 400);
     }
 
     // VALIDATE ACCESS TOKEN
@@ -396,7 +406,8 @@ export async function onRequestPost({ request, env }) {
       SELECT
         id,
         phone_verified,
-        account_status
+        account_status,
+        password_hash
       FROM users
       WHERE phone = ?
       LIMIT 1
@@ -426,6 +437,20 @@ export async function onRequestPost({ request, env }) {
       }
     }
 
+    if (purpose === "forgot_password") {
+      if (
+        !user ||
+        Number(user.phone_verified) !== 1 ||
+        user.account_status !== "active" ||
+        !user.password_hash
+      ) {
+        return json({
+          success: false,
+          error: "Unable to verify this mobile number."
+        }, 401);
+      }
+    }
+
     // GENERATE FREE360 VERIFICATION TOKEN
 
     const verificationToken = generateToken();
@@ -439,7 +464,9 @@ export async function onRequestPost({ request, env }) {
     ).toISOString();
 
     const userId =
-      purpose === "login" ? user.id : null;
+      purpose === "login" || purpose === "forgot_password"
+        ? user.id
+        : null;
 
     // SAVE SIGNUP OR LOGIN TOKEN
 
@@ -476,6 +503,19 @@ export async function onRequestPost({ request, env }) {
             AND account_status = 'active'
           )
         )
+        OR
+        (
+          ? = 'forgot_password'
+          AND EXISTS (
+            SELECT 1
+            FROM users
+            WHERE id = ?
+            AND phone = ?
+            AND phone_verified = 1
+            AND account_status = 'active'
+            AND password_hash IS NOT NULL
+          )
+        )
       )
       ON CONFLICT(id) DO NOTHING
     `).bind(
@@ -486,6 +526,9 @@ export async function onRequestPost({ request, env }) {
       userId,
       expiresAt,
       purpose,
+      phone,
+      purpose,
+      userId,
       phone,
       purpose,
       userId,
