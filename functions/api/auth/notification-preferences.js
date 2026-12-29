@@ -15,6 +15,8 @@ import {
   isSameOrigin
 } from "./auth-utils.js";
 
+import { syncMsg91Contact } from "../../_shared/msg91-whatsapp.js";
+
 const SESSION_CHECK = `
   EXISTS (
     SELECT 1
@@ -35,7 +37,12 @@ function getDeliveryAvailability(env) {
   return {
     email: Boolean(env?.RESEND_API_KEY),
     sms: false,
-    whatsapp: false,
+    whatsapp: Boolean(
+      env?.MSG91_AUTH_KEY &&
+      env?.MSG91_SEGMENTO_PHONEBOOK_ID &&
+      env?.MSG91_WHATSAPP_INTEGRATED_NUMBER &&
+      env?.MSG91_CUSTOMER_ORDER_TEMPLATE_NAME
+    ),
     push: false
   };
 }
@@ -56,6 +63,7 @@ async function getCustomer(request, env) {
   const user = await env.DB.prepare(`
     SELECT
       users.id,
+      users.full_name,
       users.email,
       users.phone,
       users.email_verified,
@@ -145,10 +153,10 @@ function getEligibility(user) {
       Boolean(user.phone) &&
       user.phone_verified === 1,
 
-    // SMS verification does not establish
-    // WhatsApp-specific verification.
-
-    whatsapp: false
+    // A verified mobile number is the WhatsApp destination.
+    whatsapp:
+      Boolean(user.phone) &&
+      user.phone_verified === 1
   };
 }
 
@@ -354,11 +362,28 @@ export async function onRequestPost({
       }, 400);
     }
 
-    if (whatsappEnabled) {
+    const deliveryAvailability =
+      getDeliveryAvailability(env);
+
+    if (
+      whatsappEnabled &&
+      !eligibility.whatsapp
+    ) {
       return json({
         success: false,
-        code: "WHATSAPP_VERIFICATION_UNAVAILABLE",
-        error: "WhatsApp-specific verification is not available yet."
+        code: "MOBILE_VERIFICATION_REQUIRED",
+        error: "Please verify your mobile number first."
+      }, 400);
+    }
+
+    if (
+      whatsappEnabled &&
+      !deliveryAvailability.whatsapp
+    ) {
+      return json({
+        success: false,
+        code: "WHATSAPP_PROVIDER_UNAVAILABLE",
+        error: "WhatsApp updates are not configured yet."
       }, 409);
     }
 
@@ -477,7 +502,7 @@ export async function onRequestPost({
         user.id,
         emailEnabled ? 1 : 0,
         smsEnabled ? 1 : 0,
-        0,
+        whatsappEnabled ? 1 : 0,
         updatedAt,
 
         ...sessionBindings(user),
@@ -554,6 +579,21 @@ export async function onRequestPost({
     }
 
     const preferences = formatPreferences(saved);
+
+    if (changed) {
+      try {
+        await syncMsg91Contact(env, {
+          name: latestUser.full_name,
+          email: latestUser.email,
+          phone: latestUser.phone,
+          marketingOptIn: preferences.whatsappEnabled
+        });
+      } catch {
+        console.error(
+          "FREE360_MSG91_PREFERENCE_SYNC_ERROR"
+        );
+      }
+    }
 
     const latestEligibility =
       getEligibility(latestUser);
