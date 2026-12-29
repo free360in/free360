@@ -92,7 +92,7 @@ body.free360-shared-page:not(.home-page) :is(.page-content, .policy-main) .shell
   padding-inline: clamp(18px, 4vw, 40px);
 }
 body.free360-shared-page:not(.home-page) .page-content > .section {
-  padding: clamp(56px, 7.5vw, 96px) 0;
+  padding: clamp(40px, 6vw, 72px) 0;
 }
 body.free360-shared-page:not(.home-page) .page-content .section-head {
   max-width: 720px;
@@ -200,7 +200,7 @@ body.free360-shared-page .auth-password .btn-link,
 body.free360-shared-page .free360-test-page .toggle { width: auto; }
 body.free360-shared-page .auth-consent { display: flex; align-items: flex-start; gap: 10px; }
 body.free360-shared-page .auth-consent input { flex: 0 0 auto; margin-top: 4px; }
-body.free360-shared-page :where(main, .modal, .drawer, .free360-test-page > .container, #dashboard, .center-card) :is(.btn-e, .btn:not(.btn-link), button[type="submit"]) {
+body.free360-shared-page :where(main, .modal, .drawer, .free360-test-page > .container, #dashboard, .center-card) :is(.btn-e, .btn:not(.btn-link), button[type="submit"]:not(.delete-account-button):not(.danger):not(.red)) {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -220,7 +220,7 @@ body.free360-shared-page :where(main, .modal, .drawer, .free360-test-page > .con
   cursor: pointer;
   transition: background .18s var(--ease), color .18s var(--ease), transform .16s var(--ease);
 }
-body.free360-shared-page :where(main, .modal, .drawer, .free360-test-page > .container, #dashboard, .center-card) :is(.btn-e, .btn:not(.btn-link), button[type="submit"]):hover:not(:disabled) {
+body.free360-shared-page :where(main, .modal, .drawer, .free360-test-page > .container, #dashboard, .center-card) :is(.btn-e, .btn:not(.btn-link), button[type="submit"]:not(.delete-account-button):not(.danger):not(.red)):hover:not(:disabled) {
   background: var(--cobalt-deep);
   border-color: var(--cobalt-deep);
   color: var(--white);
@@ -341,7 +341,7 @@ body.free360-shared-page:not(.home-page) .auth-main {
   width: 100%;
   max-width: var(--container);
   margin: 0 auto;
-  padding: clamp(48px, 7vw, 88px) clamp(18px, 4vw, 40px);
+  padding: clamp(32px, 5vw, 64px) clamp(18px, 4vw, 40px);
 }
 body.free360-shared-page:not(.home-page) .auth-card {
   width: min(100%, 620px);
@@ -352,7 +352,7 @@ body.free360-shared-page:not(.home-page) .auth-form { display: grid; gap: 16px; 
 body.free360-shared-page:not(.home-page) .auth-field { margin-bottom: 18px; }
 body.free360-shared-page:not(.home-page) .center-card {
   width: min(calc(100% - 36px), 640px);
-  margin: clamp(40px, 6vw, 80px) auto;
+  margin: clamp(32px, 5vw, 64px) auto;
 }
 body.free360-shared-page.free360-test-page > .container {
   width: 100%;
@@ -1038,4 +1038,92 @@ body.free360-shared-page:not(.home-page) .buy-row .btn-e,
 body.shopfront-core-page:not(.home-page) .buy-row .btn-e{
   min-width:0;
   max-width:100%;
+}
+
+
+/* Canonical Shopfront page controls. The shared header, drawer and footer remain in their own files. */
+body.free360-shared-page:not(.home-page) :where(main, #dashboard, .center-card, .shopfront-modal) :is(.btn-e, .btn:not(.btn-link), button[type="submit"]:not(.delete-account-button):not(.danger):not(.red)) {
+  min-height: 46px;
+  padding: 15px 26px;
+  border-radius: 100px;
+  font: 600 .96rem/1 var(--ff-body);
+  text-align: center;
+  text-decoration: none;
+  text-indent: 0;
+  -webkit-text-fill-color: currentColor;
+}
+body.free360-shared-page:not(.home-page) :where(main, #dashboard, .center-card, .shopfront-modal) :is(.btn-e.btn-cobalt, .btn.btn-cobalt, .btn-primary, .auth-btn.primary, button[type="submit"]:not(.delete-account-button):not(.danger):not(.red)) {
+  background: var(--cobalt) !important;
+  border-color: var(--cobalt) !important;
+  color: var(--white) !important;
+}
+body.free360-shared-page:not(.home-page) :where(main, #dashboard, .center-card, .shopfront-modal) :is(.btn-e.btn-ghost, .btn-e.btn-outline, .btn.btn-ghost, .btn.btn-outline, .btn-ghost, .btn-outline) {
+  background: transparent !important;
+  border-color: var(--ink) !important;
+  color: var(--ink) !important;
+}
+body.free360-shared-page:not(.home-page) :where(main, #dashboard, .center-card, .shopfront-modal) :is(.btn-e.btn-cobalt, .btn.btn-cobalt, .btn-primary, .auth-btn.primary, button[type="submit"]:not(.delete-account-button):not(.danger):not(.red)):hover:not(:disabled) {
+  background: var(--cobalt-deep) !important;
+  border-color: var(--cobalt-deep) !important;
+}
+body.free360-shared-page:not(.home-page) :where(main, #dashboard, .center-card, .shopfront-modal) :is(.btn-e.btn-ghost, .btn-e.btn-outline, .btn.btn-ghost, .btn.btn-outline, .btn-ghost, .btn-outline):hover:not(:disabled) {
+  background: var(--ink) !important;
+  border-color: var(--ink) !important;
+  color: var(--white) !important;
+}
+
+/* Test-only content uses the same Shopfront palette and spacing as the public pages. */
+body.free360-test-page {
+  min-height: 100vh;
+  background: var(--paper);
+  color: var(--ink);
+}
+body.free360-test-page :where(.message, .warning, .status, .note) {
+  margin: 0 0 16px;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--sand);
+  color: var(--ink);
+}
+body.free360-test-page :where(.message.error, .error) {
+  border-color: #e2a0a6;
+  background: #fff0f1;
+  color: #7d2731;
+}
+body.free360-test-page :where(.message.success, .success) {
+  border-color: #abd9bd;
+  background: #edf9f0;
+  color: #23733c;
+}
+body.free360-test-page :where(.password-box, .profile-row) {
+  display: grid;
+  gap: 10px;
+  margin: 0 0 16px;
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--paper);
+}
+body.free360-test-page .profile-row {
+  grid-template-columns: minmax(120px, .8fr) minmax(0, 1.2fr);
+  align-items: start;
+}
+body.free360-test-page .profile-label {
+  color: var(--ink-soft);
+  font-weight: 600;
+}
+body.free360-test-page .profile-value {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+body.free360-test-page hr {
+  border: 0;
+  border-top: 1px solid var(--line);
+  margin: 24px 0;
+}
+@media (max-width: 620px) {
+  body.free360-test-page .profile-row {
+    grid-template-columns: 1fr;
+  }
 }
