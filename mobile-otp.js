@@ -103,16 +103,16 @@
 
     // VALIDATE PURPOSE
 
-    if (!["signup", "login", "change_phone"].includes(purpose)) {
+    if (!["signup", "login", "change_phone", "forgot_password"].includes(purpose)) {
       fail("Invalid verification purpose.");
       return;
     }
 
     if (
-      purpose === "change_phone" &&
+      ["login", "change_phone", "forgot_password"].includes(purpose) &&
       !/^[6-9]\d{9}$/.test(expectedPhone)
     ) {
-      fail("Enter a valid new mobile number.");
+      fail("Enter a valid mobile number.");
       return;
     }
 
@@ -141,6 +141,10 @@
       widgetId: WIDGET_ID.trim(),
 
       tokenAuth: WIDGET_TOKEN.trim(),
+
+      ...(expectedPhone
+        ? { identifier: "91" + expectedPhone }
+        : {}),
 
       exposeMethods: false,
 
@@ -182,9 +186,12 @@
               body: JSON.stringify({
                 accessToken,
                 purpose,
-                ...(purpose === "change_phone"
-                  ? { newPhone: expectedPhone }
-                  : {})
+                ...(
+                  purpose === "change_phone" ||
+                  purpose === "forgot_password"
+                    ? { newPhone: expectedPhone }
+                    : {}
+                )
               })
 
             }
@@ -298,14 +305,22 @@
   // ==========================================
 
   window.openMobileSignupOTP = function (
+    phone,
     onVerified,
     onError
   ) {
 
+    if (typeof phone === "function") {
+      onError = onVerified;
+      onVerified = phone;
+      phone = "";
+    }
+
     return window.openMobileOTP(
       onVerified,
       onError,
-      "signup"
+      "signup",
+      String(phone || "").replace(/\D/g, "")
     );
 
   };
@@ -315,6 +330,32 @@
   // ==========================================
 
   window.openMobileLoginOTP = function (
+    phone,
+    onVerified,
+    onError
+  ) {
+
+    if (typeof phone === "function") {
+      onError = onVerified;
+      onVerified = phone;
+      phone = "";
+    }
+
+    return window.openMobileOTP(
+      onVerified,
+      onError,
+      "login",
+      String(phone || "").replace(/\D/g, "")
+    );
+
+  };
+
+  // ==========================================
+  // MOBILE PASSWORD RECOVERY MODE
+  // ==========================================
+
+  window.openMobileForgotPasswordOTP = function (
+    phone,
     onVerified,
     onError
   ) {
@@ -322,7 +363,8 @@
     return window.openMobileOTP(
       onVerified,
       onError,
-      "login"
+      "forgot_password",
+      String(phone || "").replace(/\D/g, "")
     );
 
   };
