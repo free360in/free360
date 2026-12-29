@@ -1,27 +1,69 @@
 /
+  Cache-Control: public, max-age=60, stale-while-revalidate=86400
+
 /index.html
   Cache-Control: public, max-age=60, stale-while-revalidate=86400
 
 /about
+  Cache-Control: public, max-age=60, stale-while-revalidate=86400
+
 /about.html
+  Cache-Control: public, max-age=60, stale-while-revalidate=86400
+
 /contact
+  Cache-Control: public, max-age=60, stale-while-revalidate=86400
+
 /contact.html
+  Cache-Control: public, max-age=60, stale-while-revalidate=86400
+
 /brands
+  Cache-Control: public, max-age=60, stale-while-revalidate=86400
+
 /brands.html
+  Cache-Control: public, max-age=60, stale-while-revalidate=86400
+
 /privacy-policy
+  Cache-Control: public, max-age=60, stale-while-revalidate=86400
+
 /privacy-policy.html
+  Cache-Control: public, max-age=60, stale-while-revalidate=86400
+
 /shipping-policy
+  Cache-Control: public, max-age=60, stale-while-revalidate=86400
+
 /shipping-policy.html
+  Cache-Control: public, max-age=60, stale-while-revalidate=86400
+
 /refund-policy
+  Cache-Control: public, max-age=60, stale-while-revalidate=86400
+
 /refund-policy.html
+  Cache-Control: public, max-age=60, stale-while-revalidate=86400
+
 /track-order
+  Cache-Control: public, max-age=60, stale-while-revalidate=86400
+
 /track-order.html
+  Cache-Control: public, max-age=60, stale-while-revalidate=86400
+
 /product-lavender
+  Cache-Control: public, max-age=60, stale-while-revalidate=86400
+
 /product-lavender.html
+  Cache-Control: public, max-age=60, stale-while-revalidate=86400
+
 /product-midnight
+  Cache-Control: public, max-age=60, stale-while-revalidate=86400
+
 /product-midnight.html
+  Cache-Control: public, max-age=60, stale-while-revalidate=86400
+
 /product-ocean
+  Cache-Control: public, max-age=60, stale-while-revalidate=86400
+
 /product-ocean.html
+  Cache-Control: public, max-age=60, stale-while-revalidate=86400
+
 /brands/*
   Cache-Control: public, max-age=60, stale-while-revalidate=86400
 
