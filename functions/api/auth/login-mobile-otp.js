@@ -113,14 +113,23 @@ export async function onRequestPost({ request, env }) {
         account_status
       FROM users
       WHERE id = ?
-      AND phone = ?
       AND phone_verified = 1
       AND account_status = 'active'
       LIMIT 1
     `).bind(
-      verification.user_id,
-      phone
+      verification.user_id
     ).first();
+
+    // The token was created only after the verified provider number matched
+    // this user. Normalize once more so legacy +91/spacing formats remain valid.
+    if (
+      !user ||
+      normalizePhone(user.phone) !== phone
+    ) {
+      return json({
+        error: "Unable to complete mobile login."
+      }, 401);
+    }
 
     if (!user) {
       return json({
@@ -157,7 +166,6 @@ export async function onRequestPost({ request, env }) {
         SELECT ?, id, ?, ?
         FROM users
         WHERE id = ?
-        AND phone = ?
         AND phone_verified = 1
         AND account_status = 'active'
         AND EXISTS (
@@ -178,7 +186,6 @@ export async function onRequestPost({ request, env }) {
         sessionHash,
         expiresAt,
         user.id,
-        phone,
         verification.id,
         tokenHash,
         phone,
