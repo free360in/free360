@@ -36,7 +36,10 @@ const SESSION_CHECK = `
 function getDeliveryAvailability(env) {
   return {
     email: Boolean(env?.RESEND_API_KEY),
-    sms: false,
+    sms: Boolean(
+      env?.MSG91_AUTH_KEY &&
+      env?.MSG91_CUSTOMER_SMS_TEMPLATE_ID
+    ),
     whatsapp: Boolean(
       env?.MSG91_AUTH_KEY &&
       env?.MSG91_SEGMENTO_PHONEBOOK_ID &&
@@ -366,6 +369,17 @@ export async function onRequestPost({
       getDeliveryAvailability(env);
 
     if (
+      smsEnabled &&
+      !deliveryAvailability.sms
+    ) {
+      return json({
+        success: false,
+        code: "SMS_PROVIDER_UNAVAILABLE",
+        error: "SMS updates are not configured yet."
+      }, 409);
+    }
+
+    if (
       whatsappEnabled &&
       !eligibility.whatsapp
     ) {
@@ -586,7 +600,8 @@ export async function onRequestPost({
           name: latestUser.full_name,
           email: latestUser.email,
           phone: latestUser.phone,
-          marketingOptIn: preferences.whatsappEnabled
+          marketingOptIn: preferences.whatsappEnabled,
+          smsMarketingOptIn: preferences.smsEnabled
         });
       } catch {
         console.error(
