@@ -519,3 +519,11 @@ body:is(.home-page,.free360-shared-page,.free360-menu-page) #drawer.drawer nav .
 body:is(.home-page,.free360-shared-page,.free360-menu-page) #drawer.drawer nav .free360-mobile-policy-menu{
   border-bottom-color:var(--line,#e3ded4)!important;
 }
+
+
+/* Final canonical Shopfront fix: policy summary and child links must stay
+   readable on the light drawer on every non-home page as well. */
+body.free360-shared-page:not(.home-page) #drawer.drawer nav .free360-mobile-policy-menu>summary,
+body.free360-shared-page:not(.home-page) #drawer.drawer nav .free360-mobile-policy-links>a{
+  color:#17181d!important;
+}
