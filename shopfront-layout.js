@@ -1,4 +1,5 @@
 /* FREE360 canonical header/footer loader. */
+/* Canonical page-style refresh: 2026-12-29. */
 (function(){
   'use strict';
   var body=document.body;
