@@ -3,9 +3,8 @@
 // NOTIFICATION PREFERENCES API
 // ============================================
 
-// Delivery providers are not activated yet.
-// WhatsApp-specific verification is pending.
-// Runtime testing is required before production.
+// Email delivery uses the existing Resend configuration when available.
+// SMS and WhatsApp remain disabled until provider setup and verification.
 
 import {
   json,
@@ -32,12 +31,14 @@ const SESSION_CHECK = `
   )
 `;
 
-const DELIVERY_AVAILABILITY = {
-  email: false,
-  sms: false,
-  whatsapp: false,
-  push: false
-};
+function getDeliveryAvailability(env) {
+  return {
+    email: Boolean(env?.RESEND_API_KEY),
+    sms: false,
+    whatsapp: false,
+    push: false
+  };
+}
 
 // ============================================
 // CUSTOMER SESSION VALIDATION
@@ -216,7 +217,7 @@ export async function onRequestGet({
         getEligibility(latestUser),
 
       deliveryAvailability: {
-        ...DELIVERY_AVAILABILITY
+        ...getDeliveryAvailability(env)
       },
 
       automaticChannelFallback: false,
@@ -399,7 +400,7 @@ export async function onRequestPost({
         message: "Notification preferences are already up to date.",
         preferences: previous,
         deliveryAvailability: {
-          ...DELIVERY_AVAILABILITY
+          ...getDeliveryAvailability(env)
         },
         automaticChannelFallback: false
       });
@@ -591,7 +592,7 @@ export async function onRequestPost({
       eligibility: latestEligibility,
 
       deliveryAvailability: {
-        ...DELIVERY_AVAILABILITY
+        ...getDeliveryAvailability(env)
       },
 
       automaticChannelFallback: false,

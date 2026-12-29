@@ -2,6 +2,10 @@ import {
   isSameOrigin
 } from "../auth/auth-utils.js";
 
+import {
+  sendOrderStatusNotification
+} from "../../_shared/order-notifications.js";
+
 export async function onRequestPost({
   request,
   env
@@ -419,6 +423,20 @@ export async function onRequestPost({
       console.error(
         "FREE360_CONFIRMATION_HISTORY_MISSING"
       );
+    }
+
+    if (historyCreated) {
+      try {
+        await sendOrderStatusNotification(env, {
+          orderId,
+          status: "confirmed",
+          description
+        });
+      } catch {
+        console.error(
+          "FREE360_ORDER_STATUS_NOTIFICATION_ERROR"
+        );
+      }
     }
 
     return paymentSuccess({

@@ -369,7 +369,8 @@
         <h2>Notification Preferences</h2>
 
         <div class="notice dashboard-message">
-          Preferences can be saved. Automatic notification delivery is not active yet.
+          Email order updates are available for verified accounts when enabled below.
+          SMS and WhatsApp updates require separate provider setup and are currently unavailable.
         </div>
 
         <form id="notificationForm">
@@ -1414,9 +1415,12 @@ async function loadNotifications() {
 
   const preferences = data.preferences || {};
   const eligibility = data.eligibility || {};
+  const deliveryAvailability = data.deliveryAvailability || {};
 
   const emailEligible = eligibility.email === true;
   const smsEligible = eligibility.sms === true;
+  const emailAvailable = deliveryAvailability.email === true;
+  const smsAvailable = deliveryAvailability.sms === true;
 
   $('emailEnabled').checked = preferences.emailEnabled === true;
   $('smsEnabled').checked = preferences.smsEnabled === true;
@@ -1425,13 +1429,19 @@ async function loadNotifications() {
   $('emailEnabled').disabled = !emailEligible;
   $('smsEnabled').disabled = !smsEligible;
 
-  $('emailEligibility').textContent = emailEligible
-    ? 'Verified email · Preference available'
-    : 'Verified email required';
+  $('emailEligibility').textContent =
+    !emailEligible
+      ? 'Verified email required'
+      : emailAvailable
+        ? 'Verified email · Order updates available'
+        : 'Verified email · Delivery not configured';
 
-  $('smsEligibility').textContent = smsEligible
-    ? 'Verified mobile · Preference available'
-    : 'Verified mobile required';
+  $('smsEligibility').textContent =
+    !smsEligible
+      ? 'Verified mobile required'
+      : smsAvailable
+        ? 'Verified mobile · Order updates available'
+        : 'Verified mobile · Delivery not configured';
 
   $('saveNotifications').disabled = false;
 }
@@ -1464,7 +1474,7 @@ $('notificationForm').addEventListener('submit', async event => {
     await loadNotifications();
 
     message(
-      'Preferences saved. Notification delivery is not active yet.',
+      'Preferences saved. Email updates require a verified email and enabled preference; SMS/WhatsApp are currently unavailable.',
       'success'
     );
 
