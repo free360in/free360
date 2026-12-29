@@ -372,6 +372,48 @@ export async function onRequestGet({
       user.tokenHash
     ];
 
+    const summaryOnly =
+      url.searchParams.get("summary") === "1";
+
+    /*
+     * The dashboard overview needs only the active-session count.
+     * Keep the full activity/session history for the Security section,
+     * but avoid seven history queries during the initial dashboard load.
+     */
+    if (summaryOnly) {
+      const summary = await env.DB.prepare(`
+        SELECT COUNT(*) AS total
+        FROM user_sessions
+        WHERE user_id = ?
+        AND revoked_at IS NULL
+        AND datetime(expires_at) > datetime('now')
+        AND ${SESSION_CHECK}
+      `).bind(
+        user.id,
+        ...bindings
+      ).first();
+
+      const activeSessionCount = Number(
+        summary?.total || 0
+      );
+
+      if (!activeSessionCount) {
+        return unauthorized();
+      }
+
+      return json({
+        success: true,
+        authenticated: true,
+        securitySummary: {
+          activeSessions: activeSessionCount,
+          otherActiveSessions: Math.max(
+            0,
+            activeSessionCount - 1
+          )
+        }
+      });
+    }
+
     const eventTypes = Object.keys(SECURITY_EVENTS);
 
     const results = await env.DB.batch([
