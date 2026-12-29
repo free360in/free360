@@ -1402,3 +1402,16 @@
     column-gap:7px!important;
   }
 }
+
+
+/* Keep footer headings and business details inside their cards at every width. */
+.f360r .f360r-market-info{min-width:0;width:100%}
+.f360r .f360r-market-heading{max-width:100%;min-width:0;margin-inline:0;white-space:normal;flex-wrap:wrap;row-gap:8px;line-height:1.15}
+.f360r .f360r-market-heading>span{transform:none}
+.f360r .f360r-market-heading-logo-link{max-width:100%}
+.f360r .f360r-market-heading-logo{max-width:100%;height:auto}
+.f360r.f360r .f360r-trademark-tile .f360r-trademark-subtitle{max-width:100%;white-space:normal}
+@media(max-width:699px){
+  .f360r .f360r-market-heading{width:100%;justify-content:center;text-align:center}
+  .f360r .f360r-market-tile,.f360r .f360r-business-address-text{overflow-wrap:break-word}
+}
