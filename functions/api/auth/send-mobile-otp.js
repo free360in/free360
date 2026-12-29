@@ -47,7 +47,6 @@ export async function onRequestPost({ request, env }) {
     if (
       !env.DB ||
       !env.MSG91_AUTH_KEY ||
-      !env.TURNSTILE_SECRET_KEY ||
       typeof env.OTP_SECRET !== "string" ||
       env.OTP_SECRET.length < 32
     ) {
@@ -87,14 +86,10 @@ export async function onRequestPost({ request, env }) {
 
     const phone = String(body?.phone || "").trim();
     const purpose = body?.purpose;
-    const captchaToken = body?.captchaToken;
 
     if (
       !/^[6-9]\d{9}$/.test(phone) ||
       !["signup", "login", "forgot_password"].includes(purpose) ||
-      typeof captchaToken !== "string" ||
-      !captchaToken ||
-      captchaToken.length > 2048
     ) {
       return json({
         success: false,
@@ -107,33 +102,6 @@ export async function onRequestPost({ request, env }) {
         success: false,
         error: "Too many requests. Try again later."
       }, 429);
-    }
-
-    const captchaResponse = await fetch(
-      "https://challenges.cloudflare.com/turnstile/v0/siteverify",
-      {
-        method: "POST",
-        body: new URLSearchParams({
-          secret: env.TURNSTILE_SECRET_KEY,
-          response: captchaToken,
-          remoteip: ip
-        }),
-        signal: AbortSignal.timeout(10000)
-      }
-    );
-
-    const captcha = await captchaResponse.json();
-
-    if (
-      !captchaResponse.ok ||
-      captcha.success !== true ||
-      captcha.hostname !== new URL(request.url).hostname ||
-      captcha.action !== "mobile_otp"
-    ) {
-      return json({
-        success: false,
-        error: "Please complete the security check again."
-      }, 403);
     }
 
     if (
