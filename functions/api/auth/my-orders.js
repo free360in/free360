@@ -304,6 +304,43 @@ export async function onRequestGet({
     } = pagination;
 
     const bindings = sessionBindings(user);
+    const summaryOnly =
+      new URL(request.url).searchParams.get("summary") === "1";
+
+    /*
+     * The dashboard only needs the order count. Avoid loading one complete
+     * order and its items for that lightweight overview request.
+     */
+    if (summaryOnly) {
+      const summary = await env.DB.prepare(`
+        SELECT COUNT(*) AS total
+        FROM orders
+        WHERE user_id = ?
+        AND ${SESSION_CHECK}
+      `).bind(
+        user.id,
+        ...bindings
+      ).first();
+
+      if (!await isSessionActive(env, user)) {
+        return unauthorized();
+      }
+
+      const totalOrders = Number(
+        summary?.total || 0
+      );
+
+      return json({
+        success: true,
+        authenticated: true,
+        orders: [],
+        pagination: formatPagination(
+          page,
+          limit,
+          totalOrders
+        )
+      });
+    }
 
     const results = await env.DB.batch([
 
