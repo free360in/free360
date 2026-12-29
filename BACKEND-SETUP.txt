@@ -77,3 +77,28 @@ The admin template should contain eight body variables in this order:
 8. FREE360 dashboard URL
 
 Create the WhatsApp template and Segmento phonebook in MSG91 first, then set the IDs above. Contacts are synced automatically after a confirmed payment; provider failures are logged without cancelling the payment/order. Promotional WhatsApp campaigns must only target customers who have opted in to WhatsApp offers and must use MSG91/Meta-approved templates.
+
+
+SMS + WHATSAPP ORDER ALERTS AND ONE-CLICK PROMOTIONS
+-----------------------------------------------------
+The confirmed-order workflow can send the same order alert to the admin by both WhatsApp and SMS. Add these Cloudflare Pages secrets/environment variables after creating approved MSG91 templates:
+- MSG91_ADMIN_SMS_NUMBER
+- MSG91_ADMIN_SMS_TEMPLATE_ID
+- MSG91_CUSTOMER_SMS_TEMPLATE_ID (optional; used for customers who enable SMS updates)
+
+The SMS template should contain the same eight variables as the admin WhatsApp template:
+1. Order ID
+2. Customer name
+3. Customer mobile
+4. Product summary
+5. Order total
+6. Payment status/mode
+7. Delivery address
+8. FREE360 dashboard URL
+
+For SMS, MSG91/Indian DLT sender and template approval must be completed before sending. The account notification settings expose SMS and WhatsApp consent only when the corresponding provider templates are configured.
+
+For promotional campaigns, use MSG91 Campaign with the synced Segmento phonebook:
+- Select the SMS and WhatsApp channels/templates in one campaign.
+- Target only consented Segmento contacts whose sms_marketing_opt_in or whatsapp_marketing_opt_in field is yes.
+- Launch the campaign once from MSG91 Campaign; the contacts are already synced automatically from confirmed orders and preference changes.
