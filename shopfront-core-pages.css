@@ -38,7 +38,7 @@ body.shopfront-core-page:not(.home-page) .page-content{
   padding:0!important;
 }
 body.shopfront-core-page:not(.home-page) .page-content>.section{
-  padding:clamp(64px,7.5vw,96px) 0;
+  padding:clamp(40px,6vw,72px) 0;
 }
 body.shopfront-core-page:not(.home-page) :is(.page-content,.policy-main) .shell{
   width:100%;
@@ -118,21 +118,21 @@ body.shopfront-core-page:not(.home-page) :is(main,#dashboard,.free360-test-page>
   color:var(--ink);
   font:600 .88rem/1.4 var(--ff-body);
 }
-body.shopfront-core-page:not(.home-page) :is(.btn-e,.btn-primary,.auth-btn.primary,.track-page-card button[type=submit]){
+body.shopfront-core-page:not(.home-page) :is(.btn-e,.btn-primary,.auth-btn.primary,.track-page-card button[type=submit]):not(.delete-account-button):not(.danger):not(.red){
   display:inline-flex;
   align-items:center;
   justify-content:center;
   min-height:46px;
-  padding:13px 24px;
+  padding:15px 26px;
   border:1.5px solid var(--cobalt);
   border-radius:100px;
   background:var(--cobalt);
   color:var(--white)!important;
-  font:600 .96rem/1.2 var(--ff-body);
+  font:600 .96rem/1 var(--ff-body);
   text-decoration:none;
   cursor:pointer;
 }
-body.shopfront-core-page:not(.home-page) :is(.btn-e,.btn-primary,.auth-btn.primary,.track-page-card button[type=submit]):hover{
+body.shopfront-core-page:not(.home-page) :is(.btn-e,.btn-primary,.auth-btn.primary,.track-page-card button[type=submit]):not(.delete-account-button):not(.danger):not(.red):hover{
   background:var(--cobalt-deep);
   border-color:var(--cobalt-deep);
 }
@@ -149,7 +149,7 @@ body.shopfront-core-page:not(.home-page) .auth-main{
   width:100%;
   max-width:var(--core-container);
   margin:0 auto;
-  padding:clamp(64px,7.5vw,96px) clamp(18px,4vw,40px);
+  padding:clamp(40px,6vw,72px) clamp(18px,4vw,40px);
 }
 body.shopfront-core-page:not(.home-page) .auth-card,
 body.shopfront-core-page:not(.home-page) .track-page-card{
@@ -160,7 +160,7 @@ body.shopfront-core-page:not(.home-page) .track-page-card{
 body.shopfront-core-page:not(.home-page) .policy-main{
   width:100%;
   max-width:none;
-  padding:clamp(64px,7.5vw,96px) 0;
+  padding:clamp(40px,6vw,72px) 0;
 }
 body.shopfront-core-page:not(.home-page) .policy-card{
   width:min(100%,760px);
@@ -174,7 +174,7 @@ body.shopfront-core-page:not(.home-page) #dashboard:not([hidden]){
   width:100%;
   max-width:var(--core-container);
   margin:0 auto;
-  padding:clamp(64px,7.5vw,96px) clamp(18px,4vw,40px);
+  padding:clamp(40px,6vw,72px) clamp(18px,4vw,40px);
   align-items:start;
 }
 body.shopfront-core-page:not(.home-page) #dashboard .section{padding:0;}
@@ -222,7 +222,7 @@ body.shopfront-core-page:not(.home-page) .pd-main{
   color:var(--ink-soft);
 }
 body.shopfront-core-page:not(.home-page) > .section{
-  padding:clamp(64px,7.5vw,96px) 0;
+  padding:clamp(40px,6vw,72px) 0;
 }
 body.shopfront-core-page:not(.home-page) > .section>.shell{
   width:100%;
@@ -272,9 +272,6 @@ body.shopfront-core-page.free360-test-page .container :is(.logo,h1,h2,h3){
   }
 }
 @media(max-width:620px){
-  body.shopfront-core-page .site-header .nav-wrap{
-    min-height:62px!important;
-  }
   body.shopfront-core-page:not(.home-page) .page-content>.section,
   body.shopfront-core-page:not(.home-page) .policy-main{
     padding-top:56px;
@@ -760,7 +757,7 @@ body.shopfront-core-page #dashboard .address-card-actions .btn-e{
 }
 
 
-/* Guest account actions: all actions use one consistent Shopfront size and grid. */
+/* Guest account actions use one consistent Shopfront size and always keep their labels visible. */
 body.shopfront-core-page:not(.home-page) #guestScreen .guest-actions{
   display:grid!important;
   grid-template-columns:repeat(2,minmax(0,1fr));
@@ -777,19 +774,43 @@ body.shopfront-core-page:not(.home-page) #guestScreen .guest-actions>:is(a,butto
   min-width:0!important;
   min-height:46px!important;
   margin:0!important;
-  padding:13px 16px!important;
+  padding:15px 18px!important;
   border-radius:100px!important;
-  font:600 .96rem/1.2 var(--ff-body)!important;
+  font:600 .96rem/1 var(--ff-body)!important;
   text-align:center;
-  white-space:nowrap;
+  white-space:normal;
+  text-decoration:none;
+  text-indent:0;
+  opacity:1!important;
+  -webkit-text-fill-color:currentColor;
+}
+body.shopfront-core-page:not(.home-page) #guestScreen .guest-actions .btn-cobalt{
+  background:var(--cobalt)!important;
+  border-color:var(--cobalt)!important;
+  color:var(--white)!important;
+}
+body.shopfront-core-page:not(.home-page) #guestScreen .guest-actions :is(.btn-ghost,.btn-outline){
+  background:transparent!important;
+  border-color:var(--ink)!important;
+  color:var(--ink)!important;
+}
+body.shopfront-core-page:not(.home-page) #guestScreen .guest-actions .btn-cobalt:hover:not(:disabled){
+  background:var(--cobalt-deep)!important;
+  border-color:var(--cobalt-deep)!important;
+}
+body.shopfront-core-page:not(.home-page) #guestScreen .guest-actions :is(.btn-ghost,.btn-outline):hover:not(:disabled){
+  background:var(--ink)!important;
+  border-color:var(--ink)!important;
+  color:var(--white)!important;
 }
 @media(max-width:480px){
   body.shopfront-core-page:not(.home-page) #guestScreen .guest-actions{
     gap:10px;
   }
   body.shopfront-core-page:not(.home-page) #guestScreen .guest-actions>:is(a,button){
+    min-height:46px!important;
     padding-inline:10px!important;
-    font-size:.88rem!important;
+    font-size:.9rem!important;
   }
 }
 
