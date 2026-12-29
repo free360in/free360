@@ -431,7 +431,7 @@
 
         <div class="notice dashboard-message">
           Email order updates are available for verified accounts when enabled below.
-          SMS and WhatsApp updates require separate provider setup and are currently unavailable.
+          WhatsApp order updates and occasional offers require provider setup and your permission.
         </div>
 
         <form id="notificationForm">
@@ -462,12 +462,12 @@
 
           <div class="info-row">
             <div>
-              <strong>WhatsApp Notifications</strong>
-              <small>Separate WhatsApp verification pending</small>
+              <strong>WhatsApp Order Updates &amp; Offers</strong>
+              <small id="whatsappEligibility">Checking availability...</small>
             </div>
             <label class="switch">
               <input class="dashboard-checkbox" type="checkbox" id="whatsappEnabled"
-                aria-label="WhatsApp notifications" disabled>
+                aria-label="WhatsApp order updates and offers" disabled>
               <span class="slider"></span>
             </label>
           </div>
@@ -1500,13 +1500,17 @@ async function loadNotifications() {
   const smsEligible = eligibility.sms === true;
   const emailAvailable = deliveryAvailability.email === true;
   const smsAvailable = deliveryAvailability.sms === true;
+  const whatsappEligible = eligibility.whatsapp === true;
+  const whatsappAvailable = deliveryAvailability.whatsapp === true;
 
   $('emailEnabled').checked = preferences.emailEnabled === true;
   $('smsEnabled').checked = preferences.smsEnabled === true;
-  $('whatsappEnabled').checked = false;
+  $('whatsappEnabled').checked = preferences.whatsappEnabled === true;
 
   $('emailEnabled').disabled = !emailEligible;
   $('smsEnabled').disabled = !smsEligible;
+  $('whatsappEnabled').disabled =
+    !whatsappEligible || !whatsappAvailable;
 
   $('emailEligibility').textContent =
     !emailEligible
@@ -1521,6 +1525,13 @@ async function loadNotifications() {
       : smsAvailable
         ? 'Verified mobile · Order updates available'
         : 'Verified mobile · Delivery not configured';
+
+  $('whatsappEligibility').textContent =
+    !whatsappEligible
+      ? 'Verified mobile required'
+      : whatsappAvailable
+        ? 'Order updates and occasional offers available'
+        : 'WhatsApp delivery not configured';
 
   $('saveNotifications').disabled = false;
 }
@@ -1546,14 +1557,16 @@ $('notificationForm').addEventListener('submit', async event => {
           !$('smsEnabled').disabled &&
           $('smsEnabled').checked,
 
-        whatsappEnabled: false
+        whatsappEnabled:
+          !$('whatsappEnabled').disabled &&
+          $('whatsappEnabled').checked
       }
     });
 
     await loadNotifications();
 
     message(
-      'Preferences saved. Email updates require a verified email and enabled preference; SMS/WhatsApp are currently unavailable.',
+      'Preferences saved. Selected channels will be used for eligible FREE360 updates and offers.',
       'success'
     );
 
