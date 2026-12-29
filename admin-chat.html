@@ -35,6 +35,13 @@
     .send{display:flex;gap:8px;margin-top:12px}
     .send textarea{flex:1;resize:vertical;min-height:46px;max-height:130px}
     .muted{color:#777;font-size:13px}
+    .activity-card{margin-top:16px}
+    .activity-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}
+    .activity-title{display:flex;align-items:center;gap:8px}
+    .activity-list{display:flex;flex-direction:column;gap:8px}
+    .activity-item{padding:11px 12px;border:1px solid #e6e3dc;border-radius:12px;background:#fbfbfa}
+    .activity-item strong,.activity-item small{display:block}
+    .activity-item small{color:#666;margin-top:4px}
     @media(max-width:760px){.wrap{padding:12px}.layout{grid-template-columns:1fr}.list{max-height:260px}.messages{height:430px}.key-row{align-items:stretch;flex-direction:column}}
   </style>
 </head>
@@ -49,6 +56,19 @@
       </div>
       <div id="status" class="status" role="status"></div>
     </div>
+
+    <section class="card activity-card">
+      <div class="activity-head">
+        <div class="activity-title">
+          <strong>Activity alerts</strong>
+          <span id="activityBadge" class="unread" hidden>0</span>
+        </div>
+        <button id="markActivitiesRead" class="secondary" type="button" disabled>Mark all read</button>
+      </div>
+      <div id="activityList" class="activity-list">
+        <div class="muted">No new activity.</div>
+      </div>
+    </section>
 
     <div class="layout">
       <section class="card">
@@ -83,6 +103,9 @@
       var refreshButton=document.getElementById("refresh");
       var status=document.getElementById("status");
       var list=document.getElementById("conversationList");
+      var activityList=document.getElementById("activityList");
+      var activityBadge=document.getElementById("activityBadge");
+      var markActivitiesReadButton=document.getElementById("markActivitiesRead");
       var title=document.getElementById("chatTitle");
       var messages=document.getElementById("messages");
       var form=document.getElementById("sendForm");
@@ -149,6 +172,33 @@
         messages.scrollTop=messages.scrollHeight;
       }
 
+      function renderActivities(items){
+        activityList.replaceChildren();
+        activityBadge.textContent=String(items.length);
+        activityBadge.hidden=!items.length;
+        markActivitiesReadButton.disabled=!items.length;
+
+        if(!items.length){
+          var empty=document.createElement("div");
+          empty.className="muted";
+          empty.textContent="No new activity.";
+          activityList.appendChild(empty);
+          return;
+        }
+
+        items.forEach(function(item){
+          var row=document.createElement("div");
+          row.className="activity-item";
+          var strong=document.createElement("strong");
+          strong.textContent=(item.eventType==="registration"?"New customer registered":"Customer logged in")+" - "+(item.fullName||item.phone||"Customer");
+          var small=document.createElement("small");
+          small.textContent=(item.phone?item.phone+" · ":"")+time(item.createdAt);
+          row.appendChild(strong);
+          row.appendChild(small);
+          activityList.appendChild(row);
+        });
+      }
+
       function renderList(items){
         list.replaceChildren();
         if(!items.length){
@@ -172,7 +222,8 @@
             strong.appendChild(badge);
           }
           var small=document.createElement("small");
-          small.textContent=(item.lastMessage||"No message")+(item.phone?" · "+item.phone:"");
+          var presence=item.activeSession?"Active session":(item.lastSeenAt?"Last active "+time(item.lastSeenAt):"No recent login");
+          small.textContent=(item.lastMessage||"No message")+(item.phone?" · "+item.phone:"")+" · "+presence;
           button.appendChild(strong);
           button.appendChild(small);
           button.addEventListener("click",function(){openConversation(item);});
@@ -225,6 +276,7 @@
           try{sessionStorage.setItem("free360_chat_admin_key",keyInput.value.trim());}catch(e){}
           setStatus("Connected.",true);
           renderList(data.conversations||[]);
+          renderActivities(data.activities||[]);
           startAutoRefresh();
           return data;
         }).catch(function(){
@@ -264,6 +316,18 @@
 
       connectButton.addEventListener("click",function(){loadList(false);});
       refreshButton.addEventListener("click",function(){refreshChat(false);});
+      markActivitiesReadButton.addEventListener("click",function(){
+        markActivitiesReadButton.disabled=true;
+        call("POST","",{action:"readAllActivities"}).then(function(data){
+          if(!data.success){
+            setStatus(data.error||"Activity alerts update nahi hue.");
+            return;
+          }
+          return loadList(false);
+        }).catch(function(){
+          setStatus("Network problem. Please try again.");
+        });
+      });
       window.addEventListener("focus",function(){
         if(keyInput.value.trim())refreshChat(true);
       });
