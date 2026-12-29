@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>FREE360 Admin Chat</title>
+  <style>
+    :root{font-family:Arial,sans-serif;color:#17181d;background:#f5f5f2}
+    *{box-sizing:border-box}
+    body{margin:0;min-height:100vh}
+    .wrap{width:min(1100px,100%);margin:auto;padding:22px}
+    .card{background:#fff;border:1px solid #e2dfd7;border-radius:18px;padding:20px;box-shadow:0 10px 30px rgba(20,20,30,.06)}
+    h1{margin:0 0 6px;font-size:25px}
+    p{color:#666;margin:0 0 18px}
+    .key-row{display:flex;gap:10px;align-items:center}
+    input,textarea{font:inherit;border:1px solid #d6d4cd;border-radius:10px;padding:11px}
+    input{width:100%}
+    button{border:0;border-radius:10px;background:#2449e8;color:#fff;font-weight:700;padding:11px 16px;cursor:pointer;white-space:nowrap}
+    button.secondary{background:#ececf0;color:#17181d}
+    button:disabled{opacity:.55;cursor:not-allowed}
+    .status{min-height:20px;margin-top:10px;color:#b33434;font-size:13px}
+    .layout{display:grid;grid-template-columns:330px 1fr;gap:16px;margin-top:16px}
+    .list{display:flex;flex-direction:column;gap:8px;max-height:650px;overflow:auto}
+    .conversation{width:100%;text-align:left;background:#f7f7f5;color:#17181d;border:1px solid #e6e3dc;padding:13px}
+    .conversation.active{border-color:#2449e8;background:#eef2ff}
+    .conversation strong,.conversation small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+    .conversation small{color:#666;margin-top:5px}
+    .unread{display:inline-grid;place-items:center;background:#ff4d3d;color:#fff;border-radius:99px;min-width:20px;height:20px;font-size:11px;margin-left:6px}
+    .chat-title{font-weight:700;margin-bottom:12px}
+    .messages{height:500px;overflow:auto;background:#f8f8f7;border:1px solid #e7e4dd;border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:9px}
+    .msg{max-width:75%;padding:10px 12px;border-radius:13px;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.4}
+    .msg.customer{align-self:flex-start;background:#fff;border:1px solid #e2dfd7}
+    .msg.admin{align-self:flex-end;background:#2449e8;color:#fff}
+    .msg time{display:block;font-size:10px;opacity:.65;margin-top:4px}
+    .send{display:flex;gap:8px;margin-top:12px}
+    .send textarea{flex:1;resize:vertical;min-height:46px;max-height:130px}
+    .muted{color:#777;font-size:13px}
+    @media(max-width:760px){.wrap{padding:12px}.layout{grid-template-columns:1fr}.list{max-height:260px}.messages{height:430px}.key-row{align-items:stretch;flex-direction:column}}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card">
+      <h1>FREE360 Admin Chat</h1>
+      <p>Yahan se customer ko website ke andar message bhejein.</p>
+      <div class="key-row">
+        <input id="adminKey" type="password" autocomplete="off" placeholder="CHAT_ADMIN_KEY enter karein">
+        <button id="connect" type="button">Connect</button>
+      </div>
+      <div id="status" class="status" role="status"></div>
+    </div>
+
+    <div class="layout">
+      <section class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+          <strong>Customers</strong>
+          <button id="refresh" class="secondary" type="button">Refresh</button>
+        </div>
+        <div id="conversationList" class="list">
+          <div class="muted">Connect karne ke baad customers yahan dikhenge.</div>
+        </div>
+      </section>
+
+      <section class="card">
+        <div id="chatTitle" class="chat-title">Customer chat select karein</div>
+        <div id="messages" class="messages">
+          <div class="muted">Kisi customer ko select karein.</div>
+        </div>
+        <form id="sendForm" class="send">
+          <textarea id="message" maxlength="2000" placeholder="Customer ke liye message..." disabled></textarea>
+          <button id="send" type="submit" disabled>Send</button>
+        </form>
+      </section>
+    </div>
+  </div>
+
+  <script>
+    (function(){
+      "use strict";
+      var API="/api/chat";
+      var keyInput=document.getElementById("adminKey");
+      var connectButton=document.getElementById("connect");
+      var refreshButton=document.getElementById("refresh");
+      var status=document.getElementById("status");
+      var list=document.getElementById("conversationList");
+      var title=document.getElementById("chatTitle");
+      var messages=document.getElementById("messages");
+      var form=document.getElementById("sendForm");
+      var messageInput=document.getElementById("message");
+      var sendButton=document.getElementById("send");
+      var activeId="";
+      var activeConversation=null;
+
+      try{keyInput.value=sessionStorage.getItem("free360_chat_admin_key")||"";}catch(e){}
+
+      function setStatus(text,ok){
+        status.textContent=text||"";
+        status.style.color=ok?"#168052":"#b33434";
+      }
+
+      function headers(){
+        return {
+          "Content-Type":"application/json",
+          "X-FREE360-CHAT-ADMIN":keyInput.value.trim()
+        };
+      }
+
+      function call(method,query,body){
+        return fetch(API+(query||""),{
+          method:method,
+          credentials:"same-origin",
+          cache:"no-store",
+          headers:headers(),
+          body:body?JSON.stringify(body):undefined
+        }).then(function(response){
+          return response.json().catch(function(){return {success:false,error:"Unexpected response."};}).then(function(data){
+            data.status=response.status;
+            return data;
+          });
+        });
+      }
+
+      function time(value){
+        if(!value)return "";
+        var date=new Date(String(value).replace(" ","T")+"Z");
+        return Number.isNaN(date.getTime())?"":date.toLocaleString([], {dateStyle:"short",timeStyle:"short"});
+      }
+
+      function renderMessages(items){
+        messages.replaceChildren();
+        if(!items.length){
+          var empty=document.createElement("div");
+          empty.className="muted";
+          empty.textContent="Abhi koi message nahi hai.";
+          messages.appendChild(empty);
+          return;
+        }
+        items.forEach(function(item){
+          var node=document.createElement("div");
+          node.className="msg "+(item.sender==="customer"?"customer":"admin");
+          node.appendChild(document.createTextNode(item.body||""));
+          var stamp=document.createElement("time");
+          stamp.textContent=time(item.createdAt);
+          node.appendChild(stamp);
+          messages.appendChild(node);
+        });
+        messages.scrollTop=messages.scrollHeight;
+      }
+
+      function renderList(items){
+        list.replaceChildren();
+        if(!items.length){
+          var empty=document.createElement("div");
+          empty.className="muted";
+          empty.textContent="Abhi koi customer chat nahi hai.";
+          list.appendChild(empty);
+          return;
+        }
+
+        items.forEach(function(item){
+          var button=document.createElement("button");
+          button.type="button";
+          button.className="conversation"+(item.id===activeId?" active":"");
+          var strong=document.createElement("strong");
+          strong.textContent=item.fullName||item.phone||"Customer";
+          if(Number(item.unreadCount)>0){
+            var badge=document.createElement("span");
+            badge.className="unread";
+            badge.textContent=String(item.unreadCount);
+            strong.appendChild(badge);
+          }
+          var small=document.createElement("small");
+          small.textContent=(item.lastMessage||"No message")+(item.phone?" · "+item.phone:"");
+          button.appendChild(strong);
+          button.appendChild(small);
+          button.addEventListener("click",function(){openConversation(item);});
+          list.appendChild(button);
+        });
+      }
+
+      function loadList(){
+        if(!keyInput.value.trim()){
+          setStatus("Pehle CHAT_ADMIN_KEY enter karein.");
+          return Promise.resolve();
+        }
+        return call("GET","").then(function(data){
+          if(!data.success){
+            setStatus(data.error||"Admin chat open nahi hua.");
+            return;
+          }
+          try{sessionStorage.setItem("free360_chat_admin_key",keyInput.value.trim());}catch(e){}
+          setStatus("Connected.",true);
+          renderList(data.conversations||[]);
+        }).catch(function(){setStatus("Network problem. Please try again.");});
+      }
+
+      function openConversation(item){
+        activeId=item.id;
+        activeConversation=item;
+        title.textContent=(item.fullName||"Customer")+" · "+(item.phone||item.email||"");
+        messageInput.disabled=false;
+        sendButton.disabled=false;
+        return call("POST","",{action:"read",conversationId:activeId}).then(function(){
+          return call("GET","?conversationId="+encodeURIComponent(activeId));
+        }).then(function(data){
+          if(!data.success){setStatus(data.error||"Chat load nahi hua.");return;}
+          renderMessages(data.messages||[]);
+          loadList();
+        });
+      }
+
+      connectButton.addEventListener("click",loadList);
+      refreshButton.addEventListener("click",loadList);
+
+      form.addEventListener("submit",function(event){
+        event.preventDefault();
+        var body=messageInput.value.trim();
+        if(!activeId||!body||sendButton.disabled)return;
+        sendButton.disabled=true;
+        call("POST","",{conversationId:activeId,body:body}).then(function(data){
+          if(!data.success){setStatus(data.error||"Message send nahi hua.");return;}
+          messageInput.value="";
+          return openConversation(activeConversation);
+        }).catch(function(){setStatus("Network problem. Please try again.");}).finally(function(){
+          sendButton.disabled=false;
+        });
+      });
+
+      if(keyInput.value.trim())loadList();
+    })();
+  </script>
+</body>
+</html>
