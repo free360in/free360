@@ -1101,3 +1101,103 @@ body.shopfront-core-page #dashboard > main{
     font-size:.74rem;
   }
 }
+
+/* Final dashboard compact layout: aligned stats, shortcuts and profile actions. */
+body.shopfront-core-page:not(.home-page) #dashboard:not([hidden]){
+  row-gap:14px;
+  grid-template-areas:
+    "dashboard-welcome dashboard-welcome"
+    "dashboard-profile dashboard-profile"
+    "dashboard-top-stats dashboard-top-stats"
+    "dashboard-shortcuts dashboard-shortcuts"
+    "dashboard-sidebar dashboard-main";
+}
+body.shopfront-core-page #dashboard > .dashboard-welcome{
+  margin:0;
+}
+body.shopfront-core-page #dashboard > .dashboard-welcome h1{
+  margin:0 0 8px;
+}
+body.shopfront-core-page #dashboard > .dashboard-welcome p{
+  margin:0;
+  max-width:720px;
+}
+body.shopfront-core-page #dashboard > .dashboard-profile-bar{
+  display:flex;
+  flex-direction:row;
+  align-items:center;
+  justify-content:space-between;
+  gap:14px;
+  flex-wrap:wrap;
+}
+body.shopfront-core-page #dashboard > .dashboard-profile-bar .user-card{
+  flex:1 1 auto;
+  min-width:0;
+  margin:0;
+}
+body.shopfront-core-page #dashboard .dashboard-profile-actions{
+  display:flex;
+  align-items:center;
+  justify-content:flex-end;
+  gap:8px;
+  flex:0 0 auto;
+  width:auto;
+  margin-left:auto;
+  flex-wrap:nowrap;
+}
+body.shopfront-core-page #dashboard .dashboard-profile-action{
+  flex:0 0 auto;
+  width:auto;
+  min-height:40px;
+  padding:9px 12px;
+  white-space:nowrap;
+}
+body.shopfront-core-page #dashboard > .dashboard-account-shortcuts{
+  grid-area:dashboard-shortcuts;
+  width:100%;
+  margin:0;
+  flex:none;
+}
+body.shopfront-core-page #dashboard > .dashboard-sidebar{
+  grid-area:dashboard-sidebar;
+  margin:0;
+  padding:0;
+}
+body.shopfront-core-page #dashboard > .dashboard-sidebar > .nav-label:first-child{
+  margin-top:0;
+}
+@media(max-width:900px){
+  body.shopfront-core-page:not(.home-page) #dashboard:not([hidden]){
+    grid-template-columns:1fr;
+    grid-template-areas:
+      "dashboard-welcome"
+      "dashboard-profile"
+      "dashboard-top-stats"
+      "dashboard-shortcuts"
+      "dashboard-sidebar"
+      "dashboard-main";
+  }
+}
+@media(max-width:620px){
+  body.shopfront-core-page #dashboard > .dashboard-profile-bar{
+    gap:10px;
+  }
+  body.shopfront-core-page #dashboard .dashboard-profile-actions{
+    gap:6px;
+  }
+  body.shopfront-core-page #dashboard .dashboard-profile-action{
+    min-height:36px;
+    padding:8px 9px;
+    font-size:.74rem;
+  }
+}
+@media(max-width:400px){
+  body.shopfront-core-page #dashboard .dashboard-profile-actions{
+    width:100%;
+    margin-left:0;
+    justify-content:flex-start;
+  }
+  body.shopfront-core-page #dashboard .dashboard-profile-action{
+    flex:1 1 0;
+  }
+}
