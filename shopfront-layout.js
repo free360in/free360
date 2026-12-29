@@ -75,7 +75,7 @@
   }
   setCanonicalStyle(/\/profile-menu\.css(?:[?#]|$)/i,'/profile-menu.css?v=global-3');
   setCanonicalStyle(/\/category-search\.css(?:[?#]|$)/i,'/category-search.css?v=global-3');
-  setCanonicalStyle(/\/components\/reference-footer\.css(?:[?#]|$)/i,'/components/reference-footer.css?v=43');
+  setCanonicalStyle(/\/components\/reference-footer\.css(?:[?#]|$)/i,'/components/reference-footer.css?v=44');
 
   /*
    * The shared header/footer are static markup. Cache them locally so a
