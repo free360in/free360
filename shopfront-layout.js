@@ -75,7 +75,7 @@
   }
   setCanonicalStyle(/\/profile-menu\.css(?:[?#]|$)/i,'/profile-menu.css?v=global-3');
   setCanonicalStyle(/\/category-search\.css(?:[?#]|$)/i,'/category-search.css?v=global-3');
-  setCanonicalStyle(/\/components\/reference-footer\.css(?:[?#]|$)/i,'/components/reference-footer.css?v=42');
+  setCanonicalStyle(/\/components\/reference-footer\.css(?:[?#]|$)/i,'/components/reference-footer.css?v=43');
 
   function fetchText(url){
     return fetch(url,{credentials:'same-origin',cache:'no-store'}).then(function(response){
