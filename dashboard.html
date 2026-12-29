@@ -85,6 +85,25 @@
       </div>
     </div>
 
+    <div class="dashboard-account-shortcuts" aria-label="Account shortcuts">
+      <button class="account-shortcut" type="button" data-section="orders">
+        <span class="shortcut-icon" aria-hidden="true">📦</span>
+        <span>Orders</span>
+      </button>
+      <button class="account-shortcut" type="button" data-section="profile">
+        <span class="shortcut-icon" aria-hidden="true">👤</span>
+        <span>Profile</span>
+      </button>
+      <button class="account-shortcut" type="button" data-section="security">
+        <span class="shortcut-icon" aria-hidden="true">🛡️</span>
+        <span>Security</span>
+      </button>
+      <button class="account-shortcut" type="button" data-section="notifications">
+        <span class="shortcut-icon" aria-hidden="true">🔔</span>
+        <span>Notifications</span>
+      </button>
+    </div>
+
     <div class="nav-label">MY ACCOUNT</div>
 
     <div class="nav-group">
@@ -157,6 +176,32 @@
 
     <section id="section-overview" class="section dashboard-section active">
 
+      <div class="welcome">
+        <div class="eyebrow">YOUR PERSONAL SPACE</div>
+        <h1>Welcome, <span id="welcomeName">Customer</span></h1>
+        <p class="muted">
+          Manage your orders, profile, preferences and account security in one place.
+        </p>
+        <a class="btn-e btn-cobalt" href="index.html">Explore Collection →</a>
+      </div>
+
+      <div class="stats">
+        <div class="stat">
+          <strong id="totalOrders">—</strong>
+          <span>Total Orders</span>
+        </div>
+
+        <div class="stat">
+          <strong id="activeSessions">—</strong>
+          <span>Active Sessions</span>
+        </div>
+
+        <div class="stat">
+          <strong id="verifiedContacts">—</strong>
+          <span>Verified Contacts</span>
+        </div>
+      </div>
+
       <h2>Quick Actions</h2>
 
       <div class="quick-grid">
@@ -186,32 +231,6 @@
         </button>
 
       </div>
-      <div class="welcome">
-        <div class="eyebrow">YOUR PERSONAL SPACE</div>
-        <h1>Welcome, <span id="welcomeName">Customer</span></h1>
-        <p class="muted">
-          Manage your orders, profile, preferences and account security in one place.
-        </p>
-        <a class="btn-e btn-cobalt" href="index.html">Explore Collection →</a>
-      </div>
-
-      <div class="stats">
-        <div class="stat">
-          <strong id="totalOrders">—</strong>
-          <span>Total Orders</span>
-        </div>
-
-        <div class="stat">
-          <strong id="activeSessions">—</strong>
-          <span>Active Sessions</span>
-        </div>
-
-        <div class="stat">
-          <strong id="verifiedContacts">—</strong>
-          <span>Verified Contacts</span>
-        </div>
-      </div>
-
     </section>
 
     <section id="section-profile" class="section dashboard-section" hidden>
