@@ -333,3 +333,121 @@ body.free360-shared-page #dashboard .account-shortcut .shortcut-icon--notificati
   color: var(--ink-faint);
   margin-inline: .25rem;
 }
+
+
+/* Dashboard canonical layout — keep after all shared imports so it cannot be overridden. */
+body.free360-shared-page:not(.home-page) #dashboard:not([hidden]) {
+  display: grid;
+  grid-template-columns: minmax(220px, 280px) minmax(0, 1fr);
+  grid-template-areas:
+    "dashboard-welcome dashboard-welcome"
+    "dashboard-profile dashboard-profile"
+    "dashboard-top-stats dashboard-top-stats"
+    "dashboard-shortcuts dashboard-shortcuts"
+    "dashboard-sidebar dashboard-main";
+  column-gap: 24px;
+  row-gap: 12px;
+  padding: clamp(24px, 3vw, 40px) clamp(18px, 4vw, 40px);
+}
+
+body.free360-shared-page #dashboard > .dashboard-welcome {
+  margin: 0;
+}
+
+body.free360-shared-page #dashboard > .dashboard-profile-bar {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin: 0;
+}
+
+body.free360-shared-page #dashboard > .dashboard-profile-bar .user-card {
+  flex: 1 1 auto;
+  min-width: 0;
+  margin: 0;
+}
+
+body.free360-shared-page #dashboard .dashboard-profile-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  flex: 0 0 auto;
+  width: auto;
+  margin: 0 0 0 auto;
+  flex-wrap: nowrap;
+}
+
+body.free360-shared-page #dashboard .dashboard-profile-action {
+  flex: 0 0 auto;
+  width: auto;
+  min-height: 40px;
+  padding: 9px 12px;
+  white-space: nowrap;
+}
+
+body.free360-shared-page #dashboard > .dashboard-account-shortcuts {
+  grid-area: dashboard-shortcuts;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+  width: 100%;
+  margin: 0;
+  flex: none;
+}
+
+body.free360-shared-page #dashboard > .dashboard-sidebar {
+  grid-area: dashboard-sidebar;
+  margin: 0;
+  padding: 0;
+}
+
+body.free360-shared-page #dashboard > .dashboard-sidebar > .nav-label:first-child {
+  margin-top: 0;
+}
+
+@media (max-width: 900px) {
+  body.free360-shared-page:not(.home-page) #dashboard:not([hidden]) {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "dashboard-welcome"
+      "dashboard-profile"
+      "dashboard-top-stats"
+      "dashboard-shortcuts"
+      "dashboard-sidebar"
+      "dashboard-main";
+    row-gap: 10px;
+    padding: 24px clamp(18px, 4vw, 28px) 36px;
+  }
+}
+
+@media (max-width: 620px) {
+  body.free360-shared-page #dashboard > .dashboard-profile-bar {
+    gap: 8px;
+  }
+
+  body.free360-shared-page #dashboard .dashboard-profile-actions {
+    gap: 6px;
+  }
+
+  body.free360-shared-page #dashboard .dashboard-profile-action {
+    min-height: 36px;
+    padding: 8px 9px;
+    font-size: .74rem;
+  }
+}
+
+@media (max-width: 400px) {
+  body.free360-shared-page #dashboard .dashboard-profile-actions {
+    width: 100%;
+    margin-left: 0;
+    justify-content: flex-start;
+  }
+
+  body.free360-shared-page #dashboard .dashboard-profile-action {
+    flex: 1 1 0;
+  }
+}
