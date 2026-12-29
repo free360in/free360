@@ -402,16 +402,44 @@ export async function onRequestPost({ request, env }) {
 
     // FIND EXISTING CUSTOMER
 
+    // Match the canonical 10-digit number against legacy stored formats too.
+    // Older accounts may contain 91/+91, spaces, or hyphens in users.phone.
+    const storedPhoneSql = `
+      (
+        phone = ?
+        OR phone = ?
+        OR replace(
+          replace(
+            replace(
+              replace(
+                replace(phone, '+', ''),
+                ' ', ''
+              ),
+              '-', ''
+            ),
+            '(', ''
+          ),
+          ')', ''
+        ) IN (?, ?)
+      )
+    `;
+
     const user = await env.DB.prepare(`
       SELECT
         id,
+        phone,
         phone_verified,
         account_status,
         password_hash
       FROM users
-      WHERE phone = ?
+      WHERE ${storedPhoneSql}
       LIMIT 1
-    `).bind(phone).first();
+    `).bind(
+      phone,
+      `91${phone}`,
+      phone,
+      `91${phone}`
+    ).first();
 
     // VALIDATE SIGNUP
 
@@ -488,7 +516,7 @@ export async function onRequestPost({ request, env }) {
           AND NOT EXISTS (
             SELECT 1
             FROM users
-            WHERE phone = ?
+            WHERE ${storedPhoneSql}
           )
         )
         OR
@@ -498,9 +526,9 @@ export async function onRequestPost({ request, env }) {
             SELECT 1
             FROM users
             WHERE id = ?
-            AND phone = ?
             AND phone_verified = 1
             AND account_status = 'active'
+            AND ${storedPhoneSql}
           )
         )
         OR
@@ -510,10 +538,10 @@ export async function onRequestPost({ request, env }) {
             SELECT 1
             FROM users
             WHERE id = ?
-            AND phone = ?
             AND phone_verified = 1
             AND account_status = 'active'
             AND password_hash IS NOT NULL
+            AND ${storedPhoneSql}
           )
         )
       )
@@ -525,14 +553,26 @@ export async function onRequestPost({ request, env }) {
       purpose,
       userId,
       expiresAt,
+
       purpose,
       phone,
+      `91${phone}`,
+      phone,
+      `91${phone}`,
+
       purpose,
       userId,
       phone,
+      `91${phone}`,
+      phone,
+      `91${phone}`,
+
       purpose,
       userId,
-      phone
+      phone,
+      `91${phone}`,
+      phone,
+      `91${phone}`
     ).run();
 
     if (saved.meta.changes !== 1) {
