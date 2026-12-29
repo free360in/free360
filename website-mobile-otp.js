@@ -78,12 +78,22 @@
 
     document.body.appendChild(dialog);
 
-    dialog.querySelector("[data-close]").addEventListener("click", () => {
-      if (!busy) dialog.close("cancelled");
-    });
+    function cancelVerification() {
+      if (busy) return;
+      const callback = state?.onError;
+      state = null;
+      dialog.close("cancelled");
+      if (typeof callback === "function") callback("Mobile verification cancelled.");
+    }
+
+    dialog.querySelector("[data-close]").addEventListener("click", cancelVerification);
 
     dialog.addEventListener("cancel", event => {
-      if (busy) event.preventDefault();
+      if (busy) {
+        event.preventDefault();
+        return;
+      }
+      cancelVerification();
     });
 
     dialog.querySelector("[data-send]").addEventListener("click", sendOtp);
