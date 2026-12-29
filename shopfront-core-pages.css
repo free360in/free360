@@ -918,19 +918,19 @@ body.shopfront-core-page:not(.home-page) > main > section.shell.section-tight:ha
 
 /* Shopfront split columns: size text cards to their content. */
 body.shopfront-core-page:not(.home-page) .page-content .row:has(>.col-lg-6,>.col-md-6){
-  align-items:start;
+  align-items:start!important;
 }
 body.shopfront-core-page:not(.home-page) .page-content .row> :is(.col-lg-6,.col-md-6) > .card-p{
-  height:auto;
+  height:auto!important;
 }
 body.shopfront-core-page:not(.home-page) .shopfront-split-grid{
-  align-items:start;
+  align-items:start!important;
 }
 body.shopfront-core-page:not(.home-page) .shopfront-split-card{
-  display:block;
-  align-self:start;
+  display:block!important;
+  align-self:start!important;
 }
 body.shopfront-core-page:not(.home-page) .shopfront-split-card>.card-p{
-  height:auto;
-  min-height:0;
+  height:auto!important;
+  min-height:0!important;
 }
