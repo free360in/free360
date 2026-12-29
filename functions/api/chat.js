@@ -17,6 +17,10 @@ function validConversationId(value) {
   return typeof value === "string" && /^[a-f0-9-]{20,100}$/i.test(value);
 }
 
+function validUserId(value) {
+  return typeof value === "string" && /^[a-f0-9-]{20,100}$/i.test(value);
+}
+
 function messageView(row) {
   if (!row) return null;
 
@@ -279,17 +283,18 @@ async function adminList(env) {
           AND m.sender_type = 'customer'
           AND m.admin_read_at IS NULL
       ) AS unread_from_customer
-    FROM chat_conversations c
-    INNER JOIN users u
-      ON u.id = c.user_id
-    ORDER BY datetime(COALESCE(c.last_message_at, c.updated_at)) DESC
-    LIMIT 200
+    FROM users u
+    LEFT JOIN chat_conversations c
+      ON c.user_id = u.id
+    WHERE u.account_status = 'active'
+    ORDER BY datetime(COALESCE(c.last_message_at, c.updated_at, u.created_at)) DESC
+    LIMIT 500
   `).all();
 
   return json({
     success: true,
     conversations: (result.results || []).map(row => ({
-      id: row.id,
+      id: row.id || "",
       userId: row.user_id,
       fullName: row.full_name,
       email: row.email,
@@ -334,6 +339,34 @@ async function adminMessages(env, conversationId) {
       phone: conversation.phone
     },
     messages: await getMessages(env, conversation.id)
+  });
+}
+
+async function adminOpen(env, userId) {
+  if (!validUserId(userId)) {
+    return json({ success: false, error: "Customer not found." }, 404);
+  }
+
+  const user = await env.DB.prepare(`
+    SELECT id
+    FROM users
+    WHERE id = ?
+      AND account_status = 'active'
+    LIMIT 1
+  `).bind(userId).first();
+
+  if (!user) {
+    return json({ success: false, error: "Customer not found." }, 404);
+  }
+
+  const conversation = await ensureConversation(env, user.id);
+  if (!conversation) {
+    return json({ success: false, error: "Chat could not be started." }, 500);
+  }
+
+  return json({
+    success: true,
+    conversationId: conversation.id
   });
 }
 
@@ -467,6 +500,10 @@ export async function onRequestPost({ request, env }) {
     if (hasAdminHeader(request)) {
       if (!(await isAdminRequest(request, env))) {
         return json({ success: false, error: "Admin access denied." }, 401);
+      }
+
+      if (body.action === "open") {
+        return adminOpen(env, body.userId);
       }
 
       if (body.action === "read") {
