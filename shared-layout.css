@@ -94,3 +94,88 @@ body.free360-shared-page .site-header .cart-count{
 }
 body.free360-shared-page .site-header .nav-toggle{display:none}
 /* Canonical shared menu styling is maintained in main-menu.css. */
+
+/* Dashboard profile shortcuts: Shopfront compact row. */
+body.free360-shared-page #dashboard .user-card{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:14px;
+}
+body.free360-shared-page #dashboard .dashboard-account-shortcuts{
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:6px;
+  flex:1 0 100%;
+  width:100%;
+  margin-top:0;
+}
+body.free360-shared-page #dashboard .account-shortcut{
+  appearance:none;
+  -webkit-appearance:none;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  box-sizing:border-box;
+  min-width:0;
+  min-height:72px;
+  padding:9px 4px;
+  border:1px solid var(--line);
+  border-radius:10px;
+  background:var(--white);
+  color:var(--ink);
+  font:600 .7rem/1.15 var(--ff-body);
+  text-align:center;
+  cursor:pointer;
+}
+body.free360-shared-page #dashboard .account-shortcut:hover{
+  border-color:var(--cobalt);
+  color:var(--cobalt);
+  transform:translateY(-1px);
+}
+body.free360-shared-page #dashboard .account-shortcut:focus-visible{
+  outline:2px solid var(--cobalt);
+  outline-offset:2px;
+}
+body.free360-shared-page #dashboard .account-shortcut .shortcut-icon{
+  display:block;
+  margin-bottom:5px;
+  font-size:1.12rem;
+  line-height:1;
+}
+body.free360-shared-page #dashboard .quick-grid{
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:14px;
+}
+body.free360-shared-page #dashboard .quick-card{
+  display:block;
+  min-height:0;
+  padding:18px;
+  text-align:left;
+}
+body.free360-shared-page #dashboard .quick-card .quick-icon{
+  font-size:1.8rem;
+  line-height:1;
+  margin-bottom:12px;
+}
+body.free360-shared-page #dashboard .quick-card p{
+  display:block;
+}
+@media(max-width:620px){
+  body.free360-shared-page #dashboard .dashboard-account-shortcuts{
+    gap:6px;
+  }
+  body.free360-shared-page #dashboard .account-shortcut{
+    min-height:68px;
+    padding:8px 3px;
+    font-size:.67rem;
+  }
+  body.free360-shared-page #dashboard .account-shortcut .shortcut-icon{
+    font-size:1.05rem;
+    margin-bottom:4px;
+  }
+  body.free360-shared-page #dashboard .quick-grid{
+    grid-template-columns:1fr;
+  }
+}
