@@ -48,12 +48,72 @@ export async function onRequest(context) {
   ];
 
   // ==========================================
+  // PUBLIC STOREFRONT CACHE POLICY
+  // ==========================================
+
+  // These pages contain only public/static storefront markup.
+  // Dashboard, login, APIs and account data are deliberately excluded.
+  const publicCachePaths = new Set([
+    "",
+    "/",
+    "/index.html",
+    "/about",
+    "/about.html",
+    "/contact",
+    "/contact.html",
+    "/brands",
+    "/brands.html",
+    "/cart",
+    "/cart.html",
+    "/track-order",
+    "/track-order.html",
+    "/privacy-policy",
+    "/privacy-policy.html",
+    "/shipping-policy",
+    "/shipping-policy.html",
+    "/refund-policy",
+    "/refund-policy.html",
+    "/product-lavender",
+    "/product-lavender.html",
+    "/product-midnight",
+    "/product-midnight.html",
+    "/product-ocean",
+    "/product-ocean.html"
+  ]);
+
+  const isPublicCacheable =
+    publicCachePaths.has(path) ||
+    path.startsWith("/brands/") ||
+    path.startsWith("/product-");
+
+  const PUBLIC_PAGE_CACHE =
+    "public, max-age=60, stale-while-revalidate=86400";
+
+  // ==========================================
   // ALLOW NORMAL WEBSITE REQUESTS
   // ==========================================
 
   if (!protectedPaths.includes(path)) {
 
-    return next();
+    const response = await next();
+
+    if (!isPublicCacheable) {
+
+      return response;
+
+    }
+
+    const cachedResponse = new Response(
+      response.body,
+      response
+    );
+
+    cachedResponse.headers.set(
+      "Cache-Control",
+      PUBLIC_PAGE_CACHE
+    );
+
+    return cachedResponse;
 
   }
 
