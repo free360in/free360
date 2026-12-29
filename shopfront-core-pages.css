@@ -954,3 +954,62 @@ body.shopfront-core-page:not(.home-page) .shopfront-split-card>.card-p{
   height:auto!important;
   min-height:0!important;
 }
+
+
+/* Compact dashboard account actions: four-card horizontal row. */
+body.shopfront-core-page #dashboard .quick-grid{
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:10px;
+  width:100%;
+}
+body.shopfront-core-page #dashboard .quick-card{
+  box-sizing:border-box;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  min-width:0;
+  min-height:116px;
+  padding:14px 10px!important;
+  border-radius:14px;
+  text-align:center!important;
+}
+body.shopfront-core-page #dashboard .quick-card .quick-icon{
+  flex:0 0 auto;
+  margin:0 0 8px!important;
+  font-size:1.55rem;
+  line-height:1;
+}
+body.shopfront-core-page #dashboard .quick-card h3{
+  min-width:0;
+  margin:0;
+  font-size:.88rem;
+  line-height:1.15;
+  text-align:center;
+  overflow-wrap:anywhere;
+}
+body.shopfront-core-page #dashboard .quick-card p{
+  display:none;
+}
+@media(max-width:620px){
+  body.shopfront-core-page #dashboard .quick-grid{
+    grid-template-columns:repeat(4,minmax(0,1fr));
+    gap:6px;
+  }
+  body.shopfront-core-page #dashboard .quick-card{
+    min-height:92px;
+    padding:10px 4px!important;
+    border-radius:10px;
+    gap:0;
+  }
+  body.shopfront-core-page #dashboard .quick-card .quick-icon{
+    margin-bottom:6px!important;
+    font-size:1.18rem;
+  }
+  body.shopfront-core-page #dashboard .quick-card h3{
+    font-size:.64rem;
+    line-height:1.12;
+    letter-spacing:-.01em;
+  }
+}
