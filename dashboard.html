@@ -133,7 +133,6 @@
 
   <div class="dashboard-profile-bar">
     <div class="user-card">
-      <div class="avatar" id="avatar">F</div>
       <div>
         <h3 id="sidebarName">Customer</h3>
         <p id="sidebarContact"></p>
@@ -740,7 +739,6 @@ function clearPrivateData() {
   ['totalOrders', 'activeSessions', 'verifiedContacts']
     .forEach(id => $(id).textContent = '—');
 
-  $('avatar').textContent = 'F';
   $('orderDetailPanel').hidden = true;
   $('saveNotifications').disabled = true;
   $('logoutAllButton').disabled = true;
@@ -830,8 +828,6 @@ function renderCustomer() {
 
   $('sidebarName').textContent = name;
 
-  $('avatar').textContent =
-    Array.from(name.trim())[0]?.toUpperCase() || 'F';
 
   $('sidebarContact').textContent =
     customer.email || customer.phone || 'FREE360 Customer';
