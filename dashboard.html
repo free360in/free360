@@ -21,7 +21,7 @@
   
   
   <link rel="stylesheet" href="/shared-layout.css?v=global-14">
-  <script src="/shopfront-layout.js?v=global-34" defer></script>
+  <script src="/shopfront-layout.js?v=global-35" defer></script>
   <style id="dashboard-shortcut-inline">
     /* Inline dashboard shortcut lock: four equal boxes with colored SVG icons. */
     body.free360-shared-page #dashboard .dashboard-account-shortcuts{
@@ -897,7 +897,7 @@ async function initialize() {
     $('loadingScreen').hidden = true;
     $('dashboard').hidden = false;
 
-    await openSection('overview');
+    // Show the authenticated shell immediately; overview stats hydrate in the background.\n    void openSection('overview');
 
   } catch (error) {
     $('loadingScreen').hidden = true;
@@ -911,8 +911,8 @@ async function initialize() {
 
 async function loadOverview() {
   const results = await Promise.allSettled([
-    api('my-orders?page=1&limit=1'),
-    api('security-activity?page=1&limit=1')
+    api('my-orders?page=1&limit=1&summary=1'),
+    api('security-activity?page=1&limit=1&summary=1')
   ]);
 
   if (!customer) return;
