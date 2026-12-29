@@ -252,6 +252,7 @@
       if(!hasCanonicalHeader||!hasCanonicalFooter)scripts.push(loadScriptOnce('/shopfront-assets/js/main.js'));
       scripts.push(loadScriptOnce('/profile-menu.js?v=global-2'));
       scripts.push(loadScriptOnce('/category-search.js?v=global-2'));
+      scripts.push(loadScriptOnce('/website-chat.js?v=chat-1'));
       return Promise.all(scripts);
     })
     .catch(function(error){console.error('[FREE360 shared layout]',error);});
