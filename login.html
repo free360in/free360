@@ -164,8 +164,7 @@
     <a class="text-white" href="/about.html">About</a><a class="text-white" href="/contact.html">Contact</a>
     <a class="text-white" href="/privacy-policy.html">Privacy Policy</a>
   </footer>
-  <script src="/website-mobile-otp.js?v=3"></script>
-  <script src="/mobile-otp.js?v=3"></script>
+  <script src="/website-mobile-otp.js?v=4"></script>
   
   <script>
     'use strict';
@@ -356,78 +355,36 @@
         message('Enter a valid 10-digit mobile number.', true);
         return;
       }
-      if (
-        typeof window.openWebsiteMobileLoginOTP !== 'function' &&
-        typeof window.openMobileLoginOTP !== 'function'
-      ) {
+      if (typeof window.openWebsiteMobileLoginOTP !== 'function') {
         message('Mobile verification could not load. Please try again later.', true);
         return;
       }
       run(() => new Promise((resolve, reject) => {
-        const completeLogin = async result => {
-          try {
-            if (
-              result?.success !== true ||
-              result?.verified !== true ||
-              result?.purpose !== 'login' ||
-              result.phone !== phone ||
-              !validToken(result.verificationToken)
-            ) {
-              throw new Error('The verified number must match the number entered.');
-            }
-            await api('login-mobile-otp', {
-              phone,
-              verificationToken: result.verificationToken
-            });
-            await finishLogin();
-            resolve();
-          } catch (error) {
-            reject(error);
-          }
-        };
-
-        const openProviderLogin = () => {
-          if (typeof window.openMobileLoginOTP !== 'function') {
-            reject(new Error('Mobile verification could not load. Please try again later.'));
-            return;
-          }
-          window.openMobileLoginOTP(
-            phone,
-            completeLogin,
-            error => reject(new Error(error || 'Mobile verification failed.'))
-          );
-        };
-
-        if (typeof window.openWebsiteMobileLoginOTP === 'function') {
-          window.openWebsiteMobileLoginOTP(
-            phone,
-            completeLogin,
-            error => {
-              const text = String(error || '');
-              const otpField = document.querySelector(
-                '#free360WebsiteMobileOtp [data-otp-field]'
-              );
-              const sendStageFailed = otpField?.hidden === true;
-              const providerFailure = [
-                'Unable to send OTP.',
-                'Mobile verification failed.',
-                'Unexpected verification response.'
-              ].includes(text);
+        window.openWebsiteMobileLoginOTP(
+          phone,
+          async result => {
+            try {
               if (
-                sendStageFailed &&
-                providerFailure &&
-                typeof window.openMobileLoginOTP === 'function'
+                result?.success !== true ||
+                result?.verified !== true ||
+                result?.purpose !== 'login' ||
+                result.phone !== phone ||
+                !validToken(result.verificationToken)
               ) {
-                document.getElementById('free360WebsiteMobileOtp')?.close();
-                openProviderLogin();
-                return;
+                throw new Error('The verified number must match the number entered.');
               }
-              reject(new Error(text || 'Mobile verification failed.'));
+              await api('login-mobile-otp', {
+                phone,
+                verificationToken: result.verificationToken
+              });
+              await finishLogin();
+              resolve();
+            } catch (error) {
+              reject(error);
             }
-          );
-        } else {
-          openProviderLogin();
-        }
+          },
+          error => reject(new Error(error || 'Mobile verification failed.'))
+        );
       }));
     });
 
