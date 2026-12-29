@@ -1,5 +1,11 @@
 import { sendEmail } from "../api/auth/auth-utils.js";
 
+import {
+  sendMsg91AdminOrderAlert,
+  sendMsg91CustomerOrderUpdate,
+  syncMsg91Contact
+} from "./msg91-whatsapp.js";
+
 const STATUS_NAMES = Object.freeze({
   awaiting_payment: "Awaiting Payment",
   confirmed: "Order Confirmed",
@@ -177,5 +183,98 @@ export async function sendOrderStatusNotification(
   return {
     sent: true,
     channel: "email"
+  };
+}
+
+
+export async function sendOrderWhatsAppNotification(
+  env,
+  { orderId, status, description } = {}
+) {
+  if (!env?.DB || typeof orderId !== "string" || !orderId) {
+    return {
+      sent: false,
+      reason: "invalid_request"
+    };
+  }
+
+  const order = await env.DB.prepare([
+    "SELECT",
+    "  orders.id,",
+    "  orders.customer_name,",
+    "  orders.email,",
+    "  orders.phone,",
+    "  orders.phone_model,",
+    "  orders.house_flat,",
+    "  orders.area,",
+    "  orders.landmark,",
+    "  orders.city,",
+    "  orders.state,",
+    "  orders.pincode,",
+    "  orders.subtotal_paise,",
+    "  orders.payment_mode,",
+    "  orders.payment_status,",
+    "  orders.order_status,",
+    "  user_notification_preferences.whatsapp_enabled",
+    "FROM orders",
+    "LEFT JOIN user_notification_preferences",
+    "  ON user_notification_preferences.user_id = orders.user_id",
+    "WHERE orders.id = ?",
+    "LIMIT 1"
+  ].join("\n")).bind(orderId).first();
+
+  if (!order) {
+    return {
+      sent: false,
+      reason: "order_not_found"
+    };
+  }
+
+  const itemResult = await env.DB.prepare([
+    "SELECT product_name, unit_price_paise, quantity",
+    "FROM order_items",
+    "WHERE order_id = ?",
+    "ORDER BY id ASC"
+  ].join("\n")).bind(orderId).all();
+
+  const items = itemResult.results || [];
+  const marketingOptIn =
+    Number(order.whatsapp_enabled) === 1;
+
+  const contact = await syncMsg91Contact(env, {
+    name: order.customer_name,
+    email: order.email,
+    phone: order.phone,
+    marketingOptIn,
+    order,
+    items
+  });
+
+  const admin = await sendMsg91AdminOrderAlert(env, {
+    order,
+    items
+  });
+
+  let customer = {
+    sent: false,
+    reason: "customer_whatsapp_not_enabled"
+  };
+
+  if (
+    marketingOptIn &&
+    env.MSG91_CUSTOMER_ORDER_TEMPLATE_NAME
+  ) {
+    customer = await sendMsg91CustomerOrderUpdate(env, {
+      order,
+      status: status || order.order_status,
+      description
+    });
+  }
+
+  return {
+    sent: Boolean(admin.sent || customer.sent),
+    contact,
+    admin,
+    customer
   };
 }
