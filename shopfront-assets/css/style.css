@@ -1209,10 +1209,6 @@ body.home-page .site-search-result:hover,body.home-page .site-search-result:focu
 body.home-page .profile-panel{background:#fff;border-color:var(--line);border-radius:var(--radius);box-shadow:var(--shadow-lg)}
 body.home-page .profile-panel a{font-family:var(--ff-body);font-weight:500;color:var(--ink)!important}
 body.home-page .profile-panel a:hover{background:#eef0ff;color:var(--cobalt)!important}
-body.home-page #collection[style]{padding-top:clamp(64px,9vw,112px)!important}
-body.home-page .review{min-height:100%;padding:30px 28px}
-body.home-page .review-grid{align-items:stretch}
-body.home-page .review blockquote{margin-bottom:22px}
 body.home-page .site-footer{padding:clamp(56px,7vw,84px) 0 44px}
 body.home-page .footer-office-brand strong{font-family:var(--ff-display);font-size:1.12rem;font-weight:700}
 body.home-page .footer-office-brand small,body.home-page .footer-office-address>span:last-child{font-family:var(--ff-body);font-size:.82rem}
