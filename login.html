@@ -124,7 +124,7 @@
           <button class="auth-btn primary btn-e btn-cobalt" id="createAccount" type="submit" disabled>Create Account</button>
         </form>
         <form id="recoveryForm" class="auth-form" method="post" hidden>
-          <div class="auth-field"><label for="recoveryEmail">Registered Email Address</label><input class="auth-input" id="recoveryEmail" type="email" autocomplete="email" maxlength="254" required></div>
+          <div class="auth-field"><label id="recoveryIdentifierLabel" for="recoveryEmail">Registered Email Address</label><input class="auth-input" id="recoveryEmail" type="email" autocomplete="email" maxlength="254" placeholder="Enter registered email address" required></div>
           <button class="auth-btn btn-e btn-ghost" id="sendRecovery" type="button">Send Password Reset Code</button>
           <div class="auth-field" id="recoveryCodeField" hidden>
             <label for="recoveryCode">Verification Code</label>
@@ -173,7 +173,7 @@
     const destination = checkout ? '/index.html' : '/dashboard.html';
     const requestedMode = new URLSearchParams(location.search).get('mode');
     let mode = requestedMode === 'signup' ? 'signup' : 'login', method = 'email', busy = false;
-    let emailProof = null, phoneProof = null, emailChallenge = null, recoveryProof = null, recoveryChallenge = null;
+    let emailProof = null, phoneProof = null, emailChallenge = null, recoveryProof = null, recoveryChallenge = null, recoveryChannel = 'email';
     const emailValue = id => $(id).value.trim().toLowerCase();
     const phoneValue = id => $(id).value.trim();
     const validEmail = value => value.length <= 254 && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
@@ -258,6 +258,17 @@
     }
     function render() {
       const email = method === 'email';
+      const recoveryMobile = mode === 'recovery' && recoveryChannel === 'mobile';
+      const recoveryInput = $('recoveryEmail');
+      $('recoveryIdentifierLabel').textContent = recoveryMobile ? 'Registered Mobile Number' : 'Registered Email Address';
+      recoveryInput.type = recoveryMobile ? 'tel' : 'email';
+      recoveryInput.inputMode = recoveryMobile ? 'numeric' : 'email';
+      recoveryInput.autocomplete = recoveryMobile ? 'tel-national' : 'email';
+      recoveryInput.maxLength = recoveryMobile ? 10 : 254;
+      recoveryInput.placeholder = recoveryMobile ? 'Enter 10-digit mobile number' : 'Enter registered email address';
+      if (recoveryMobile) recoveryInput.setAttribute('pattern', '[6-9][0-9]{9}');
+      else recoveryInput.removeAttribute('pattern');
+      $('sendRecovery').textContent = recoveryMobile ? 'Verify Mobile Number' : 'Send Password Reset Code';
       $('authTitle').textContent = mode === 'signup' ? 'Create Account' : mode === 'recovery' ? 'Reset Password' : 'Welcome Back';
       $('authSubtitle').hidden = mode !== 'login';
       $('authSubtitle').textContent = checkout ? 'Sign in to continue your order.' : 'Sign in to continue your order.';
@@ -363,7 +374,7 @@
         message('Mobile verification could not load. Please try again later.', true); return;
       }
       run(() => new Promise((resolve, reject) => {
-        window.openMobileSignupOTP(result => {
+        window.openMobileSignupOTP(phone, result => {
           if (!validToken(result?.verificationToken) || result.phone !== phone || result.purpose !== 'signup') {
             reject(new Error('The verified number must match the number entered.')); return;
           }
@@ -410,17 +421,59 @@
       message('Account created. Please log in.');
     }
     $('forgotButton').addEventListener('click', () => {
-      const email = emailValue('loginEmail');
+      recoveryChannel = method === 'mobile' ? 'mobile' : 'email';
+      const value = recoveryChannel === 'mobile'
+        ? phoneValue('loginPhone')
+        : emailValue('loginEmail');
       changeMode('recovery');
-      if (validEmail(email)) $('recoveryEmail').value = email;
+      $('recoveryEmail').value = value;
+      render();
     });
     $('backToLogin').addEventListener('click', () => changeMode('login'));
-    $('recoveryEmail').addEventListener('input', () => {
+    $('recoveryEmail').addEventListener('input', event => {
+      if (recoveryChannel === 'mobile') {
+        event.target.value = event.target.value.replace(/\D/g, '').slice(0, 10);
+      }
       recoveryChallenge = null; recoveryProof = null;
       $('recoveryCodeField').hidden = true; $('resetFields').hidden = true;
       $('resetPassword').disabled = true; $('resetConfirm').disabled = true;
     });
     $('sendRecovery').addEventListener('click', () => run(async () => {
+      if (recoveryChannel === 'mobile') {
+        const phone = phoneValue('recoveryEmail');
+        if (!validPhone(phone)) throw new Error('Enter a valid 10-digit mobile number.');
+        if (typeof window.openMobileForgotPasswordOTP !== 'function') {
+          throw new Error('Mobile verification could not load. Please try again later.');
+        }
+        await new Promise((resolve, reject) => {
+          window.openMobileForgotPasswordOTP(
+            phone,
+            result => {
+              if (
+                result?.success !== true ||
+                result?.verified !== true ||
+                result?.purpose !== 'forgot_password' ||
+                result.phone !== phone ||
+                !validToken(result?.verificationToken)
+              ) {
+                reject(new Error('The verified number must match the number entered.'));
+                return;
+              }
+              recoveryChallenge = null;
+              recoveryProof = {phone,token:result.verificationToken};
+              $('recoveryCodeField').hidden = true;
+              $('resetFields').hidden = false;
+              $('resetPassword').disabled = false;
+              $('resetConfirm').disabled = false;
+              message('Mobile number verified. Create a new password.');
+              resolve();
+            },
+            error => reject(new Error(error || 'Mobile verification failed.'))
+          );
+        });
+        return;
+      }
+
       const email = emailValue('recoveryEmail');
       if (!validEmail(email)) throw new Error('Enter a valid email address.');
       const data = await api('forgot-password', {email});
@@ -431,6 +484,7 @@
       message('If an eligible account exists, a code has been requested.');
     }));
     $('verifyRecovery').addEventListener('click', () => run(async () => {
+      if (recoveryChannel !== 'email') throw new Error('Verify your mobile number first.');
       const otp = $('recoveryCode').value.trim();
       if (!recoveryChallenge || !/^\d{6}$/.test(otp)) throw new Error('Enter the six-digit code.');
       const data = await api('verify-otp', {email:recoveryChallenge.email,otp,challengeId:recoveryChallenge.id,purpose:'forgot_password'});
@@ -444,12 +498,36 @@
       event.preventDefault();
       run(async () => {
         const password = $('resetPassword').value;
-        if (!recoveryProof || recoveryProof.email !== emailValue('recoveryEmail')) throw new Error('Verify your email first.');
-        if (!validPassword(password) || password !== $('resetConfirm').value) throw new Error('Use matching passwords of 8 to 128 characters.');
-        const email = recoveryProof.email;
-        await api('reset-password', {email,newPassword:password,verificationToken:recoveryProof.token});
-        $('recoveryForm').reset(); $('recoveryEmail').dispatchEvent(new Event('input'));
-        mode = 'login'; method = 'email'; render(); $('loginEmail').value = email;
+        const identifier = recoveryChannel === 'mobile'
+          ? phoneValue('recoveryEmail')
+          : emailValue('recoveryEmail');
+        const proofKey = recoveryChannel === 'mobile' ? 'phone' : 'email';
+        if (!recoveryProof || recoveryProof[proofKey] !== identifier) {
+          throw new Error(recoveryChannel === 'mobile'
+            ? 'Verify your mobile number first.'
+            : 'Verify your email first.');
+        }
+        if (!validPassword(password) || password !== $('resetConfirm').value) {
+          throw new Error('Use matching passwords of 8 to 128 characters.');
+        }
+        const nextMethod = recoveryChannel;
+        if (nextMethod === 'mobile') {
+          await api('reset-mobile-password', {
+            phone: identifier,
+            newPassword: password,
+            verificationToken: recoveryProof.token
+          });
+        } else {
+          await api('reset-password', {
+            email: identifier,
+            newPassword: password,
+            verificationToken: recoveryProof.token
+          });
+        }
+        $('recoveryForm').reset();
+        $('recoveryEmail').dispatchEvent(new Event('input'));
+        mode = 'login'; method = nextMethod; render();
+        $(nextMethod === 'mobile' ? 'loginPhone' : 'loginEmail').value = identifier;
         message('Password reset successfully. Please log in.');
       });
     });
