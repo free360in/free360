@@ -1,0 +1,5 @@
+/components/shared-header.html
+  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
+
+/components/shared-footer.html
+  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
