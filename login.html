@@ -93,6 +93,7 @@
           </div>
           <div class="auth-actions"><button class="auth-link" id="forgotButton" type="button">Forgot Password?</button></div>
           <button class="auth-btn primary btn-e btn-cobalt" type="submit">Login</button>
+          <button class="auth-btn btn-e btn-ghost" id="mobileOtpLoginButton" type="button" hidden>Login with OTP</button>
         </form>
         <form id="signupForm" class="auth-form" method="post" hidden>
           <div class="auth-field" id="signupEmailField">
@@ -163,7 +164,7 @@
     <a class="text-white" href="/about.html">About</a><a class="text-white" href="/contact.html">Contact</a>
     <a class="text-white" href="/privacy-policy.html">Privacy Policy</a>
   </footer>
-  <script src="/mobile-otp.js"></script>
+  <script src="/website-mobile-otp.js?v=1"></script>
   
   <script>
     'use strict';
@@ -192,6 +193,7 @@
       $('verifyEmail').disabled = busy;
       $('verifyPhone').disabled = busy || Boolean(phoneProof);
       document.querySelectorAll('button').forEach(button => {
+        if (button.closest('.website-mobile-otp-dialog')) return;
         if (!['createAccount','sendEmailCode','verifyEmail','verifyPhone'].includes(button.id)) {
           button.disabled = busy || Boolean(button.dataset.provider && !socialRoutes[button.dataset.provider]);
         }
@@ -236,7 +238,7 @@
     async function run(action) {
       if (busy) return;
       busy = true;
-      document.querySelectorAll('input').forEach(input => {
+      document.querySelectorAll('input:not(.website-mobile-otp-input)').forEach(input => {
         if (input.type === 'checkbox') input.disabled = true;
         else input.readOnly = true;
       });
@@ -245,7 +247,7 @@
       try { await action(); } catch (error) { message(error.message || 'Something went wrong.', true); }
       finally {
         busy = false;
-        document.querySelectorAll('input').forEach(input => {
+        document.querySelectorAll('input:not(.website-mobile-otp-input)').forEach(input => {
           if (input.type === 'checkbox') input.disabled = false;
           else input.readOnly = false;
         });
@@ -273,6 +275,7 @@
       $('authSubtitle').hidden = mode !== 'login';
       $('authSubtitle').textContent = checkout ? 'Sign in to continue your order.' : 'Sign in to continue your order.';
       $('loginForm').querySelector('button[type=submit]').textContent = checkout ? 'Sign In & Continue Checkout' : 'Login';
+      $('mobileOtpLoginButton').hidden = mode !== 'login' || method !== 'mobile';
       $('authTabs').hidden = mode === 'recovery';
       $('socialSection').hidden = mode === 'recovery';
       $('authMethods').hidden = mode === 'recovery';
@@ -346,6 +349,45 @@
         document.querySelector('[data-toggle="loginPassword"]').textContent = 'Show';
       });
     });
+    $('mobileOtpLoginButton').addEventListener('click', () => {
+      const phone = phoneValue('loginPhone');
+      if (!validPhone(phone)) {
+        message('Enter a valid 10-digit mobile number.', true);
+        return;
+      }
+      if (typeof window.openWebsiteMobileLoginOTP !== 'function') {
+        message('Mobile verification could not load. Please try again later.', true);
+        return;
+      }
+      run(() => new Promise((resolve, reject) => {
+        window.openWebsiteMobileLoginOTP(
+          phone,
+          async result => {
+            try {
+              if (
+                result?.success !== true ||
+                result?.verified !== true ||
+                result?.purpose !== 'login' ||
+                result.phone !== phone ||
+                !validToken(result.verificationToken)
+              ) {
+                throw new Error('The verified number must match the number entered.');
+              }
+              await api('login-mobile-otp', {
+                phone,
+                verificationToken: result.verificationToken
+              });
+              await finishLogin();
+              resolve();
+            } catch (error) {
+              reject(error);
+            }
+          },
+          error => reject(new Error(error || 'Mobile verification failed.'))
+        );
+      }));
+    });
+
     async function sendEmailCode() {
       await run(async () => {
         const email = emailValue('signupEmail');
@@ -370,11 +412,11 @@
     $('verifyPhone').addEventListener('click', () => {
       const phone = phoneValue('signupPhone');
       if (!validPhone(phone)) { message('Enter a valid 10-digit mobile number.', true); return; }
-      if (typeof window.openMobileSignupOTP !== 'function') {
+      if (typeof window.openWebsiteMobileSignupOTP !== 'function') {
         message('Mobile verification could not load. Please try again later.', true); return;
       }
       run(() => new Promise((resolve, reject) => {
-        window.openMobileSignupOTP(phone, result => {
+        window.openWebsiteMobileSignupOTP(phone, result => {
           if (!validToken(result?.verificationToken) || result.phone !== phone || result.purpose !== 'signup') {
             reject(new Error('The verified number must match the number entered.')); return;
           }
@@ -442,11 +484,11 @@
       if (recoveryChannel === 'mobile') {
         const phone = phoneValue('recoveryEmail');
         if (!validPhone(phone)) throw new Error('Enter a valid 10-digit mobile number.');
-        if (typeof window.openMobileForgotPasswordOTP !== 'function') {
+        if (typeof window.openWebsiteMobileForgotPasswordOTP !== 'function') {
           throw new Error('Mobile verification could not load. Please try again later.');
         }
         await new Promise((resolve, reject) => {
-          window.openMobileForgotPasswordOTP(
+          window.openWebsiteMobileForgotPasswordOTP(
             phone,
             result => {
               if (
