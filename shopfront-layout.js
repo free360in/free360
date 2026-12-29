@@ -69,7 +69,7 @@
   var sharedStyle = document.querySelector('link[rel="stylesheet"][href*="/shared-layout.css"]');
   setCanonicalStyle(/\/shopfront-assets\/css\/style\.css(?:[?#]|$)/i,'/shopfront-assets/css/style.css?v=7ddb4eb',sharedStyle);
   setCanonicalStyle(/\/shared-layout\.css(?:[?#]|$)/i,'/shared-layout.css?v=global-14');
-  setCanonicalStyle(/\/main-menu\.css(?:[?#]|$)/i,'/main-menu.css?v=shopfront-drawer-28');
+  setCanonicalStyle(/\/main-menu\.css(?:[?#]|$)/i,'/main-menu.css?v=shopfront-drawer-29');
   if (!document.querySelector('link[href*="fonts.googleapis.com/css2"]')) {
     ensureStyle('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=DM+Mono:wght@400;500&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap');
   }
