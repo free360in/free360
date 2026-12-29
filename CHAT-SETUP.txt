@@ -1,0 +1,32 @@
+FREE360 WEBSITE CHAT SETUP
+
+This feature adds:
+- Website customer chat stored in D1.
+- An unread notification button that appears only when an admin message is unread.
+- The notification disappears after the customer opens the chat and the message is marked read.
+- An admin page at /admin-chat.html.
+
+REQUIRED ONE-TIME CLOUDFLARE SETUP
+
+1. Apply the new D1 migration to the production database:
+   npx wrangler d1 migrations apply free360-orders --remote
+
+2. Create a Cloudflare Pages secret/environment variable:
+   Name: CHAT_ADMIN_KEY
+   Value: choose a long random private key (at least 20 characters)
+
+3. Configure CHAT_ADMIN_KEY for the Production environment of the FREE360 Pages project.
+   Do not put this value in GitHub, HTML, JavaScript or chat messages.
+
+4. Open:
+   https://free360.in/admin-chat.html
+
+5. Enter the same CHAT_ADMIN_KEY and press Connect.
+
+HOW IT WORKS
+
+- Customer messages are saved in the website D1 database.
+- Admin sends a message from the protected admin page.
+- The customer sees the small notification button and red unread count.
+- After opening the chat, the customer notification is cleared.
+- Normal WhatsApp Business app replies are not automatically synchronized to this website chat. WhatsApp API/webhook integration is a separate step.
