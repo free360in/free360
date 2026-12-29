@@ -105,6 +105,7 @@ export async function syncMsg91Contact(
     email,
     phone,
     marketingOptIn = false,
+    smsMarketingOptIn = false,
     order = null,
     items = [],
     attributes = {}
@@ -132,7 +133,8 @@ export async function syncMsg91Contact(
   const input = {
     contact_id: normalizedPhone,
     phone: normalizedPhone,
-    whatsapp_marketing_opt_in: marketingOptIn ? "yes" : "no"
+    whatsapp_marketing_opt_in: marketingOptIn ? "yes" : "no",
+    sms_marketing_opt_in: smsMarketingOptIn ? "yes" : "no"
   };
 
   const safeName = clean(name, 120);
