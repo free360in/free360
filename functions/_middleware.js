@@ -87,7 +87,7 @@ export async function onRequest(context) {
     path.startsWith("/product-");
 
   const PUBLIC_PAGE_CACHE =
-    "public, max-age=60, stale-while-revalidate=86400";
+    "public, max-age=60, stale-while-revalidate=300";
 
   // ==========================================
   // ALLOW NORMAL WEBSITE REQUESTS
