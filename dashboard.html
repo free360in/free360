@@ -897,8 +897,11 @@ async function initialize() {
     $('loadingScreen').hidden = true;
     $('dashboard').hidden = false;
 
-    // Show the authenticated shell immediately; overview stats hydrate in the background.
-    void openSection('overview');
+    // Keep the dashboard at the page top so Welcome is the first visible block.
+    // The overview section is intentionally empty; hydrate its stats without auto-scrolling
+    // past the welcome/profile header into the sidebar.
+    window.scrollTo({ top: 0, behavior: 'auto' });
+    void loadOverview();
 
   } catch (error) {
     $('loadingScreen').hidden = true;
