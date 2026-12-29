@@ -862,6 +862,119 @@ body.free360-shared-page:not(.home-page) .order-updates-status{
     width:100%;
   }
 }
+.track-account-prompt{
+  margin:0 0 20px;
+  padding:18px;
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  background:var(--paper);
+}
+.track-account-prompt strong{
+  display:block;
+  margin-bottom:6px;
+  color:var(--ink);
+}
+.track-account-prompt p{
+  margin:0 0 14px;
+  color:var(--ink-soft);
+}
+.account-orders-list{
+  display:grid;
+  gap:14px;
+}
+.account-order-card,
+.account-order-detail{
+  padding:clamp(18px,3vw,26px);
+}
+.account-order-card{
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  background:var(--white);
+  box-shadow:var(--shadow-sm);
+}
+.account-order-card.is-latest{
+  border-color:rgba(39,67,230,.35);
+}
+.account-order-card-top{
+  display:flex;
+  align-items:flex-start;
+  justify-content:space-between;
+  gap:16px;
+}
+.account-order-card-top>div{
+  display:grid;
+  gap:4px;
+}
+.account-order-card-top small{
+  color:var(--ink-soft);
+}
+.account-order-summary{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:10px;
+  margin:18px 0 10px;
+}
+.account-order-row{
+  display:flex;
+  justify-content:space-between;
+  gap:16px;
+  padding:10px 0;
+  border-bottom:1px solid var(--line);
+}
+.account-order-row strong{
+  color:var(--ink);
+}
+.account-order-row span{
+  color:var(--ink-soft);
+  text-align:right;
+}
+.account-order-items{
+  margin:10px 0 16px;
+  color:var(--ink-soft);
+}
+.account-order-detail{
+  margin-top:20px;
+}
+.account-order-detail h2{
+  margin-top:0!important;
+}
+.account-order-detail h3{
+  margin-top:24px!important;
+}
+.account-order-timeline{
+  display:grid;
+  gap:10px;
+  margin:0;
+  padding:0;
+  list-style:none;
+}
+.account-order-timeline li{
+  display:grid;
+  gap:3px;
+  padding:12px 14px;
+  border-left:3px solid var(--line);
+  background:var(--paper);
+}
+.account-order-timeline li.current{
+  border-left-color:var(--cobalt);
+}
+.account-order-timeline li.completed{
+  border-left-color:#2a9d5b;
+}
+.account-order-timeline li.pending{
+  opacity:.7;
+}
+.account-order-timeline small{
+  color:var(--ink-soft);
+}
+@media (max-width:600px){
+  .account-order-summary{
+    grid-template-columns:1fr;
+  }
+  .account-order-card-top{
+    flex-direction:column;
+  }
+}
 body.free360-shared-page:not(.home-page) .cart-items{
   min-width:0;
 }
