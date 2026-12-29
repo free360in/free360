@@ -131,12 +131,6 @@ export async function onRequestPost({ request, env }) {
       }, 401);
     }
 
-    if (!user) {
-      return json({
-        error: "Unable to complete mobile login."
-      }, 401);
-    }
-
     // GENERATE SECURE SESSION
 
     const sessionId = generateId();
