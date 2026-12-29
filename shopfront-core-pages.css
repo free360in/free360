@@ -914,3 +914,23 @@ body.shopfront-core-page #dashboard .pagination{
 body.shopfront-core-page:not(.home-page) > main > section.shell.section-tight:has(.pd-grid) {
   padding-top: clamp(28px, 4vw, 48px);
 }
+
+
+/* Shopfront split columns: size text cards to their content. */
+body.shopfront-core-page:not(.home-page) .page-content .row:has(>.col-lg-6,>.col-md-6){
+  align-items:start;
+}
+body.shopfront-core-page:not(.home-page) .page-content .row> :is(.col-lg-6,.col-md-6) > .card-p{
+  height:auto;
+}
+body.shopfront-core-page:not(.home-page) .shopfront-split-grid{
+  align-items:start;
+}
+body.shopfront-core-page:not(.home-page) .shopfront-split-card{
+  display:block;
+  align-self:start;
+}
+body.shopfront-core-page:not(.home-page) .shopfront-split-card>.card-p{
+  height:auto;
+  min-height:0;
+}
