@@ -1008,3 +1008,17 @@ body.shopfront-core-page #dashboard .account-shortcut .shortcut-icon{
     margin-bottom:4px;
   }
 }
+
+
+/* Dashboard overview: stats strip directly below the shared header. */
+body.shopfront-core-page:not(.home-page) #dashboard:not([hidden]){
+  padding-top:clamp(12px,2.5vw,28px);
+}
+body.shopfront-core-page #dashboard #section-overview{
+  display:flex;
+  flex-direction:column;
+}
+body.shopfront-core-page #dashboard #section-overview > .stats{
+  order:-1;
+  margin:0 0 clamp(22px,3vw,34px);
+}
