@@ -195,17 +195,33 @@
       }
 
       function openConversation(item){
-        activeId=item.id;
-        activeConversation=item;
-        title.textContent=(item.fullName||"Customer")+" · "+(item.phone||item.email||"");
-        messageInput.disabled=false;
-        sendButton.disabled=false;
-        return call("POST","",{action:"read",conversationId:activeId}).then(function(){
-          return call("GET","?conversationId="+encodeURIComponent(activeId));
-        }).then(function(data){
-          if(!data.success){setStatus(data.error||"Chat load nahi hua.");return;}
-          renderMessages(data.messages||[]);
-          loadList();
+        function loadOpenedConversation(){
+          activeConversation=item;
+          title.textContent=(item.fullName||"Customer")+" - "+(item.phone||item.email||"");
+          messageInput.disabled=false;
+          sendButton.disabled=false;
+          return call("POST","",{action:"read",conversationId:activeId}).then(function(){
+            return call("GET","?conversationId="+encodeURIComponent(activeId));
+          }).then(function(data){
+            if(!data.success){setStatus(data.error||"Chat load nahi hua.");return;}
+            renderMessages(data.messages||[]);
+            loadList();
+          });
+        }
+
+        if(item.id){
+          activeId=item.id;
+          return loadOpenedConversation();
+        }
+
+        return call("POST","",{action:"open",userId:item.userId}).then(function(data){
+          if(!data.success){
+            setStatus(data.error||"Chat start nahi hua.");
+            return;
+          }
+          activeId=data.conversationId;
+          item.id=activeId;
+          return loadOpenedConversation();
         });
       }
 
