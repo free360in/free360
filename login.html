@@ -164,7 +164,8 @@
     <a class="text-white" href="/about.html">About</a><a class="text-white" href="/contact.html">Contact</a>
     <a class="text-white" href="/privacy-policy.html">Privacy Policy</a>
   </footer>
-  <script src="/website-mobile-otp.js?v=2"></script>
+  <script src="/website-mobile-otp.js?v=3"></script>
+  <script src="/mobile-otp.js?v=3"></script>
   
   <script>
     'use strict';
@@ -355,36 +356,68 @@
         message('Enter a valid 10-digit mobile number.', true);
         return;
       }
-      if (typeof window.openWebsiteMobileLoginOTP !== 'function') {
+      if (
+        typeof window.openWebsiteMobileLoginOTP !== 'function' &&
+        typeof window.openMobileLoginOTP !== 'function'
+      ) {
         message('Mobile verification could not load. Please try again later.', true);
         return;
       }
       run(() => new Promise((resolve, reject) => {
-        window.openWebsiteMobileLoginOTP(
-          phone,
-          async result => {
-            try {
-              if (
-                result?.success !== true ||
-                result?.verified !== true ||
-                result?.purpose !== 'login' ||
-                result.phone !== phone ||
-                !validToken(result.verificationToken)
-              ) {
-                throw new Error('The verified number must match the number entered.');
-              }
-              await api('login-mobile-otp', {
-                phone,
-                verificationToken: result.verificationToken
-              });
-              await finishLogin();
-              resolve();
-            } catch (error) {
-              reject(error);
+        const completeLogin = async result => {
+          try {
+            if (
+              result?.success !== true ||
+              result?.verified !== true ||
+              result?.purpose !== 'login' ||
+              result.phone !== phone ||
+              !validToken(result.verificationToken)
+            ) {
+              throw new Error('The verified number must match the number entered.');
             }
-          },
-          error => reject(new Error(error || 'Mobile verification failed.'))
-        );
+            await api('login-mobile-otp', {
+              phone,
+              verificationToken: result.verificationToken
+            });
+            await finishLogin();
+            resolve();
+          } catch (error) {
+            reject(error);
+          }
+        };
+
+        const openProviderLogin = () => {
+          if (typeof window.openMobileLoginOTP !== 'function') {
+            reject(new Error('Mobile verification could not load. Please try again later.'));
+            return;
+          }
+          window.openMobileLoginOTP(
+            phone,
+            completeLogin,
+            error => reject(new Error(error || 'Mobile verification failed.'))
+          );
+        };
+
+        if (typeof window.openWebsiteMobileLoginOTP === 'function') {
+          window.openWebsiteMobileLoginOTP(
+            phone,
+            completeLogin,
+            error => {
+              const text = String(error || '');
+              if (
+                text === 'Unable to send OTP.' &&
+                typeof window.openMobileLoginOTP === 'function'
+              ) {
+                document.getElementById('free360WebsiteMobileOtp')?.close();
+                openProviderLogin();
+                return;
+              }
+              reject(new Error(text || 'Mobile verification failed.'));
+            }
+          );
+        } else {
+          openProviderLogin();
+        }
       }));
     });
 
