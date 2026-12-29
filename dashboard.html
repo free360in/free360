@@ -22,6 +22,62 @@
   
   <link rel="stylesheet" href="/shared-layout.css?v=global-14">
   <script src="/shopfront-layout.js?v=global-34" defer></script>
+  <style id="dashboard-shortcut-inline">
+    /* Inline dashboard shortcut lock: four equal boxes with colored SVG icons. */
+    body.free360-shared-page #dashboard .dashboard-account-shortcuts{
+      display:grid!important;
+      grid-template-columns:repeat(4,minmax(0,1fr))!important;
+      gap:6px!important;
+      width:100%!important;
+      margin:0!important;
+    }
+    body.free360-shared-page #dashboard .account-shortcut{
+      appearance:none!important;
+      -webkit-appearance:none!important;
+      display:flex!important;
+      flex-direction:column!important;
+      align-items:center!important;
+      justify-content:center!important;
+      box-sizing:border-box!important;
+      min-width:0!important;
+      min-height:68px!important;
+      padding:8px 3px!important;
+      border:1px solid var(--line,#e3ded4)!important;
+      border-radius:10px!important;
+      background:var(--white,#fff)!important;
+      color:var(--ink,#17181d)!important;
+      font:600 .67rem/1.15 var(--ff-body,system-ui,sans-serif)!important;
+      text-align:center!important;
+      cursor:pointer;
+    }
+    body.free360-shared-page #dashboard .account-shortcut .shortcut-icon{
+      display:block!important;
+      width:24px!important;
+      height:24px!important;
+      margin:0 0 5px!important;
+      font-size:0!important;
+      line-height:1!important;
+    }
+    body.free360-shared-page #dashboard .account-shortcut .shortcut-icon svg{
+      display:block!important;
+      width:24px!important;
+      height:24px!important;
+      fill:none!important;
+      stroke:currentColor!important;
+      stroke-width:1.9!important;
+      stroke-linecap:round!important;
+      stroke-linejoin:round!important;
+    }
+    body.free360-shared-page #dashboard .account-shortcut .shortcut-icon--orders{color:#f26b38!important;}
+    body.free360-shared-page #dashboard .account-shortcut .shortcut-icon--profile{color:#2864e8!important;}
+    body.free360-shared-page #dashboard .account-shortcut .shortcut-icon--security{color:#18a889!important;}
+    body.free360-shared-page #dashboard .account-shortcut .shortcut-icon--notifications{color:#f2a51a!important;}
+    @media(max-width:620px){
+      body.free360-shared-page #dashboard .dashboard-account-shortcuts{
+        grid-template-columns:repeat(4,minmax(0,1fr))!important;
+      }
+    }
+  </style>
 </head>
 
 <body class="shopfront-core-page">
@@ -87,19 +143,19 @@
 
     <div class="dashboard-account-shortcuts" aria-label="Account shortcuts">
       <button class="account-shortcut" type="button" data-section="orders">
-        <span class="shortcut-icon" aria-hidden="true">📦</span>
+        <span class="shortcut-icon shortcut-icon--orders" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7.5 12 3l9 4.5v9L12 21l-9-4.5v-9Z"/><path d="m3 7.5 9 4.5 9-4.5M12 12v9M7.5 5.25 16.5 9.75"/></svg></span>
         <span>Orders</span>
       </button>
       <button class="account-shortcut" type="button" data-section="profile">
-        <span class="shortcut-icon" aria-hidden="true">👤</span>
+        <span class="shortcut-icon shortcut-icon--profile" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7.5" r="3.5"/><path d="M5 21a7 7 0 0 1 14 0"/></svg></span>
         <span>Profile</span>
       </button>
       <button class="account-shortcut" type="button" data-section="security">
-        <span class="shortcut-icon" aria-hidden="true">🛡️</span>
+        <span class="shortcut-icon shortcut-icon--security" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 20 6v5c0 5.2-3.4 8.4-8 10-4.6-1.6-8-4.8-8-10V6l8-3Z"/><path d="m8.5 12 2.2 2.2 4.8-5"/></svg></span>
         <span>Security</span>
       </button>
       <button class="account-shortcut" type="button" data-section="notifications">
-        <span class="shortcut-icon" aria-hidden="true">🔔</span>
+        <span class="shortcut-icon shortcut-icon--notifications" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 9a6 6 0 1 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9Z"/><path d="M10 21h4"/></svg></span>
         <span>Notifications</span>
       </button>
     </div>
