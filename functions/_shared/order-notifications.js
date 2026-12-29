@@ -6,6 +6,11 @@ import {
   syncMsg91Contact
 } from "./msg91-whatsapp.js";
 
+import {
+  sendMsg91AdminSmsAlert,
+  sendMsg91CustomerSmsUpdate
+} from "./msg91-sms.js";
+
 const STATUS_NAMES = Object.freeze({
   awaiting_payment: "Awaiting Payment",
   confirmed: "Order Confirmed",
@@ -215,6 +220,7 @@ export async function sendOrderWhatsAppNotification(
     "  orders.payment_mode,",
     "  orders.payment_status,",
     "  orders.order_status,",
+    "  user_notification_preferences.sms_enabled,",
     "  user_notification_preferences.whatsapp_enabled",
     "FROM orders",
     "LEFT JOIN user_notification_preferences",
@@ -246,11 +252,18 @@ export async function sendOrderWhatsAppNotification(
     email: order.email,
     phone: order.phone,
     marketingOptIn,
+    smsMarketingOptIn:
+      Number(order.sms_enabled) === 1,
     order,
     items
   });
 
   const admin = await sendMsg91AdminOrderAlert(env, {
+    order,
+    items
+  });
+
+  const adminSms = await sendMsg91AdminSmsAlert(env, {
     order,
     items
   });
@@ -271,10 +284,33 @@ export async function sendOrderWhatsAppNotification(
     });
   }
 
+  let customerSms = {
+    sent: false,
+    reason: "customer_sms_not_enabled"
+  };
+
+  if (
+    Number(order.sms_enabled) === 1 &&
+    env.MSG91_CUSTOMER_SMS_TEMPLATE_ID
+  ) {
+    customerSms = await sendMsg91CustomerSmsUpdate(env, {
+      order,
+      status: status || order.order_status,
+      description
+    });
+  }
+
   return {
-    sent: Boolean(admin.sent || customer.sent),
+    sent: Boolean(
+      admin.sent ||
+      adminSms.sent ||
+      customer.sent ||
+      customerSms.sent
+    ),
     contact,
     admin,
-    customer
+    adminSms,
+    customer,
+    customerSms
   };
 }
