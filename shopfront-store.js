@@ -2383,6 +2383,212 @@ pincodeInput?.addEventListener(
 // PAYMENT SUCCESS PAGE
 // =========================================
 
+
+function renderOrderUpdateChoice() {
+  const page = $('#thankYouPage');
+  const card = page?.querySelector('.order-confirmation-card');
+
+  if (!card) return;
+
+  $('#thankYouNotifications')?.remove();
+
+  const panel = document.createElement('section');
+
+  panel.id = 'thankYouNotifications';
+  panel.className = 'order-updates-choice';
+  panel.setAttribute(
+    'aria-labelledby',
+    'thankYouNotificationsTitle'
+  );
+
+  panel.innerHTML = [
+    '<span class="eyebrow">Order updates</span>',
+    '<h2 id="thankYouNotificationsTitle">Where do you want to receive updates?</h2>',
+    '<p>Choose how you want to receive future order status updates. You can change this later from Account &gt; Notifications.</p>',
+    '<div class="order-updates-options">',
+    '  <label class="order-updates-option" for="thankYouEmailUpdates">',
+    '    <input type="checkbox" id="thankYouEmailUpdates">',
+    '    <span><strong>Email</strong><small id="thankYouEmailNote">Checking availability...</small></span>',
+    '  </label>',
+    '  <label class="order-updates-option is-disabled" for="thankYouSmsUpdates">',
+    '    <input type="checkbox" id="thankYouSmsUpdates" disabled>',
+    '    <span><strong>SMS</strong><small id="thankYouSmsNote">Checking availability...</small></span>',
+    '  </label>',
+    '  <label class="order-updates-option is-disabled" for="thankYouWhatsAppUpdates">',
+    '    <input type="checkbox" id="thankYouWhatsAppUpdates" disabled>',
+    '    <span><strong>WhatsApp</strong><small id="thankYouWhatsAppNote">Checking availability...</small></span>',
+    '  </label>',
+    '</div>',
+    '<div class="order-updates-actions">',
+    '  <button class="btn-e btn-cobalt" id="saveThankYouUpdates" type="button" disabled>Save update preferences</button>',
+    '  <p class="order-updates-status" id="thankYouUpdatesStatus" role="status" aria-live="polite"></p>',
+    '</div>'
+  ].join('');
+
+  const actionRow =
+    card.querySelector('a[href="track-order.html"]')?.parentElement;
+
+  if (actionRow) {
+    card.insertBefore(panel, actionRow);
+  } else {
+    card.append(panel);
+  }
+
+  const email = $('#thankYouEmailUpdates');
+  const sms = $('#thankYouSmsUpdates');
+  const whatsapp = $('#thankYouWhatsAppUpdates');
+
+  const emailNote = $('#thankYouEmailNote');
+  const smsNote = $('#thankYouSmsNote');
+  const whatsappNote = $('#thankYouWhatsAppNote');
+
+  const save = $('#saveThankYouUpdates');
+  const status = $('#thankYouUpdatesStatus');
+
+  const setChannel = (
+    input,
+    note,
+    option,
+    ready,
+    checked,
+    readyText,
+    unavailableText
+  ) => {
+    input.disabled = !ready;
+    input.checked = ready && checked;
+    option.classList.toggle('is-disabled', !ready);
+    note.textContent = ready ? readyText : unavailableText;
+  };
+
+  let loaded = false;
+
+  fetch('/api/auth/notification-preferences', {
+    method: 'GET',
+    credentials: 'same-origin',
+    cache: 'no-store',
+    headers: {
+      Accept: 'application/json'
+    }
+  })
+    .then(async response => {
+      const data = await response.json().catch(() => ({}));
+
+      if (!response.ok || data.success === false) {
+        throw new Error(
+          data.error || 'Notification preferences are unavailable.'
+        );
+      }
+
+      const preferences = data.preferences || {};
+      const eligibility = data.eligibility || {};
+      const availability = data.deliveryAvailability || {};
+
+      const emailReady =
+        eligibility.email === true &&
+        availability.email === true;
+
+      const smsReady =
+        eligibility.sms === true &&
+        availability.sms === true;
+
+      const whatsappReady =
+        eligibility.whatsapp === true &&
+        availability.whatsapp === true;
+
+      setChannel(
+        email,
+        emailNote,
+        email.closest('.order-updates-option'),
+        emailReady,
+        preferences.emailEnabled === true,
+        'Verified email · Available',
+        eligibility.email === true
+          ? 'Email delivery currently unavailable'
+          : 'Verified email required'
+      );
+
+      setChannel(
+        sms,
+        smsNote,
+        sms.closest('.order-updates-option'),
+        smsReady,
+        preferences.smsEnabled === true,
+        'Verified mobile · Available',
+        eligibility.sms === true
+          ? 'SMS delivery currently unavailable'
+          : 'Verified mobile required'
+      );
+
+      setChannel(
+        whatsapp,
+        whatsappNote,
+        whatsapp.closest('.order-updates-option'),
+        whatsappReady,
+        preferences.whatsappEnabled === true,
+        'WhatsApp · Available',
+        'WhatsApp verification/provider required'
+      );
+
+      loaded = true;
+      save.disabled = false;
+      status.textContent =
+        'Select one or more channels, then save your preference.';
+    })
+    .catch(() => {
+      status.textContent =
+        'You can choose update channels later from Account > Notifications.';
+    });
+
+  save.addEventListener('click', async () => {
+    if (!loaded) return;
+
+    save.disabled = true;
+    status.textContent = 'Saving your update preference...';
+
+    try {
+      const response = await fetch(
+        '/api/auth/notification-preferences',
+        {
+          method: 'POST',
+          credentials: 'same-origin',
+          cache: 'no-store',
+          headers: {
+            Accept: 'application/json',
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify({
+            emailEnabled:
+              !email.disabled && email.checked,
+            smsEnabled:
+              !sms.disabled && sms.checked,
+            whatsappEnabled:
+              !whatsapp.disabled && whatsapp.checked
+          })
+        }
+      );
+
+      const data = await response.json().catch(() => ({}));
+
+      if (!response.ok || data.success === false) {
+        throw new Error(
+          data.error || 'Could not save update preferences.'
+        );
+      }
+
+      status.textContent =
+        'Saved. Future order status updates will use your selected channels.';
+
+    } catch (error) {
+      status.textContent =
+        error.message || 'Could not save update preferences.';
+
+    } finally {
+      save.disabled = false;
+    }
+  });
+}
+
+
 function showThankYou(
   verification,
   orderData,
@@ -2471,6 +2677,8 @@ function showThankYou(
   });
 
   page.hidden = false;
+
+  renderOrderUpdateChoice();
 
   window.scrollTo({
     top: 0,

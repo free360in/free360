@@ -788,6 +788,80 @@ body.free360-shared-page:not(.home-page) .product-meta-row{
 body.free360-shared-page:not(.home-page) .order-confirmation-card{
   margin-top:0;
 }
+body.free360-shared-page:not(.home-page) .order-updates-choice{
+  margin:24px 0;
+  padding:clamp(18px,3vw,24px);
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  background:var(--paper);
+}
+body.free360-shared-page:not(.home-page) .order-updates-choice h2{
+  margin:0 0 8px!important;
+  font-size:clamp(1.35rem,3vw,2rem)!important;
+  letter-spacing:-.03em;
+}
+body.free360-shared-page:not(.home-page) .order-updates-choice>p{
+  margin:0;
+  color:var(--ink-soft);
+}
+body.free360-shared-page:not(.home-page) .order-updates-options{
+  display:grid;
+  gap:10px;
+  margin:18px 0;
+}
+body.free360-shared-page:not(.home-page) .order-updates-option{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  margin:0;
+  padding:13px 14px;
+  border:1px solid var(--line);
+  border-radius:12px;
+  background:var(--white);
+  cursor:pointer;
+}
+body.free360-shared-page:not(.home-page) .order-updates-option.is-disabled{
+  opacity:.55;
+  cursor:not-allowed;
+}
+body.free360-shared-page:not(.home-page) .order-updates-option input{
+  width:18px;
+  min-width:18px;
+  min-height:18px;
+  margin:0;
+  accent-color:var(--cobalt);
+}
+body.free360-shared-page:not(.home-page) .order-updates-option span{
+  display:grid;
+  gap:3px;
+}
+body.free360-shared-page:not(.home-page) .order-updates-option small{
+  color:var(--ink-soft);
+}
+body.free360-shared-page:not(.home-page) .order-updates-actions{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:12px;
+}
+body.free360-shared-page:not(.home-page) .order-updates-actions .btn-e{
+  width:auto;
+  min-height:44px;
+}
+body.free360-shared-page:not(.home-page) .order-updates-status{
+  margin:0!important;
+  color:var(--ink-soft);
+  font-size:.9rem;
+}
+@media (max-width:600px){
+  body.free360-shared-page:not(.home-page) .order-updates-actions{
+    align-items:stretch;
+    flex-direction:column;
+  }
+  body.free360-shared-page:not(.home-page) .order-updates-actions .btn-e{
+    width:100%;
+  }
+}
 body.free360-shared-page:not(.home-page) .cart-items{
   min-width:0;
 }

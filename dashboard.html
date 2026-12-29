@@ -915,6 +915,24 @@ async function openSection(name) {
       );
     });
 
+  window.requestAnimationFrame(() => {
+    const headerHeight =
+      document.querySelector('.site-header')?.getBoundingClientRect().height || 0;
+
+    const top = Math.max(
+      0,
+      target.getBoundingClientRect().top +
+      window.scrollY -
+      headerHeight -
+      16
+    );
+
+    window.scrollTo({
+      top,
+      behavior: 'smooth'
+    });
+  });
+
   try {
     if (name === 'overview') {
       await loadOverview();
