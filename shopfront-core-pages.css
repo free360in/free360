@@ -116,7 +116,7 @@ body.shopfront-core-page:not(.home-page) :is(main,#dashboard,.free360-test-page>
   display:block;
   margin:0 0 7px;
   color:var(--ink);
-  font:600 .88rem/1.4 var(--ff-body);
+  font:600 .95rem/1.4 var(--ff-body);
 }
 body.shopfront-core-page:not(.home-page) :is(.btn-e,.btn-primary,.auth-btn.primary,.track-page-card button[type=submit]):not(.delete-account-button):not(.danger):not(.red){
   display:inline-flex;
