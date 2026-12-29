@@ -64,7 +64,7 @@
     else document.head.appendChild(link);
   }
   if(isCorePage){
-    setCanonicalStyle(/\/shopfront-core-pages\.css(?:[?#]|$)/i,'/shopfront-core-pages.css?v=11');
+    setCanonicalStyle(/\/shopfront-core-pages\.css(?:[?#]|$)/i,'/shopfront-core-pages.css?v=12');
   }
   var sharedStyle = document.querySelector('link[rel="stylesheet"][href*="/shared-layout.css"]');
   setCanonicalStyle(/\/shopfront-assets\/css\/style\.css(?:[?#]|$)/i,'/shopfront-assets/css/style.css?v=7ddb4eb',sharedStyle);
