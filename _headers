@@ -1,3 +1,30 @@
+/
+/index.html
+  Cache-Control: public, max-age=60, stale-while-revalidate=86400
+
+/about
+/about.html
+/contact
+/contact.html
+/brands
+/brands.html
+/privacy-policy
+/privacy-policy.html
+/shipping-policy
+/shipping-policy.html
+/refund-policy
+/refund-policy.html
+/track-order
+/track-order.html
+/product-lavender
+/product-lavender.html
+/product-midnight
+/product-midnight.html
+/product-ocean
+/product-ocean.html
+/brands/*
+  Cache-Control: public, max-age=60, stale-while-revalidate=86400
+
 /components/shared-header
   Cache-Control: public, max-age=3600, stale-while-revalidate=86400
 
