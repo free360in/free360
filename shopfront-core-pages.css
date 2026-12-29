@@ -170,25 +170,12 @@ body.shopfront-core-page:not(.home-page) .policy-card{
 body.shopfront-core-page:not(.home-page) #dashboard:not([hidden]){
   display:grid;
   grid-template-columns:minmax(220px,280px) minmax(0,1fr);
-  grid-template-areas:
-    "dashboard-top-stats dashboard-top-stats"
-    "dashboard-sidebar dashboard-main";
   gap:24px;
   width:100%;
   max-width:var(--core-container);
   margin:0 auto;
-  padding:clamp(24px,4vw,48px) clamp(18px,4vw,40px);
+  padding:clamp(32px,4.5vw,56px) clamp(18px,4vw,40px);
   align-items:start;
-}
-body.shopfront-core-page:not(.home-page) #dashboard > .dashboard-top-stats{
-  grid-area:dashboard-top-stats;
-}
-body.shopfront-core-page:not(.home-page) #dashboard > .dashboard-sidebar{
-  grid-area:dashboard-sidebar;
-}
-body.shopfront-core-page:not(.home-page) #dashboard > main{
-  grid-area:dashboard-main;
-  min-width:0;
 }
 body.shopfront-core-page:not(.home-page) #dashboard .section{padding:0;}
 body.shopfront-core-page:not(.home-page) .cart-page-items{
@@ -279,10 +266,6 @@ body.shopfront-core-page.free360-test-page .container :is(.logo,h1,h2,h3){
   }
   body.shopfront-core-page:not(.home-page) #dashboard:not([hidden]){
     grid-template-columns:1fr;
-    grid-template-areas:
-      "dashboard-top-stats"
-      "dashboard-sidebar"
-      "dashboard-main";
   }
   body.shopfront-core-page:not(.home-page) .pd-grid{
     grid-template-columns:1fr;
