@@ -92,7 +92,7 @@ body.free360-shared-page:not(.home-page) :is(.page-content, .policy-main) .shell
   padding-inline: clamp(18px, 4vw, 40px);
 }
 body.free360-shared-page:not(.home-page) .page-content > .section {
-  padding: clamp(40px, 6vw, 72px) 0;
+  padding: clamp(32px, 4.5vw, 56px) 0;
 }
 body.free360-shared-page:not(.home-page) .page-content .section-head {
   max-width: 720px;
@@ -341,7 +341,7 @@ body.free360-shared-page:not(.home-page) .auth-main {
   width: 100%;
   max-width: var(--container);
   margin: 0 auto;
-  padding: clamp(32px, 5vw, 64px) clamp(18px, 4vw, 40px);
+  padding: clamp(28px, 4vw, 52px) clamp(18px, 4vw, 40px);
 }
 body.free360-shared-page:not(.home-page) .auth-card {
   width: min(100%, 620px);
@@ -352,7 +352,7 @@ body.free360-shared-page:not(.home-page) .auth-form { display: grid; gap: 16px; 
 body.free360-shared-page:not(.home-page) .auth-field { margin-bottom: 18px; }
 body.free360-shared-page:not(.home-page) .center-card {
   width: min(calc(100% - 36px), 640px);
-  margin: clamp(32px, 5vw, 64px) auto;
+  margin: clamp(28px, 4vw, 52px) auto;
 }
 body.free360-shared-page.free360-test-page > .container {
   width: 100%;
