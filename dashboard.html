@@ -897,7 +897,8 @@ async function initialize() {
     $('loadingScreen').hidden = true;
     $('dashboard').hidden = false;
 
-    // Show the authenticated shell immediately; overview stats hydrate in the background.\n    void openSection('overview');
+    // Show the authenticated shell immediately; overview stats hydrate in the background.
+    void openSection('overview');
 
   } catch (error) {
     $('loadingScreen').hidden = true;
