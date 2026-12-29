@@ -47,3 +47,33 @@ SECURITY
 - Do not send customer PII or payment secrets to public client code.
 - Never ask customers for UPI PIN, OTP, card PIN or banking passwords.
 - Test mode first; never use real payments for development testing.
+
+
+MSG91 WHATSAPP ORDER SYNC AND CAMPAIGNS
+---------------------------------------
+The confirmed-payment workflow now:
+1. Keeps the order and order items in the FREE360 D1 database.
+2. Upserts the customer into an MSG91 Segmento phonebook.
+3. Sends an admin WhatsApp order alert containing the Order ID, products, customer, amount, payment status and address.
+4. Lets MSG91 Campaign target the synced phonebook/segments for future offers.
+
+Set these as Cloudflare Pages secrets/environment variables. Never put values in frontend code or Git:
+- MSG91_AUTH_KEY (already used by the existing OTP integration)
+- MSG91_SEGMENTO_PHONEBOOK_ID
+- MSG91_WHATSAPP_INTEGRATED_NUMBER
+- MSG91_ADMIN_WHATSAPP_NUMBER
+- MSG91_ADMIN_ORDER_TEMPLATE_NAME
+- MSG91_WHATSAPP_TEMPLATE_LANGUAGE (for example: en)
+- MSG91_CUSTOMER_ORDER_TEMPLATE_NAME (optional; used only for customers who enable WhatsApp updates)
+
+The admin template should contain eight body variables in this order:
+1. Order ID
+2. Customer name
+3. Customer mobile
+4. Product summary
+5. Order total
+6. Payment status/mode
+7. Delivery address
+8. FREE360 dashboard URL
+
+Create the WhatsApp template and Segmento phonebook in MSG91 first, then set the IDs above. Contacts are synced automatically after a confirmed payment; provider failures are logged without cancelling the payment/order. Promotional WhatsApp campaigns must only target customers who have opted in to WhatsApp offers and must use MSG91/Meta-approved templates.
