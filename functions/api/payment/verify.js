@@ -3,7 +3,8 @@ import {
 } from "../auth/auth-utils.js";
 
 import {
-  sendOrderStatusNotification
+  sendOrderStatusNotification,
+  sendOrderWhatsAppNotification
 } from "../../_shared/order-notifications.js";
 
 export async function onRequestPost({
@@ -435,6 +436,18 @@ export async function onRequestPost({
       } catch {
         console.error(
           "FREE360_ORDER_STATUS_NOTIFICATION_ERROR"
+        );
+      }
+
+      try {
+        await sendOrderWhatsAppNotification(env, {
+          orderId,
+          status: "confirmed",
+          description
+        });
+      } catch {
+        console.error(
+          "FREE360_ORDER_WHATSAPP_NOTIFICATION_ERROR"
         );
       }
     }
