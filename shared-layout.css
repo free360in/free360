@@ -340,7 +340,6 @@ body.free360-shared-page:not(.home-page) #dashboard:not([hidden]) {
   display: grid;
   grid-template-columns: minmax(220px, 280px) minmax(0, 1fr);
   grid-template-areas:
-    "dashboard-welcome dashboard-welcome"
     "dashboard-profile dashboard-profile"
     "dashboard-top-stats dashboard-top-stats"
     "dashboard-shortcuts dashboard-shortcuts"
@@ -348,10 +347,6 @@ body.free360-shared-page:not(.home-page) #dashboard:not([hidden]) {
   column-gap: 24px;
   row-gap: 12px;
   padding: clamp(24px, 3vw, 40px) clamp(18px, 4vw, 40px);
-}
-
-body.free360-shared-page #dashboard > .dashboard-welcome {
-  margin: 0;
 }
 
 body.free360-shared-page #dashboard > .dashboard-profile-bar {
@@ -413,7 +408,6 @@ body.free360-shared-page #dashboard > .dashboard-sidebar > .nav-label:first-chil
   body.free360-shared-page:not(.home-page) #dashboard:not([hidden]) {
     grid-template-columns: 1fr;
     grid-template-areas:
-      "dashboard-welcome"
       "dashboard-profile"
       "dashboard-top-stats"
       "dashboard-shortcuts"
