@@ -130,12 +130,6 @@
 </div>
 
 <div id="dashboard" class="layout dashboard-layout" hidden>
-  <div class="welcome dashboard-welcome">
-    <h1>Welcome, <span id="welcomeName">Customer</span></h1>
-    <p class="muted">
-      Manage your orders, profile and security in one place.
-    </p>
-  </div>
 
   <div class="dashboard-profile-bar">
     <div class="user-card">
@@ -725,7 +719,6 @@ function clearPrivateData() {
   [
     'sidebarName',
     'sidebarContact',
-    'welcomeName',
     'ordersList',
     'orderDetails',
     'securitySummary',
@@ -836,7 +829,6 @@ function renderCustomer() {
   const name = customer.fullName || 'Customer';
 
   $('sidebarName').textContent = name;
-  $('welcomeName').textContent = name.split(/\s+/)[0];
 
   $('avatar').textContent =
     Array.from(name.trim())[0]?.toUpperCase() || 'F';
