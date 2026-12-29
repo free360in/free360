@@ -77,11 +77,60 @@
   setCanonicalStyle(/\/category-search\.css(?:[?#]|$)/i,'/category-search.css?v=global-3');
   setCanonicalStyle(/\/components\/reference-footer\.css(?:[?#]|$)/i,'/components/reference-footer.css?v=43');
 
-  function fetchText(url){
-    return fetch(url,{credentials:'same-origin',cache:'no-store'}).then(function(response){
+  /*
+   * The shared header/footer are static markup. Cache them locally so a
+   * navigation does not wait for two origin requests on every page load.
+   * A background refresh keeps the cache current without blocking the shell.
+   */
+  var SHELL_CACHE_VERSION='2026-12-29-speed-1';
+
+  function readShellCache(url){
+    try{
+      var stored=JSON.parse(localStorage.getItem(
+        'free360-shell:'+SHELL_CACHE_VERSION+':'+url
+      )||'null');
+      if(stored && stored.version===SHELL_CACHE_VERSION &&
+        typeof stored.markup==='string' && stored.markup){
+        return stored.markup;
+      }
+    }catch(error){}
+    return null;
+  }
+
+  function writeShellCache(url,markup){
+    try{
+      localStorage.setItem(
+        'free360-shell:'+SHELL_CACHE_VERSION+':'+url,
+        JSON.stringify({version:SHELL_CACHE_VERSION,markup:markup})
+      );
+    }catch(error){}
+  }
+
+  function fetchShellFromNetwork(url){
+    return fetch(url,{credentials:'same-origin',cache:'force-cache'}).then(function(response){
       if(!response.ok)throw new Error('Unable to load '+url+' ('+response.status+')');
       return response.text();
+    }).then(function(markup){
+      writeShellCache(url,markup);
+      return markup;
     });
+  }
+
+  function fetchText(url){
+    var cached=readShellCache(url);
+    var refresh=fetchShellFromNetwork(url).catch(function(error){
+      if(cached)return cached;
+      throw error;
+    });
+
+    if(cached){
+      refresh.catch(function(error){
+        console.warn('[FREE360 shared layout refresh]',error);
+      });
+      return Promise.resolve(cached);
+    }
+
+    return refresh;
   }
   function insertMarkup(markup, beforeNode){
     var range=document.createRange();
