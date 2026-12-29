@@ -304,3 +304,32 @@ body.free360-shared-page #dashboard .account-shortcut .shortcut-icon--notificati
     gap: .45rem;
   }
 }
+
+
+.free360-card-seller,
+.free360-card-offer,
+.pd-seller-line {
+  margin: .5rem 0 0;
+  color: var(--ink-soft);
+  font-size: .82rem;
+  line-height: 1.45;
+}
+.free360-card-seller {
+  color: var(--ink);
+  font-weight: 600;
+}
+.free360-card-seller span {
+  color: var(--ink-faint);
+  margin-inline: .25rem;
+}
+.free360-card-offer {
+  color: var(--cobalt);
+}
+.pd-seller-line {
+  margin-top: .75rem;
+  font-weight: 600;
+}
+.pd-seller-line span {
+  color: var(--ink-faint);
+  margin-inline: .25rem;
+}
