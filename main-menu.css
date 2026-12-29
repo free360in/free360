@@ -497,3 +497,25 @@ body:is(.home-page,.free360-shared-page,.free360-menu-page) #drawer.drawer nav .
   border-top:0!important;
   border-bottom:0!important;
 }
+
+
+/* Shopfront nav palette refresh; Exclusive Offers intentionally untouched. */
+body:is(.home-page,.free360-shared-page,.free360-menu-page) #drawer.drawer{
+  background:var(--paper,#faf9f6)!important;
+  color:var(--ink,#17181d)!important;
+}
+body:is(.home-page,.free360-shared-page,.free360-menu-page) #drawer.drawer nav>a,
+body:is(.home-page,.free360-shared-page,.free360-menu-page) #drawer.drawer nav .free360-mobile-policy-menu>summary,
+body:is(.home-page,.free360-shared-page,.free360-menu-page) #drawer.drawer nav .free360-mobile-policy-links>a{
+  color:var(--ink,#17181d)!important;
+  background:transparent!important;
+}
+body:is(.home-page,.free360-shared-page,.free360-menu-page) #drawer.drawer nav>a:hover,
+body:is(.home-page,.free360-shared-page,.free360-menu-page) #drawer.drawer nav .free360-mobile-policy-menu>summary:hover,
+body:is(.home-page,.free360-shared-page,.free360-menu-page) #drawer.drawer nav .free360-mobile-policy-links>a:hover{
+  color:var(--cobalt,#2743e6)!important;
+  background:transparent!important;
+}
+body:is(.home-page,.free360-shared-page,.free360-menu-page) #drawer.drawer nav .free360-mobile-policy-menu{
+  border-bottom-color:var(--line,#e3ded4)!important;
+}
