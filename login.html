@@ -404,8 +404,18 @@
             completeLogin,
             error => {
               const text = String(error || '');
+              const otpField = document.querySelector(
+                '#free360WebsiteMobileOtp [data-otp-field]'
+              );
+              const sendStageFailed = otpField?.hidden === true;
+              const providerFailure = [
+                'Unable to send OTP.',
+                'Mobile verification failed.',
+                'Unexpected verification response.'
+              ].includes(text);
               if (
-                text === 'Unable to send OTP.' &&
+                sendStageFailed &&
+                providerFailure &&
                 typeof window.openMobileLoginOTP === 'function'
               ) {
                 document.getElementById('free360WebsiteMobileOtp')?.close();
