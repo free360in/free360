@@ -89,7 +89,7 @@ export async function onRequestPost({ request, env }) {
 
     if (
       !/^[6-9]\d{9}$/.test(phone) ||
-      !["signup", "login", "forgot_password"].includes(purpose) ||
+      !["signup", "login", "forgot_password"].includes(purpose)
     ) {
       return json({
         success: false,
