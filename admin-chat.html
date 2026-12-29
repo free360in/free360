@@ -90,6 +90,8 @@
       var sendButton=document.getElementById("send");
       var activeId="";
       var activeConversation=null;
+      var autoRefreshTimer=null;
+      var autoRefreshBusy=false;
 
       try{keyInput.value=sessionStorage.getItem("free360_chat_admin_key")||"";}catch(e){}
 
@@ -178,20 +180,52 @@
         });
       }
 
-      function loadList(){
+      function loadMessages(conversationId,silent){
+        return call("GET","?conversationId="+encodeURIComponent(conversationId)).then(function(data){
+          if(!data.success){
+            if(!silent)setStatus(data.error||"Chat load nahi hua.");
+            return null;
+          }
+          if(conversationId===activeId)renderMessages(data.messages||[]);
+          return data;
+        }).catch(function(){
+          if(!silent)setStatus("Network problem. Please try again.");
+          return null;
+        });
+      }
+
+      function startAutoRefresh(){
+        if(autoRefreshTimer)return;
+        autoRefreshTimer=setInterval(function(){
+          if(autoRefreshBusy||!keyInput.value.trim())return;
+          autoRefreshBusy=true;
+          loadList(true).then(function(data){
+            if(data&&activeId)return loadMessages(activeId,true);
+          }).finally(function(){
+            autoRefreshBusy=false;
+          });
+        },5000);
+      }
+
+      function loadList(silent){
         if(!keyInput.value.trim()){
-          setStatus("Pehle CHAT_ADMIN_KEY enter karein.");
-          return Promise.resolve();
+          if(!silent)setStatus("Pehle CHAT_ADMIN_KEY enter karein.");
+          return Promise.resolve(null);
         }
         return call("GET","").then(function(data){
           if(!data.success){
-            setStatus(data.error||"Admin chat open nahi hua.");
-            return;
+            if(!silent)setStatus(data.error||"Admin chat open nahi hua.");
+            return null;
           }
           try{sessionStorage.setItem("free360_chat_admin_key",keyInput.value.trim());}catch(e){}
           setStatus("Connected.",true);
           renderList(data.conversations||[]);
-        }).catch(function(){setStatus("Network problem. Please try again.");});
+          startAutoRefresh();
+          return data;
+        }).catch(function(){
+          if(!silent)setStatus("Network problem. Please try again.");
+          return null;
+        });
       }
 
       function openConversation(item){
@@ -201,11 +235,9 @@
           messageInput.disabled=false;
           sendButton.disabled=false;
           return call("POST","",{action:"read",conversationId:activeId}).then(function(){
-            return call("GET","?conversationId="+encodeURIComponent(activeId));
+            return loadMessages(activeId,false);
           }).then(function(data){
-            if(!data.success){setStatus(data.error||"Chat load nahi hua.");return;}
-            renderMessages(data.messages||[]);
-            loadList();
+            if(data)loadList(false);
           });
         }
 
