@@ -1127,3 +1127,23 @@ body.free360-test-page hr {
     grid-template-columns: 1fr;
   }
 }
+
+
+/* Final Shopfront split-column content sizing. */
+body.free360-shared-page:not(.home-page) .page-content .row:has(>.col-lg-6,>.col-md-6){
+  align-items:start!important;
+}
+body.free360-shared-page:not(.home-page) .page-content .row> :is(.col-lg-6,.col-md-6) > .card-p{
+  height:auto!important;
+}
+body.free360-shared-page:not(.home-page) .shopfront-split-grid{
+  align-items:start!important;
+}
+body.free360-shared-page:not(.home-page) .shopfront-split-card{
+  display:block!important;
+  align-self:start!important;
+}
+body.free360-shared-page:not(.home-page) .shopfront-split-card>.card-p{
+  height:auto!important;
+  min-height:0!important;
+}
