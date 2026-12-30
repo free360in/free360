@@ -138,3 +138,40 @@ html body.f360-account-flow :is(#authContent,#guestScreen,#loadingScreen,#errorS
   html body.f360-account-flow #authContent .auth-socials {grid-template-columns:minmax(0,1fr)!important}
   html body.f360-account-flow #authContent :is(.auth-method,.auth-tab) {font-size:.8rem!important;padding:8px!important}
 }
+
+/* Final account/login alignment: use the same warm surface and action palette as Track Order. */
+html body.f360-account-flow.free360-core-page,
+html body.f360-account-flow.free360-core-page #main,
+html body.f360-account-flow.free360-core-page .auth-main,
+html body.f360-account-flow.free360-core-page #guestScreen,
+html body.f360-account-flow.free360-core-page #loadingScreen,
+html body.f360-account-flow.free360-core-page #errorScreen {
+  background: #fff3eb !important;
+}
+html body.f360-account-flow.free360-core-page #dashboard {
+  background: transparent !important;
+}
+html body.f360-account-flow.free360-core-page :is(.btn-e.btn-cobalt,.auth-btn.primary,#trackBtn,#retryLoad) {
+  background: #ff6245 !important;
+  border: 1px solid #ff6245 !important;
+  color: #fff !important;
+  border-radius: 10px !important;
+  min-height: 46px !important;
+}
+html body.f360-account-flow.free360-core-page #dashboard :is(.account-shortcut,.nav-btn:not(.active):not(.danger)) {
+  background: #fff !important;
+  border: 1px solid #ff6245 !important;
+  color: #171717 !important;
+  border-radius: 10px !important;
+}
+html body.f360-account-flow.free360-core-page #dashboard .nav-btn.active {
+  background: #fff0e8 !important;
+  border: 1px solid #ff6245 !important;
+  color: #d23e28 !important;
+}
+html body.f360-account-flow.free360-core-page #dashboard .dashboard-profile-action.danger {
+  background: #fff !important;
+  border: 1px solid #eadfd8 !important;
+  color: #a83b3b !important;
+  border-radius: 10px !important;
+}
