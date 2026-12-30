@@ -1078,3 +1078,21 @@ body.free360-bold-theme footer.f360r .f360r-offer-copy h2 em {
 @media(max-width: 640px) {
   .free360-seller-banner { margin-inline: 14px; padding: 14px 12px; }
 }
+
+
+/* Theme-consistent mobile policy submenu */
+body.free360-bold-theme .drawer .free360-mobile-policy-links{
+  background:#fff8f3 !important;
+  border:1px solid #eadfd8 !important;
+  border-radius:12px !important;
+  box-shadow:none !important;
+}
+body.free360-bold-theme .drawer .free360-mobile-policy-links a{
+  color:#171717 !important;
+  border-color:#eadfd8 !important;
+  background:transparent !important;
+}
+body.free360-bold-theme .drawer .free360-mobile-policy-links a:hover{
+  background:#fff0e8 !important;
+  color:#d23e28 !important;
+}
