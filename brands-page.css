@@ -458,3 +458,17 @@ body.free360-brand-directory .free360-brand-hero .free360-brand-search{display:n
   body.free360-brand-directory .free360-brand-hero h1{max-width:360px !important;font-size:2.15rem !important;line-height:1.05 !important}
 }
 @media (min-width:901px){body.free360-brand-directory .desktop-hero-title{display:inline}body.free360-brand-directory .mobile-hero-title{display:none}}
+
+/* Mobile marked text rows and green-area search box */
+.free360-mobile-offer,.free360-mobile-description{display:none}
+@media (max-width:900px){
+  body.free360-brand-directory .free360-brand-hero-inner{width:62% !important;padding:18px 14px 0 !important}
+  body.free360-brand-directory .free360-brand-hero h1{font-size:1.38rem !important;line-height:1.08 !important;letter-spacing:-.03em !important;max-width:none !important}
+  body.free360-brand-directory .free360-mobile-offer{display:block;margin:10px 0 7px;color:#d23e28;font-size:.68rem;font-weight:800;line-height:1.35}
+  body.free360-brand-directory .free360-mobile-description{display:block;margin:0;color:#3f3a37;font-size:.67rem;line-height:1.35}
+  body.free360-brand-directory .free360-brand-lead{display:none !important}
+  body.free360-brand-directory .free360-brand-hero .free360-brand-search{display:flex !important;left:auto;right:14px;bottom:10px;width:calc(50% - 16px);min-width:150px;max-width:none !important;padding:5px;gap:4px}
+  body.free360-brand-directory .free360-brand-search-icon{display:none}
+  body.free360-brand-directory .free360-brand-search input{min-height:30px;font-size:.68rem;padding:0 7px}
+  body.free360-brand-directory .free360-brand-search button{padding:8px 9px;font-size:.66rem}
+}
