@@ -27,9 +27,11 @@
             <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></svg>
           </button>
           <div class="profile-panel" id="profileMenuPanel" hidden>
-            <a href="/login.html">Login / Account</a>
-            <a href="/dashboard.html">Dashboard</a>
+            <a id="profileLoginLink" href="/login.html">Login / Create Account</a>
+            <a id="profileDashboardLink" href="/dashboard.html" hidden>My Dashboard</a>
+            <a href="/cart.html">My Cart</a>
             <a href="/track-order.html">Track Your Order</a>
+            <button id="profileLogoutButton" type="button" hidden>Logout</button>
           </div>
         </div>
         <a class="icon-btn" id="cartBtn" href="/cart.html" aria-label="Shopping cart, empty">
