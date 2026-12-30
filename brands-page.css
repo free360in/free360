@@ -182,3 +182,11 @@ iVBORw0KGgoAAAANSUhEUgAAB4AAAAKACAIAAADy+PI2AAEAAElEQVR42lz9Wa9tW3IeiEUz5lxrd6e9
   background-color:#18213a;
 }
 body.free360-brand-directory .free360-hero-case-art{opacity:.03}
+
+/* Mobile right-aligned hero image positioning */
+@media (max-width:700px){
+  body.free360-brand-directory .free360-brand-hero{
+    background-position:center center,right center;
+    background-size:cover,auto 100%;
+  }
+}
