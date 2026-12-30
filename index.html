@@ -35,6 +35,22 @@
   <link rel="stylesheet" href="/free360-bold-offer-theme.css?v=23">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Sora:wght@500;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="/home-model-search.css?v=1">
 <script src="/home-model-search.js?v=1" defer></script>
+  <style id="home-brand-menu">
+    .home-brand-menu{padding:18px 0 20px;background:#fff3eb;border-top:1px solid rgba(234,223,216,.75);border-bottom:1px solid rgba(234,223,216,.75)}
+    .home-brand-menu-head{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:12px}
+    .home-brand-menu-kicker{margin:0;color:#c45343;font:700 .7rem/1 var(--ff-mono,monospace);letter-spacing:.14em;text-transform:uppercase}
+    .home-brand-menu-title{margin:4px 0 0;color:#17181d;font:800 clamp(1.25rem,2.2vw,1.7rem)/1.1 var(--ff-display,"Bricolage Grotesque",system-ui,sans-serif);letter-spacing:-.03em}
+    .home-brand-menu-controls{display:flex;gap:7px;flex:0 0 auto}
+    .home-brand-menu-control{width:34px;height:34px;border:1px solid #e2b8ab;border-radius:50%;background:#fff;color:#c45343;font-size:1.2rem;line-height:1;cursor:pointer}
+    .home-brand-menu-control:hover{background:#fff0e9}
+    .home-brand-menu-track{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding:2px 2px 8px;overscroll-behavior-inline:contain;scrollbar-width:none}
+    .home-brand-menu-track::-webkit-scrollbar{display:none}
+    .home-brand-menu-item{display:flex;align-items:center;gap:9px;flex:0 0 158px;min-height:62px;padding:10px 12px;border:1px solid #eadfd8;border-radius:14px;background:#fff;color:#17181d;text-decoration:none;box-shadow:0 3px 12px rgba(22,22,22,.045);scroll-snap-align:start;transition:transform .18s ease,border-color .18s ease}
+    .home-brand-menu-item:hover{transform:translateY(-2px);border-color:#ff6245}
+    .home-brand-menu-mark{display:grid;place-items:center;width:34px;height:34px;flex:0 0 34px;border-radius:50%;background:#fff0e9;color:#c45343;font:800 .82rem/1 var(--ff-display,"Bricolage Grotesque",system-ui,sans-serif)}
+    .home-brand-menu-name{font:700 .88rem/1.15 var(--ff-body,"DM Sans",system-ui,sans-serif)}
+    @media(max-width:639px){.home-brand-menu{padding:14px 0 16px}.home-brand-menu-head{margin-bottom:9px}.home-brand-menu-item{flex-basis:145px;min-height:58px;padding:9px 10px}.home-brand-menu-control{width:31px;height:31px}}
+  </style>
 </head>
 <body class="home-page free360-bold-theme">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -79,6 +95,54 @@
         </div>
       </div>
     </section>
+
+    <!-- horizontal brand carousel -->
+    <section class="home-brand-menu" aria-labelledby="home-brand-menu-title">
+      <div class="shell">
+        <div class="home-brand-menu-head">
+          <div>
+            <p class="home-brand-menu-kicker">Brand Menu</p>
+            <h2 class="home-brand-menu-title" id="home-brand-menu-title">Shop by phone brand</h2>
+          </div>
+          <div class="home-brand-menu-controls" aria-label="Rotate brand menu">
+            <button class="home-brand-menu-control" type="button" data-brand-scroll="-1" aria-label="Show previous brands">‹</button>
+            <button class="home-brand-menu-control" type="button" data-brand-scroll="1" aria-label="Show next brands">›</button>
+          </div>
+        </div>
+        <div class="home-brand-menu-track" id="homeBrandMenu" tabindex="0" role="region" aria-label="Phone brands">
+          <a class="home-brand-menu-item" href="/brands.html#allBrands"><span class="home-brand-menu-mark">A</span><span class="home-brand-menu-name">Apple</span></a>
+          <a class="home-brand-menu-item" href="/brands.html#allBrands"><span class="home-brand-menu-mark">S</span><span class="home-brand-menu-name">Samsung</span></a>
+          <a class="home-brand-menu-item" href="/brands.html#allBrands"><span class="home-brand-menu-mark">V</span><span class="home-brand-menu-name">Vivo</span></a>
+          <a class="home-brand-menu-item" href="/brands.html#allBrands"><span class="home-brand-menu-mark">O</span><span class="home-brand-menu-name">Oppo</span></a>
+          <a class="home-brand-menu-item" href="/brands.html#allBrands"><span class="home-brand-menu-mark">1+</span><span class="home-brand-menu-name">OnePlus</span></a>
+          <a class="home-brand-menu-item" href="/brands.html#allBrands"><span class="home-brand-menu-mark">R</span><span class="home-brand-menu-name">Redmi</span></a>
+          <a class="home-brand-menu-item" href="/brands.html#allBrands"><span class="home-brand-menu-mark">X</span><span class="home-brand-menu-name">Xiaomi / Mi</span></a>
+          <a class="home-brand-menu-item" href="/brands.html#allBrands"><span class="home-brand-menu-mark">R</span><span class="home-brand-menu-name">Realme</span></a>
+          <a class="home-brand-menu-item" href="/brands.html#allBrands"><span class="home-brand-menu-mark">M</span><span class="home-brand-menu-name">Motorola</span></a>
+          <a class="home-brand-menu-item" href="/brands.html#allBrands"><span class="home-brand-menu-mark">N</span><span class="home-brand-menu-name">Nothing</span></a>
+          <a class="home-brand-menu-item" href="/brands.html#allBrands"><span class="home-brand-menu-mark">iQ</span><span class="home-brand-menu-name">iQOO</span></a>
+          <a class="home-brand-menu-item" href="/brands.html#allBrands"><span class="home-brand-menu-mark">P</span><span class="home-brand-menu-name">Google Pixel</span></a>
+          <a class="home-brand-menu-item" href="/brands.html#allBrands"><span class="home-brand-menu-mark">P</span><span class="home-brand-menu-name">Poco</span></a>
+          <a class="home-brand-menu-item" href="/brands.html#allBrands"><span class="home-brand-menu-mark">I</span><span class="home-brand-menu-name">Infinix</span></a>
+          <a class="home-brand-menu-item" href="/brands.html#allBrands"><span class="home-brand-menu-mark">T</span><span class="home-brand-menu-name">Tecno</span></a>
+          <a class="home-brand-menu-item" href="/brands.html#allBrands"><span class="home-brand-menu-mark">N</span><span class="home-brand-menu-name">Nokia</span></a>
+          <a class="home-brand-menu-item" href="/brands.html#allBrands"><span class="home-brand-menu-mark">H</span><span class="home-brand-menu-name">Honor</span></a>
+          <a class="home-brand-menu-item" href="/brands.html#allBrands"><span class="home-brand-menu-mark">H</span><span class="home-brand-menu-name">Huawei</span></a>
+          <a class="home-brand-menu-item" href="/brands.html#allBrands"><span class="home-brand-menu-mark">I</span><span class="home-brand-menu-name">Itel</span></a>
+        </div>
+      </div>
+    </section>
+    <script>
+      (function(){
+        var track=document.getElementById('homeBrandMenu');
+        if(!track)return;
+        document.querySelectorAll('[data-brand-scroll]').forEach(function(button){
+          button.addEventListener('click',function(){
+            track.scrollBy({left:Number(button.getAttribute('data-brand-scroll'))*190,behavior:'smooth'});
+          });
+        });
+      })();
+    </script>
 
     <!-- marquee -->
     <div class="marquee" aria-hidden="true">
