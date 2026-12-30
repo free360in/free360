@@ -322,7 +322,7 @@
   /* Always rebuild the shared shell from the canonical Home components. */
   var hasCanonicalHeader=false;
   var hasCanonicalFooter=false;
-  Promise.all([fetchText('/components/shared-header.html'),fetchText('/components/shared-footer.html?v=6')])
+  Promise.all([fetchText('/components/shared-header.html?v=profile-dashboard-only-1'),fetchText('/components/shared-footer.html?v=6')])
     .then(function(parts){
       if(!hasCanonicalHeader){
         var main=document.querySelector('main') || document.querySelector('body > .container');
@@ -369,7 +369,7 @@ var scripts=[];
       if(/[?&]checkout=1(?:&|$)/.test(location.search)){
         scripts.push(loadScriptOnce('/shopfront-store.js?v=checkout-route-2'));
       }
-      scripts.push(loadScriptOnce('/profile-menu.js?v=global-3'));
+      scripts.push(loadScriptOnce('/profile-menu.js?v=global-4'));
       scripts.push(loadScriptOnce('/category-search.js?v=global-2'));
       scripts.push(loadScriptOnce('/brand-case-flow.js?v=cases-flow-3'));
       scripts.push(loadScriptOnce('/website-chat.js?v=chat-1'));
