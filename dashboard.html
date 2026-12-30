@@ -76,32 +76,38 @@
     body.free360-shared-page #dashboard .account-shortcut .shortcut-icon--addresses{color:#f2a51a!important;}
     body.free360-shared-page #dashboard .dashboard-overview-panel{margin-top:0!important;}
     body.free360-core-page:not(.home-page) #dashboard:not([hidden]){
+      grid-template-columns:minmax(220px,280px) minmax(0,1fr)!important;
       grid-template-areas:
         "dashboard-profile dashboard-profile"
         "dashboard-top-stats dashboard-top-stats"
         "dashboard-shortcuts dashboard-shortcuts"
         "dashboard-overview dashboard-overview"
-        "dashboard-sidebar dashboard-main";
+        "dashboard-sidebar dashboard-main"!important;
     }
+    body.free360-core-page #dashboard > .dashboard-profile-bar{grid-area:dashboard-profile!important;}
+    body.free360-core-page #dashboard > .dashboard-top-stats{grid-area:dashboard-top-stats!important;}
+    body.free360-core-page #dashboard > .dashboard-account-shortcuts{grid-area:dashboard-shortcuts!important;}
     body.free360-core-page #dashboard > #section-overview{
       grid-area:dashboard-overview!important;
       min-width:0!important;
       width:100%!important;
       margin:0!important;
     }
+    body.free360-core-page #dashboard > .dashboard-sidebar{grid-area:dashboard-sidebar!important;}
     body.free360-core-page #dashboard > main{
       grid-area:dashboard-main!important;
       min-width:0!important;
     }
     @media(max-width:900px){
       body.free360-core-page:not(.home-page) #dashboard:not([hidden]){
+        grid-template-columns:minmax(0,1fr)!important;
         grid-template-areas:
           "dashboard-profile"
           "dashboard-top-stats"
           "dashboard-shortcuts"
           "dashboard-overview"
           "dashboard-sidebar"
-          "dashboard-main";
+          "dashboard-main"!important;
       }
     }
 
