@@ -376,3 +376,6 @@ body.free360-brand-directory .free360-hero-supplied-image{
     object-fit:contain;
   }
 }
+
+/* Temporarily remove search box from hero */
+body.free360-brand-directory .free360-brand-hero .free360-brand-search{display:none !important}
