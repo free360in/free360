@@ -107,3 +107,33 @@ body.free360-brand-directory .free360-brand-hero h1{
 body.free360-brand-directory .free360-brand-lead{
   color:rgba(255,255,255,.9) !important;
 }
+
+
+/* Mobile SEO section correction: keep heading and description in one compact column. */
+@media (max-width:700px){
+  body.free360-brand-directory .free360-brand-seo-copy{
+    width:auto;
+    max-width:none;
+    margin:0 14px;
+    padding:18px 14px 16px;
+    text-align:left;
+    background:#fff;
+    border:1px solid #ead7cf;
+    border-radius:12px;
+    box-shadow:0 6px 16px rgba(23,23,23,.05);
+  }
+  body.free360-brand-directory .free360-brand-seo-copy .free360-brand-kicker{
+    margin:0 0 7px;
+    font-size:.66rem;
+  }
+  body.free360-brand-directory .free360-brand-seo-copy h2{
+    margin:0 0 9px;
+    font-size:1.55rem;
+    line-height:1.05;
+  }
+  body.free360-brand-directory .free360-brand-seo-copy p:last-child{
+    margin:0;
+    font-size:.82rem;
+    line-height:1.5;
+  }
+}
