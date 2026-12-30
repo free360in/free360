@@ -38,7 +38,7 @@
 .entry-socials .auth-social{min-height:48px}
 .entry-otp-options{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px;grid-column:1/-1}
 .entry-otp-options .entry-action{display:block!important;width:100%!important;min-width:0!important;white-space:normal!important}
-#accountPanel[hidden],#accountPanel[style*="display:none"]{display:none!important}
+#authContent:not(.account-panel-open) #accountPanel{display:none!important}\n#authContent.account-panel-open #accountPanel{display:block!important}\n#accountPanel[hidden],#accountPanel[style*="display:none"]{display:none!important}
 @media (min-width:700px){.entry-socials{grid-template-columns:repeat(3,1fr)}}
 </style></head>
 <body class="f360-contact-inspired f360-account-flow auth-page free360-core-page free360-bold-theme">
@@ -360,6 +360,7 @@
     $('signupTab').addEventListener('click', () => changeMode('signup'));
     function openAccountPanel(nextMode) {
       $('checkoutEntry').hidden = true;
+      $('authContent').classList.add('account-panel-open');
       $('accountPanel').hidden = false; $('accountPanel').style.display = 'block';
       changeMode(nextMode);
       $('authTitle').textContent = nextMode === 'login' ? 'Welcome back!' : 'Welcome to FREE360!';
@@ -631,7 +632,7 @@
       } catch (error) {
         if (error.status !== 401) message('Unable to check your existing session. You can still try signing in.', true);
       }
-      $('loading').hidden = true; $('authContent').hidden = false; render(); $('accountPanel').hidden = true; $('accountPanel').style.display = 'none'; $('checkoutEntry').hidden = false; $('authTitle').textContent = 'Sign in or create an account to continue your order.'; $('authSubtitle').hidden = true;
+      $('loading').hidden = true; $('authContent').hidden = false; $('authContent').classList.remove('account-panel-open'); render(); $('accountPanel').hidden = true; $('accountPanel').style.display = 'none'; $('checkoutEntry').hidden = false; $('authTitle').textContent = 'Sign in or create an account to continue your order.'; $('authSubtitle').hidden = true;
       const socialError = new URLSearchParams(location.search).get('social_error');
       const socialMessages = {
         cancelled: 'Social login cancel kar diya gaya.',
