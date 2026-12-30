@@ -68,7 +68,7 @@
     setCanonicalStyle(/\/shopfront-core-pages\.css(?:[?#]|$)/i,'/shopfront-core-pages.css?v=12');
   }
   var sharedStyle = document.querySelector('link[rel="stylesheet"][href*="/shared-layout.css"]');
-  setCanonicalStyle(/\/shopfront-assets\/css\/style\.css(?:[?#]|$)/i,'/shopfront-assets/css/style.css?v=7ddb4eb',sharedStyle);
+  setCanonicalStyle(/\/shopfront-assets\/css\/style\.css(?:[?#]|$)/i,'/shopfront-assets/css/style.css?v=7ddb4ec',sharedStyle);
   setCanonicalStyle(/\/shared-layout\.css(?:[?#]|$)/i,'/shared-layout.css?v=global-15');
   setCanonicalStyle(/\/main-menu\.css(?:[?#]|$)/i,'/main-menu.css?v=shopfront-drawer-29');
 
