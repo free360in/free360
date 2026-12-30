@@ -1060,6 +1060,7 @@ async function initialize() {
     });
     currentSection = 'profile';
     window.scrollTo({ top: 0, behavior: 'auto' });
+    void loadOverview();
 
   } catch (error) {
     $('loadingScreen').hidden = true;
