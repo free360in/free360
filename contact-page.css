@@ -366,3 +366,53 @@ body.free360-contact-page #formNote {
     grid-column: auto;
   }
 }
+
+/* Final Contact typography and hierarchy overrides. */
+body.free360-contact-page,
+body.free360-contact-page .contact-form-fields input,
+body.free360-contact-page .contact-form-fields textarea {
+  font-family: "Manrope", system-ui, sans-serif !important;
+}
+body.free360-contact-page :is(h1,h2,h3,h4,h5),
+body.free360-contact-page .contact-hero-copy h1,
+body.free360-contact-page .contact-section-intro h2,
+body.free360-contact-page .contact-form-heading h2 {
+  font-family: "Sora", system-ui, sans-serif !important;
+}
+body.free360-contact-page .contact-hero-shell {
+  padding-top: 14px !important;
+  padding-bottom: 14px !important;
+}
+body.free360-contact-page .contact-hero-copy h1 {
+  margin-bottom: 8px;
+  font-size: clamp(1.9rem, 3.8vw, 3.05rem) !important;
+  font-weight: 700;
+  letter-spacing: -.045em;
+}
+body.free360-contact-page .contact-main-section {
+  padding-top: 10px !important;
+  padding-bottom: 48px !important;
+}
+body.free360-contact-page .contact-section-intro {
+  margin-top: 0 !important;
+  margin-bottom: 16px !important;
+}
+body.free360-contact-page .contact-section-intro h2,
+body.free360-contact-page .contact-form-heading h2 {
+  font-size: clamp(1.55rem, 2.8vw, 2.1rem) !important;
+  font-weight: 700;
+  letter-spacing: -.04em;
+}
+@media (max-width: 560px) {
+  body.free360-contact-page .contact-hero-shell {
+    padding-top: 10px !important;
+    padding-bottom: 10px !important;
+  }
+  body.free360-contact-page .contact-hero-copy h1 {
+    font-size: clamp(1.8rem, 9vw, 2.45rem) !important;
+  }
+  body.free360-contact-page .contact-main-section {
+    padding-top: 8px !important;
+    padding-bottom: 36px !important;
+  }
+}
