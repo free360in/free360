@@ -189,8 +189,9 @@
         toast("This item could not be added to cart");
         return;
       }
-      
-       
+      syncStoredCount(true);
+      window.location.href = "/cart.html";
+      toast("Added " + (qty > 1 ? qty + " × " : "") + (name || "item") + " to cart");
     }
 
     syncStoredCount(false);
