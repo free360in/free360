@@ -173,3 +173,26 @@ html body.f360-contact-inspired.f360-account-flow.auth-page #authContent > .af-c
   border:1px solid #eadfd8!important;
   box-shadow:0 3px 12px rgba(22,22,22,.045)!important;
 }
+
+
+/* Cache-busted final layout: peach welcome area, white form only. */
+html body.auth-page .auth-main .auth-card {
+  background:#fff3eb!important;
+  border:0!important;
+  box-shadow:none!important;
+}
+html body.auth-page .auth-main #authContent {
+  background:#fff3eb!important;
+}
+html body.auth-page .auth-main #authContent > .af-intro {
+  background:#fff3eb!important;
+  border:0!important;
+  box-shadow:none!important;
+  padding:0!important;
+  margin:0 0 22px!important;
+}
+html body.auth-page .auth-main #authContent > .af-card {
+  background:#fff!important;
+  border:1px solid #eadfd8!important;
+  box-shadow:0 3px 12px rgba(22,22,22,.045)!important;
+}
