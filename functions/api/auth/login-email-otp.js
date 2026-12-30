@@ -56,7 +56,7 @@ export async function onRequestPost({ request, env }) {
       body?.verificationToken || ""
     ).trim();
 
-    // VALIDATE MOBILE NUMBER
+    // VALIDATE email NUMBER
 
     if (!isValidEmail(email)) {
       return json({
@@ -68,7 +68,7 @@ export async function onRequestPost({ request, env }) {
 
     if (!/^[a-f0-9]{64}$/.test(verificationToken)) {
       return json({
-        error: "Please verify your mobile number first."
+        error: "Please verify your email number first."
       }, 400);
     }
 
@@ -92,12 +92,12 @@ export async function onRequestPost({ request, env }) {
       LIMIT 1
     `).bind(
       tokenHash,
-      phone
+      email
     ).first();
 
     if (!verification) {
       return json({
-        error: "Mobile login verification expired or invalid."
+        error: "email login verification expired or invalid."
       }, 401);
     }
 
@@ -107,7 +107,6 @@ export async function onRequestPost({ request, env }) {
       SELECT
         id,
         full_name,
-        email,
         email,
         email_verified,
         phone_verified,
@@ -125,10 +124,10 @@ export async function onRequestPost({ request, env }) {
     // this user. Normalize once more so legacy +91/spacing formats remain valid.
     if (
       !user ||
-      normalizePhone(user.phone) !== phone
+      user.email !== email
     ) {
       return json({
-        error: "Unable to complete mobile login."
+        error: "Unable to complete email login."
       }, 401);
     }
 
@@ -168,7 +167,7 @@ export async function onRequestPost({ request, env }) {
           FROM auth_verification_tokens
           WHERE id = ?
           AND token_hash = ?
-          AND channel = 'mobile'
+          AND channel = 'email'
           AND destination = ?
           AND purpose = 'login'
           AND user_id = ?
@@ -183,7 +182,7 @@ export async function onRequestPost({ request, env }) {
         user.id,
         verification.id,
         tokenHash,
-        phone,
+        email,
         user.id
       ),
 
@@ -243,7 +242,7 @@ export async function onRequestPost({ request, env }) {
       results[1].meta.changes !== 1
     ) {
       return json({
-        error: "Login could not be completed. Please verify your mobile number again."
+        error: "Login could not be completed. Please verify your email number again."
       }, 401);
     }
 
