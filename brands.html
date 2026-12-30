@@ -106,7 +106,6 @@
       var cards=[].slice.call(document.querySelectorAll('.free360-brand-list-card'));
       var popular=[].slice.call(document.querySelectorAll('.free360-brand-popular-card'));
       var empty=document.getElementById('brandEmpty');
-      var count=document.getElementById('brandCount');
       function filter(value){
         var query=(value||'').trim().toLowerCase();
         var shown=0;
@@ -117,7 +116,6 @@
         });
         popular.forEach(function(card){card.hidden=!!query && card.textContent.toLowerCase().indexOf(query)===-1;});
         empty.hidden=shown!==0;
-        count.textContent=query ? shown+' matching brand'+(shown===1?'':'s') : '18 brands available';
       }
       input.addEventListener('input',function(){filter(input.value);});
       form.addEventListener('submit',function(event){event.preventDefault();filter(input.value);});
