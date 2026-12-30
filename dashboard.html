@@ -75,9 +75,76 @@
     body.free360-shared-page #dashboard .account-shortcut .shortcut-icon--notifications{color:#f2a51a!important;}
     body.free360-shared-page #dashboard .account-shortcut .shortcut-icon--addresses{color:#f2a51a!important;}
     body.free360-shared-page #dashboard .dashboard-overview-panel{margin-top:0!important;}
+    body.free360-core-page #dashboard{
+      width:100%!important;
+      max-width:none!important;
+      box-sizing:border-box!important;
+      background:#fff3eb!important;
+    }
+    body.free360-core-page #dashboard > .dashboard-page-intro{
+      grid-area:dashboard-intro!important;
+      display:block!important;
+      width:100%!important;
+      margin:0!important;
+      padding:clamp(18px,3vw,34px) 0 20px!important;
+      border-bottom:1px solid #eadfd8!important;
+      box-sizing:border-box!important;
+    }
+    body.free360-core-page #dashboard > .dashboard-page-intro h1{
+      margin:0 0 12px!important;
+      color:#161616!important;
+      font-family:"Bricolage Grotesque",system-ui,sans-serif!important;
+      font-size:clamp(2.4rem,5vw,4.2rem)!important;
+      line-height:1.02!important;
+      letter-spacing:-.055em!important;
+    }
+    body.free360-core-page #dashboard > .dashboard-page-intro p{
+      margin:16px 0 0!important;
+      max-width:900px!important;
+      color:#6c625d!important;
+      font-size:clamp(1rem,1.8vw,1.25rem)!important;
+      line-height:1.55!important;
+    }
+    body.free360-core-page #dashboard > .dashboard-page-intro .dashboard-heading-line{
+      display:block!important;
+      width:60px!important;
+      height:6px!important;
+      border-radius:99px!important;
+      background:#ff6245!important;
+    }
+    body.free360-core-page #dashboard > .dashboard-profile-bar,
+    body.free360-core-page #dashboard > .dashboard-top-stats,
+    body.free360-core-page #dashboard > .dashboard-account-shortcuts,
+    body.free360-core-page #dashboard > #section-overview,
+    body.free360-core-page #dashboard > .dashboard-sidebar,
+    body.free360-core-page #dashboard > main{
+      position:relative!important;
+      z-index:1!important;
+    }
+    body.free360-core-page #dashboard > .dashboard-profile-bar .user-card,
+    body.free360-core-page #dashboard .dashboard-panel,
+    body.free360-core-page #dashboard .dashboard-sidebar,
+    body.free360-core-page #dashboard .stat{
+      border-color:#eadfd8!important;
+      border-radius:16px!important;
+      box-shadow:0 3px 12px rgba(22,22,22,.045)!important;
+    }
+    @media(max-width:900px){
+      body.free360-core-page:not(.home-page) #dashboard:not([hidden]){
+        grid-template-areas:
+          "dashboard-intro"
+          "dashboard-overview"
+          "dashboard-profile"
+          "dashboard-top-stats"
+          "dashboard-shortcuts"
+          "dashboard-sidebar"
+          "dashboard-main"!important;
+      }
+    }
     body.free360-core-page:not(.home-page) #dashboard:not([hidden]){
       grid-template-columns:minmax(220px,280px) minmax(0,1fr)!important;
       grid-template-areas:
+        "dashboard-intro dashboard-intro"
         "dashboard-overview dashboard-overview"
         "dashboard-profile dashboard-profile"
         "dashboard-top-stats dashboard-top-stats"
@@ -197,6 +264,12 @@
 </div>
 
 <div id="dashboard" class="layout dashboard-layout" hidden>
+
+    <div class="dashboard-page-intro">
+      <h1>Your Account.</h1>
+      <span class="dashboard-heading-line" aria-hidden="true"></span>
+      <p>Manage your orders, profile, delivery addresses and security in one place.</p>
+    </div>
 
     <section id="section-overview" class="section dashboard-section active">
       <div class="panel dashboard-panel dashboard-overview-panel">
