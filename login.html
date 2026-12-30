@@ -317,7 +317,7 @@
       $('loginForm').querySelector('button[type=submit]').textContent = checkout ? 'Sign In & Continue Checkout' : 'Login';
       $('mobileOtpLoginButton').hidden = mode !== 'login' || method !== 'mobile';
       $('authTabs').hidden = mode === 'recovery' || $('authContent').classList.contains('account-panel-open');
-      $('socialSection').hidden = mode === 'recovery';
+      $('socialSection').hidden = mode === 'recovery' || $('authContent').classList.contains('account-panel-open');
       $('authMethods').hidden = mode === 'recovery';
       $('loginForm').hidden = mode !== 'login';
       $('signupForm').hidden = mode !== 'signup';
