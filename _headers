@@ -46,24 +46,6 @@
 /track-order.html
   Cache-Control: public, max-age=60, stale-while-revalidate=300
 
-/product-lavender
-  Cache-Control: public, max-age=60, stale-while-revalidate=300
-
-/product-lavender.html
-  Cache-Control: public, max-age=60, stale-while-revalidate=300
-
-/product-midnight
-  Cache-Control: public, max-age=60, stale-while-revalidate=300
-
-/product-midnight.html
-  Cache-Control: public, max-age=60, stale-while-revalidate=300
-
-/product-ocean
-  Cache-Control: public, max-age=60, stale-while-revalidate=300
-
-/product-ocean.html
-  Cache-Control: public, max-age=60, stale-while-revalidate=300
-
 /brands/*
   Cache-Control: public, max-age=60, stale-while-revalidate=300
 
