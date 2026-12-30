@@ -9,6 +9,22 @@
 
   var normalizedPath=location.pathname.replace(/\/+$/,'').replace(/\.html$/,'')||'/';
   var isHomePage = body.classList.contains('home-page') || normalizedPath==='/' || normalizedPath==='/index';
+  /* Non-home navigation must always start at the top. The shared shell is injected asynchronously;
+   * without this guard, browser history restoration and scroll anchoring can preserve a stale
+   * offset while the header/footer are being inserted. Home keeps its existing behavior. */
+  var shouldResetNonHomeScroll=!isHomePage && !location.hash;
+  function resetNonHomeScroll(){
+    if(!shouldResetNonHomeScroll)return;
+    window.scrollTo(0,0);
+  }
+  if(!isHomePage){
+    if('scrollRestoration' in history)history.scrollRestoration='manual';
+    document.documentElement.style.overflowAnchor='none';
+    body.style.overflowAnchor='none';
+    resetNonHomeScroll();
+    window.addEventListener('pageshow',resetNonHomeScroll);
+    window.addEventListener('load',resetNonHomeScroll);
+  }
   var corePageSlugs=['/about','/contact','/login','/dashboard','/cart','/track-order','/privacy-policy','/shipping-policy','/refund-policy'];
   // The homepage has its own Shopfront shell and must not receive core-page overrides.
   var isCorePage=!isHomePage && corePageSlugs.indexOf(normalizedPath)!==-1;
@@ -333,6 +349,7 @@
         insertMarkup(parts[1],null);
         hasCanonicalFooter=true;
       }
+      resetNonHomeScroll();
       initFooterGroups();
       initBrandAndProductTrust();
       initOfferOpening();
@@ -342,7 +359,10 @@
       scripts.push(loadScriptOnce('/category-search.js?v=global-2'));
       scripts.push(loadScriptOnce('/brand-case-flow.js?v=cases-flow-3'));
       scripts.push(loadScriptOnce('/website-chat.js?v=chat-1'));
-      return Promise.all(scripts);
+      return Promise.all(scripts).then(function(result){
+        resetNonHomeScroll();
+        return result;
+      });
     })
     .catch(function(error){console.error('[FREE360 shared layout]',error);});
 })();
