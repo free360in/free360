@@ -373,6 +373,14 @@
     }
     $('entrySignIn').addEventListener('click', () => openAccountPanel('login'));
     $('entryCreateAccount').addEventListener('click', () => openAccountPanel('signup'));
+    function openOtpEntry(nextMethod) {
+      openAccountPanel('signup');
+      changeMethod(nextMethod);
+      $('authTitle').textContent = nextMethod === 'mobile' ? 'Continue with mobile OTP' : 'Continue with email OTP';
+      $('authSubtitle').textContent = 'Verify your details to continue your order.';
+    }
+    $('entryMobileOtp').addEventListener('click', () => openOtpEntry('mobile'));
+    $('entryEmailOtp').addEventListener('click', () => openOtpEntry('email'));
     $('emailMethod').addEventListener('click', () => changeMethod('email'));
     $('mobileMethod').addEventListener('click', () => changeMethod('mobile'));
     for (const id of ['loginPhone','signupPhone']) $(id).addEventListener('input', event => {
@@ -506,7 +514,8 @@
         } else if (method === 'mobile' && phoneProof && phoneProof.phone === phoneValue('signupPhone')) {
           const phone = phoneProof.phone;
           await api('register-mobile', {fullName,phone,password,verificationToken:phoneProof.token});
-          resetSignup(); changeToLoginAfterSignup('mobile', phone);
+          await api('login-mobile', {phone,password});
+          await finishLogin();
         } else { throw new Error('Please verify your email or mobile number again.'); }
       });
     });
