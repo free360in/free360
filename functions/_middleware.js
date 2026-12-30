@@ -38,8 +38,6 @@ export async function onRequest(context) {
     "/about.html",
     "/contact",
     "/contact.html",
-    "/brands",
-    "/brands.html",
     "/cart",
     "/cart.html",
     "/track-order",
@@ -54,7 +52,6 @@ export async function onRequest(context) {
 
   const isPublicCacheable =
     publicCachePaths.has(path) ||
-    path.startsWith("/brands/") ||
     path.startsWith("/product-");
 
   const PUBLIC_PAGE_CACHE =
