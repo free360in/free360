@@ -1334,3 +1334,26 @@ body.free360-shared-page:not(.home-page) .shopfront-split-card>.card-p{
   height:auto!important;
   min-height:0!important;
 }
+
+
+/* Canonical action-button sizing across all page content.
+   Header, mobile drawer and footer controls are intentionally excluded. */
+body :where(main, .page-content, .brand-page-shell, .policy-main, #dashboard, .center-card, .shopfront-modal)
+  :is(.btn-e, .btn:not(.btn-link), .btn-primary, .auth-btn.primary, button[type="submit"]:not(.delete-account-button):not(.danger):not(.red), input[type="submit"], input[type="button"]) {
+  box-sizing: border-box;
+  min-height: 46px !important;
+  padding: 15px 26px !important;
+  border-radius: 100px !important;
+  font: 600 .96rem/1 var(--ff-body) !important;
+  text-align: center;
+  text-decoration: none;
+  line-height: 1 !important;
+}
+
+@media (max-width: 560px) {
+  body :where(main, .page-content, .brand-page-shell, .policy-main, #dashboard, .center-card, .shopfront-modal)
+    :is(.btn-e, .btn:not(.btn-link), .btn-primary, .auth-btn.primary, button[type="submit"]:not(.delete-account-button):not(.danger):not(.red), input[type="submit"], input[type="button"]) {
+    min-height: 46px !important;
+    padding: 14px 18px !important;
+  }
+}
