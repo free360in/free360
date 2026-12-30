@@ -1078,3 +1078,40 @@ body.free360-bold-theme footer.f360r .f360r-offer-copy h2 em,
 body.free360-bold-theme footer.f360r .f360r-market-heading em {
   color: var(--flare) !important;
 }
+
+/* --------------------------------------------------------------------------
+   Approved footer palette — Sample 1
+   Soft coral-peach + cobalt blue + deep navy. Layout remains unchanged.
+   -------------------------------------------------------------------------- */
+body.free360-bold-theme footer.f360r {
+  --footer-accent: #FF9B85;
+  --footer-navy: #071A3D;
+  --footer-cobalt: #2743E6;
+  --footer-cobalt-deep: #1B31B5;
+  --footer-paper: #FAF9F6;
+  border-top-color: var(--footer-accent) !important;
+  background: var(--footer-navy) !important;
+}
+body.free360-bold-theme footer.f360r .f360r-shell {
+  background: var(--footer-navy) !important;
+}
+body.free360-bold-theme footer.f360r .f360r-offer,
+body.free360-bold-theme footer.f360r .f360r-market {
+  background: linear-gradient(135deg, var(--footer-cobalt), var(--footer-cobalt-deep)) !important;
+  border-color: var(--footer-cobalt) !important;
+}
+body.free360-bold-theme footer.f360r :is(.f360r-offer-copy h2 em, .f360r-market-heading em, .f360r-group summary::after, .f360r-connect > h3::after) {
+  background-color: var(--footer-accent) !important;
+  color: var(--footer-accent) !important;
+}
+body.free360-bold-theme footer.f360r .f360r-group summary::after,
+body.free360-bold-theme footer.f360r .f360r-connect > h3::after {
+  color: transparent !important;
+}
+body.free360-bold-theme footer.f360r .f360r-trust-item svg {
+  color: var(--footer-accent) !important;
+  stroke: var(--footer-accent) !important;
+}
+body.free360-bold-theme footer.f360r .f360r-market-tile {
+  background: var(--footer-paper) !important;
+}
