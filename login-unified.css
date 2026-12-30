@@ -17,3 +17,15 @@ html body.f360-contact-inspired.f360-account-flow.auth-page #authContent > .af-c
  html body.f360-contact-inspired.f360-account-flow.auth-page #authContent > .af-intro .af-icon {width:42px!important;height:42px!important}
  html body.f360-contact-inspired.f360-account-flow.auth-page #authContent > .af-card #socialSection .auth-socials {grid-template-columns:minmax(0,1fr)!important}
 }
+/* Final correction: the page shell stays open like About/Track Order.
+   Only the actual login form remains a white card. */
+html body.f360-contact-inspired.f360-account-flow.auth-page .auth-main > .auth-card,
+html body.f360-contact-inspired.f360-account-flow.auth-page .auth-main .auth-card {
+  background:transparent!important;
+  border:0!important;
+  box-shadow:none!important;
+}
+html body.f360-contact-inspired.f360-account-flow.auth-page #authContent > .af-intro {
+  background:transparent!important;
+  border-radius:0!important;
+}
