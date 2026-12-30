@@ -356,7 +356,7 @@
       initBrandAndProductTrust();
       initOfferOpening();
       var scripts=[];
-      scripts.push(loadScriptOnce('/free360-store-ui.js?v=cart-open-1'));
+      scripts.push(loadScriptOnce('/free360-store-ui.js?v=cart-open-2'));
       scripts.push(loadScriptOnce('/profile-menu.js?v=global-2'));
       scripts.push(loadScriptOnce('/category-search.js?v=global-2'));
       scripts.push(loadScriptOnce('/brand-case-flow.js?v=cases-flow-3'));
