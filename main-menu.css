@@ -527,3 +527,21 @@ body.free360-shared-page:not(.home-page) #drawer.drawer nav .free360-mobile-poli
 body.free360-shared-page:not(.home-page) #drawer.drawer nav .free360-mobile-policy-links>a{
   color:#17181d!important;
 }
+
+
+/* Final theme submenu background for all current page variants. */
+body.free360-bold-theme .drawer nav .free360-mobile-policy-links{
+  background:#fff8f3 !important;
+  border:1px solid #eadfd8 !important;
+  border-radius:12px !important;
+  box-shadow:none !important;
+}
+body.free360-bold-theme .drawer nav .free360-mobile-policy-links>a{
+  color:#171717 !important;
+  background:transparent !important;
+  border-color:#eadfd8 !important;
+}
+body.free360-bold-theme .drawer nav .free360-mobile-policy-links>a:hover{
+  background:#fff0e8 !important;
+  color:#d23e28 !important;
+}
