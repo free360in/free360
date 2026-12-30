@@ -554,3 +554,19 @@ body.free360-shared-page #dashboard > .dashboard-sidebar > .nav-label:first-chil
     border-radius:14px; flex-wrap:nowrap;
   }
 }
+
+/* Keep the seller banner compact and on one line on phones */
+@media (max-width:699px) {
+  .free360-global-seller.free360-brand-trust {
+    box-sizing:border-box;
+    width:calc(100% - 28px);
+    margin:10px auto 2px;
+    min-height:48px;
+    padding:8px 4px;
+    gap:clamp(3px,1vw,7px);
+    flex-wrap:nowrap;
+    font-size:clamp(10px,3.45vw,18px);
+    line-height:1.25;
+  }
+  .free360-global-seller > * {white-space:nowrap}
+}
