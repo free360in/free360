@@ -189,7 +189,7 @@
         toast("This item could not be added to cart");
         return;
       }
-      syncStoredCount(true);
+      
        + (qty > 1 ? qty + " × " : "") + (name || "item") + " to cart");
     }
 
