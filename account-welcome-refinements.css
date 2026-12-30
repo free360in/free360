@@ -108,3 +108,46 @@ html body.f360-contact-inspired.f360-account-flow #guestScreen > .guest-actions 
   width:25px!important;height:25px!important;flex:0 0 25px!important;
   border-radius:7px!important;background-size:15px!important;
 }
+
+/* Match the login welcome heading on the signed-out dashboard. */
+html body.f360-contact-inspired.f360-account-flow #guestScreen > .af-intro {
+  display:grid!important;grid-template-columns:minmax(0,1fr) 48px;
+  align-items:start;column-gap:12px;row-gap:0;
+}
+html body.f360-contact-inspired.f360-account-flow #guestScreen > .af-intro .af-icon {
+  grid-column:2;grid-row:1 / span 2;display:grid;place-items:center;
+  width:48px;height:48px;margin:0!important;border-radius:12px;
+  background:#fff0e8!important;color:var(--af-dark)!important;
+}
+html body.f360-contact-inspired.f360-account-flow #guestScreen > .af-intro .af-icon svg {
+  width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;
+  stroke-linecap:round;stroke-linejoin:round;
+}
+html body.f360-contact-inspired.f360-account-flow #guestScreen > .af-intro :is(h2,p) {
+  grid-column:1;min-width:0;
+}
+html body.f360-contact-inspired.f360-account-flow #guestScreen > .af-intro p {
+  margin-bottom:8px!important;
+}
+html body.f360-contact-inspired.f360-account-flow #guestScreen > .guest-actions {
+  box-sizing:border-box;padding:14px!important;background:#fff!important;
+  border:1px solid var(--af-line)!important;border-radius:14px!important;
+  box-shadow:var(--af-shadow)!important;
+}
+html body.f360-contact-inspired.f360-account-flow #guestScreen > .guest-actions > :is(a,button) {
+  min-width:0;overflow-wrap:anywhere;
+}
+@media(max-width:480px) {
+  html body.f360-contact-inspired.f360-account-flow #guestScreen > .af-intro {
+    grid-template-columns:minmax(0,1fr) 40px;column-gap:8px;
+  }
+  html body.f360-contact-inspired.f360-account-flow #guestScreen > .af-intro .af-icon {
+    width:40px;height:40px;
+  }
+  html body.f360-contact-inspired.f360-account-flow #guestScreen > .guest-actions {
+    padding:10px!important;gap:8px!important;
+  }
+  html body.f360-contact-inspired.f360-account-flow #guestScreen > .guest-actions > :is(a,button) {
+    padding:7px 5px!important;gap:5px!important;
+  }
+}
