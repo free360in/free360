@@ -41,6 +41,9 @@
 #authContent:not(.account-panel-open) #accountPanel{display:none!important}
 #authContent.account-panel-open #socialSection{display:none!important}\n#authContent.account-panel-open #accountPanel{display:block!important}\n#accountPanel[hidden],#accountPanel[style*="display:none"]{display:none!important}
 @media (min-width:700px){.entry-socials{grid-template-columns:repeat(3,1fr)}}
+.otp-create-details{display:grid;gap:14px;}
+.otp-create-details .auth-consent,.otp-create-details #createAccount{grid-column:1 / -1;}
+@media(min-width:640px){.otp-create-details{grid-template-columns:repeat(2,minmax(0,1fr));align-items:end;}}
 </style></head>
 <body class="f360-contact-inspired f360-account-flow auth-page free360-core-page free360-bold-theme">
   <!-- Reusable icons matching the requested envelope and secure phone design. -->
@@ -150,16 +153,22 @@
             <button class="auth-link" type="button" id="resendEmail">Resend code</button>
           </div>
           <p class="auth-verified" id="signupVerified" hidden>Verified</p>
-          <div class="auth-field">
-            <label for="signupPassword">Create Password</label>
-            <div class="auth-password"><input class="auth-input" id="signupPassword" type="password" autocomplete="new-password" minlength="8" maxlength="128" required><button class="auth-link" type="button" data-toggle="signupPassword">Show</button></div>
+          <div id="signupDetails" class="otp-create-details">
+            <div class="auth-field otp-full-name-field" id="otpFullNameField" hidden>
+              <label for="otpFullName">Name</label>
+              <input class="auth-input" id="otpFullName" type="text" autocomplete="name" minlength="2" maxlength="100" placeholder="Enter your name">
+            </div>
+            <div class="auth-field">
+              <label for="signupPassword">Create Password</label>
+              <div class="auth-password"><input class="auth-input" id="signupPassword" type="password" autocomplete="new-password" minlength="8" maxlength="128" required><button class="auth-link" type="button" data-toggle="signupPassword">Show</button></div>
+            </div>
+            <div class="auth-field">
+              <label for="signupConfirm">Confirm Password</label>
+              <div class="auth-password"><input class="auth-input" id="signupConfirm" type="password" autocomplete="new-password" minlength="8" maxlength="128" required><button class="auth-link" type="button" data-toggle="signupConfirm">Show</button></div>
+            </div>
+            <label class="auth-consent"><input class="form-check-input" id="consent" type="checkbox" required><span>I have read the <a href="/privacy-policy.html" target="_blank" rel="noopener noreferrer">Privacy Policy</a>.</span></label>
+            <button class="auth-btn primary btn-e btn-cobalt" id="createAccount" type="submit" disabled>Create Account</button>
           </div>
-          <div class="auth-field">
-            <label for="signupConfirm">Confirm Password</label>
-            <div class="auth-password"><input class="auth-input" id="signupConfirm" type="password" autocomplete="new-password" minlength="8" maxlength="128" required><button class="auth-link" type="button" data-toggle="signupConfirm">Show</button></div>
-          </div>
-          <label class="auth-consent"><input class="form-check-input" id="consent" type="checkbox" required><span>I have read the <a href="/privacy-policy.html" target="_blank" rel="noopener noreferrer">Privacy Policy</a>.</span></label>
-          <button class="auth-btn primary btn-e btn-cobalt" id="createAccount" type="submit" disabled>Create Account</button>
         </form>
         <form id="recoveryForm" class="auth-form" method="post" hidden>
           <div class="auth-field"><label id="recoveryIdentifierLabel" for="recoveryEmail">Registered Email Address</label><input class="auth-input" id="recoveryEmail" type="email" autocomplete="email" maxlength="254" placeholder="Enter registered email address" required></div>
@@ -297,7 +306,8 @@
     }
     function resetSignup() {
       emailProof = null; phoneProof = null; emailChallenge = null;
-      $('signupCode').value = ''; $('signupCodeField').hidden = true; $('signupVerified').hidden = true;
+      $('signupCode').value = ''; $('otpFullName').value = '';
+      $('signupCodeField').hidden = true; $('signupVerified').hidden = true;
     }
     function render() {
       const email = method === 'email';
@@ -333,6 +343,9 @@
       }
       $('sendEmailCode').hidden = !email || Boolean(emailProof);
       $('verifyPhone').hidden = email ? true : Boolean(phoneProof);
+      const otpVerified = email ? Boolean(emailProof) : Boolean(phoneProof);
+      $('signupDetails').hidden = otpEntryMode && !otpVerified;
+      $('otpFullNameField').hidden = !otpEntryMode;
       $('signupCodeField').hidden = !email || !emailChallenge || Boolean(emailProof);
       $('signupVerified').hidden = !(email ? emailProof : phoneProof);
       updateControls();
@@ -528,28 +541,40 @@
       if (!($('consent').checked && (method === 'email' ? emailProof && emailProof.email === emailValue('signupEmail') : phoneProof && phoneProof.phone === phoneValue('signupPhone')))) {
         message('Complete verification and accept the Privacy Policy first.', true); return;
       }
+      if (otpEntryMode) {
+        const fullName = $('otpFullName').value.trim().replace(/\s+/g, ' ');
+        if (fullName.length < 2 || fullName.length > 100 || /[\x00-\x1f\x7f]/.test(fullName)) {
+          message('Enter a valid name.', true);
+          return;
+        }
+        run(() => createVerifiedAccount(fullName));
+        return;
+      }
       $('nameDialog').showModal(); $('fullName').focus();
     });
     $('cancelName').addEventListener('click', () => $('nameDialog').close());
+    async function createVerifiedAccount(fullName) {
+      const password = $('signupPassword').value;
+      if (method === 'email' && emailProof && emailProof.email === emailValue('signupEmail')) {
+        const email = emailProof.email;
+        await api('register', {fullName,email,password,verificationToken:emailProof.token});
+        await api('login', {email,password});
+        await finishLogin();
+      } else if (method === 'mobile' && phoneProof && phoneProof.phone === phoneValue('signupPhone')) {
+        const phone = phoneProof.phone;
+        await api('register-mobile', {fullName,phone,password,verificationToken:phoneProof.token});
+        await api('login-mobile', {phone,password});
+        await finishLogin();
+      } else {
+        throw new Error('Please verify your email or mobile number again.');
+      }
+    }
     $('nameForm').addEventListener('submit', event => {
       event.preventDefault();
       const fullName = $('fullName').value.trim().replace(/\s+/g, ' ');
       if (fullName.length < 2 || fullName.length > 100 || /[\x00-\x1f\x7f]/.test(fullName)) { $('fullName').setCustomValidity('Enter a valid full name.'); $('fullName').reportValidity(); return; }
       $('nameDialog').close();
-      run(async () => {
-        const password = $('signupPassword').value;
-        if (method === 'email' && emailProof && emailProof.email === emailValue('signupEmail')) {
-          const email = emailProof.email;
-          await api('register', {fullName,email,password,verificationToken:emailProof.token});
-          try { await api('login', {email,password}); await finishLogin(); }
-          catch { resetSignup(); changeToLoginAfterSignup('email', email); }
-        } else if (method === 'mobile' && phoneProof && phoneProof.phone === phoneValue('signupPhone')) {
-          const phone = phoneProof.phone;
-          await api('register-mobile', {fullName,phone,password,verificationToken:phoneProof.token});
-          await api('login-mobile', {phone,password});
-          await finishLogin();
-        } else { throw new Error('Please verify your email or mobile number again.'); }
-      });
+      run(() => createVerifiedAccount(fullName));
     });
     $('fullName').addEventListener('input', () => $('fullName').setCustomValidity(''));
     function changeToLoginAfterSignup(nextMethod, value) {
