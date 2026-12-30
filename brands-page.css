@@ -11,8 +11,9 @@ body.free360-brand-directory{
   background:#171717;border:1px solid rgba(255,98,69,.55);border-radius:10px;
   color:rgba(255,255,255,.82);box-shadow:0 8px 20px rgba(23,23,23,.10);
   font-size:.78rem;line-height:1.35;
-  border-bottom:0;
-  margin-bottom:1px
+  border:0!important;
+  border-bottom:0!important;
+  margin-bottom:1px!important
 }
 .free360-brand-trustbar strong{color:#fff;font-weight:800;letter-spacing:.01em}
 .free360-brand-trustbar span{margin:0;color:#ff8b75}
