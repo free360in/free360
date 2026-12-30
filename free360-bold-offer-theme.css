@@ -1116,3 +1116,29 @@ body.free360-bold-theme footer.f360r .f360r-trust-item svg {
 body.free360-bold-theme footer.f360r .f360r-market-tile {
   background: var(--footer-paper) !important;
 }
+
+/* White footer surface and readable text */
+body.free360-bold-theme footer.f360r,
+body.free360-bold-theme footer.f360r .f360r-shell {
+  background: #fff !important;
+  color: #17243b !important;
+  border-top: 0 !important;
+}
+body.free360-bold-theme footer.f360r :is(h2,h3,summary,p,a,span,strong,address) {
+  color: #17243b !important;
+}
+body.free360-bold-theme footer.f360r :is(.f360r-offer,.f360r-market) {
+  background: #fff !important;
+  border-color: #dce3ed !important;
+}
+body.free360-bold-theme footer.f360r :is(.f360r-columns,.f360r-trust,.f360r-legal) {
+  border-color: #dce3ed !important;
+}
+body.free360-bold-theme footer.f360r .f360r-offer-copy h2 em {
+  color: #b54832 !important;
+  background: transparent !important;
+}
+body.free360-bold-theme footer.f360r .f360r-trust-item svg {
+  color: #2743e6 !important;
+  stroke: #2743e6 !important;
+}
