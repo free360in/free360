@@ -16,20 +16,17 @@ document.addEventListener('DOMContentLoaded',()=>{
     tecno:'Tecno', lava:'Lava', aiplus:'AI+', nothing:'Nothing',
     boltt:'Boltt', mivi:'Mivi'
   };
-  const path=window.location.pathname.replace(/\\/g,'/');
-  const brandMatch=path.match(/^\\/brands\\/([^/]+)\\.html$/i);
-  const currentBrand=brandMatch
-    ? (labels[brandMatch[1].toLowerCase()]||brandMatch[1].replace(/-/g,' '))
-    : '';
+  const parts=window.location.pathname.split('/').filter(Boolean);
+  const brandSlug=parts[0]==='brands' && parts[1] ? parts[1].replace('.html','') : '';
+  const currentBrand=labels[brandSlug.toLowerCase()] || brandSlug.replaceAll('-', ' ');
 
-  // Every model card now enters one consistent Cases-first flow.
   cards.forEach(card=>{
     try{
       const target=new URL(card.href,window.location.href);
       const brand=target.searchParams.get('brand')||currentBrand;
       const model=target.searchParams.get('model')||card.dataset.modelCard;
       if(brand&&model){
-        const params=new URLSearchParams({brand:brand,model:model});
+        const params=new URLSearchParams({brand,model});
         card.href='/index.html?'+params.toString()+'#collection';
       }
     }catch(error){}
@@ -41,9 +38,7 @@ document.addEventListener('DOMContentLoaded',()=>{
   if(brand && typeof window.showBrand==='function'){
     window.setTimeout(()=>{
       window.showBrand(brand);
-      if(model && typeof window.chooseDevice==='function'){
-        window.chooseDevice(brand,model);
-      }
+      if(model && typeof window.chooseDevice==='function') window.chooseDevice(brand,model);
     },250);
   }
 });
