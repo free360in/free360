@@ -911,3 +911,19 @@ body.free360-bold-theme:not(.brand-page-body) .privacy-page .policy-intro,
 body.free360-bold-theme:not(.brand-page-body) .privacy-page .policy-updated {
   font-family: "Manrope", system-ui, sans-serif !important;
 }
+
+/* Refund page: keep each section card without an extra outer shell. */
+body.refund-policy-page .policy-card {
+  max-width: 760px !important;
+  padding: 0 !important;
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+body.refund-policy-page .policy-card > .policy-intro-card,
+body.refund-policy-page .policy-card > .policy-section-card {
+  background: #ffffff !important;
+}
+body.free360-bold-theme:not(.brand-page-body) .policy-intro-card > .eyebrow {
+  display: none !important;
+}
