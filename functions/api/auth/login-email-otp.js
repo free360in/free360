@@ -56,11 +56,11 @@ export async function onRequestPost({ request, env }) {
       body?.verificationToken || ""
     ).trim();
 
-    // VALIDATE email NUMBER
+    // VALIDATE EMAIL ADDRESS
 
     if (!isValidEmail(email)) {
       return json({
-        error: "Please enter a valid email number."
+        error: "Please enter a valid email address."
       }, 400);
     }
 
@@ -68,7 +68,7 @@ export async function onRequestPost({ request, env }) {
 
     if (!/^[a-f0-9]{64}$/.test(verificationToken)) {
       return json({
-        error: "Please verify your email number first."
+        error: "Please verify your email address first."
       }, 400);
     }
 
@@ -97,7 +97,7 @@ export async function onRequestPost({ request, env }) {
 
     if (!verification) {
       return json({
-        error: "email login verification expired or invalid."
+        error: "Email login verification expired or invalid."
       }, 401);
     }
 
@@ -120,7 +120,7 @@ export async function onRequestPost({ request, env }) {
       verification.user_id
     ).first();
 
-    // The token was created only after the verified provider number matched
+    // The token was created only after the verified email address matched
     // this user. Normalize once more so legacy +91/spacing formats remain valid.
     if (
       !user ||
@@ -160,7 +160,7 @@ export async function onRequestPost({ request, env }) {
         SELECT ?, id, ?, ?
         FROM users
         WHERE id = ?
-        AND phone_verified = 1
+        AND email_verified = 1
         AND account_status = 'active'
         AND EXISTS (
           SELECT 1
@@ -242,7 +242,7 @@ export async function onRequestPost({ request, env }) {
       results[1].meta.changes !== 1
     ) {
       return json({
-        error: "Login could not be completed. Please verify your email number again."
+        error: "Login could not be completed. Please verify your email address again."
       }, 401);
     }
 
