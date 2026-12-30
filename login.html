@@ -327,9 +327,9 @@
       $('authSubtitle').textContent = checkout ? 'Sign in to continue your order.' : 'Sign in to continue your order.';
       $('loginForm').querySelector('button[type=submit]').textContent = checkout ? 'Sign In & Continue Checkout' : 'Login';
       $('mobileOtpLoginButton').hidden = mode !== 'login' || method !== 'mobile';
-      $('authTabs').hidden = mode === 'recovery' || $('authContent').classList.contains('account-panel-open');
-      $('socialSection').hidden = mode === 'recovery' || $('authContent').classList.contains('account-panel-open');
-      $('authMethods').hidden = mode === 'recovery';
+      $('authTabs').hidden = mode === 'recovery' || $('authContent').classList.contains('account-panel-open') || otpEntryMode;
+      $('socialSection').hidden = mode === 'recovery' || $('authContent').classList.contains('account-panel-open') || otpEntryMode;
+      $('authMethods').hidden = mode === 'recovery' || otpEntryMode;
       $('loginForm').hidden = mode !== 'login';
       $('signupForm').hidden = mode !== 'signup';
       $('recoveryForm').hidden = mode !== 'recovery';
@@ -340,6 +340,13 @@
         $(prefix + 'EmailField').hidden = !email; $(prefix + 'PhoneField').hidden = email;
         $(prefix + 'Email').disabled = !email; $(prefix + 'Email').required = email;
         $(prefix + 'Phone').disabled = email; $(prefix + 'Phone').required = !email;
+      }
+      if (otpEntryMode) {
+        $('signupEmail').placeholder = 'Enter your email address';
+        $('signupPhone').placeholder = 'Enter your mobile number';
+      } else {
+        $('signupEmail').placeholder = 'Enter email address';
+        $('signupPhone').placeholder = 'Enter 10-digit mobile number';
       }
       $('sendEmailCode').hidden = !email || Boolean(emailProof);
       $('verifyPhone').hidden = email ? true : Boolean(phoneProof);
