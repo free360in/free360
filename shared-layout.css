@@ -533,3 +533,24 @@ body.free360-shared-page #dashboard > .dashboard-sidebar > .nav-label:first-chil
 @media(max-width:699px) {
   .free360-global-seller {width:calc(100% - 28px); margin:10px auto 2px; padding:9px 2px; gap:6px; flex-wrap:wrap; font-size:.72rem}
 }
+
+/* Match seller banner proportions to the reference */
+.free360-global-seller {
+  max-width:none;
+  width:calc(100% - clamp(28px, 7.8vw, 120px));
+  min-height:clamp(54px, 9.4vw, 144px);
+  padding:12px 18px;
+  gap:clamp(8px, 1.7vw, 26px);
+  border-radius:clamp(14px, 3.5vw, 54px);
+  font-size:clamp(13px, 2.9vw, 44px);
+  font-family:"Manrope",system-ui,sans-serif;
+  margin-bottom:2px;
+}
+.free360-global-seller .seller-brand-accent {color:#ff6245!important; font-weight:800}
+@media(max-width:699px) {
+  .free360-global-seller {
+    width:calc(100% - 28px); min-height:48px; padding:8px 6px;
+    gap:5px; font-size:clamp(10px, 3.1vw, 20px);
+    border-radius:14px; flex-wrap:nowrap;
+  }
+}
