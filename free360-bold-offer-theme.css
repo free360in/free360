@@ -927,3 +927,22 @@ body.refund-policy-page .policy-card > .policy-section-card {
 body.free360-bold-theme:not(.brand-page-body) .policy-intro-card > .eyebrow {
   display: none !important;
 }
+
+/* Footer finish: thin boundary line and explicit theme backgrounds. */
+body.free360-bold-theme footer.f360r{
+  background:#111722!important;
+  border-top:2px solid #ff6245!important;
+}
+body.free360-bold-theme footer.f360r .f360r-shell{
+  background:#111722!important;
+}
+body.free360-bold-theme footer.f360r .f360r-offer,
+body.free360-bold-theme footer.f360r .f360r-market{
+  background:linear-gradient(135deg,#202635,#171b27)!important;
+}
+body.free360-bold-theme footer.f360r .f360r-insta{
+  background:linear-gradient(135deg,#6636bd,#d5298c 53%,#ffb739)!important;
+}
+body.free360-bold-theme footer.f360r .f360r-youtube{background:#ee0707!important}
+body.free360-bold-theme footer.f360r .f360r-facebook{background:#1877f2!important}
+body.free360-bold-theme footer.f360r .f360r-whatsapp{background:#25d366!important}
