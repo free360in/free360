@@ -1049,10 +1049,17 @@ async function initialize() {
     $('loadingScreen').hidden = true;
     $('dashboard').hidden = false;
 
-    // Open the profile section first; the dashboard no longer has a separate overview block.
-    await openSection('profile');
+    // Open Profile directly at the page top; avoid the section-navigation scroll offset.
+    document.querySelectorAll('.section').forEach(section => {
+      const isProfile = section.id === 'section-profile';
+      section.hidden = !isProfile;
+      section.classList.toggle('active', isProfile);
+    });
+    document.querySelectorAll('.nav-btn[data-section]').forEach(button => {
+      button.classList.toggle('active', button.dataset.section === 'profile');
+    });
+    currentSection = 'profile';
     window.scrollTo({ top: 0, behavior: 'auto' });
-    void loadOverview();
 
   } catch (error) {
     $('loadingScreen').hidden = true;
