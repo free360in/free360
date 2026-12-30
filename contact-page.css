@@ -510,3 +510,11 @@ body.free360-contact-page .contact-store-note h3 {
     font-size: clamp(1.62rem, 7.5vw, 2.1rem) !important;
   }
 }
+
+/* Keep eyebrow labels above their headings after accent styling. */
+body.free360-contact-page .contact-section-intro h2,
+body.free360-contact-page .contact-form-heading h2 {
+  display: block !important;
+  width: fit-content;
+  margin-top: 0 !important;
+}
