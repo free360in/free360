@@ -89,13 +89,15 @@
         <p class="auth-subtitle" id="authSubtitle" hidden></p>
         <div id="checkoutEntry" class="checkout-entry" aria-label="Choose how to continue">
           <button class="entry-action btn-e btn-cobalt" id="entrySignIn" type="button">Sign in</button>
-          <button class="entry-action btn-e btn-ghost" id="entryCreateAccount" type="button">Create an account</button>
-          <div class="entry-divider"><span>or</span></div>
-          <p class="entry-social-title">Continue with</p>
+          <button class="entry-action btn-e btn-ghost" id="entryCreateAccount" type="button">Create account</button>
           <div class="auth-socials entry-socials">
             <button class="auth-social chip" type="button" data-provider="google"><svg class="auth-icon" width="20" height="20" aria-hidden="true"><use href="#icon-google"/></svg>Continue with Google</button>
             <button class="auth-social chip" type="button" data-provider="facebook"><svg class="auth-icon" width="20" height="20" aria-hidden="true"><use href="#icon-facebook"/></svg>Continue with Facebook</button>
             <button class="auth-social chip" type="button" data-provider="instagram"><svg class="auth-icon" width="20" height="20" aria-hidden="true"><use href="#icon-instagram"/></svg>Continue with Instagram</button>
+          </div>
+          <div class="entry-otp-options" aria-label="OTP options">
+            <button class="entry-action btn-e btn-ghost" id="entryMobileOtp" type="button">Continue with mobile OTP</button>
+            <button class="entry-action btn-e btn-ghost" id="entryEmailOtp" type="button">Continue with email OTP</button>
           </div>
         </div>
         </div>
