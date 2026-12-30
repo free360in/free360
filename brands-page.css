@@ -257,3 +257,12 @@ body.free360-brand-directory .free360-hero-supplied-image{
   body.free360-brand-directory .free360-brand-hero::after{display:none}
   body.free360-brand-directory .free360-hero-supplied-image{display:none !important}
 }
+
+/* Desktop hero final alignment */
+@media (min-width:701px){
+  body.free360-brand-directory .free360-brand-hero-inner{text-align:left !important;margin-left:clamp(24px,7vw,120px) !important;margin-right:auto !important}
+  body.free360-brand-directory .free360-brand-hero h1{color:#171717 !important;text-shadow:none !important;text-align:left !important}
+  body.free360-brand-directory .free360-brand-lead{color:#3f3a37 !important;text-align:left !important}
+  body.free360-brand-directory .free360-brand-search{margin-left:0 !important;margin-right:0 !important}
+}
+@media (max-width:700px){body.free360-brand-directory .free360-brand-hero{background:#111 !important}body.free360-brand-directory .free360-hero-supplied-image{display:none !important}}
