@@ -962,3 +962,73 @@ body.shipping-policy-page .policy-card > .policy-intro-card,
 body.shipping-policy-page .policy-card > .policy-section-card {
   background: #ffffff !important;
 }
+
+/* Privacy-matched unified card system for all approved non-brand pages. */
+html body.free360-bold-theme {
+  background: #fff3eb !important;
+}
+html body.shipping-policy-page .policy-card,
+html body.refund-policy-page .policy-card {
+  max-width: 760px !important;
+  margin: 0 auto !important;
+  padding: 0 !important;
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+html body.shipping-policy-page .policy-card > .policy-intro-card,
+html body.shipping-policy-page .policy-card > .policy-section-card,
+html body.refund-policy-page .policy-card > .policy-intro-card,
+html body.refund-policy-page .policy-card > .policy-section-card {
+  margin: 0 0 16px !important;
+  padding: clamp(20px, 4vw, 32px) !important;
+  background: #ffffff !important;
+  border: 1px solid #ead7cf !important;
+  border-radius: 18px !important;
+  box-shadow: 0 8px 22px rgba(23,23,23,.06) !important;
+}
+html body.shipping-policy-page .policy-card > :last-child,
+html body.refund-policy-page .policy-card > :last-child {
+  margin-bottom: 0 !important;
+}
+html body.about-page .section {
+  background: transparent !important;
+}
+html body.about-page .section:first-of-type > .shell > .section-head,
+html body.about-page .benefits > .shell,
+html body.about-page .free360-launch-offer-section > .shell,
+html body.about-page .section:nth-of-type(4) > .shell,
+html body.about-page .section:nth-of-type(5) > .shell {
+  margin-bottom: 16px !important;
+  padding: clamp(20px, 4vw, 32px) !important;
+  background: #ffffff !important;
+  border: 1px solid #ead7cf !important;
+  border-radius: 18px !important;
+  box-shadow: 0 8px 22px rgba(23,23,23,.06) !important;
+}
+html body.about-page .section:first-of-type > .shell > .section-head {
+  margin-bottom: 16px !important;
+}
+html body.about-page .shopfront-split-grid {
+  gap: 16px !important;
+}
+html body.about-page .shopfront-split-card {
+  background: #ffffff !important;
+  border: 1px solid #ead7cf !important;
+  border-radius: 18px !important;
+  box-shadow: 0 8px 22px rgba(23,23,23,.06) !important;
+}
+@media (max-width: 640px) {
+  html body.about-page .section:first-of-type > .shell > .section-head,
+  html body.about-page .benefits > .shell,
+  html body.about-page .free360-launch-offer-section > .shell,
+  html body.about-page .section:nth-of-type(4) > .shell,
+  html body.about-page .section:nth-of-type(5) > .shell,
+  html body.shipping-policy-page .policy-card > .policy-intro-card,
+  html body.shipping-policy-page .policy-card > .policy-section-card,
+  html body.refund-policy-page .policy-card > .policy-intro-card,
+  html body.refund-policy-page .policy-card > .policy-section-card {
+    padding: 20px 16px !important;
+    border-radius: 18px !important;
+  }
+}
