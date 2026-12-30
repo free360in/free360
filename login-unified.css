@@ -196,3 +196,47 @@ html body.auth-page .auth-main #authContent > .af-card {
   border:1px solid #eadfd8!important;
   box-shadow:0 3px 12px rgba(22,22,22,.045)!important;
 }
+
+
+/* Final Login page overrides: no Welcome Back accent line; use Track Order coral controls. */
+html body.free360-bold-theme.auth-page #authTitle::before,
+html body.free360-bold-theme.auth-page #authTitle::after,
+html body.free360-bold-theme.auth-page .auth-title::before,
+html body.free360-bold-theme.auth-page .auth-title::after,
+html body.free360-bold-theme.auth-page #authContent > .af-intro::before,
+html body.free360-bold-theme.auth-page #authContent > .af-intro::after {
+  content:none!important;
+  display:none!important;
+  width:0!important;
+  height:0!important;
+  background:none!important;
+  border:0!important;
+  box-shadow:none!important;
+}
+html body.free360-bold-theme.auth-page #authContent > .af-intro {
+  background:#fff3eb!important;
+  border:0!important;
+  box-shadow:none!important;
+}
+html body.free360-bold-theme.auth-page #authContent > .af-card {
+  background:#fff!important;
+  border:1px solid #eadfd8!important;
+}
+html body.free360-bold-theme.auth-page #authContent > .af-card .auth-tab.active,
+html body.free360-bold-theme.auth-page #authContent > .af-card .auth-method.active {
+  background:#fff0e8!important;
+  border:1px solid #ff6245!important;
+  color:#d23e28!important;
+}
+html body.free360-bold-theme.auth-page #authContent > .af-card .auth-btn.primary {
+  background:#ff6245!important;
+  border:1px solid #ff6245!important;
+  color:#fff!important;
+}
+html body.free360-bold-theme.auth-page #authContent > .af-card .auth-btn.primary:hover {
+  background:#d23e28!important;
+  border-color:#d23e28!important;
+}
+html body.free360-bold-theme.auth-page #authContent > .af-card .auth-link {
+  color:#d23e28!important;
+}
