@@ -409,3 +409,24 @@
     modal.querySelector('.f360-notice-button').focus();
   };
 })();
+
+
+/* Empty-cart checkout route guard: keep the notice themed on every entry page. */
+(function(){
+  'use strict';
+  function cartHasItems(){
+    try{
+      var raw=localStorage.getItem('free360_cart') || localStorage.getItem('cart') || '[]';
+      var items=JSON.parse(raw);
+      return Array.isArray(items) ? items.length>0 : !!items;
+    }catch(error){ return false; }
+  }
+  function checkCheckoutRoute(){
+    if(!/[?&]checkout=1(?:&|$)/.test(location.search) || cartHasItems())return;
+    window.setTimeout(function(){
+      if(!cartHasItems()) window.alert('Please add a mobile case before checkout.');
+    },700);
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',checkCheckoutRoute);
+  else checkCheckoutRoute();
+})();
