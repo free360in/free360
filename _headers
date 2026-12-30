@@ -16,12 +16,6 @@
 /contact.html
   Cache-Control: public, max-age=60, stale-while-revalidate=300
 
-/brands
-  Cache-Control: public, max-age=60, stale-while-revalidate=300
-
-/brands.html
-  Cache-Control: public, max-age=60, stale-while-revalidate=300
-
 /privacy-policy
   Cache-Control: public, max-age=60, stale-while-revalidate=300
 
@@ -44,9 +38,6 @@
   Cache-Control: public, max-age=60, stale-while-revalidate=300
 
 /track-order.html
-  Cache-Control: public, max-age=60, stale-while-revalidate=300
-
-/brands/*
   Cache-Control: public, max-age=60, stale-while-revalidate=300
 
 /components/shared-header
