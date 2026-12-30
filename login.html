@@ -142,9 +142,9 @@
         <section id="socialSection" aria-label="Social sign-in options">
           <p class="auth-social-title">MORE WAYS TO SIGN IN OR CREATE AN ACCOUNT</p>
           <div class="auth-socials">
-            <button class="auth-social chip" type="button" data-provider="facebook" disabled><svg class="auth-icon" width="20" height="20" aria-hidden="true"><use href="#icon-facebook"/></svg>Facebook</button>
-            <button class="auth-social chip" type="button" data-provider="instagram" disabled><svg class="auth-icon" width="20" height="20" aria-hidden="true"><use href="#icon-instagram"/></svg>Instagram</button>
-            <button class="auth-social chip" type="button" data-provider="google" disabled><svg class="auth-icon" width="20" height="20" aria-hidden="true"><use href="#icon-google"/></svg>Gmail</button>
+            <button class="auth-social chip" type="button" data-provider="facebook"><svg class="auth-icon" width="20" height="20" aria-hidden="true"><use href="#icon-facebook"/></svg>Facebook</button>
+            <button class="auth-social chip" type="button" data-provider="instagram"><svg class="auth-icon" width="20" height="20" aria-hidden="true"><use href="#icon-instagram"/></svg>Instagram</button>
+            <button class="auth-social chip" type="button" data-provider="google"><svg class="auth-icon" width="20" height="20" aria-hidden="true"><use href="#icon-google"/></svg>Gmail</button>
           </div>
         </section>
       </div>
@@ -199,9 +199,11 @@
         }
       });
     }
-    // Add a same-origin route only after its OAuth backend has been implemented.
-    // These buttons remain disabled until a provider is configured.
-    const socialRoutes = { facebook: null, instagram: null, google: null };
+    const socialRoutes = {
+      facebook: '/api/auth/social/facebook',
+      instagram: '/api/auth/social/instagram',
+      google: '/api/auth/social/google'
+    };
     document.querySelectorAll('[data-provider]').forEach(button => {
       const route = socialRoutes[button.dataset.provider];
       if (route && /^\/api\/auth\/social\/[a-z-]+$/.test(route)) {
@@ -580,6 +582,17 @@
         if (error.status !== 401) message('Unable to check your existing session. You can still try signing in.', true);
       }
       $('loading').hidden = true; $('authContent').hidden = false; render();
+      const socialError = new URLSearchParams(location.search).get('social_error');
+      const socialMessages = {
+        cancelled: 'Social login cancel kar diya gaya.',
+        invalid_state: 'Social login session expire ho gayi. Dobara try karein.',
+        provider_failed: 'Social login complete nahi ho saka. Dobara try karein.',
+        service_unavailable: 'Login service abhi available nahi hai.',
+        google_not_configured: 'Google login abhi configure nahi hua hai.',
+        facebook_not_configured: 'Facebook login abhi configure nahi hua hai.',
+        instagram_not_configured: 'Instagram login abhi configure nahi hua hai.'
+      };
+      if (socialError) message(socialMessages[socialError] || 'Social login complete nahi ho saka.', true);
     }
     window.addEventListener('pageshow', event => { if (event.persisted) location.reload(); });
     window.addEventListener('pagehide', () => {
