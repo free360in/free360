@@ -90,6 +90,18 @@
       border-bottom:0!important;
       box-sizing:border-box!important;
     }
+    body.free360-core-page #dashboard > .dashboard-page-intro .dashboard-page-intro-head{
+      display:flex!important;
+      align-items:flex-start!important;
+      justify-content:space-between!important;
+      gap:18px!important;
+      width:100%!important;
+    }
+    body.free360-core-page #dashboard > .dashboard-page-intro .dashboard-page-intro-head .dashboard-profile-action{
+      flex:0 0 auto!important;
+      margin:0!important;
+      white-space:nowrap!important;
+    }
     body.free360-core-page #dashboard > .dashboard-page-intro .dashboard-page-title::after{
       content:none!important;
       display:none!important;
@@ -293,7 +305,12 @@
 
 
     <div class="dashboard-page-intro">
-      <div class="dashboard-page-title" role="heading" aria-level="1">Your Account.</div>
+      <div class="dashboard-page-intro-head">
+        <div class="dashboard-page-title" role="heading" aria-level="1">Your Account.</div>
+        <button class="nav-btn chip danger dashboard-profile-action" id="logoutButton">
+          <span class="nav-icon">↪</span> Logout
+        </button>
+      </div>
       <span class="dashboard-heading-line" aria-hidden="true"></span>
       <p>Manage your orders, profile, delivery addresses and security in one place.</p>
     </div>
@@ -307,10 +324,6 @@
     </div>
 
     <div class="dashboard-profile-actions" aria-label="Account actions">
-      <button class="nav-btn chip danger dashboard-profile-action" id="logoutButton">
-        <span class="nav-icon">↪</span> Logout
-      </button>
-
       <button class="nav-btn chip danger dashboard-profile-action" data-section="delete">
         <span class="nav-icon">×</span> Delete Account
       </button>
@@ -338,10 +351,6 @@
       <button class="account-shortcut" type="button" data-section="orders">
         <span class="shortcut-icon shortcut-icon--orders" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7.5 12 3l9 4.5v9L12 21l-9-4.5v-9Z"/><path d="m3 7.5 9 4.5 9-4.5M12 12v9M7.5 5.25 16.5 9.75"/></svg></span>
         <span>Orders</span>
-      </button>
-      <button class="account-shortcut" type="button" data-section="profile">
-        <span class="shortcut-icon shortcut-icon--profile" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7.5" r="3.5"/><path d="M5 21a7 7 0 0 1 14 0"/></svg></span>
-        <span>Profile</span>
       </button>
       <button class="account-shortcut" type="button" data-section="security">
         <span class="shortcut-icon shortcut-icon--security" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 20 6v5c0 5.2-3.4 8.4-8 10-4.6-1.6-8-4.8-8-10V6l8-3Z"/><path d="m8.5 12 2.2 2.2 4.8-5"/></svg></span>
@@ -386,34 +395,6 @@
 
     <div id="globalMessage" class="notice dashboard-message" role="status" hidden></div>
 
-    <section id="section-profile" class="section dashboard-section" hidden>
-      <div class="panel dashboard-panel">
-        <h2>My Profile</h2>
-
-        <form id="profileForm">
-          <div class="field">
-            <label for="fullName">Full Name</label>
-            <input class="dashboard-input" id="fullName" type="text"
-              minlength="2" maxlength="100"
-              autocomplete="name" required>
-          </div>
-
-          <div class="field">
-            <label for="profileEmail">Email Address</label>
-            <input class="dashboard-input" id="profileEmail" type="email" disabled>
-            <p><span id="emailBadge" class="badge">Not verified</span></p>
-          </div>
-
-          <div class="field">
-            <label for="profilePhone">Mobile Number</label>
-            <input class="dashboard-input" id="profilePhone" type="tel" disabled>
-            <p><span id="phoneBadge" class="badge">Not verified</span></p>
-          </div>
-
-          <button class="btn-e btn-cobalt" type="submit">Save Changes</button>
-        </form>
-      </div>
-    </section>
 
     <section id="section-orders" class="section dashboard-section" hidden>
       <div class="panel dashboard-panel">
@@ -1089,16 +1070,15 @@ async function initialize() {
     $('loadingScreen').hidden = true;
     $('dashboard').hidden = false;
 
-    // Open Profile directly at the page top; avoid the section-navigation scroll offset.
+    // Keep the dashboard summary visible without opening the removed My Profile section.
     document.querySelectorAll('.section').forEach(section => {
-      const isProfile = section.id === 'section-profile';
-      section.hidden = !isProfile;
-      section.classList.toggle('active', isProfile);
+      section.hidden = true;
+      section.classList.remove('active');
     });
     document.querySelectorAll('.nav-btn[data-section]').forEach(button => {
-      button.classList.toggle('active', button.dataset.section === 'profile');
+      button.classList.remove('active');
     });
-    currentSection = 'profile';
+    currentSection = '';
     window.scrollTo({ top: 0, behavior: 'auto' });
     void loadOverview();
 
