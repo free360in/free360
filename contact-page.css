@@ -518,3 +518,18 @@ body.free360-contact-page .contact-form-heading h2 {
   width: fit-content;
   margin-top: 0 !important;
 }
+
+/* Force clean vertical hierarchy: eyebrow label above each heading. */
+body.free360-contact-page .contact-section-intro .eyebrow,
+body.free360-contact-page .contact-form-heading .eyebrow {
+  display: block !important;
+  width: fit-content;
+  margin-bottom: 8px !important;
+}
+body.free360-contact-page .contact-section-intro h2,
+body.free360-contact-page .contact-form-heading h2 {
+  display: block !important;
+  float: none !important;
+  clear: both !important;
+  margin-left: 0 !important;
+}
