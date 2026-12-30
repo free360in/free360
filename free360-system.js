@@ -377,7 +377,7 @@
     var button=event.target && event.target.closest ? event.target.closest('.add-btn[data-add]') : null;
     if(!button || button.disabled) return;
     window.setTimeout(function(){
-      if(location.pathname.replace(/\\/+$/,'')!='/cart.html' && location.pathname.replace(/\\/+$/,'')!='/cart'){
+      if(location.pathname!='/cart.html' && location.pathname!='/cart'){
         location.href='/cart.html';
       }
     }, 450);
