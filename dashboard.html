@@ -132,6 +132,7 @@
     @media(max-width:900px){
       body.free360-core-page:not(.home-page) #dashboard:not([hidden]){
         grid-template-areas:
+          "dashboard-intro"
           "dashboard-profile"
           "dashboard-top-stats"
           "dashboard-shortcuts"
@@ -142,6 +143,7 @@
     body.free360-core-page:not(.home-page) #dashboard:not([hidden]){
       grid-template-columns:minmax(220px,280px) minmax(0,1fr)!important;
       grid-template-areas:
+        "dashboard-intro dashboard-intro"
         "dashboard-profile dashboard-profile"
         "dashboard-top-stats dashboard-top-stats"
         "dashboard-shortcuts dashboard-shortcuts"
@@ -257,6 +259,12 @@
 
 
 
+
+    <div class="dashboard-page-intro">
+      <h1>Your Account.</h1>
+      <span class="dashboard-heading-line" aria-hidden="true"></span>
+      <p>Manage your orders, profile, delivery addresses and security in one place.</p>
+    </div>
 
   <div class="dashboard-profile-bar">
     <div class="user-card">
