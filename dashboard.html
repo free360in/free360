@@ -212,20 +212,20 @@
   </style>
   <style id="account-confirm-style">
     #accountConfirmModal[hidden]{display:none!important}
-    #accountConfirmModal{position:fixed;inset:0;z-index:2147483646;display:grid;place-items:center;box-sizing:border-box;padding:clamp(16px,4vw,28px);background:rgba(8,14,28,.66);-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px)}
-    #accountConfirmModal .account-confirm-card{box-sizing:border-box;width:min(100%,440px);max-height:calc(100dvh - 32px);overflow:auto;padding:clamp(24px,5vw,32px);border:1px solid #dfdfeb;border-radius:20px;background:#fff;color:#17181d;box-shadow:0 24px 70px rgba(5,16,45,.28);font-family:var(--ff-body,system-ui,sans-serif)}
-    #accountConfirmModal .account-confirm-eyebrow{margin:0 0 10px;color:#2864e8;font-size:.72rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
-    #accountConfirmModal .account-confirm-title{margin:0 0 12px;color:#17181d;font-family:var(--ff-display,var(--ff-body,system-ui,sans-serif));font-size:clamp(1.5rem,5vw,1.9rem);font-weight:800;line-height:1.15}
-    #accountConfirmModal .account-confirm-copy{margin:0;color:#596171;font-size:.98rem;line-height:1.55;overflow-wrap:anywhere}
-    #accountConfirmModal .account-confirm-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:26px}
-    #accountConfirmModal .account-confirm-btn{box-sizing:border-box;min-height:46px;width:100%;padding:10px 14px;border:1px solid #d8dce6;border-radius:11px;background:#fff;color:#17181d;font:700 .92rem/1.2 var(--ff-body,system-ui,sans-serif);cursor:pointer}
-    #accountConfirmModal .account-confirm-btn:hover{background:#f3f5fa}
-    #accountConfirmModal .account-confirm-btn:focus-visible{outline:3px solid #69b9ff;outline-offset:2px}
-    #accountConfirmModal .account-confirm-btn--primary{border-color:#245bd1;background:#245bd1;color:#fff}
-    #accountConfirmModal .account-confirm-btn--primary:hover{background:#1b4bb1;color:#fff}
-    #accountConfirmModal .account-confirm-btn--danger{border-color:#ad2944;background:#ad2944;color:#fff}
-    #accountConfirmModal .account-confirm-btn--danger:hover{background:#902039;color:#fff}
-    @media(max-width:380px){#accountConfirmModal .account-confirm-card{padding:22px 18px}#accountConfirmModal .account-confirm-actions{gap:8px}}
+    body.free360-bold-theme #accountConfirmModal{position:fixed;inset:0;z-index:2147483646;display:grid;place-items:center;box-sizing:border-box;padding:clamp(16px,4vw,28px);background:rgba(22,22,22,.58);-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px)}
+    body.free360-bold-theme #accountConfirmModal .account-confirm-card{box-sizing:border-box;width:min(100%,460px);max-height:calc(100dvh - 32px);overflow:auto;padding:clamp(26px,5vw,34px);border:1px solid var(--free360-line,#eadfd8);border-radius:var(--free360-radius,14px);background:var(--free360-white,#fff);color:var(--free360-ink,#161616);box-shadow:0 24px 70px rgba(22,22,22,.18);font-family:"DM Sans",system-ui,sans-serif}
+    body.free360-bold-theme #accountConfirmModal .account-confirm-eyebrow{margin:0 0 10px;color:var(--free360-accent-dark,#d23e28);font:800 .72rem/1.2 "DM Mono",monospace;letter-spacing:.12em;text-transform:uppercase}
+    body.free360-bold-theme #accountConfirmModal .account-confirm-title{margin:0 0 12px;color:var(--free360-ink,#161616);font-family:"Bricolage Grotesque",system-ui,sans-serif;font-size:clamp(1.55rem,5vw,2rem);font-weight:800;line-height:1.12;letter-spacing:-.045em}
+    body.free360-bold-theme #accountConfirmModal .account-confirm-copy{margin:0;color:var(--free360-muted,#6c625d);font-size:.98rem;line-height:1.55;overflow-wrap:anywhere}
+    body.free360-bold-theme #accountConfirmModal .account-confirm-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:26px}
+    body.free360-bold-theme #accountConfirmModal .account-confirm-btn{box-sizing:border-box;min-height:48px;width:100%;padding:12px 16px;border:1px solid var(--free360-line,#eadfd8);border-radius:999px;background:var(--free360-white,#fff);color:var(--free360-ink,#161616);font:700 .92rem/1.2 "DM Sans",system-ui,sans-serif;cursor:pointer}
+    body.free360-bold-theme #accountConfirmModal .account-confirm-btn:hover{background:var(--free360-soft,#fff3eb);border-color:var(--free360-accent)}
+    body.free360-bold-theme #accountConfirmModal .account-confirm-btn:focus-visible{outline:3px solid rgba(255,98,69,.28);outline-offset:2px}
+    body.free360-bold-theme #accountConfirmModal .account-confirm-btn--primary{border-color:var(--free360-accent,#ff6245);background:var(--free360-accent,#ff6245);color:var(--free360-white,#fff)}
+    body.free360-bold-theme #accountConfirmModal .account-confirm-btn--primary:hover{background:var(--free360-accent-dark,#d23e28);border-color:var(--free360-accent-dark,#d23e28);color:var(--free360-white,#fff)}
+    body.free360-bold-theme #accountConfirmModal .account-confirm-btn--danger{border-color:var(--free360-accent-dark,#d23e28);background:var(--free360-accent-dark,#d23e28);color:var(--free360-white,#fff)}
+    body.free360-bold-theme #accountConfirmModal .account-confirm-btn--danger:hover{background:var(--free360-ink,#161616);border-color:var(--free360-ink,#161616)}
+    @media(max-width:380px){body.free360-bold-theme #accountConfirmModal .account-confirm-card{padding:22px 18px}body.free360-bold-theme #accountConfirmModal .account-confirm-actions{gap:8px}}
   </style>
   <link rel="stylesheet" href="/free360-bold-offer-theme.css?v=25">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Sora:wght@500;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="/contact-inspired-pages.css?v=2">
