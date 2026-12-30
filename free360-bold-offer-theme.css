@@ -417,13 +417,29 @@ body.free360-bold-theme .auth-header a {
   color: #ffffff !important;
 }
 body.free360-bold-theme .site-header .brand-tagline {
-  color: #ffffff !important;
+  display: block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  overflow: visible !important;
+  max-width: none !important;
+  white-space: nowrap !important;
+  color: #ff6245 !important;
+  font-family: "DM Sans", system-ui, sans-serif !important;
+  font-size: clamp(9px, 1.15vw, 12px) !important;
+  font-weight: 800 !important;
+  line-height: 1.15 !important;
+  letter-spacing: -.015em !important;
 }
 body.free360-bold-theme .site-header .brand-tagline .gift {
-  color: #ffd24a !important;
+  color: #12b9d7 !important;
 }
 body.free360-bold-theme .site-header .brand-tagline .phone {
-  color: #ff8b72 !important;
+  color: #e62886 !important;
+}
+@media (max-width: 639px) {
+  body.free360-bold-theme .site-header .brand-tagline {
+    font-size: 9px !important;
+  }
 }
 body.free360-bold-theme .site-header .main-nav a::after {
   background: #ff6245 !important;
