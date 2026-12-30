@@ -1142,3 +1142,11 @@ body.free360-bold-theme footer.f360r .f360r-trust-item svg {
   color: #2743e6 !important;
   stroke: #2743e6 !important;
 }
+
+/* Approved footer background */
+body.free360-bold-theme footer.f360r,
+body.free360-bold-theme footer.f360r .f360r-shell {
+  background: #F2B57B !important;
+  color: #17243b !important;
+  border-top: 0 !important;
+}
