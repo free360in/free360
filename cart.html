@@ -9,9 +9,9 @@
 
   
   <link rel="stylesheet" href="/shared-layout.css?v=global-15">
-  <script src="/shopfront-layout.js?v=global-39" defer></script>
+  <script src="/shopfront-layout.js?v=global-40" defer></script>
 </head>
-<body>
+<body class="account-design-page">
   <header class="site-header">
   <a href="/" class="brand">FREE360</a>
   <nav class="site-nav" aria-label="Main navigation">
@@ -35,7 +35,8 @@
   <main class="page-content">
     <section class="section">
       <div class="shell">
-        <div class="section-head"><h1>Your cart</h1><p>Review your selected items.</p></div>
+        <div class="section-head account-page-heading"><span class="eyebrow">Your shopping bag</span><h1>Your cart</h1><p>Review your selected items.</p></div>
+        <div class="account-page-panel">
         <div id="cartPageItems" class="cart-page-items cart-items"></div>
         <p class="cart-page-total">Subtotal <strong id="cartPageTotal">₹0</strong></p>
         <div class="free360-business-note" role="note" aria-label="Cart seller information">
@@ -45,6 +46,7 @@
         </div>
         <div class="sf-action-group">
           <a class="btn-e btn-cobalt" href="/">Continue shopping</a>
+        </div>
         </div>
       </div>
     </section>
