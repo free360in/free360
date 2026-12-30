@@ -265,6 +265,42 @@
     });
   }
 
+  /* Fallback delegated drawer binding. This keeps the home page responsive even if the
+   * dynamically loaded Shopfront bundle arrives after the first user tap. */
+  function initSharedMobileMenuFallback(){
+    if(document.documentElement.getAttribute('data-free360-menu-fallback')==='1')return;
+    document.documentElement.setAttribute('data-free360-menu-fallback','1');
+    function setOpen(open){
+      var drawer=document.getElementById('drawer');
+      var backdrop=document.getElementById('drawerBackdrop');
+      var toggle=document.getElementById('navToggle');
+      if(!drawer||!backdrop)return;
+      drawer.classList.toggle('open',open);
+      backdrop.classList.toggle('open',open);
+      drawer.setAttribute('aria-hidden',open?'false':'true');
+      if(toggle)toggle.setAttribute('aria-expanded',open?'true':'false');
+      document.body.style.overflow=open?'hidden':'';
+    }
+    document.addEventListener('click',function(event){
+      var target=event.target;
+      if(!target||!target.closest)return;
+      if(target.closest('#navToggle')){
+        event.preventDefault();
+        setOpen(true);
+        return;
+      }
+      if(target.closest('#drawerClose')||target.closest('#drawerBackdrop')){
+        event.preventDefault();
+        setOpen(false);
+        return;
+      }
+      if(target.closest('#drawer a'))setOpen(false);
+    });
+    document.addEventListener('keydown',function(event){
+      if(event.key==='Escape')setOpen(false);
+    });
+  }
+
   /* Always rebuild the shared shell from the canonical Home components. */
   var hasCanonicalHeader=false;
   var hasCanonicalFooter=false;
@@ -283,6 +319,7 @@
           }) || null;
         }
         insertMarkup(parts[0],beforeNode);
+        initSharedMobileMenuFallback();
         hasCanonicalHeader=true;
       }
       if(!hasCanonicalFooter){
