@@ -365,7 +365,7 @@
   }
   ensureCheckoutRouteShell();
 var scripts=[];
-      scripts.push(loadScriptOnce('/free360-store-ui.js?v=cart-open-3'));\n      if(/[?&]checkout=1(?:&|$)/.test(location.search)){\n        scripts.push(loadScriptOnce('https://checkout.razorpay.com/v1/checkout.js'));\n        scripts.push(loadScriptOnce('/shopfront-store.js?v=checkout-route-1'));\n      }
+      scripts.push(loadScriptOnce('/free360-store-ui.js?v=cart-open-3'));\n      if(/[?&]checkout=1(?:&|$)/.test(location.search)){\n        scripts.push(loadScriptOnce('https://checkout.razorpay.com/v1/checkout.js'));\n        scripts.push(loadScriptOnce('/shopfront-store.js?v=checkout-route-2'));\n      }
       scripts.push(loadScriptOnce('/profile-menu.js?v=global-3'));
       scripts.push(loadScriptOnce('/category-search.js?v=global-2'));
       scripts.push(loadScriptOnce('/brand-case-flow.js?v=cases-flow-3'));
