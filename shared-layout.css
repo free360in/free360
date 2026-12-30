@@ -570,3 +570,12 @@ body.free360-shared-page #dashboard > .dashboard-sidebar > .nav-label:first-chil
   }
   .free360-global-seller > * {white-space:nowrap}
 }
+
+/* Compact seller banner */
+.free360-global-seller.free360-brand-trust {
+  min-height:0;
+  padding-block:8px;
+}
+@media(max-width:699px) {
+  .free360-global-seller.free360-brand-trust {padding-block:6px}
+}
