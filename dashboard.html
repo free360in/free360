@@ -73,6 +73,12 @@
     body.free360-shared-page #dashboard .account-shortcut .shortcut-icon--profile{color:#2864e8!important;}
     body.free360-shared-page #dashboard .account-shortcut .shortcut-icon--security{color:#18a889!important;}
     body.free360-shared-page #dashboard .account-shortcut .shortcut-icon--notifications{color:#f2a51a!important;}
+    body.free360-shared-page #dashboard .account-shortcut .shortcut-icon--addresses{color:#f2a51a!important;}
+    body.free360-shared-page #dashboard .dashboard-overview-panel{margin-top:0!important;}
+    body.free360-shared-page #dashboard .dashboard-overview-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px;}
+    body.free360-shared-page #dashboard .dashboard-overview-actions .btn-e{min-height:46px;}
+    @media (max-width:640px){body.free360-shared-page #dashboard .dashboard-overview-actions .btn-e{width:100%;}}
+
     @media(max-width:620px){
       body.free360-shared-page #dashboard .dashboard-account-shortcuts{
         grid-template-columns:repeat(4,minmax(0,1fr))!important;
@@ -205,9 +211,9 @@
         <span class="shortcut-icon shortcut-icon--security" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 20 6v5c0 5.2-3.4 8.4-8 10-4.6-1.6-8-4.8-8-10V6l8-3Z"/><path d="m8.5 12 2.2 2.2 4.8-5"/></svg></span>
         <span>Security</span>
       </button>
-      <button class="account-shortcut" type="button" data-section="notifications">
-        <span class="shortcut-icon shortcut-icon--notifications" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 9a6 6 0 1 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9Z"/><path d="M10 21h4"/></svg></span>
-        <span>Notifications</span>
+      <button class="account-shortcut" type="button" data-section="addresses">
+        <span class="shortcut-icon shortcut-icon--addresses" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg></span>
+        <span>Addresses</span>
       </button>
     </div>
 
@@ -229,9 +235,6 @@
         <span class="nav-icon">⌖</span> Saved Addresses
       </button>
 
-      <button class="nav-btn chip" data-section="devices">
-        <span class="nav-icon">▯</span> My Devices
-      </button>
     </div>
 
     <div class="nav-label">PREFERENCES & SECURITY</div>
@@ -239,10 +242,6 @@
     <div class="nav-group">
       <button class="nav-btn chip" data-section="password">
         <span class="nav-icon">⚿</span> Change Password
-      </button>
-
-      <button class="nav-btn chip" data-section="email">
-        <span class="nav-icon">✉</span> Change Email
       </button>
 
       <button class="nav-btn chip" data-section="mobile">
@@ -258,12 +257,15 @@
     <div id="globalMessage" class="notice dashboard-message" role="status" hidden></div>
 
     <section id="section-overview" class="section dashboard-section active">
-
-
-
-
-
-      <!-- Quick Actions removed: account shortcuts are kept in the dashboard sidebar row. -->
+      <div class="panel dashboard-panel dashboard-overview-panel">
+        <h2>Account Overview</h2>
+        <p class="muted">Manage your orders, delivery addresses and account security from one place.</p>
+        <div class="dashboard-overview-actions" aria-label="Account overview actions">
+          <button class="btn-e btn-cobalt" type="button" data-section="orders">View My Orders</button>
+          <button class="btn-e btn-ghost" type="button" data-section="addresses">Manage Addresses</button>
+          <button class="btn-e btn-ghost" type="button" data-section="security">Review Security</button>
+        </div>
+      </div>
     </section>
 
     <section id="section-profile" class="section dashboard-section" hidden>
