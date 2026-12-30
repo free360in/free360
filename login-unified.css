@@ -240,3 +240,49 @@ html body.free360-bold-theme.auth-page #authContent > .af-card .auth-btn.primary
 html body.free360-bold-theme.auth-page #authContent > .af-card .auth-link {
   color:#d23e28!important;
 }
+
+
+/* Final requested match: Track Your Order accent and account button system. */
+html body.free360-bold-theme.auth-page #authContent > .af-intro #authTitle {
+  position:relative!important;
+  padding:0 0 18px!important;
+  margin:0 0 10px!important;
+  border:0!important;
+}
+html body.free360-bold-theme.auth-page #authContent > .af-intro #authTitle::after {
+  content:""!important;
+  display:block!important;
+  width:80px!important;
+  height:6px!important;
+  margin:16px 0 0!important;
+  border:0!important;
+  border-radius:99px!important;
+  background:#ff6245!important;
+  box-shadow:none!important;
+}
+html body.free360-bold-theme.auth-page #authContent > .af-card .auth-tab,
+html body.free360-bold-theme.auth-page #authContent > .af-card .auth-method {
+  min-height:46px!important;
+  border-radius:10px!important;
+  border:1px solid #eadfd8!important;
+  background:#fff!important;
+  color:#171717!important;
+  font-weight:800!important;
+}
+html body.free360-bold-theme.auth-page #authContent > .af-card .auth-tab.active,
+html body.free360-bold-theme.auth-page #authContent > .af-card .auth-method.active {
+  background:#fff0e8!important;
+  border:1px solid #ff6245!important;
+  color:#d23e28!important;
+}
+html body.free360-bold-theme.auth-page #authContent > .af-card .auth-btn.primary {
+  min-height:46px!important;
+  border-radius:10px!important;
+  background:#ff6245!important;
+  border:1px solid #ff6245!important;
+  color:#fff!important;
+  font-weight:800!important;
+}
+html body.free360-bold-theme.auth-page #authContent > .af-card .auth-link {
+  color:#d23e28!important;
+}
