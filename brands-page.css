@@ -185,3 +185,37 @@ body.free360-brand-directory .free360-hero-case-art{display:none}
     background-size:cover,auto 100%;
   }
 }
+
+/* Direct supplied hero image placement */
+body.free360-brand-directory .free360-brand-hero{
+  background:#f2f0ee !important;
+}
+body.free360-brand-directory .free360-brand-hero::after{
+  z-index:1;
+  opacity:1;
+  background:linear-gradient(90deg,rgba(8,8,10,.88) 0%,rgba(8,8,10,.58) 43%,rgba(8,8,10,.08) 100%);
+}
+body.free360-brand-directory .free360-hero-case-art{
+  display:block;
+  position:absolute;
+  inset:0;
+  z-index:0;
+  opacity:1;
+}
+body.free360-brand-directory .free360-hero-supplied-image{
+  display:block;
+  position:absolute;
+  top:0;
+  right:0;
+  height:100%;
+  width:auto;
+  max-width:none;
+  object-fit:contain;
+  filter:none;
+}
+@media (max-width:700px){
+  body.free360-brand-directory .free360-hero-supplied-image{
+    height:100%;
+    right:0;
+  }
+}
