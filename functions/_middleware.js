@@ -50,12 +50,6 @@ export async function onRequest(context) {
     "/shipping-policy.html",
     "/refund-policy",
     "/refund-policy.html",
-    "/product-lavender",
-    "/product-lavender.html",
-    "/product-midnight",
-    "/product-midnight.html",
-    "/product-ocean",
-    "/product-ocean.html"
   ]);
 
   const isPublicCacheable =
