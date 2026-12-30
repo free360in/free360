@@ -213,7 +213,7 @@
     const destination = checkout ? '/index.html?checkout=1' : '/dashboard.html';
     const requestedMode = new URLSearchParams(location.search).get('mode');
     let mode = requestedMode === 'signup' ? 'signup' : 'login', method = 'email', busy = false;
-    let emailProof = null, phoneProof = null, emailChallenge = null, recoveryProof = null, recoveryChallenge = null, recoveryChannel = 'email';
+    let emailProof = null, phoneProof = null, emailChallenge = null, recoveryProof = null, recoveryChallenge = null, recoveryChannel = 'email', otpEntryMode = false;
     const emailValue = id => $(id).value.trim().toLowerCase();
     const phoneValue = id => $(id).value.trim();
     const validEmail = value => value.length <= 254 && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
@@ -360,6 +360,7 @@
     $('loginTab').addEventListener('click', () => changeMode('login'));
     $('signupTab').addEventListener('click', () => changeMode('signup'));
     function openAccountPanel(nextMode) {
+      otpEntryMode = false;
       $('checkoutEntry').hidden = true;
       $('authContent').classList.add('account-panel-open');
       $('accountPanel').hidden = false; $('accountPanel').style.display = 'block';
@@ -375,6 +376,7 @@
     $('entryCreateAccount').addEventListener('click', () => openAccountPanel('signup'));
     function openOtpEntry(nextMethod) {
       openAccountPanel('signup');
+      otpEntryMode = true;
       changeMethod(nextMethod);
       $('authTitle').textContent = nextMethod === 'mobile' ? 'Continue with mobile OTP' : 'Continue with email OTP';
       $('authSubtitle').textContent = 'Verify your details to continue your order.';
@@ -455,7 +457,7 @@
       await run(async () => {
         const email = emailValue('signupEmail');
         if (!validEmail(email)) throw new Error('Enter a valid email address.');
-        const data = await api('send-otp', {email,purpose:'signup'});
+        const data = await api('send-otp', {email,purpose:otpEntryMode ? 'entry' : 'signup'});
         if (typeof data.challengeId !== 'string' || !data.challengeId) throw new Error('Verification challenge was not returned.');
         emailChallenge = {email,id:data.challengeId}; emailProof = null;
         $('signupCode').value = ''; render(); $('signupCode').focus();
@@ -467,23 +469,53 @@
     $('verifyEmail').addEventListener('click', () => run(async () => {
       const otp = $('signupCode').value.trim();
       if (!emailChallenge || !/^\d{6}$/.test(otp)) throw new Error('Enter the six-digit code.');
-      const data = await api('verify-otp', {email:emailChallenge.email,otp,challengeId:emailChallenge.id,purpose:'signup'});
+      const data = await api('verify-otp', {email:emailChallenge.email,otp,challengeId:emailChallenge.id,purpose:otpEntryMode ? 'entry' : 'signup'});
       if (!validToken(data.verificationToken)) throw new Error('Email verification could not be confirmed.');
+      if (otpEntryMode && data.purpose === 'login') {
+        await api('login-email-otp', {
+          email: emailChallenge.email,
+          verificationToken: data.verificationToken
+        });
+        await finishLogin();
+        return;
+      }
       emailProof = {email:emailChallenge.email,token:data.verificationToken};
-      render(); message('Email verified.');
+      render(); message('Email verified. Now enter your name and password to create your account.');
     }));
     $('verifyPhone').addEventListener('click', () => {
       const phone = phoneValue('signupPhone');
       if (!validPhone(phone)) { message('Enter a valid 10-digit mobile number.', true); return; }
-      if (typeof window.openWebsiteMobileSignupOTP !== 'function') {
+      const otpFunction = otpEntryMode
+        ? window.openWebsiteMobileEntryOTP
+        : window.openWebsiteMobileSignupOTP;
+      if (typeof otpFunction !== 'function') {
         message('Mobile verification could not load. Please try again later.', true); return;
       }
       run(() => new Promise((resolve, reject) => {
-        window.openWebsiteMobileSignupOTP(phone, result => {
-          if (!validToken(result?.verificationToken) || result.phone !== phone || result.purpose !== 'signup') {
+        otpFunction(phone, async result => {
+          if (!validToken(result?.verificationToken) || result.phone !== phone) {
             reject(new Error('The verified number must match the number entered.')); return;
           }
-          phoneProof = {phone,token:result.verificationToken}; render(); message('Mobile number verified.'); resolve();
+          if (otpEntryMode && result.purpose === 'login') {
+            try {
+              await api('login-mobile-otp', {
+                phone,
+                verificationToken: result.verificationToken
+              });
+              await finishLogin();
+              resolve();
+            } catch (error) {
+              reject(error);
+            }
+            return;
+          }
+          if (result.purpose !== 'signup') {
+            reject(new Error('Mobile verification could not be confirmed.')); return;
+          }
+          phoneProof = {phone,token:result.verificationToken};
+          render();
+          message('Mobile number verified. Now enter your name and password to create your account.');
+          resolve();
         }, error => reject(new Error(error || 'Mobile verification failed.')));
       }));
     });
