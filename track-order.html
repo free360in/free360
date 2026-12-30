@@ -34,6 +34,16 @@
   <link rel="stylesheet" href="/free360-bold-offer-theme.css?v=17">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Sora:wght@500;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="/contact-inspired-pages.css?v=2">
 <link rel="stylesheet" href="/account-flow-pages.css?v=1">
+<style id="my-orders-heading-spacing">
+  html body.f360-account-flow.track-flow #main #accountOrdersSection .account-page-heading {
+    border: 0 !important;
+    padding: 0 !important;
+    margin: 0 0 10px !important;
+  }
+  html body.f360-account-flow.track-flow #main #accountOrdersSection #accountOrdersIntro {
+    margin: 0 !important;
+  }
+</style>
 </head>
 <body class="f360-contact-inspired f360-account-flow track-flow account-design-page free360-bold-theme">
 <main id="main" class="page-content">
@@ -62,7 +72,7 @@
     </section>
 <section class="section" id="accountOrdersSection" hidden>
   <div class="shell">
-    <div class="section-head account-page-heading"><span class="af-label">Account orders</span>
+    <div class="section-head account-page-heading">
     <h1>Your Orders</h1>
     <p class="subtitle" id="accountOrdersIntro">Loading your orders...</p></div>
     <div id="accountOrdersList" class="account-orders-list"></div>
@@ -431,14 +441,14 @@ function renderAccountOrder(order, index) {
   button.className = "btn-e btn-ghost";
   button.textContent = "View Order Details";
   button.addEventListener("click", () => {
-    loadAccountOrderDetails(order.orderId);
+    loadAccountOrderDetails(order.orderId, { scrollToDetails: true });
   });
 
   card.append(button);
   return card;
 }
 
-async function loadAccountOrderDetails(orderId) {
+async function loadAccountOrderDetails(orderId, { scrollToDetails = false } = {}) {
   if (!orderId || !accountOrderDetail) return;
 
   accountOrderDetail.hidden = false;
@@ -560,10 +570,12 @@ async function loadAccountOrderDetails(orderId) {
       accountOrderDetail.append(list);
     }
 
-    accountOrderDetail.scrollIntoView({
-      behavior: "smooth",
-      block: "start"
-    });
+    if (scrollToDetails) {
+      accountOrderDetail.scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+      });
+    }
 
   } catch (error) {
     accountOrderDetail.replaceChildren();
@@ -647,6 +659,9 @@ async function initializeOrderView() {
     ) {
       guestTrackSection.hidden = true;
       accountOrdersSection.hidden = false;
+      // Opening My Orders starts at the heading; details load without scrolling.
+      if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+      window.scrollTo({ top: 0, left: 0, behavior: "instant" });
       await loadAccountOrders();
       return;
     }
