@@ -1115,3 +1115,23 @@ body.free360-bold-theme .auth-header a,
 body.free360-bold-theme .policy-header a {
   color: #17181d !important;
 }
+
+
+/* Login page must use the same coral controls as Track Your Order and Cart. */
+html body.free360-bold-theme.auth-page :is(.auth-tab.active,.auth-method.active) {
+  background:#fff0e8!important;
+  border-color:#ff6245!important;
+  color:#d23e28!important;
+}
+html body.free360-bold-theme.auth-page :is(.auth-btn.primary,.auth-submit) {
+  background:#ff6245!important;
+  border-color:#ff6245!important;
+  color:#fff!important;
+}
+html body.free360-bold-theme.auth-page :is(.auth-btn.primary,.auth-submit):hover {
+  background:#d23e28!important;
+  border-color:#d23e28!important;
+}
+html body.free360-bold-theme.auth-page .auth-link {
+  color:#d23e28!important;
+}
