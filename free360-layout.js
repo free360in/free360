@@ -29,6 +29,7 @@
   // The homepage has its own Bold Offer shell and must not receive core-page overrides.
   var isCorePage=!isHomePage && corePageSlugs.indexOf(normalizedPath)!==-1;
   if(isCorePage){
+    body.classList.remove('shopfront-core-page');
     body.classList.add('free360-core-page');
     var coreGuard=document.createElement('style');
     coreGuard.setAttribute('data-free360-core-guard','1');
@@ -86,7 +87,7 @@
   var sharedStyle = document.querySelector('link[rel="stylesheet"][href*="/free360-layout.css"]');
   setCanonicalStyle(/\/shopfront-assets\/css\/style\.css(?:[?#]|$)/i,'/free360-base.css?v=7ddb4ed',sharedStyle);
   setCanonicalStyle(/\/shared-layout\.css(?:[?#]|$)/i,'/free360-layout.css?v=compact-seller-4');
-  setCanonicalStyle(/\/main-menu\.css(?:[?#]|$)/i,'/main-menu.css?v=shopfront-drawer-29');
+  setCanonicalStyle(/\/main-menu\.css(?:[?#]|$)/i,'/free360-menu.css?v=shopfront-drawer-29');
 
   function findCanonicalStyle(pattern){
     var found=null;

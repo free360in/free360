@@ -1,0 +1,1359 @@
+/* FREE360 content styling based on the Bold Offer theme in shopfront-assets/css/style.css. */
+:root {
+  --shop-page: var(--paper);
+  --shop-card: var(--white);
+  --shop-ink: var(--ink);
+  --shop-muted: var(--ink-soft);
+  --shop-line: var(--line);
+  --shop-blue: var(--cobalt);
+  --shop-blue-dark: var(--cobalt-deep);
+  --shop-orange: var(--flare);
+  --shop-slate: var(--ink);
+  --shop-slate-dark: var(--ink);
+  --shop-radius: var(--radius);
+  --shop-shadow: var(--shadow-sm);
+}
+
+body.free360-shared-page {
+  font-family: var(--ff-body);
+  line-height: 1.6;
+  color: var(--ink);
+}
+body.free360-shared-page:not(.home-page) {
+  margin: 0;
+  padding: 0;
+  background: var(--paper);
+}
+body.free360-shared-page [hidden] { display: none !important; }
+body.free360-shared-page :where(.page-content, .brand-page-shell, .policy-main, .auth-main, .free360-test-page > .container) {
+  box-sizing: border-box;
+}
+body.free360-shared-page:not(.home-page) :where(main, .free360-test-page > .container) {
+  color: var(--ink);
+  font-family: var(--ff-body);
+  line-height: 1.6;
+}
+body.free360-shared-page:not(.home-page) :where(main, .free360-test-page > .container) :is(h1,h2,h3,h4,h5) {
+  font-family: var(--ff-display);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -.02em;
+  color: var(--ink);
+  margin: 0 0 .5em;
+}
+body.free360-shared-page:not(.home-page) :where(main, .free360-test-page > .container) h1 {
+  font-size: clamp(2.35rem, 5.2vw, 4.5rem);
+  letter-spacing: -.045em;
+}
+body.free360-shared-page:not(.home-page) :where(main, .free360-test-page > .container) h2 {
+  font-size: clamp(1.8rem, 4.4vw, 3.1rem);
+}
+body.free360-shared-page:not(.home-page) :where(main, .free360-test-page > .container) h3 {
+  font-size: clamp(1.2rem, 2.4vw, 1.55rem);
+}
+body.free360-shared-page:not(.home-page) :where(main, .free360-test-page > .container) p:not(.error,.success,.warning,.info,.message,[role="status"]) {
+  color: var(--ink-soft);
+  line-height: 1.6;
+  margin: 0 0 1rem;
+}
+body.free360-shared-page:not(.home-page) :where(main, .free360-test-page > .container) a:not(.btn-e,.chip,.btn,.brand-directory-card,.brand-model-card) {
+  color: var(--cobalt);
+}
+body.free360-shared-page:not(.home-page) :where(main, .free360-test-page > .container) a:not(.btn-e,.chip,.btn,.brand-directory-card,.brand-model-card):hover {
+  color: var(--cobalt-deep);
+}
+body.free360-shared-page :is(main, .modal, .drawer, .free360-test-page > .container) :focus-visible {
+  outline: 3px solid var(--cobalt);
+  outline-offset: 3px;
+}
+body.free360-shared-page .eyebrow {
+  display: inline-block;
+  color: var(--cobalt);
+  font-family: var(--ff-mono);
+  font-size: .72rem;
+  font-weight: 500;
+  letter-spacing: .2em;
+  line-height: 1.5;
+  text-transform: uppercase;
+  margin: 0 0 14px;
+}
+
+/* Information pages share the Bold Offer container and section rhythm. */
+body.free360-shared-page:not(.home-page) .page-content {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+}
+body.free360-shared-page:not(.home-page) :is(.page-content, .policy-main) .shell {
+  width: 100%;
+  max-width: var(--container);
+  margin-inline: auto;
+  padding-inline: clamp(18px, 4vw, 40px);
+}
+body.free360-shared-page:not(.home-page) .page-content > .section {
+  padding: clamp(32px, 4.5vw, 56px) 0;
+}
+body.free360-shared-page:not(.home-page) .page-content .section-head {
+  max-width: 720px;
+  margin: 0 0 clamp(28px, 4vw, 48px);
+}
+body.free360-shared-page:not(.home-page) .page-content .section-head p { margin-bottom: 0; }
+body.free360-shared-page:not(.home-page) .page-content .row:has(> .col-lg-6, > .col-md-6) {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: stretch;
+  gap: clamp(16px, 2.4vw, 28px);
+  margin: 0;
+}
+body.free360-shared-page:not(.home-page) .page-content .row:has(> .col-lg-6, > .col-md-6) > :is(.col-lg-6,.col-md-6) {
+  width: auto;
+  min-width: 0;
+  max-width: none;
+  padding: 0;
+}
+body.free360-shared-page:not(.home-page) .page-content .row > :is(.col-lg-6,.col-md-6) > .card-p {
+  height: 100%;
+}
+body.free360-shared-page:not(.home-page) :is(.page-content .card-p:not(:has(.card-p-media)), .auth-card, .track-page-card, .policy-card, .free360-test-page .card, .center-card) {
+  box-sizing: border-box;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+  padding: clamp(22px, 3.3vw, 40px);
+}
+body.free360-shared-page:not(.home-page) :is(.card-p,.card,.policy-card,.track-page-card,.free360-test-page .container) :is(h2,h3) {
+  font-family: var(--ff-display);
+  line-height: 1.12;
+  letter-spacing: -.02em;
+  margin: 0 0 .6em;
+}
+body.free360-shared-page:not(.home-page) :is(.card-p,.card,.policy-card) h2 {
+  font-size: clamp(1.45rem, 2.8vw, 2rem);
+}
+body.free360-shared-page:not(.home-page) .page-content .benefits { background: var(--sand); }
+body.free360-shared-page:not(.home-page) .page-content .benefit-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+  gap: clamp(16px, 2vw, 24px);
+}
+body.free360-shared-page:not(.home-page) .page-content .benefit {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: clamp(22px, 3vw, 30px);
+}
+body.free360-shared-page:not(.home-page) .page-content .benefit p { margin-bottom: 0; }
+
+/* Forms, labels, controls and buttons use the same spacing across page types. */
+body.free360-shared-page :where(main, .modal, .drawer, .free360-test-page > .container, #dashboard, .center-card) :is(input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]):not([type="range"]):not([type="color"]):not([type="file"]):not([type="submit"]):not(.site-search-input), select, textarea) {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  min-height: 48px;
+  padding: 12px 14px;
+  border: 1px solid #c9c5bc;
+  border-radius: var(--radius-sm);
+  background: var(--white);
+  color: var(--ink);
+  font-family: var(--ff-body);
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.4;
+  transition: border-color .18s var(--ease), box-shadow .18s var(--ease);
+}
+body.free360-shared-page :where(main, .modal, .drawer, .free360-test-page > .container, #dashboard, .center-card) textarea {
+  min-height: 140px;
+  resize: vertical;
+}
+body.free360-shared-page :where(main, .modal, .drawer, .free360-test-page > .container, #dashboard, .center-card) :is(input, select, textarea):focus {
+  border-color: var(--cobalt);
+  box-shadow: 0 0 0 3px rgba(39,67,230,.14);
+}
+body.free360-shared-page :where(main, .modal, .drawer, .free360-test-page > .container, #dashboard, .center-card) :is(input, textarea)::placeholder {
+  color: var(--ink-faint);
+  opacity: 1;
+}
+body.free360-shared-page :where(main, .modal, .drawer, .free360-test-page > .container, #dashboard) label:not(:has(input[type="checkbox"],input[type="radio"])) {
+  display: block;
+  margin: 0 0 8px;
+  color: var(--ink);
+  font-family: var(--ff-body);
+  font-size: .95rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+body.free360-shared-page :where(main, .modal, .drawer, .free360-test-page > .container, #dashboard) label > :is(input:not([type="checkbox"]):not([type="radio"]), select, textarea) {
+  margin-top: 7px;
+}
+body.free360-shared-page :where(main, .modal, .drawer, .free360-test-page > .container, #dashboard) label:has(> :is(input:not([type="checkbox"]):not([type="radio"]), select, textarea)) {
+  margin-bottom: 17px;
+}
+body.free360-shared-page :where(.track-page-card, .free360-test-page .container, .free360-test-page .card) > :is(input:not([type="checkbox"]):not([type="radio"]), select, textarea) {
+  margin-bottom: 16px;
+}
+body.free360-shared-page .auth-password { display: flex; align-items: center; gap: 8px; }
+body.free360-shared-page .auth-password input { flex: 1 1 auto; min-width: 0; }
+body.free360-shared-page .auth-password .btn-link,
+body.free360-shared-page .free360-test-page .toggle { width: auto; }
+body.free360-shared-page .auth-consent { display: flex; align-items: flex-start; gap: 10px; }
+body.free360-shared-page .auth-consent input { flex: 0 0 auto; margin-top: 4px; }
+body.free360-shared-page :where(main, .modal, .drawer, .free360-test-page > .container, #dashboard, .center-card) :is(.btn-e, .btn:not(.btn-link), button[type="submit"]:not(.delete-account-button):not(.danger):not(.red)) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 46px;
+  padding: 13px 24px;
+  border: 1.5px solid var(--cobalt);
+  border-radius: 100px;
+  background: var(--cobalt);
+  color: var(--white);
+  font-family: var(--ff-body);
+  font-size: .96rem;
+  font-weight: 600;
+  line-height: 1.2;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background .18s var(--ease), color .18s var(--ease), transform .16s var(--ease);
+}
+body.free360-shared-page :where(main, .modal, .drawer, .free360-test-page > .container, #dashboard, .center-card) :is(.btn-e, .btn:not(.btn-link), button[type="submit"]:not(.delete-account-button):not(.danger):not(.red)):hover:not(:disabled) {
+  background: var(--cobalt-deep);
+  border-color: var(--cobalt-deep);
+  color: var(--white);
+}
+body.free360-shared-page :where(main, .modal, .drawer, .free360-test-page > .container, #dashboard, .center-card) :is(.btn-ghost,.btn-outline,.btn-outline-primary) {
+  background: transparent;
+  color: var(--ink);
+  border-color: var(--ink);
+}
+body.free360-shared-page :where(main, .modal, .drawer, .free360-test-page > .container, #dashboard, .center-card) :is(button,input,select,textarea):disabled {
+  cursor: not-allowed;
+  opacity: .6;
+}
+body.free360-shared-page .btn-block { width: 100%; }
+body.free360-shared-page :is(.modal-body,.modal-content) { font-family: var(--ff-body); }
+body.free360-shared-page .modal-body { padding: clamp(20px, 3vw, 36px); }
+body.free360-shared-page .checkout-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 16px;
+}
+body.free360-shared-page .checkout-fields > :is(#deliveryModeBlock, :last-child) { grid-column: 1 / -1; }
+body.free360-shared-page :where(main, #dashboard, .modal) .chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 8px 16px;
+  border: 1px solid var(--line);
+  border-radius: 100px;
+  background: var(--white);
+  color: var(--ink);
+  font: 600 .94rem/1.3 var(--ff-body);
+  text-decoration: none;
+  cursor: pointer;
+}
+body.free360-shared-page :where(main, #dashboard, .modal) .chip.active {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--white);
+}
+body.free360-shared-page :where(main, #dashboard, .modal) :is(.auth-tabs,.auth-methods,.nav-group) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+body.free360-shared-page :where(main, .modal) .auth-link {
+  border: 0;
+  background: transparent;
+  color: var(--cobalt);
+  font: 600 .94rem/1.4 var(--ff-body);
+  cursor: pointer;
+}
+body.free360-shared-page:not(.home-page) .pd-info h1 { font-size: clamp(2rem, 4vw, 2.9rem); }
+body.free360-shared-page:not(.home-page) #dashboard:not([hidden]) {
+  display: grid;
+  grid-template-columns: minmax(220px, 280px) minmax(0, 1fr);
+  gap: 24px;
+  width: 100%;
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: clamp(36px, 6vw, 72px) clamp(18px, 4vw, 40px);
+  align-items: start;
+}
+body.free360-shared-page:not(.home-page) #dashboard > main { min-width: 0; }
+body.free360-shared-page:not(.home-page) #dashboard .section { padding: 0; }
+body.free360-shared-page:not(.home-page) .cart-page-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+/* Brand and model directories retain their content and share the same theme. */
+body.free360-shared-page:not(.home-page) .brand-page-shell {
+  width: 100%;
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: clamp(40px, 6vw, 80px) clamp(18px, 4vw, 40px);
+}
+body.free360-shared-page:not(.home-page) .brand-directory-hero {
+  padding: clamp(26px, 4vw, 48px);
+  margin-bottom: clamp(22px, 3vw, 36px);
+  border-radius: var(--radius);
+  background: var(--sand);
+  color: var(--ink);
+}
+body.free360-shared-page:not(.home-page) .brand-directory-hero :is(h1,p) { color: var(--ink); }
+body.free360-shared-page:not(.home-page) :is(.brand-directory-grid,.brand-model-grid) {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(14px, 2vw, 22px);
+}
+body.free360-shared-page:not(.home-page) :is(.brand-directory-card,.brand-model-card) {
+  min-width: 0;
+  padding: clamp(18px, 2vw, 26px);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--white);
+  box-shadow: var(--shadow-sm);
+  color: var(--ink);
+}
+body.free360-shared-page:not(.home-page) :is(.brand-directory-card,.brand-model-card):hover { border-color: var(--cobalt); }
+body.free360-shared-page:not(.home-page) :is(.brand-directory-logo,.brand-page-logo-mark,.brand-logo-fallback) { color: var(--cobalt); }
+body.free360-shared-page:not(.home-page) :is(.brand-page-crumbs,.brand-page-intro,.brand-page-note) { color: var(--ink-soft); }
+body.free360-shared-page:not(.home-page) .brand-page-note {
+  padding: 16px 20px;
+  border-radius: var(--radius-sm);
+  background: var(--sand);
+}
+
+/* Account and private testing screens use the same type and form controls. */
+body.free360-shared-page:not(.home-page) .auth-main {
+  width: 100%;
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: clamp(28px, 4vw, 52px) clamp(18px, 4vw, 40px);
+}
+body.free360-shared-page:not(.home-page) .auth-card {
+  width: min(100%, 620px);
+  max-width: none;
+  margin: 0 auto;
+}
+body.free360-shared-page:not(.home-page) .auth-form { display: grid; gap: 16px; }
+body.free360-shared-page:not(.home-page) .auth-field { margin-bottom: 18px; }
+body.free360-shared-page:not(.home-page) .center-card {
+  width: min(calc(100% - 36px), 640px);
+  margin: clamp(28px, 4vw, 52px) auto;
+}
+body.free360-shared-page.free360-test-page > .container {
+  width: 100%;
+  max-width: 900px;
+  margin: 0 auto;
+  padding: clamp(36px, 6vw, 80px) clamp(18px, 4vw, 40px);
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+body.free360-shared-page.free360-test-page > div.container {
+  width: min(calc(100% - 36px), 560px);
+  margin: clamp(36px, 6vw, 80px) auto;
+  padding: clamp(22px, 3.3vw, 40px);
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+}
+body.free360-shared-page.free360-test-page .container > header,
+body.free360-shared-page.free360-test-page .container > .header {
+  text-align: left;
+  margin: 0 0 28px;
+  padding: 0;
+  background: transparent;
+}
+body.free360-shared-page.free360-test-page .logo {
+  color: var(--ink);
+  font-family: var(--ff-display);
+  font-weight: 800;
+  text-align: left;
+}
+body.free360-shared-page.free360-test-page .logo span { color: var(--cobalt); }
+body.free360-shared-page.free360-test-page :where(.card) { margin: 0 0 22px; }
+body.free360-shared-page.free360-test-page :where(.container) button:not(.toggle):not(.btn-link) {
+  min-height: 46px;
+  padding: 12px 20px;
+  border: 1.5px solid var(--cobalt);
+  border-radius: 100px;
+  background: var(--cobalt);
+  color: var(--white);
+  font: 600 .96rem/1.2 var(--ff-body);
+}
+body.free360-shared-page.free360-test-page :where(.container) button.secondary {
+  background: transparent;
+  border-color: var(--ink);
+  color: var(--ink);
+}
+body.free360-shared-page.free360-test-page :where(.container) :is(button.danger,button.red) {
+  background: #a52720;
+  border-color: #a52720;
+  color: var(--white);
+}
+
+/* Keep shared header and footer typography aligned with Bold Offer. */
+body.free360-shared-page .f360r {
+  --f360-bg: var(--ink);
+  --f360-panel: #252733;
+  --f360-line: rgba(255,255,255,.24);
+  --f360-yellow: var(--flare);
+  --f360-cyan: #aebaff;
+  font-family: var(--ff-body);
+  line-height: 1.5;
+}
+body.free360-shared-page .f360r .f360r-shell {
+  width: 100%;
+  max-width: var(--container);
+  margin-inline: auto;
+  padding-inline: clamp(18px, 4vw, 40px);
+}
+body.free360-shared-page .f360r :is(h2,h3,summary) { font-family: var(--ff-display); }
+body.free360-shared-page .f360r :is(.f360r-offer,.f360r-market) {
+  background: linear-gradient(120deg, #292b35, #1d1e26);
+  border-color: var(--f360-line);
+  border-width: 1px;
+  border-radius: var(--radius);
+}
+
+@media (max-width: 900px) {
+  body.free360-shared-page:not(.home-page) #dashboard:not([hidden]) { grid-template-columns: 1fr; }
+  body.free360-shared-page:not(.home-page) .pd-grid { grid-template-columns: 1fr; }
+  body.free360-shared-page:not(.home-page) .pd-gallery { position: static; }
+  body.free360-shared-page:not(.home-page) :is(.brand-directory-grid,.brand-model-grid) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 700px) {
+  body.free360-shared-page .checkout-fields { grid-template-columns: 1fr; }
+  body.free360-shared-page:not(.home-page) .page-content > .section { padding: 44px 0; }
+  body.free360-shared-page:not(.home-page) .page-content .row:has(> .col-lg-6, > .col-md-6) {
+    grid-template-columns: 1fr;
+  }
+  body.free360-shared-page:not(.home-page) .page-content .section-head { margin-bottom: 24px; }
+  body.free360-shared-page:not(.home-page) :where(main, .free360-test-page > .container) h1 {
+    font-size: clamp(2.15rem, 9vw, 3.2rem);
+  }
+  body.free360-shared-page:not(.home-page) .brand-page-shell { padding-block: 36px 48px; }
+}
+@media (max-width: 480px) {
+  body.free360-shared-page:not(.home-page) :is(.brand-directory-grid,.brand-model-grid) { grid-template-columns: 1fr; }
+  body.free360-shared-page .modal-body { padding: 20px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  body.free360-shared-page :where(main, .modal, .drawer, .free360-test-page > .container) :is(input,select,textarea,.btn-e,.btn) {
+    transition: none;
+  }
+}
+
+/* Use the Bold Offer palette in the existing footer panels. */
+body.free360-shared-page .f360r {
+  --sf-slate: #252733;
+  --sf-slate-dark: var(--ink);
+  --sf-blue: var(--cobalt);
+  --sf-blue-dark: var(--cobalt-deep);
+  --sf-orange: var(--flare);
+  --sf-page: var(--paper);
+  --sf-card: var(--white);
+  --sf-ink: var(--ink);
+  --sf-muted: var(--ink-soft);
+  --sf-line: var(--line);
+  --sf-shadow: var(--shadow-sm);
+}
+
+
+/* Brand-page layout pieces consolidated from the retired legacy layer. */
+body.free360-shared-page:not(.home-page) :is(.brand-directory-card,.brand-model-card) {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  text-decoration: none;
+  transition: transform .18s ease, border-color .18s ease;
+}
+body.free360-shared-page:not(.home-page) :is(.brand-directory-card,.brand-model-card):hover {
+  transform: translateY(-2px);
+}
+body.free360-shared-page:not(.home-page) :is(.brand-directory-card,.brand-model-card) strong {
+  font-size: 18px;
+}
+body.free360-shared-page:not(.home-page) :is(.brand-directory-card,.brand-model-card) small {
+  color: var(--ink-soft);
+}
+body.free360-shared-page:not(.home-page) :is(.brand-directory-logo,.brand-page-logo-mark) {
+  display: grid;
+  place-items: center;
+  width: 58px;
+  height: 58px;
+  border-radius: 12px;
+  background: #f0f5fa;
+  overflow: hidden;
+}
+body.free360-shared-page:not(.home-page) :is(.brand-directory-logo,.brand-page-logo-mark) img {
+  width: 42px;
+  height: 42px;
+  object-fit: contain;
+}
+body.free360-shared-page:not(.home-page) .brand-logo-fallback {
+  font-weight: 800;
+  color: var(--cobalt);
+}
+body.free360-shared-page:not(.home-page) .brand-identity {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 26px 0 12px;
+}
+body.free360-shared-page:not(.home-page) .brand-identity-label {
+  font-size: 13px;
+  color: var(--ink-soft);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+}
+body.free360-shared-page:not(.home-page) .brand-page-title {
+  margin: 0;
+  color: var(--ink);
+  font-size: clamp(32px, 5vw, 56px);
+  letter-spacing: -.05em;
+}
+body.free360-shared-page:not(.home-page) .brand-model-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin: 24px 0;
+}
+body.free360-shared-page:not(.home-page) .brand-model-search {
+  max-width: 480px;
+}
+@media (max-width: 620px) {
+  body.free360-shared-page:not(.home-page) .brand-model-toolbar {
+    display: block;
+  }
+  body.free360-shared-page:not(.home-page) .brand-model-search {
+    margin-top: 12px;
+    max-width: none;
+  }
+}
+
+
+/* Universal Bold Offer content contract for every non-home page. */
+body.free360-shared-page:not(.home-page){
+  background:var(--paper)!important;
+  color:var(--ink)!important;
+  font-family:var(--ff-body)!important;
+}
+body.free360-shared-page:not(.home-page) :where(main,.page-content,.brand-page-shell,.auth-main,.policy-main,#dashboard,.free360-test-page>.container){
+  color:var(--ink)!important;
+  font-family:var(--ff-body)!important;
+  background:transparent;
+}
+body.free360-shared-page:not(.home-page) :where(main,.page-content,.brand-page-shell,.auth-main,.policy-main,#dashboard) :is(h1,h2,h3,h4,h5){
+  color:var(--ink)!important;
+  font-family:var(--ff-display)!important;
+  font-weight:700;
+  letter-spacing:-.03em;
+}
+body.free360-shared-page:not(.home-page) :where(main,.page-content,.brand-page-shell,.auth-main,.policy-main,#dashboard) :is(p,small,.muted,.subtitle,.brand-page-intro,.policy-intro){
+  color:var(--ink-soft);
+  font-family:var(--ff-body);
+}
+body.free360-shared-page:not(.home-page) :where(.page-content,.brand-page-shell,.auth-main,.policy-main) :is(.section,.section-head,.brand-directory-hero,.brand-model-toolbar){
+  box-sizing:border-box;
+}
+body.free360-shared-page:not(.home-page) :where(.card-p,.auth-card,.track-page-card,.policy-card,.panel,.quick-card,.brand-directory-card,.brand-model-card){
+  background:var(--white)!important;
+  border-color:var(--line)!important;
+  box-shadow:var(--shadow-sm)!important;
+}
+body.free360-shared-page:not(.home-page) :where(input,select,textarea){
+  font-family:var(--ff-body)!important;
+  color:var(--ink)!important;
+  background:var(--white)!important;
+}
+body.free360-shared-page:not(.home-page) :where(button,.btn,.btn-e){
+  font-family:var(--ff-body)!important;
+}
+
+
+/* Canonical Bold Offer components for non-home page content. */
+body.free360-shared-page:not(.home-page) .shopfront-split-grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:clamp(18px,2.5vw,32px);
+  align-items:stretch;
+}
+body.free360-shared-page:not(.home-page) .shopfront-split-card{
+  display:flex;
+  min-width:0;
+}
+body.free360-shared-page:not(.home-page) .shopfront-split-card>.card-p{
+  width:100%;
+  height:100%;
+}
+
+body.free360-shared-page:not(.home-page) :is(.shopfront-form,.auth-form){
+  display:grid;
+  gap:16px;
+}
+body.free360-shared-page:not(.home-page) :is(.shopfront-form,.auth-form)>label,
+body.free360-shared-page:not(.home-page) .auth-field{
+  margin:0;
+}
+body.free360-shared-page:not(.home-page) .auth-password{
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+body.free360-shared-page:not(.home-page) .auth-password :is(input,.auth-input){
+  flex:1 1 auto;
+  min-width:0;
+}
+body.free360-shared-page:not(.home-page) .auth-input{
+  width:100%;
+}
+body.free360-shared-page:not(.home-page) .auth-message{
+  margin:16px 0;
+  padding:12px 14px;
+  border:1px solid var(--line);
+  border-radius:12px;
+  background:#eef0ff;
+  color:var(--cobalt-deep);
+}
+body.free360-shared-page:not(.home-page) .auth-message.error{
+  border-color:#e2a0a6;
+  background:#fff0f1;
+  color:#7d2731;
+}
+body.free360-shared-page:not(.home-page) .auth-verified{
+  margin:0;
+  padding:10px 12px;
+  border:1px solid #abd9bd;
+  border-radius:10px;
+  background:#edf9f0;
+  color:#23733c;
+  font-weight:700;
+}
+body.free360-shared-page:not(.home-page) .auth-social-title{
+  margin:24px 0 10px;
+  color:var(--ink-soft);
+  font:500 .72rem/1.5 var(--ff-mono);
+  letter-spacing:.14em;
+}
+body.free360-shared-page:not(.home-page) .auth-dialog{
+  box-sizing:border-box;
+  max-height:min(90vh,720px);
+  overflow:auto;
+}
+
+body.free360-shared-page:not(.home-page) .shopfront-modal{
+  position:fixed;
+  inset:0;
+  z-index:1200;
+  display:none!important;
+  align-items:center;
+  justify-content:center;
+  padding:20px;
+  background:rgba(23,24,29,.52);
+}
+body.free360-shared-page:not(.home-page) .shopfront-modal[hidden]{
+  display:none!important;
+}
+body.free360-shared-page:not(.home-page) .shopfront-modal.is-open{
+  display:flex!important;
+}
+body.free360-shared-page:not(.home-page) .shopfront-modal-dialog{
+  width:min(100%,760px);
+  max-height:min(90vh,900px);
+  margin:0;
+  overflow:auto;
+}
+body.free360-shared-page:not(.home-page) .shopfront-modal-content{
+  position:relative;
+  background:var(--white);
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  box-shadow:var(--shadow-lg);
+  color:var(--ink);
+}
+body.free360-shared-page:not(.home-page) .shopfront-modal-body{
+  padding:clamp(22px,3.5vw,40px);
+}
+body.free360-shared-page:not(.home-page) .shopfront-modal-close{
+  float:right;
+  display:grid;
+  place-items:center;
+  width:38px;
+  height:38px;
+  margin:0 0 12px 12px;
+  padding:0;
+  border:1px solid var(--line);
+  border-radius:50%;
+  background:transparent;
+  color:var(--ink);
+  font:500 1.4rem/1 var(--ff-body);
+  cursor:pointer;
+}
+body.free360-shared-page:not(.home-page) .shopfront-modal-close:hover{
+  background:var(--sand);
+  border-color:var(--ink);
+}
+body.free360-shared-page:not(.home-page) .shopfront-modal :is(.shopfront-field,.form-consent){
+  display:block;
+  margin:0 0 16px;
+}
+body.free360-shared-page:not(.home-page) .shopfront-modal .form-consent{
+  display:flex;
+  align-items:flex-start;
+  gap:10px;
+  font-weight:400;
+}
+body.free360-shared-page:not(.home-page) .shopfront-modal .form-consent input{
+  width:18px;
+  min-width:18px;
+  min-height:18px;
+  margin:3px 0 0;
+  accent-color:var(--cobalt);
+}
+body.free360-shared-page:not(.home-page) .shopfront-modal :is(.shopfront-input,.shopfront-select){
+  margin-top:7px;
+}
+body.free360-shared-page:not(.home-page) .shopfront-modal .checkout-fields{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:0 16px;
+}
+body.free360-shared-page:not(.home-page) .shopfront-modal .checkout-fields>#deliveryModeBlock,
+body.free360-shared-page:not(.home-page) .shopfront-modal .checkout-fields>:last-child{
+  grid-column:1/-1;
+}
+body.free360-shared-page:not(.home-page) .saved-address-box{
+  margin:0 0 18px;
+  padding:14px;
+  border:1px solid var(--line);
+  border-radius:12px;
+  background:var(--sand);
+}
+body.free360-shared-page:not(.home-page) .checkout-note{
+  margin:18px 0;
+  padding:14px;
+  border:1px solid var(--line);
+  border-radius:12px;
+  background:var(--paper);
+}
+body.free360-shared-page:not(.home-page) .checkout-note p:last-child{
+  margin-bottom:0;
+}
+body.free360-shared-page:not(.home-page) .shopfront-full-button{
+  width:100%;
+}
+body.free360-shared-page:not(.home-page) .product-image-placeholder{
+  display:grid;
+  place-items:center;
+  min-height:clamp(360px,42vw,560px);
+  text-align:center;
+}
+body.free360-shared-page:not(.home-page) .selected-device{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:8px;
+  margin:0 0 16px;
+  color:var(--ink-soft);
+}
+body.free360-shared-page:not(.home-page) .product-offer{
+  margin:0 0 24px;
+}
+body.free360-shared-page:not(.home-page) .product-meta-row{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  color:var(--ink-soft);
+}
+body.free360-shared-page:not(.home-page) .order-confirmation-card{
+  margin-top:0;
+}
+body.free360-shared-page:not(.home-page) .order-updates-choice{
+  margin:24px 0;
+  padding:clamp(18px,3vw,24px);
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  background:var(--paper);
+}
+body.free360-shared-page:not(.home-page) .order-updates-choice h2{
+  margin:0 0 8px!important;
+  font-size:clamp(1.35rem,3vw,2rem)!important;
+  letter-spacing:-.03em;
+}
+body.free360-shared-page:not(.home-page) .order-updates-choice>p{
+  margin:0;
+  color:var(--ink-soft);
+}
+body.free360-shared-page:not(.home-page) .order-updates-options{
+  display:grid;
+  gap:10px;
+  margin:18px 0;
+}
+body.free360-shared-page:not(.home-page) .order-updates-option{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  margin:0;
+  padding:13px 14px;
+  border:1px solid var(--line);
+  border-radius:12px;
+  background:var(--white);
+  cursor:pointer;
+}
+body.free360-shared-page:not(.home-page) .order-updates-option.is-disabled{
+  opacity:.55;
+  cursor:not-allowed;
+}
+body.free360-shared-page:not(.home-page) .order-updates-option input{
+  width:18px;
+  min-width:18px;
+  min-height:18px;
+  margin:0;
+  accent-color:var(--cobalt);
+}
+body.free360-shared-page:not(.home-page) .order-updates-option span{
+  display:grid;
+  gap:3px;
+}
+body.free360-shared-page:not(.home-page) .order-updates-option small{
+  color:var(--ink-soft);
+}
+body.free360-shared-page:not(.home-page) .order-updates-actions{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:12px;
+}
+body.free360-shared-page:not(.home-page) .order-updates-actions .btn-e{
+  width:auto;
+  min-height:44px;
+}
+body.free360-shared-page:not(.home-page) .order-updates-status{
+  margin:0!important;
+  color:var(--ink-soft);
+  font-size:.9rem;
+}
+@media (max-width:600px){
+  body.free360-shared-page:not(.home-page) .order-updates-actions{
+    align-items:stretch;
+    flex-direction:column;
+  }
+  body.free360-shared-page:not(.home-page) .order-updates-actions .btn-e{
+    width:100%;
+  }
+}
+.track-account-prompt{
+  margin:0 0 20px;
+  padding:18px;
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  background:var(--paper);
+}
+.track-account-prompt strong{
+  display:block;
+  margin-bottom:6px;
+  color:var(--ink);
+}
+.track-account-prompt p{
+  margin:0 0 14px;
+  color:var(--ink-soft);
+}
+.account-orders-list{
+  display:grid;
+  gap:14px;
+}
+.account-order-card,
+.account-order-detail{
+  padding:clamp(18px,3vw,26px);
+}
+.account-order-card{
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  background:var(--white);
+  box-shadow:var(--shadow-sm);
+}
+.account-order-card.is-latest{
+  border-color:rgba(39,67,230,.35);
+}
+.account-order-card-top{
+  display:flex;
+  align-items:flex-start;
+  justify-content:space-between;
+  gap:16px;
+}
+.account-order-card-top>div{
+  display:grid;
+  gap:4px;
+}
+.account-order-card-top small{
+  color:var(--ink-soft);
+}
+.account-order-summary{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:10px;
+  margin:18px 0 10px;
+}
+.account-order-row{
+  display:flex;
+  justify-content:space-between;
+  gap:16px;
+  padding:10px 0;
+  border-bottom:1px solid var(--line);
+}
+.account-order-row strong{
+  color:var(--ink);
+}
+.account-order-row span{
+  color:var(--ink-soft);
+  text-align:right;
+}
+.account-order-items{
+  margin:10px 0 16px;
+  color:var(--ink-soft);
+}
+.account-order-detail{
+  margin-top:20px;
+}
+.account-order-detail h2{
+  margin-top:0!important;
+}
+.account-order-detail h3{
+  margin-top:24px!important;
+}
+.account-order-timeline{
+  display:grid;
+  gap:10px;
+  margin:0;
+  padding:0;
+  list-style:none;
+}
+.account-order-timeline li{
+  display:grid;
+  gap:3px;
+  padding:12px 14px;
+  border-left:3px solid var(--line);
+  background:var(--paper);
+}
+.account-order-timeline li.current{
+  border-left-color:var(--cobalt);
+}
+.account-order-timeline li.completed{
+  border-left-color:#2a9d5b;
+}
+.account-order-timeline li.pending{
+  opacity:.7;
+}
+.account-order-timeline small{
+  color:var(--ink-soft);
+}
+@media (max-width:600px){
+  .account-order-summary{
+    grid-template-columns:1fr;
+  }
+  .account-order-card-top{
+    flex-direction:column;
+  }
+}
+body.free360-shared-page:not(.home-page) .cart-items{
+  min-width:0;
+}
+body.free360-shared-page:not(.home-page) .cart-subtotal{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:16px;
+}
+body.free360-shared-page:not(.home-page) .shopfront-cart-row{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:16px;
+  padding:16px 0;
+  border-bottom:1px solid var(--line);
+}
+body.free360-shared-page:not(.home-page) .shopfront-cart-row:last-child{
+  border-bottom:0;
+}
+body.free360-shared-page:not(.home-page) .shopfront-cart-row .quantity-controls{
+  display:flex;
+  align-items:center;
+  gap:8px;
+}
+body.free360-shared-page:not(.home-page) .shopfront-cart-row .remove-btn{
+  width:auto;
+  min-height:40px;
+  padding:8px 14px;
+  border:1px solid var(--line);
+  border-radius:100px;
+  background:transparent;
+  color:var(--ink);
+  font:600 .86rem/1.2 var(--ff-body);
+}
+
+body.free360-shared-page:not(.home-page) .dashboard-screen{
+  width:min(calc(100% - 36px),640px);
+  margin:clamp(40px,6vw,80px) auto;
+  padding:clamp(24px,3.3vw,40px);
+}
+body.free360-shared-page:not(.home-page) .dashboard-layout{
+  box-sizing:border-box;
+}
+body.free360-shared-page:not(.home-page) .dashboard-sidebar{
+  padding:clamp(20px,2.5vw,30px);
+}
+body.free360-shared-page:not(.home-page) .dashboard-section{
+  padding:0!important;
+}
+body.free360-shared-page:not(.home-page) .dashboard-panel{
+  padding:clamp(22px,3vw,34px);
+  margin:0 0 18px;
+}
+body.free360-shared-page:not(.home-page) #dashboard .dashboard-input{
+  width:100%;
+}
+body.free360-shared-page:not(.home-page) #dashboard .dashboard-checkbox{
+  width:18px;
+  min-width:18px;
+  min-height:18px;
+  margin:3px 0 0;
+  accent-color:var(--cobalt);
+}
+body.free360-shared-page:not(.home-page) #dashboard .quick-card{
+  padding:18px;
+  background:var(--white);
+}
+body.free360-shared-page:not(.home-page) #dashboard .quick-icon{
+  font-size:1.8rem;
+  line-height:1;
+  margin-bottom:12px;
+}
+body.free360-shared-page:not(.home-page) #dashboard .welcome{
+  margin-bottom:30px;
+}
+body.free360-shared-page:not(.home-page) #dashboard .welcome h1{
+  margin-bottom:10px;
+}
+body.free360-shared-page:not(.home-page) #dashboard .empty{
+  display:grid;
+  place-items:center;
+  gap:8px;
+  padding:30px 18px;
+  text-align:center;
+  color:var(--ink-soft);
+}
+body.free360-shared-page:not(.home-page) #dashboard .empty-icon{
+  font-size:2.2rem;
+  line-height:1;
+}
+body.free360-shared-page:not(.home-page) #dashboard .info-row{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:18px;
+  padding:16px 0;
+  border-bottom:1px solid var(--line);
+}
+body.free360-shared-page:not(.home-page) #dashboard .info-row:last-child{
+  border-bottom:0;
+}
+body.free360-shared-page:not(.home-page) #dashboard .info-row>div{
+  min-width:0;
+}
+body.free360-shared-page:not(.home-page) #dashboard .info-row small{
+  display:block;
+  margin-top:4px;
+  color:var(--ink-soft);
+}
+body.free360-shared-page:not(.home-page) #dashboard .badge{
+  display:inline-flex;
+  align-items:center;
+  width:max-content;
+  padding:5px 9px;
+  border-radius:100px;
+  background:var(--sand);
+  color:var(--cobalt-deep);
+  font:600 .78rem/1.2 var(--ff-body);
+}
+body.free360-shared-page:not(.home-page) #dashboard .badge.orange{
+  background:#fff0e8;
+  color:#b43d23;
+}
+body.free360-shared-page:not(.home-page) #dashboard .pagination{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  margin-top:20px;
+}
+body.free360-shared-page:not(.home-page) #dashboard .loading{
+  width:36px;
+  height:36px;
+  margin:0 auto 18px;
+  border:3px solid var(--sand);
+  border-top-color:var(--cobalt);
+  border-radius:50%;
+  animation:shopfront-spin .9s linear infinite;
+}
+@keyframes shopfront-spin{
+  to{transform:rotate(360deg)}
+}
+body.free360-shared-page:not(.home-page) #dashboard .order-card{
+  margin:0 0 14px;
+  padding:16px;
+  border:1px solid var(--line);
+  border-radius:12px;
+  background:var(--paper);
+}
+body.free360-shared-page:not(.home-page) #dashboard .order-top,
+body.free360-shared-page:not(.home-page) #dashboard .order-bottom{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:14px;
+}
+body.free360-shared-page:not(.home-page) #dashboard .order-bottom{
+  margin-top:12px;
+  padding-top:12px;
+  border-top:1px solid var(--line);
+}
+body.free360-shared-page:not(.home-page) #dashboard .order-id{
+  font:600 .86rem/1.3 var(--ff-mono);
+  color:var(--ink);
+}
+body.free360-shared-page:not(.home-page) #dashboard .notice{
+  padding:12px 14px;
+  border:1px solid var(--line);
+  border-radius:12px;
+  background:#eef0ff;
+  color:var(--cobalt-deep);
+}
+body.free360-shared-page:not(.home-page) #dashboard .notice.success{
+  border-color:#abd9bd;
+  background:#edf9f0;
+  color:#23733c;
+}
+body.free360-shared-page:not(.home-page) #dashboard .notice.error{
+  border-color:#e2a0a6;
+  background:#fff0f1;
+  color:#7d2731;
+}
+body.free360-shared-page:not(.home-page) .track-page-card{
+  max-width:620px;
+  margin-inline:auto;
+}
+@media(max-width:700px){
+  body.free360-shared-page:not(.home-page) .shopfront-split-grid{
+    grid-template-columns:1fr;
+  }
+  body.free360-shared-page:not(.home-page) .shopfront-modal .checkout-fields{
+    grid-template-columns:1fr;
+  }
+  body.free360-shared-page:not(.home-page) #dashboard .info-row,
+  body.free360-shared-page:not(.home-page) #dashboard .order-top,
+  body.free360-shared-page:not(.home-page) #dashboard .order-bottom{
+    align-items:flex-start;
+    flex-direction:column;
+  }
+  body.free360-shared-page:not(.home-page) .shopfront-cart-row{
+    align-items:flex-start;
+    flex-direction:column;
+  }
+}
+
+/* Fix high-specificity primary-button rules on secondary actions. */
+body.free360-shared-page:not(.home-page) :is(main,#dashboard,.center-card,.shopfront-modal) :is(a.btn-e.btn-ghost,button.btn-e.btn-ghost,a.btn-e.btn-outline,button.btn-e.btn-outline),
+body.shopfront-core-page:not(.home-page) :is(main,#dashboard,.center-card,.shopfront-modal) :is(a.btn-e.btn-ghost,button.btn-e.btn-ghost,a.btn-e.btn-outline,button.btn-e.btn-outline){
+  background:transparent!important;
+  color:var(--ink)!important;
+  border-color:var(--ink)!important;
+}
+body.free360-shared-page:not(.home-page) :is(main,#dashboard,.center-card,.shopfront-modal) :is(a.btn-e.btn-ghost,button.btn-e.btn-ghost,a.btn-e.btn-outline,button.btn-e.btn-outline):hover,
+body.shopfront-core-page:not(.home-page) :is(main,#dashboard,.center-card,.shopfront-modal) :is(a.btn-e.btn-ghost,button.btn-e.btn-ghost,a.btn-e.btn-outline,button.btn-e.btn-outline):hover{
+  background:var(--ink)!important;
+  color:var(--white)!important;
+  border-color:var(--ink)!important;
+}
+
+/* Prevent product grids from retaining desktop min-content width on small screens. */
+body.free360-shared-page:not(.home-page) .pd-grid,
+body.shopfront-core-page:not(.home-page) .pd-grid{
+  box-sizing:border-box;
+  min-width:0;
+}
+body.free360-shared-page:not(.home-page) :is(.pd-gallery,.pd-info),
+body.shopfront-core-page:not(.home-page) :is(.pd-gallery,.pd-info){
+  min-width:0;
+  max-width:100%;
+}
+body.free360-shared-page:not(.home-page) .pd-main,
+body.shopfront-core-page:not(.home-page) .pd-main{
+  width:100%;
+  max-width:100%;
+}
+body.free360-shared-page:not(.home-page) .pd-info h1,
+body.shopfront-core-page:not(.home-page) .pd-info h1{
+  max-width:100%;
+  overflow-wrap:anywhere;
+}
+body.free360-shared-page:not(.home-page) .buy-row,
+body.shopfront-core-page:not(.home-page) .buy-row{
+  min-width:0;
+  max-width:100%;
+}
+body.free360-shared-page:not(.home-page) .buy-row .btn-e,
+body.shopfront-core-page:not(.home-page) .buy-row .btn-e{
+  min-width:0;
+  max-width:100%;
+}
+
+
+/* Canonical Bold Offer page controls. The shared header, drawer and footer remain in their own files. */
+body.free360-shared-page:not(.home-page) :where(main, #dashboard, .center-card, .shopfront-modal) :is(.btn-e, .btn:not(.btn-link), button[type="submit"]:not(.delete-account-button):not(.danger):not(.red)) {
+  min-height: 46px;
+  padding: 15px 26px;
+  border-radius: 100px;
+  font: 600 .96rem/1 var(--ff-body);
+  text-align: center;
+  text-decoration: none;
+  text-indent: 0;
+  -webkit-text-fill-color: currentColor;
+}
+body.free360-shared-page:not(.home-page) :where(main, #dashboard, .center-card, .shopfront-modal) :is(.btn-e.btn-cobalt, .btn.btn-cobalt, .btn-primary, .auth-btn.primary, button[type="submit"]:not(.delete-account-button):not(.danger):not(.red)) {
+  background: var(--cobalt) !important;
+  border-color: var(--cobalt) !important;
+  color: var(--white) !important;
+}
+body.free360-shared-page:not(.home-page) :where(main, #dashboard, .center-card, .shopfront-modal) :is(.btn-e.btn-ghost, .btn-e.btn-outline, .btn.btn-ghost, .btn.btn-outline, .btn-ghost, .btn-outline) {
+  background: transparent !important;
+  border-color: var(--ink) !important;
+  color: var(--ink) !important;
+}
+body.free360-shared-page:not(.home-page) :where(main, #dashboard, .center-card, .shopfront-modal) :is(.btn-e.btn-cobalt, .btn.btn-cobalt, .btn-primary, .auth-btn.primary, button[type="submit"]:not(.delete-account-button):not(.danger):not(.red)):hover:not(:disabled) {
+  background: var(--cobalt-deep) !important;
+  border-color: var(--cobalt-deep) !important;
+}
+body.free360-shared-page:not(.home-page) :where(main, #dashboard, .center-card, .shopfront-modal) :is(.btn-e.btn-ghost, .btn-e.btn-outline, .btn.btn-ghost, .btn.btn-outline, .btn-ghost, .btn-outline):hover:not(:disabled) {
+  background: var(--ink) !important;
+  border-color: var(--ink) !important;
+  color: var(--white) !important;
+}
+
+/* Test-only content uses the same Bold Offer palette and spacing as the public pages. */
+body.free360-test-page {
+  min-height: 100vh;
+  background: var(--paper);
+  color: var(--ink);
+}
+body.free360-test-page :where(.message, .warning, .status, .note) {
+  margin: 0 0 16px;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--sand);
+  color: var(--ink);
+}
+body.free360-test-page :where(.message.error, .error) {
+  border-color: #e2a0a6;
+  background: #fff0f1;
+  color: #7d2731;
+}
+body.free360-test-page :where(.message.success, .success) {
+  border-color: #abd9bd;
+  background: #edf9f0;
+  color: #23733c;
+}
+body.free360-test-page :where(.password-box, .profile-row) {
+  display: grid;
+  gap: 10px;
+  margin: 0 0 16px;
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--paper);
+}
+body.free360-test-page .profile-row {
+  grid-template-columns: minmax(120px, .8fr) minmax(0, 1.2fr);
+  align-items: start;
+}
+body.free360-test-page .profile-label {
+  color: var(--ink-soft);
+  font-weight: 600;
+}
+body.free360-test-page .profile-value {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+body.free360-test-page hr {
+  border: 0;
+  border-top: 1px solid var(--line);
+  margin: 24px 0;
+}
+@media (max-width: 620px) {
+  body.free360-test-page .profile-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+/* Final Bold Offer split-column content sizing. */
+body.free360-shared-page:not(.home-page) .page-content .row:has(>.col-lg-6,>.col-md-6){
+  align-items:start!important;
+}
+body.free360-shared-page:not(.home-page) .page-content .row> :is(.col-lg-6,.col-md-6) > .card-p{
+  height:auto!important;
+}
+body.free360-shared-page:not(.home-page) .shopfront-split-grid{
+  align-items:start!important;
+}
+body.free360-shared-page:not(.home-page) .shopfront-split-card{
+  display:block!important;
+  align-self:start!important;
+}
+body.free360-shared-page:not(.home-page) .shopfront-split-card>.card-p{
+  height:auto!important;
+  min-height:0!important;
+}
+
+
+/* Canonical action-button sizing across all page content.
+   Header, mobile drawer and footer controls are intentionally excluded. */
+body :where(main, .page-content, .brand-page-shell, .policy-main, #dashboard, .center-card, .shopfront-modal)
+  :is(.btn-e, .btn:not(.btn-link), .btn-primary, .auth-btn.primary, button[type="submit"]:not(.delete-account-button):not(.danger):not(.red), input[type="submit"], input[type="button"]) {
+  box-sizing: border-box;
+  min-height: 46px !important;
+  padding: 15px 26px !important;
+  border-radius: 100px !important;
+  font: 600 .96rem/1 var(--ff-body) !important;
+  text-align: center;
+  text-decoration: none;
+  line-height: 1 !important;
+}
+
+@media (max-width: 560px) {
+  body :where(main, .page-content, .brand-page-shell, .policy-main, #dashboard, .center-card, .shopfront-modal)
+    :is(.btn-e, .btn:not(.btn-link), .btn-primary, .auth-btn.primary, button[type="submit"]:not(.delete-account-button):not(.danger):not(.red), input[type="submit"], input[type="button"]) {
+    min-height: 46px !important;
+    padding: 14px 18px !important;
+  }
+}
