@@ -285,3 +285,20 @@ body.free360-brand-directory .free360-hero-supplied-image{
   body.free360-brand-directory .free360-brand-lead{max-width:380px !important}
   body.free360-brand-directory .free360-brand-search{max-width:420px !important}
 }
+
+/* Desktop versus mobile/tablet hero assets */
+.free360-hero-mobile-image{display:none !important}
+@media (min-width:901px){
+  body.free360-brand-directory .free360-hero-supplied-image{display:block !important}
+  body.free360-brand-directory .free360-hero-mobile-image{display:none !important}
+}
+@media (max-width:900px){
+  body.free360-brand-directory .free360-brand-hero{background:#f2f0ee !important}
+  body.free360-brand-directory .free360-brand-hero::after{display:none !important}
+  body.free360-brand-directory .free360-hero-supplied-image{display:none !important}
+  body.free360-brand-directory .free360-hero-mobile-image{display:block !important;position:absolute;top:0;right:0;height:100%;width:auto;max-width:none;object-fit:contain}
+  body.free360-brand-directory .free360-brand-hero-inner{text-align:left !important;max-width:400px !important;margin-left:24px !important;margin-right:auto !important}
+  body.free360-brand-directory .free360-brand-hero h1{color:#171717 !important;-webkit-text-fill-color:#171717 !important;text-shadow:none !important;text-align:left !important;max-width:400px !important}
+  body.free360-brand-directory .free360-brand-lead{color:#3f3a37 !important;text-align:left !important;max-width:380px !important}
+  body.free360-brand-directory .free360-brand-search{max-width:420px !important;margin-left:0 !important;margin-right:0 !important}
+}
