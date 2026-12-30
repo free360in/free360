@@ -21,12 +21,12 @@ body.free360-brand-directory{
   background:radial-gradient(circle at 10% 30%,#ffd24a 0 8%,transparent 28%),radial-gradient(circle at 90% 70%,#fff 0 5%,transparent 26%)
 }
 .free360-brand-hero-inner{max-width:1040px;margin:auto;text-align:center}
-.free360-brand-kicker{margin:0 0 12px;color:#ffb5a5;font:700 .75rem/1 "DM Mono",monospace;letter-spacing:.14em;text-transform:uppercase}
+.free360-brand-kicker{color:#ffb5a5 !important;margin:0 0 12px;color:#ffb5a5;font:700 .75rem/1 "DM Mono",monospace;letter-spacing:.14em;text-transform:uppercase}
 .free360-brand-hero h1,.free360-brand-section h2,.free360-brand-benefits h2,.free360-brand-seo-copy h2{
   font-family:"Bricolage Grotesque",system-ui,sans-serif;letter-spacing:-.045em
 }
-.free360-brand-hero h1{margin:0;font-size:clamp(2.25rem,6vw,5.2rem);line-height:.96;color:#fff}
-.free360-brand-lead{max-width:650px;margin:20px auto 28px;color:rgba(255,255,255,.82);font-size:clamp(1rem,2vw,1.2rem);line-height:1.6}
+.free360-brand-hero h1{color:#fff !important;margin:0;font-size:clamp(2.25rem,6vw,5.2rem);line-height:.96;color:#fff}
+.free360-brand-lead{color:rgba(255,255,255,.82) !important;max-width:650px;margin:20px auto 28px;color:rgba(255,255,255,.82);font-size:clamp(1rem,2vw,1.2rem);line-height:1.6}
 .free360-brand-search{max-width:740px;margin:auto;display:flex;align-items:center;gap:10px;padding:8px 8px 8px 18px;background:#fff;border:2px solid rgba(255,255,255,.45);border-radius:999px;box-shadow:0 16px 34px rgba(0,0,0,.18)}
 .free360-brand-search-icon{font-size:1.7rem;line-height:1;color:#171717}
 .free360-brand-search input{min-width:0;flex:1;border:0!important;outline:0!important;background:transparent!important;color:#171717!important;min-height:42px!important;font-size:1rem}
