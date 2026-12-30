@@ -132,8 +132,6 @@
     @media(max-width:900px){
       body.free360-core-page:not(.home-page) #dashboard:not([hidden]){
         grid-template-areas:
-          "dashboard-intro"
-          "dashboard-overview"
           "dashboard-profile"
           "dashboard-top-stats"
           "dashboard-shortcuts"
@@ -144,8 +142,6 @@
     body.free360-core-page:not(.home-page) #dashboard:not([hidden]){
       grid-template-columns:minmax(220px,280px) minmax(0,1fr)!important;
       grid-template-areas:
-        "dashboard-intro dashboard-intro"
-        "dashboard-overview dashboard-overview"
         "dashboard-profile dashboard-profile"
         "dashboard-top-stats dashboard-top-stats"
         "dashboard-shortcuts dashboard-shortcuts"
@@ -154,12 +150,6 @@
     body.free360-core-page #dashboard > .dashboard-profile-bar{grid-area:dashboard-profile!important;}
     body.free360-core-page #dashboard > .dashboard-top-stats{grid-area:dashboard-top-stats!important;}
     body.free360-core-page #dashboard > .dashboard-account-shortcuts{grid-area:dashboard-shortcuts!important;}
-    body.free360-core-page #dashboard > #section-overview{
-      grid-area:dashboard-overview!important;
-      min-width:0!important;
-      width:100%!important;
-      margin:0!important;
-    }
     body.free360-core-page #dashboard > .dashboard-sidebar{grid-area:dashboard-sidebar!important;}
     body.free360-core-page #dashboard > main{
       grid-area:dashboard-main!important;
@@ -169,7 +159,6 @@
       body.free360-core-page:not(.home-page) #dashboard:not([hidden]){
         grid-template-columns:minmax(0,1fr)!important;
         grid-template-areas:
-          "dashboard-overview"
           "dashboard-profile"
           "dashboard-top-stats"
           "dashboard-shortcuts"
@@ -265,23 +254,9 @@
 
 <div id="dashboard" class="layout dashboard-layout" hidden>
 
-    <div class="dashboard-page-intro">
-      <h1>Your Account.</h1>
-      <span class="dashboard-heading-line" aria-hidden="true"></span>
-      <p>Manage your orders, profile, delivery addresses and security in one place.</p>
-    </div>
 
-    <section id="section-overview" class="section dashboard-section active">
-      <div class="panel dashboard-panel dashboard-overview-panel">
-        <h2>Account Overview</h2>
-        <p class="muted">Manage your orders, delivery addresses and account security from one place.</p>
-        <div class="dashboard-overview-actions" aria-label="Account overview actions">
-          <button class="btn-e btn-cobalt" type="button" data-section="orders">View My Orders</button>
-          <button class="btn-e btn-ghost" type="button" data-section="addresses">Manage Addresses</button>
-          <button class="btn-e btn-ghost" type="button" data-section="security">Review Security</button>
-        </div>
-      </div>
-    </section>
+
+
 
   <div class="dashboard-profile-bar">
     <div class="user-card">
@@ -343,10 +318,6 @@
   <aside class="sidebar dashboard-sidebar">
 
     <div class="nav-group">
-      <button class="nav-btn chip active" data-section="overview">
-        <span class="nav-icon">⌂</span> Overview
-      </button>
-
       <a class="nav-btn chip" href="track-order.html">
         <span class="nav-icon">◎</span> Track Orders
       </a>
@@ -835,7 +806,7 @@ accountConfirmModal.addEventListener('keydown', event => {
 let customer = null;
 let orderPage = 1;
 let activityPage = 1;
-let currentSection = 'overview';
+let currentSection = 'profile';
 let securityAvailable = false;
 let mobileVerificationToken = "";
 let savedAddresses = [];
@@ -1078,9 +1049,8 @@ async function initialize() {
     $('loadingScreen').hidden = true;
     $('dashboard').hidden = false;
 
-    // Keep the dashboard at the page top so Welcome is the first visible block.
-    // The overview section is intentionally empty; hydrate its stats without auto-scrolling
-    // past the welcome/profile header into the sidebar.
+    // Open the profile section first; the dashboard no longer has a separate overview block.
+    await openSection('profile');
     window.scrollTo({ top: 0, behavior: 'auto' });
     void loadOverview();
 
