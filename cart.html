@@ -143,6 +143,19 @@ html body.cart-page.free360-core-page .sf-action-group .btn-cobalt {
   border-color:#ff6245!important;
   color:#fff!important;
 }
+html body.cart-page .cart-action-buttons {
+  display:flex!important;
+  gap:10px!important;
+  flex-wrap:wrap!important;
+}
+html body.cart-page .cart-action-buttons .btn-ghost {
+  background:#fff!important;
+  border:1px solid #ff6245!important;
+  color:#d23e28!important;
+}
+@media (max-width:640px) {
+  html body.cart-page .cart-action-buttons .btn-e { flex:1 1 100%!important; }
+}
 </style>
 </head>
 <body class="f360-contact-inspired account-design-page free360-bold-theme cart-page">
@@ -178,8 +191,9 @@ html body.cart-page.free360-core-page .sf-action-group .btn-cobalt {
           <span class="free360-divider" aria-hidden="true">|</span>
           <span>Online brand: FREE360</span>
         </div>
-        <div class="sf-action-group">
-          <a class="btn-e btn-cobalt" href="/index.html#collection">Continue shopping</a>
+        <div class="sf-action-group cart-action-buttons">
+          <a class="btn-e btn-cobalt" href="/index.html?checkout=1">Proceed to Checkout</a>
+          <a class="btn-e btn-ghost" href="/index.html#collection">Continue shopping</a>
         </div>
         </div>
       </div>
