@@ -302,3 +302,77 @@ body.free360-brand-directory .free360-hero-supplied-image{
   body.free360-brand-directory .free360-brand-lead{color:#3f3a37 !important;text-align:left !important;max-width:380px !important}
   body.free360-brand-directory .free360-brand-search{max-width:420px !important;margin-left:0 !important;margin-right:0 !important}
 }
+
+/* Mobile hero text panel and bottom-edge search placement */
+.mobile-only-break{display:none}
+@media (max-width:900px){
+  .mobile-only-break{display:inline}
+  body.free360-brand-directory .free360-brand-hero{
+    display:flex;
+    flex-direction:column;
+    min-height:0 !important;
+    padding:0 !important;
+    background:#fff !important;
+    overflow:visible !important;
+  }
+  body.free360-brand-directory .free360-brand-hero-inner{
+    order:1;
+    position:static !important;
+    width:100%;
+    max-width:none !important;
+    margin:0 !important;
+    padding:16px 18px 14px !important;
+    box-sizing:border-box;
+    background:#fff;
+    text-align:left !important;
+    z-index:3;
+  }
+  body.free360-brand-directory .free360-brand-hero h1{
+    max-width:360px !important;
+    margin:0 0 8px !important;
+    font-size:2rem !important;
+    line-height:1.05 !important;
+    color:#171717 !important;
+    -webkit-text-fill-color:#171717 !important;
+    text-align:left !important;
+  }
+  body.free360-brand-directory .free360-brand-lead{
+    max-width:360px !important;
+    margin:0 !important;
+    color:#3f3a37 !important;
+    font-size:.86rem !important;
+    line-height:1.4 !important;
+    text-align:left !important;
+  }
+  body.free360-brand-directory .free360-brand-search{
+    position:absolute;
+    left:18px;
+    right:18px;
+    bottom:2px;
+    width:auto;
+    max-width:none !important;
+    margin:0 !important;
+    z-index:5;
+  }
+  body.free360-brand-directory .free360-hero-case-art{
+    order:2;
+    position:relative !important;
+    inset:auto !important;
+    width:100%;
+    height:auto;
+    min-height:0;
+    aspect-ratio:1080 / 768;
+    overflow:hidden;
+    background:#f2f0ee;
+  }
+  body.free360-brand-directory .free360-hero-supplied-image{display:none !important}
+  body.free360-brand-directory .free360-hero-mobile-image{
+    display:block !important;
+    position:absolute;
+    inset:0;
+    width:100%;
+    height:100%;
+    max-width:none;
+    object-fit:contain;
+  }
+}
