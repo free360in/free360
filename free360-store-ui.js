@@ -190,7 +190,7 @@
         return;
       }
       syncStoredCount(true);
-      toast("Added " + (qty > 1 ? qty + " × " : "") + (name || "item") + " to cart");
+       + (qty > 1 ? qty + " × " : "") + (name || "item") + " to cart");
     }
 
     syncStoredCount(false);
