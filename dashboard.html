@@ -78,10 +78,10 @@
     body.free360-core-page:not(.home-page) #dashboard:not([hidden]){
       grid-template-columns:minmax(220px,280px) minmax(0,1fr)!important;
       grid-template-areas:
+        "dashboard-overview dashboard-overview"
         "dashboard-profile dashboard-profile"
         "dashboard-top-stats dashboard-top-stats"
         "dashboard-shortcuts dashboard-shortcuts"
-        "dashboard-overview dashboard-overview"
         "dashboard-sidebar dashboard-main"!important;
     }
     body.free360-core-page #dashboard > .dashboard-profile-bar{grid-area:dashboard-profile!important;}
@@ -102,10 +102,10 @@
       body.free360-core-page:not(.home-page) #dashboard:not([hidden]){
         grid-template-columns:minmax(0,1fr)!important;
         grid-template-areas:
+          "dashboard-overview"
           "dashboard-profile"
           "dashboard-top-stats"
           "dashboard-shortcuts"
-          "dashboard-overview"
           "dashboard-sidebar"
           "dashboard-main"!important;
       }
@@ -198,6 +198,18 @@
 
 <div id="dashboard" class="layout dashboard-layout" hidden>
 
+    <section id="section-overview" class="section dashboard-section active">
+      <div class="panel dashboard-panel dashboard-overview-panel">
+        <h2>Account Overview</h2>
+        <p class="muted">Manage your orders, delivery addresses and account security from one place.</p>
+        <div class="dashboard-overview-actions" aria-label="Account overview actions">
+          <button class="btn-e btn-cobalt" type="button" data-section="orders">View My Orders</button>
+          <button class="btn-e btn-ghost" type="button" data-section="addresses">Manage Addresses</button>
+          <button class="btn-e btn-ghost" type="button" data-section="security">Review Security</button>
+        </div>
+      </div>
+    </section>
+
   <div class="dashboard-profile-bar">
     <div class="user-card">
       <div>
@@ -253,22 +265,9 @@
       </button>
     </div>
 
-    <section id="section-overview" class="section dashboard-section active">
-      <div class="panel dashboard-panel dashboard-overview-panel">
-        <h2>Account Overview</h2>
-        <p class="muted">Manage your orders, delivery addresses and account security from one place.</p>
-        <div class="dashboard-overview-actions" aria-label="Account overview actions">
-          <button class="btn-e btn-cobalt" type="button" data-section="orders">View My Orders</button>
-          <button class="btn-e btn-ghost" type="button" data-section="addresses">Manage Addresses</button>
-          <button class="btn-e btn-ghost" type="button" data-section="security">Review Security</button>
-        </div>
-      </div>
-    </section>
+
 
   <aside class="sidebar dashboard-sidebar">
-
-
-
 
     <div class="nav-group">
       <button class="nav-btn chip active" data-section="overview">
@@ -296,7 +295,6 @@
         <span class="nav-icon">☎</span> Change Mobile
       </button>
     </div>
-
 
   </aside>
 
@@ -761,7 +759,6 @@ accountConfirmModal.addEventListener('keydown', event => {
   }
 });
 
-
 let customer = null;
 let orderPage = 1;
 let activityPage = 1;
@@ -954,7 +951,6 @@ function renderCustomer() {
   const name = customer.fullName || 'Customer';
 
   $('sidebarName').textContent = name;
-
 
   $('sidebarContact').textContent =
     customer.email || customer.phone || 'FREE360 Customer';
@@ -1334,7 +1330,6 @@ async function loadOrders(page) {
     $('totalOrders').textContent = pagination.totalOrders;
   }
 }
-
 
 function escapeOrderHtml(value) {
   return String(value ?? '').replace(/[&<>"']/g, character => ({
@@ -1888,8 +1883,6 @@ $('passwordForm').addEventListener('submit', async event => {
   }
 });
 
-
-
 function addressPayload() {
   return {
     fullName: $('addressFullName').value.trim(),
@@ -2112,7 +2105,6 @@ $('addressForm').addEventListener('submit', async event => {
     button.disabled = false;
   }
 });
-
 
 $('sendChangeMobileOTP').addEventListener('click', () => {
   if (!customer) return;
