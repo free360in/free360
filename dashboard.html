@@ -75,6 +75,36 @@
     body.free360-shared-page #dashboard .account-shortcut .shortcut-icon--notifications{color:#f2a51a!important;}
     body.free360-shared-page #dashboard .account-shortcut .shortcut-icon--addresses{color:#f2a51a!important;}
     body.free360-shared-page #dashboard .dashboard-overview-panel{margin-top:0!important;}
+    body.free360-core-page:not(.home-page) #dashboard:not([hidden]){
+      grid-template-areas:
+        "dashboard-profile dashboard-profile"
+        "dashboard-top-stats dashboard-top-stats"
+        "dashboard-shortcuts dashboard-shortcuts"
+        "dashboard-overview dashboard-overview"
+        "dashboard-sidebar dashboard-main";
+    }
+    body.free360-core-page #dashboard > #section-overview{
+      grid-area:dashboard-overview!important;
+      min-width:0!important;
+      width:100%!important;
+      margin:0!important;
+    }
+    body.free360-core-page #dashboard > main{
+      grid-area:dashboard-main!important;
+      min-width:0!important;
+    }
+    @media(max-width:900px){
+      body.free360-core-page:not(.home-page) #dashboard:not([hidden]){
+        grid-template-areas:
+          "dashboard-profile"
+          "dashboard-top-stats"
+          "dashboard-shortcuts"
+          "dashboard-overview"
+          "dashboard-sidebar"
+          "dashboard-main";
+      }
+    }
+
     body.free360-shared-page #dashboard .dashboard-overview-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px;}
     body.free360-shared-page #dashboard .dashboard-overview-actions .btn-e{min-height:46px;}
     @media (max-width:640px){body.free360-shared-page #dashboard .dashboard-overview-actions .btn-e{width:100%;}}
@@ -217,6 +247,18 @@
       </button>
     </div>
 
+    <section id="section-overview" class="section dashboard-section active">
+      <div class="panel dashboard-panel dashboard-overview-panel">
+        <h2>Account Overview</h2>
+        <p class="muted">Manage your orders, delivery addresses and account security from one place.</p>
+        <div class="dashboard-overview-actions" aria-label="Account overview actions">
+          <button class="btn-e btn-cobalt" type="button" data-section="orders">View My Orders</button>
+          <button class="btn-e btn-ghost" type="button" data-section="addresses">Manage Addresses</button>
+          <button class="btn-e btn-ghost" type="button" data-section="security">Review Security</button>
+        </div>
+      </div>
+    </section>
+
   <aside class="sidebar dashboard-sidebar">
 
 
@@ -255,18 +297,6 @@
   <main>
 
     <div id="globalMessage" class="notice dashboard-message" role="status" hidden></div>
-
-    <section id="section-overview" class="section dashboard-section active">
-      <div class="panel dashboard-panel dashboard-overview-panel">
-        <h2>Account Overview</h2>
-        <p class="muted">Manage your orders, delivery addresses and account security from one place.</p>
-        <div class="dashboard-overview-actions" aria-label="Account overview actions">
-          <button class="btn-e btn-cobalt" type="button" data-section="orders">View My Orders</button>
-          <button class="btn-e btn-ghost" type="button" data-section="addresses">Manage Addresses</button>
-          <button class="btn-e btn-ghost" type="button" data-section="security">Review Security</button>
-        </div>
-      </div>
-    </section>
 
     <section id="section-profile" class="section dashboard-section" hidden>
       <div class="panel dashboard-panel">
