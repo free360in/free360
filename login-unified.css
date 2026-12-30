@@ -48,3 +48,25 @@ html body.f360-contact-inspired.f360-account-flow.auth-page #authContent > .af-i
   border-bottom:1px solid #eadfd8!important;
   border-radius:0!important;
 }
+
+/* Welcome Back heading panel without decorative dividers or shield. */
+html body.f360-contact-inspired.f360-account-flow.auth-page #authContent > .af-intro {
+  display:block!important;
+  background:linear-gradient(115deg,#fffaf6 0%,#fff0e6 100%)!important;
+  border:1px solid #eadfd8!important;border-radius:16px!important;
+  padding:clamp(18px,3vw,28px)!important;margin:0 0 16px!important;
+  box-shadow:0 3px 12px rgba(22,22,22,.045)!important;
+}
+html body.f360-contact-inspired.f360-account-flow.auth-page #authContent > .af-intro .af-icon {
+  display:none!important;
+}
+html body.f360-contact-inspired.f360-account-flow.auth-page #authContent > .af-intro #authTitle {
+  padding:0!important;margin:0 0 8px!important;border:0!important;
+}
+html body.f360-contact-inspired.f360-account-flow.auth-page #authContent > .af-intro #authTitle::after,
+html body.f360-contact-inspired.f360-account-flow.auth-page #authContent > .af-intro #authTitle::before {
+  content:none!important;display:none!important;
+}
+html body.f360-contact-inspired.f360-account-flow.auth-page #authContent > .af-intro #authSubtitle {
+  margin:0!important;padding:0!important;border:0!important;
+}
