@@ -36,7 +36,7 @@
 <main id="main" class="page-content">
 <section class="section" id="thankYouPage" hidden>
       <div class="shell"><div class="section-head account-page-heading">
-        <span class="eyebrow">Order confirmed</span><h1>Payment Successful!</h1>
+        <span class="eyebrow" hidden aria-hidden="true">Order confirmed</span><h1>Payment Successful!</h1>
         <p id="thankYouMessage"></p>
       </div>
       <div class="card-p order-confirmation-card">
@@ -59,7 +59,7 @@
     </section>
 <section class="section" id="accountOrdersSection" hidden>
   <div class="shell">
-    <div class="section-head account-page-heading"><span class="eyebrow">Account orders</span>
+    <div class="section-head account-page-heading"><span class="eyebrow" hidden aria-hidden="true">Account orders</span>
     <h1>Your Orders</h1>
     <p class="subtitle" id="accountOrdersIntro">Loading your orders...</p></div>
     <div id="accountOrdersList" class="account-orders-list"></div>
@@ -69,7 +69,7 @@
 <section class="section" id="guestTrackSection"><div class="shell">
 
   <div class="section-head account-page-heading">
-    <span class="eyebrow">Order status</span>
+    <span class="eyebrow" hidden aria-hidden="true">Order status</span>
     <h1>Track Your Order</h1>
     <p class="subtitle">Enter your order details to check your order and payment status.</p>
   </div>
@@ -118,7 +118,7 @@
 
   <div id="result" aria-live="polite"></div>
 
-</div></section><section class="section"><div class="shell"><span class="eyebrow">Customer reviews</span><h2>Customer feedback</h2><p>Reviews will appear here when available.</p></div></section></main>
+</div></section><section class="section"><div class="shell"><span class="eyebrow" hidden aria-hidden="true">Customer reviews</span><h2>Customer feedback</h2><p>Reviews will appear here when available.</p></div></section></main>
   
 <script>
 const form = document.getElementById("trackForm");
