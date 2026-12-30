@@ -6,7 +6,7 @@ body.free360-brand-directory{
 }
 .free360-brand-main{min-height:100vh;overflow:hidden}
 .free360-brand-trustbar{
-  max-width:none;width:100%;box-sizing:border-box;margin:8px 0 2px;padding:10px;
+  max-width:1120px;margin:14px auto 2px;padding:10px 2px;
   display:flex;align-items:center;justify-content:center;gap:10px;
   background:#171717;border:1px solid rgba(255,98,69,.55);border-radius:10px;
   color:rgba(255,255,255,.82);box-shadow:0 8px 20px rgba(23,23,23,.10);
@@ -78,7 +78,7 @@ body.free360-brand-directory{
 .free360-benefit-row{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:#ffd4c5;border:1px solid #ffd4c5;border-radius:14px;overflow:hidden}
 .free360-benefit-row>div{background:#fff8f3;padding:24px 18px;text-align:center;display:flex;flex-direction:column;gap:7px}
 .free360-benefit-row span{font-size:1.8rem;color:#ff6245}.free360-benefit-row strong{font-size:.95rem}.free360-benefit-row small{color:#6b625f;line-height:1.5}
-.free360-brand-seo-copy{max-width:860px;margin:0 auto;padding:28px 20px 24px;text-align:center}
+.free360-brand-seo-copy{max-width:860px;margin:0 auto;padding:clamp(44px,7vw,76px) 20px;text-align:center}
 .free360-brand-seo-copy h2{margin:0 0 14px;font-size:clamp(1.8rem,4vw,3rem)}
 .free360-brand-seo-copy p:last-child{margin:0;color:#6b625f;line-height:1.75}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
@@ -91,7 +91,6 @@ body.free360-brand-directory{
   .free360-popular-grid{grid-template-columns:repeat(2,1fr);gap:10px}.free360-brand-popular-card{min-height:66px;padding:9px 8px}.free360-brand-popular-card .free360-brand-logo{width:42px;height:30px;padding-right:7px}
   .free360-all-brands-grid{grid-template-columns:repeat(2,1fr);gap:9px}.free360-brand-list-card{min-height:66px;padding:9px 8px;gap:7px}.free360-brand-list-logo{width:42px;height:30px;padding-right:7px}.free360-brand-list-logo img{max-width:34px;max-height:20px}.free360-brand-list-card strong{font-size:.78rem}.free360-brand-list-card small{font-size:.62rem}.free360-brand-list-card b{font-size:.95rem}
   .free360-brand-benefits{margin-top:44px;padding:28px 14px}.free360-benefit-row{grid-template-columns:repeat(2,1fr)}.free360-benefit-row>div{padding:18px 10px}
-  .free360-brand-seo-copy{padding:22px 14px 18px}
 }
 @media (max-width:420px){.free360-brand-search button{font-size:.78rem;padding:12px}.free360-brand-list-card{gap:5px}.free360-brand-list-card strong{font-size:.7rem}.free360-brand-list-card small{font-size:.58rem}.free360-brand-list-logo{width:36px}}
 
