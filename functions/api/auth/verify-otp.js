@@ -41,7 +41,8 @@ export async function onRequestPost({ request, env }) {
 
     const email = normalizeEmail(body?.email);
     const otp = String(body?.otp || "").trim();
-    const purpose = body?.purpose || "signup";
+    const requestedPurpose = body?.purpose || "signup";
+    let purpose = requestedPurpose;
 
     const challengeId = String(
       body?.challengeId || ""
@@ -51,6 +52,7 @@ export async function onRequestPost({ request, env }) {
       "signup",
       "login",
       "forgot_password",
+      "entry",
       "email_verification"
     ];
 
@@ -86,7 +88,7 @@ export async function onRequestPost({ request, env }) {
     `).bind(
       challengeId,
       email,
-      purpose,
+      requestedPurpose,
       OTP_MAX_ATTEMPTS
     ).first();
 
@@ -101,7 +103,7 @@ export async function onRequestPost({ request, env }) {
     const calculatedMac = await hashOTP(
       env,
       email,
-      purpose,
+      requestedPurpose,
       otp,
       challengeId
     );
@@ -122,6 +124,26 @@ export async function onRequestPost({ request, env }) {
     // PASSWORD RECOVERY ACCOUNT BINDING
 
     let recoveryUserId = null;
+
+    if (requestedPurpose === "entry") {
+      const existingUser = await env.DB.prepare(`
+        SELECT id, email_verified, account_status
+        FROM users
+        WHERE email = ?
+        LIMIT 1
+      `).bind(email).first();
+
+      if (
+        existingUser &&
+        Number(existingUser.email_verified) === 1 &&
+        existingUser.account_status === "active"
+      ) {
+        purpose = "login";
+        recoveryUserId = existingUser.id;
+      } else {
+        purpose = "signup";
+      }
+    }
 
     if (purpose === "forgot_password") {
 
@@ -218,7 +240,7 @@ export async function onRequestPost({ request, env }) {
         recoveryUserId,
         challengeId,
         email,
-        purpose,
+        requestedPurpose,
         calculatedMac,
         recoveryUserId
       ),
@@ -256,6 +278,7 @@ export async function onRequestPost({ request, env }) {
     return json({
       success: true,
       verified: true,
+      purpose,
       verificationToken,
       expiresIn: 600,
       message: "Email verification successful."
