@@ -277,3 +277,11 @@ body.free360-brand-directory .free360-hero-supplied-image{
   body.free360-brand-directory .free360-brand-lead{max-width:430px !important}
   body.free360-brand-directory .free360-brand-search{max-width:470px !important}
 }
+
+/* Final desktop left-column spacing */
+@media (min-width:701px){
+  body.free360-brand-directory .free360-brand-hero-inner{max-width:400px !important}
+  body.free360-brand-directory .free360-brand-hero h1{max-width:400px !important;font-size:clamp(2.8rem,4.5vw,4.2rem) !important;line-height:1 !important}
+  body.free360-brand-directory .free360-brand-lead{max-width:380px !important}
+  body.free360-brand-directory .free360-brand-search{max-width:420px !important}
+}
