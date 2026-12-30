@@ -78,6 +78,23 @@
       }
     }
   </style>
+  <style id="account-confirm-style">
+    #accountConfirmModal[hidden]{display:none!important}
+    #accountConfirmModal{position:fixed;inset:0;z-index:2147483646;display:grid;place-items:center;box-sizing:border-box;padding:clamp(16px,4vw,28px);background:rgba(8,14,28,.66);-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px)}
+    #accountConfirmModal .account-confirm-card{box-sizing:border-box;width:min(100%,440px);max-height:calc(100dvh - 32px);overflow:auto;padding:clamp(24px,5vw,32px);border:1px solid #dfdfeb;border-radius:20px;background:#fff;color:#17181d;box-shadow:0 24px 70px rgba(5,16,45,.28);font-family:var(--ff-body,system-ui,sans-serif)}
+    #accountConfirmModal .account-confirm-eyebrow{margin:0 0 10px;color:#2864e8;font-size:.72rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+    #accountConfirmModal .account-confirm-title{margin:0 0 12px;color:#17181d;font-family:var(--ff-display,var(--ff-body,system-ui,sans-serif));font-size:clamp(1.5rem,5vw,1.9rem);font-weight:800;line-height:1.15}
+    #accountConfirmModal .account-confirm-copy{margin:0;color:#596171;font-size:.98rem;line-height:1.55;overflow-wrap:anywhere}
+    #accountConfirmModal .account-confirm-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:26px}
+    #accountConfirmModal .account-confirm-btn{box-sizing:border-box;min-height:46px;width:100%;padding:10px 14px;border:1px solid #d8dce6;border-radius:11px;background:#fff;color:#17181d;font:700 .92rem/1.2 var(--ff-body,system-ui,sans-serif);cursor:pointer}
+    #accountConfirmModal .account-confirm-btn:hover{background:#f3f5fa}
+    #accountConfirmModal .account-confirm-btn:focus-visible{outline:3px solid #69b9ff;outline-offset:2px}
+    #accountConfirmModal .account-confirm-btn--primary{border-color:#245bd1;background:#245bd1;color:#fff}
+    #accountConfirmModal .account-confirm-btn--primary:hover{background:#1b4bb1;color:#fff}
+    #accountConfirmModal .account-confirm-btn--danger{border-color:#ad2944;background:#ad2944;color:#fff}
+    #accountConfirmModal .account-confirm-btn--danger:hover{background:#902039;color:#fff}
+    @media(max-width:380px){#accountConfirmModal .account-confirm-card{padding:22px 18px}#accountConfirmModal .account-confirm-actions{gap:8px}}
+  </style>
 </head>
 
 <body class="shopfront-core-page">
@@ -623,6 +640,18 @@
   <a href="contact.html">Contact Support</a>
 </footer>
 
+<div id="accountConfirmModal" role="dialog" aria-modal="true" aria-labelledby="accountConfirmTitle" aria-describedby="accountConfirmCopy" hidden>
+  <div class="account-confirm-card">
+    <p class="account-confirm-eyebrow">FREE360 · My Account</p>
+    <h2 class="account-confirm-title" id="accountConfirmTitle"></h2>
+    <p class="account-confirm-copy" id="accountConfirmCopy"></p>
+    <div class="account-confirm-actions">
+      <button class="account-confirm-btn" id="accountConfirmCancel" type="button">Cancel</button>
+      <button class="account-confirm-btn account-confirm-btn--primary" id="accountConfirmAccept" type="button"></button>
+    </div>
+  </div>
+</div>
+
 <script src="/mobile-otp.js?v=2"></script>
 
 <script>
@@ -634,6 +663,59 @@
 // Existing website CSS and JavaScript are not modified.
 
 const $ = id => document.getElementById(id);
+const accountConfirmModal = $('accountConfirmModal');
+const accountConfirmCancel = $('accountConfirmCancel');
+const accountConfirmAccept = $('accountConfirmAccept');
+let accountConfirmResolve = null;
+let accountConfirmReturnFocus = null;
+let accountConfirmPreviousOverflow = '';
+
+function closeAccountConfirm(approved) {
+  if (!accountConfirmResolve) return;
+  const resolve = accountConfirmResolve;
+  accountConfirmResolve = null;
+  accountConfirmModal.hidden = true;
+  document.body.style.overflow = accountConfirmPreviousOverflow;
+  if (accountConfirmReturnFocus?.isConnected) accountConfirmReturnFocus.focus();
+  accountConfirmReturnFocus = null;
+  resolve(approved);
+}
+
+function showAccountConfirm({ title, description, confirmText, danger = false }) {
+  if (accountConfirmResolve) return Promise.resolve(false);
+  $('accountConfirmTitle').textContent = title;
+  $('accountConfirmCopy').textContent = description;
+  accountConfirmAccept.textContent = confirmText;
+  accountConfirmAccept.classList.toggle('account-confirm-btn--danger', danger);
+  accountConfirmAccept.classList.toggle('account-confirm-btn--primary', !danger);
+  accountConfirmReturnFocus = document.activeElement;
+  accountConfirmPreviousOverflow = document.body.style.overflow;
+  accountConfirmModal.hidden = false;
+  document.body.style.overflow = 'hidden';
+  accountConfirmCancel.focus();
+  return new Promise(resolve => { accountConfirmResolve = resolve; });
+}
+
+accountConfirmCancel.addEventListener('click', () => closeAccountConfirm(false));
+accountConfirmAccept.addEventListener('click', () => closeAccountConfirm(true));
+accountConfirmModal.addEventListener('click', event => {
+  if (event.target === accountConfirmModal) closeAccountConfirm(false);
+});
+accountConfirmModal.addEventListener('keydown', event => {
+  if (event.key === 'Escape') {
+    event.preventDefault();
+    closeAccountConfirm(false);
+  } else if (event.key === 'Tab') {
+    if (event.shiftKey && document.activeElement === accountConfirmCancel) {
+      event.preventDefault();
+      accountConfirmAccept.focus();
+    } else if (!event.shiftKey && document.activeElement === accountConfirmAccept) {
+      event.preventDefault();
+      accountConfirmCancel.focus();
+    }
+  }
+});
+
 
 let customer = null;
 let orderPage = 1;
@@ -1727,9 +1809,11 @@ $('passwordForm').addEventListener('submit', async event => {
     return;
   }
 
-  if (!window.confirm(
-    'Change your password and sign out of your active sessions?'
-  )) {
+  if (!(await showAccountConfirm({
+    title: 'Change password?',
+    description: 'Your password will change and all active sessions will be signed out.',
+    confirmText: 'Change password'
+  }))) {
     return;
   }
 
@@ -1870,7 +1954,12 @@ function renderAddresses() {
     const deleteButton = element('button', 'Delete', 'btn-e btn-ghost');
     deleteButton.type = 'button';
     deleteButton.addEventListener('click', async () => {
-      if (!window.confirm('Delete this saved address?')) return;
+      if (!(await showAccountConfirm({
+        title: 'Delete saved address?',
+        description: 'This address will be removed from your account.',
+        confirmText: 'Delete address',
+        danger: true
+      }))) return;
 
       deleteButton.disabled = true;
 
@@ -2130,9 +2219,12 @@ $('deleteAccountForm').addEventListener('submit', async event => {
     return;
   }
 
-  if (!window.confirm(
-    'Permanently delete your FREE360 account and sign out? This cannot be undone.'
-  )) {
+  if (!(await showAccountConfirm({
+    title: 'Delete account permanently?',
+    description: 'Your account and saved details will be removed. This cannot be undone.',
+    confirmText: 'Delete account',
+    danger: true
+  }))) {
     return;
   }
 
@@ -2165,7 +2257,11 @@ $('deleteAccountForm').addEventListener('submit', async event => {
 $('logoutButton').addEventListener('click', async () => {
   if (!customer) return;
 
-  if (!window.confirm('Sign out of your FREE360 account?')) {
+  if (!(await showAccountConfirm({
+    title: 'Sign out?',
+    description: 'You will need to sign in again to access your FREE360 account.',
+    confirmText: 'Sign out'
+  }))) {
     return;
   }
 
@@ -2191,9 +2287,11 @@ $('logoutButton').addEventListener('click', async () => {
 $('logoutAllButton').addEventListener('click', async () => {
   if (!customer || !securityAvailable) return;
 
-  if (!window.confirm(
-    'Sign out of every active session, including this one?'
-  )) {
+  if (!(await showAccountConfirm({
+    title: 'Sign out of all devices?',
+    description: 'Every active session, including this device, will be signed out.',
+    confirmText: 'Sign out all'
+  }))) {
     return;
   }
 
