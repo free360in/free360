@@ -9,7 +9,7 @@ body.free360-contact-page {
   --contact-accent-dark: #d23e28;
   background: var(--contact-soft) !important;
   color: var(--contact-ink) !important;
-  font-family: "DM Sans", system-ui, sans-serif !important;
+  font-family: "Manrope", system-ui, sans-serif !important;
   overflow-x: hidden;
 }
 body.free360-contact-page .page-content,
@@ -76,7 +76,7 @@ body.free360-contact-page .contact-hero-copy h1 {
   max-width: 760px;
   margin: 0 0 10px;
   color: var(--contact-ink) !important;
-  font-family: "Bricolage Grotesque", system-ui, sans-serif !important;
+  font-family: "Space Grotesk", system-ui, sans-serif !important;
   font-size: clamp(2rem, 4.4vw, 3.55rem) !important;
   font-weight: 800;
   line-height: 1;
@@ -90,7 +90,7 @@ body.free360-contact-page .contact-hero-copy p {
   line-height: 1.55;
 }
 body.free360-contact-page .contact-main-section {
-  padding: 36px 0 58px;
+  padding: 22px 0 48px;
 }
 body.free360-contact-page .contact-layout {
   display: grid;
@@ -273,7 +273,7 @@ body.free360-contact-page .contact-form-fields textarea {
   border-radius: 10px !important;
   background: var(--contact-white) !important;
   color: var(--contact-ink) !important;
-  font: 400 .94rem/1.4 "DM Sans", system-ui, sans-serif;
+  font: 400 .94rem/1.4 "Manrope", system-ui, sans-serif;
   outline: none;
   transition: border-color .2s, box-shadow .2s;
 }
