@@ -269,3 +269,11 @@ body.free360-brand-directory .free360-hero-supplied-image{
 
 /* Override legacy inline heading color on desktop */
 @media (min-width:701px){body.free360-brand-directory .free360-brand-hero h1{-webkit-text-fill-color:#171717 !important;color:#171717 !important}}
+
+/* Keep desktop copy fully inside the plain left image area */
+@media (min-width:701px){
+  body.free360-brand-directory .free360-brand-hero-inner{max-width:470px !important}
+  body.free360-brand-directory .free360-brand-hero h1{max-width:470px !important}
+  body.free360-brand-directory .free360-brand-lead{max-width:430px !important}
+  body.free360-brand-directory .free360-brand-search{max-width:470px !important}
+}
