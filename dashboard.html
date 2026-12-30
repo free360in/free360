@@ -162,9 +162,23 @@
       min-width:0!important;
     }
     @media(max-width:900px){
+      body.free360-core-page #dashboard > .dashboard-page-intro,
+      body.free360-core-page #dashboard > .dashboard-profile-bar,
+      body.free360-core-page #dashboard > .dashboard-top-stats,
+      body.free360-core-page #dashboard > .dashboard-account-shortcuts,
+      body.free360-core-page #dashboard > .dashboard-sidebar,
+      body.free360-core-page #dashboard > main{
+        width:100%!important;
+        min-width:0!important;
+        max-width:none!important;
+        box-sizing:border-box!important;
+      }
+    }
+    @media(max-width:900px){
       body.free360-core-page:not(.home-page) #dashboard:not([hidden]){
         grid-template-columns:minmax(0,1fr)!important;
         grid-template-areas:
+          "dashboard-intro"
           "dashboard-profile"
           "dashboard-top-stats"
           "dashboard-shortcuts"
