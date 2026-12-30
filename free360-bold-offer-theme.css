@@ -946,3 +946,19 @@ body.free360-bold-theme footer.f360r .f360r-insta{
 body.free360-bold-theme footer.f360r .f360r-youtube{background:#ee0707!important}
 body.free360-bold-theme footer.f360r .f360r-facebook{background:#1877f2!important}
 body.free360-bold-theme footer.f360r .f360r-whatsapp{background:#25d366!important}
+
+/* Track and Shipping page final card layout. */
+body.free360-bold-theme:not(.brand-page-body) .account-page-heading > .eyebrow {
+  display: none !important;
+}
+body.shipping-policy-page .policy-card {
+  max-width: 760px !important;
+  padding: 0 !important;
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+body.shipping-policy-page .policy-card > .policy-intro-card,
+body.shipping-policy-page .policy-card > .policy-section-card {
+  background: #ffffff !important;
+}
