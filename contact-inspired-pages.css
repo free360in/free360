@@ -44,7 +44,7 @@ html body.f360-contact-inspired :is(main.page-content,.policy-main,.auth-main) :
   text-align:left!important; max-width:none!important;
 }
 html body.f360-contact-inspired :is(main.page-content,.policy-main) :is(.section-head,.policy-intro-card) > p {max-width:760px;margin:0 0 10px!important}
-html body.f360-contact-inspired :is(main.page-content,.policy-main,.auth-main,#dashboard,.dashboard-screen) :is(.shopfront-split-card,.benefit,.card-p,.auth-card,.track-page-card,.account-page-panel,.cart-page-item,.policy-section-card,section.policy-card,.dashboard-panel,.dashboard-sidebar,.stat,.account-shortcut,.user-card,.track-account-prompt,.account-order-detail,.account-orders-list > article,.free360-business-note,.free360-track-business),
+html body.f360-contact-inspired :is(main.page-content,.policy-main,.auth-main,#dashboard,.dashboard-screen) :is(.shopfront-split-card,.benefit,.card-p,.track-page-card,.account-page-panel,.cart-page-item,.policy-section-card,section.policy-card,.dashboard-panel,.dashboard-sidebar,.stat,.account-shortcut,.user-card,.track-account-prompt,.account-order-detail,.account-orders-list > article,.free360-business-note,.free360-track-business),
 html body.f360-contact-inspired .dashboard-screen {
   background:var(--ci-white)!important; border:1px solid var(--ci-line)!important;
   border-radius:12px!important; box-shadow:var(--ci-shadow)!important; min-width:0;
