@@ -363,7 +363,6 @@
       $('authContent').classList.add('account-panel-open');
       $('accountPanel').hidden = false; $('accountPanel').style.display = 'block';
       changeMode(nextMode);
-      $('authTabs').hidden = true;
       $('authTitle').textContent = nextMode === 'login' ? 'Welcome back!' : 'Welcome to FREE360!';
       $('authSubtitle').hidden = false;
       $('authSubtitle').textContent = nextMode === 'login'
