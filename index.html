@@ -106,6 +106,18 @@
       background:#fff!important;
     }
   </style>
+
+  <style id="home-review-slider">
+    #reviews .review-slider-wrap{position:relative;display:flex;align-items:center;gap:10px}
+    #reviews .review-grid{display:flex;gap:16px;min-width:0;flex:1;overflow-x:auto;padding:4px 2px 14px;scroll-behavior:smooth;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-inline:contain}
+    #reviews .review-grid::-webkit-scrollbar{display:none}
+    #reviews .review-grid .review{flex:0 0 min(430px,82vw);margin:0;scroll-snap-align:start}
+    #reviews .review-slider-control{display:grid;place-items:center;flex:0 0 38px;width:38px;height:38px;border:1px solid #e2b8ab;border-radius:50%;background:#fff;color:#c45343;font-size:1.45rem;line-height:1;cursor:pointer;box-shadow:0 4px 12px rgba(23,24,29,.08)}
+    #reviews .review-slider-control:hover{background:#fff0e9}
+    @media(max-width:639px){#reviews .review-slider-wrap{gap:6px}#reviews .review-slider-control{flex-basis:32px;width:32px;height:32px;font-size:1.2rem}#reviews .review-grid .review{flex-basis:calc(100vw - 92px)}}
+    @media(prefers-reduced-motion:reduce){#reviews .review-grid{scroll-behavior:auto}}
+  </style>
+
 </head>
 <body class="home-page free360-bold-theme">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -17793,9 +17805,11 @@ e9dpolwpdVA59qBX0OntYjxxz61o28WGzzntVW0kU447VoRsD25rSJk2f//Z
       <div class="shell">
         <div class="section-head center">
           <span class="eyebrow">Customer feedback</span>
-          <h2 id="rev-title">Made for your phone, chosen with confidence.</h2>
+          <h2 id="rev-title">Trusted by customers. Made for your phone.</h2>
         </div>
-        <div class="review-grid">
+        <div class="review-slider-wrap">
+          <button class="review-slider-control" type="button" data-review-scroll="-1" aria-label="Show previous customer review">‹</button>
+          <div class="review-grid" id="reviewSlider" tabindex="0" role="region" aria-label="Customer reviews">
           <figure class="review reveal">
             <span class="stars" aria-label="Rated 5 out of 5"></span>
             <blockquote>&ldquo;My FREE360 case fits perfectly and the complimentary 360° skin was a great extra. The order arrived quickly and safely.&rdquo;</blockquote>
@@ -17829,6 +17843,8 @@ e9dpolwpdVA59qBX0OntYjxxz61o28WGzzntVW0kU447VoRsD25rSJk2f//Z
               </span>
             </figcaption>
           </figure>
+          </div>
+          <button class="review-slider-control" type="button" data-review-scroll="1" aria-label="Show next customer review">›</button>
         </div>
       </div>
     </section>
@@ -17894,6 +17910,31 @@ e9dpolwpdVA59qBX0OntYjxxz61o28WGzzntVW0kU447VoRsD25rSJk2f//Z
 
   <!-- toast host -->
   <div class="toast-wrap" id="toastWrap" aria-live="polite" aria-atomic="true"></div>
+
+
+  <script id="home-review-slider-script">
+    (function(){
+      const slider=document.getElementById('reviewSlider');
+      if(!slider) return;
+      const cards=[...slider.querySelectorAll('.review')];
+      const controls=[...document.querySelectorAll('[data-review-scroll]')];
+      if(!cards.length) return;
+      let index=0;
+      const step=()=>Math.max(1, cards[0].getBoundingClientRect().width+16);
+      const go=(direction)=>{
+        index=(index+direction+cards.length)%cards.length;
+        slider.scrollTo({left:index*step(),behavior:'smooth'});
+      };
+      controls.forEach(button=>button.addEventListener('click',()=>go(Number(button.dataset.reviewScroll))));
+      let timer=window.setInterval(()=>go(1),5000);
+      const pause=()=>{window.clearInterval(timer);timer=window.setInterval(()=>go(1),8000)};
+      slider.addEventListener('pointerdown',pause,{passive:true});
+      slider.addEventListener('mouseenter',pause);
+      slider.addEventListener('focusin',pause);
+      slider.addEventListener('mouseleave',()=>{window.clearInterval(timer);timer=window.setInterval(()=>go(1),5000)});
+      if(window.matchMedia('(prefers-reduced-motion: reduce)').matches) window.clearInterval(timer);
+    })();
+  </script>
 
 </body>
 </html>              <a class="home-brand-menu-item home-brand-menu-item--named" href="/brands.html#allBrands" aria-label="Apple" title="Apple"><img class="home-brand-menu-logo" src="https://cdn.simpleicons.org/apple/171717" alt="Apple logo" loading="lazy"><span class="home-brand-menu-logo-name">Apple</span></a>
