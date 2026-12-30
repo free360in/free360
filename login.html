@@ -316,7 +316,7 @@
       $('authSubtitle').textContent = checkout ? 'Sign in to continue your order.' : 'Sign in to continue your order.';
       $('loginForm').querySelector('button[type=submit]').textContent = checkout ? 'Sign In & Continue Checkout' : 'Login';
       $('mobileOtpLoginButton').hidden = mode !== 'login' || method !== 'mobile';
-      $('authTabs').hidden = mode === 'recovery';
+      $('authTabs').hidden = mode === 'recovery' || $('authContent').classList.contains('account-panel-open');
       $('socialSection').hidden = mode === 'recovery';
       $('authMethods').hidden = mode === 'recovery';
       $('loginForm').hidden = mode !== 'login';
