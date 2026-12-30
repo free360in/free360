@@ -125,3 +125,21 @@ html body.f360-contact-inspired.f360-account-flow.auth-page #authContent > .af-c
 html body.f360-contact-inspired.f360-account-flow.auth-page #authContent > .af-card :is(.auth-link,a) {
   color:var(--flare)!important;
 }
+
+
+/* Match Track Order and Dashboard mobile title area exactly. */
+html body.f360-contact-inspired.f360-account-flow.auth-page,
+html body.f360-contact-inspired.f360-account-flow.auth-page .auth-main {
+  background:#fff3eb!important;
+}
+html body.f360-contact-inspired.f360-account-flow.auth-page #authContent > .af-intro,
+html body.f360-contact-inspired.f360-account-flow.auth-page #authContent > .af-intro #authTitle {
+  background:transparent!important;
+  border:0!important;
+  box-shadow:none!important;
+}
+html body.f360-contact-inspired.f360-account-flow.auth-page #authContent > .af-intro #authTitle::before,
+html body.f360-contact-inspired.f360-account-flow.auth-page #authContent > .af-intro #authTitle::after {
+  content:none!important;
+  display:none!important;
+}
