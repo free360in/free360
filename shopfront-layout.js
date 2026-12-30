@@ -319,6 +319,12 @@
           }) || null;
         }
         insertMarkup(parts[0],beforeNode);
+        var canonicalHeader=document.querySelector('header[data-free360-shared-header]');
+        if(canonicalHeader && canonicalHeader.parentNode===document.body){
+          var skipLink=document.querySelector('body > .skip-link');
+          var headerAnchor=skipLink && skipLink.nextSibling ? skipLink.nextSibling : document.body.firstChild;
+          if(headerAnchor!==canonicalHeader)document.body.insertBefore(canonicalHeader,headerAnchor);
+        }
         initSharedMobileMenuFallback();
         hasCanonicalHeader=true;
       }
