@@ -851,3 +851,63 @@ body.free360-bold-theme footer.f360r .f360r-social-icon svg{
     flex-basis:34px!important;
   }
 }
+
+
+/* Final page cleanup: hide only the top page eyebrow, keep section labels and Contact labels. */
+body.free360-bold-theme:not(.brand-page-body) .page-content > .section:first-of-type > .shell > .eyebrow,
+body.free360-bold-theme:not(.brand-page-body) .page-content > .section:first-of-type .section-head > .eyebrow,
+body.free360-bold-theme:not(.brand-page-body) .policy-main .policy-card > .eyebrow,
+body.free360-bold-theme:not(.brand-page-body) .hero-copy > .eyebrow {
+  display: none !important;
+}
+
+/* About: the split card is the single surface; remove the nested duplicate card. */
+body.free360-bold-theme:not(.brand-page-body) .shopfront-split-card > .card-p {
+  margin: 0 !important;
+  padding: 0 !important;
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+
+/* Policy pages: clear Shopfront legacy treatment and use the shared FREE360 type system. */
+body.free360-bold-theme:not(.brand-page-body) :is(.policy-card, .policy-section-card, .policy-intro-card) {
+  font-family: "Manrope", system-ui, sans-serif !important;
+  color: var(--free360-ink) !important;
+}
+body.free360-bold-theme:not(.brand-page-body) :is(.policy-card, .policy-section-card, .policy-intro-card) p,
+body.free360-bold-theme:not(.brand-page-body) :is(.policy-card, .policy-section-card, .policy-intro-card) li {
+  font-family: "Manrope", system-ui, sans-serif !important;
+  color: var(--free360-muted) !important;
+  line-height: 1.65 !important;
+}
+body.free360-bold-theme:not(.brand-page-body) .policy-card > .policy-section-card,
+body.free360-bold-theme:not(.brand-page-body) .policy-card > .policy-intro-card {
+  margin: 0 0 16px !important;
+  padding: clamp(18px, 3vw, 28px) !important;
+  background: #ffffff !important;
+  border: 1px solid var(--free360-line) !important;
+  border-radius: 14px !important;
+  box-shadow: 0 8px 22px rgba(23,23,23,.06) !important;
+}
+body.free360-bold-theme:not(.brand-page-body) .policy-card > .policy-section-card:last-child,
+body.free360-bold-theme:not(.brand-page-body) .policy-card > .policy-intro-card:last-child {
+  margin-bottom: 0 !important;
+}
+body.free360-bold-theme:not(.brand-page-body) .policy-card > .policy-section-card h2 {
+  margin-top: 0 !important;
+}
+body.free360-bold-theme:not(.brand-page-body) .policy-card > .policy-section-card h2 + p,
+body.free360-bold-theme:not(.brand-page-body) .policy-card > .policy-section-card h2 + ul {
+  margin-top: 12px !important;
+}
+body.free360-bold-theme:not(.brand-page-body) .privacy-page .policy-card,
+body.free360-bold-theme:not(.brand-page-body) .privacy-page .policy-card {
+  border-color: var(--free360-line) !important;
+  box-shadow: 0 8px 22px rgba(23,23,23,.06) !important;
+}
+body.free360-bold-theme:not(.brand-page-body) .privacy-page .policy-intro,
+body.free360-bold-theme:not(.brand-page-body) .privacy-page .policy-updated {
+  font-family: "Manrope", system-ui, sans-serif !important;
+}
