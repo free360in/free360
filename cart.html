@@ -107,6 +107,43 @@ html body.cart-page .free360-business-note {
   border-radius:10px!important;
 }
 </style>
+<style id="cart-page-final-alignment">
+/* Final Cart-only cascade correction after the shared core styles load. */
+html body.cart-page.free360-core-page .site-header {
+  background:rgba(250,249,246,.82)!important;
+  color:#17181d!important;
+  border-bottom:1px solid transparent!important;
+  box-shadow:0 6px 24px rgba(23,24,29,.06)!important;
+}
+html body.cart-page.free360-core-page .site-header :is(a,.site-nav a,.profile-menu > summary,.icon-btn) {
+  color:#17181d!important;
+}
+html body.cart-page.free360-core-page main.page-content > section.section {
+  padding:22px 0 48px!important;
+}
+html body.cart-page.free360-core-page main.page-content > section.section > .shell {
+  max-width:1180px!important;
+  padding:0 clamp(18px,3vw,32px)!important;
+}
+html body.cart-page.free360-core-page .account-page-heading {
+  background:transparent!important;
+  border:0!important;
+  box-shadow:none!important;
+  border-radius:0!important;
+}
+html body.cart-page.free360-core-page .account-page-panel {
+  background:#fff!important;
+  border:1px solid #eadfd8!important;
+  border-radius:12px!important;
+  box-shadow:0 3px 12px rgba(22,22,22,.045)!important;
+}
+html body.cart-page.free360-core-page .sf-action-group .btn-e,
+html body.cart-page.free360-core-page .sf-action-group .btn-cobalt {
+  background:#ff6245!important;
+  border-color:#ff6245!important;
+  color:#fff!important;
+}
+</style>
 </head>
 <body class="f360-contact-inspired account-design-page free360-bold-theme cart-page">
   <header class="site-header">
