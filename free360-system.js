@@ -126,7 +126,7 @@
   if (!document.querySelector('link[href*="fonts.googleapis.com/css2"]')) {
     ensureStyle('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=DM+Mono:wght@400;500&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap');
   }
-  setCanonicalStyle(/\/profile-menu\.css(?:[?#]|$)/i,'/profile-menu.css?v=global-3');
+  setCanonicalStyle(/\/profile-menu\.css(?:[?#]|$)/i,'/profile-menu.css?v=global-4');
   setCanonicalStyle(/\/category-search\.css(?:[?#]|$)/i,'/category-search.css?v=global-3');
   setCanonicalStyle(/\/components\/reference-footer\.css(?:[?#]|$)/i,'/components/reference-footer.css?v=44');
 
@@ -357,7 +357,7 @@
       initOfferOpening();
       var scripts=[];
       scripts.push(loadScriptOnce('/free360-store-ui.js?v=cart-open-2'));
-      scripts.push(loadScriptOnce('/profile-menu.js?v=global-2'));
+      scripts.push(loadScriptOnce('/profile-menu.js?v=global-3'));
       scripts.push(loadScriptOnce('/category-search.js?v=global-2'));
       scripts.push(loadScriptOnce('/brand-case-flow.js?v=cases-flow-3'));
       scripts.push(loadScriptOnce('/website-chat.js?v=chat-1'));
