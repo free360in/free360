@@ -133,7 +133,7 @@
    * navigation does not wait for two origin requests on every page load.
    * A background refresh keeps the cache current without blocking the shell.
    */
-  var SHELL_CACHE_VERSION='2026-12-31-no-seller-banner';
+  var SHELL_CACHE_VERSION='2026-12-31-brand-trust-restored';
 
   function readShellCache(url){
     try{
@@ -236,6 +236,17 @@
   function initBrandAndProductTrust(){
     var path=location.pathname.replace(/\\/g,'/').toLowerCase();
     if(path.indexOf('/brands')===0){
+      if(!document.querySelector('.free360-brand-trust')){
+        var brandTarget=document.querySelector('.brand-page-shell')||document.querySelector('.page-content')||document.querySelector('main');
+        if(brandTarget){
+          var brandNote=document.createElement('div');
+          brandNote.className='free360-brand-trust';
+          brandNote.setAttribute('role','note');
+          brandNote.setAttribute('aria-label','FREE360 seller and complimentary skin information');
+          brandNote.innerHTML='<strong>Sold by Mobile Access</strong><span class="free360-divider" aria-hidden="true">|</span><span>FREE360</span><span class="free360-divider" aria-hidden="true">|</span><span>HAMDANIT®</span><span class="free360-divider" aria-hidden="true">|</span><span>Complimentary 360° phone skin included with eligible orders.</span>';
+          brandTarget.insertBefore(brandNote,brandTarget.firstChild);
+        }
+      }
     }
     document.querySelectorAll('.product-grid .card-p-body').forEach(function(cardBody){
       if(cardBody.querySelector('.free360-card-seller'))return;
