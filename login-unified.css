@@ -88,3 +88,40 @@ html body.f360-contact-inspired.f360-account-flow.auth-page #authContent > .af-i
   background:transparent!important;border:0!important;border-radius:0!important;
   box-shadow:none!important;padding:0!important;
 }
+
+
+/* Shared Shopfront palette correction: keep login identical to the other customer pages. */
+html body.f360-contact-inspired.f360-account-flow.auth-page {
+  background:var(--paper)!important;
+  color:var(--ink)!important;
+}
+html body.f360-contact-inspired.f360-account-flow.auth-page .auth-main {
+  background:var(--paper)!important;
+  color:var(--ink)!important;
+}
+html body.f360-contact-inspired.f360-account-flow.auth-page #authContent > .af-intro :is(#authTitle,h1) {
+  color:var(--ink)!important;
+}
+html body.f360-contact-inspired.f360-account-flow.auth-page #authContent > .af-intro #authSubtitle {
+  color:var(--ink-soft)!important;
+}
+html body.f360-contact-inspired.f360-account-flow.auth-page #authContent > .af-card {
+  background:var(--white)!important;
+  border-color:var(--line)!important;
+}
+html body.f360-contact-inspired.f360-account-flow.auth-page #authContent > .af-card :is(.auth-tab.active,.auth-method.active) {
+  background:rgba(255,86,54,.10)!important;
+  border-color:var(--flare)!important;
+  color:var(--flare)!important;
+}
+html body.f360-contact-inspired.f360-account-flow.auth-page #authContent > .af-card :is(.auth-btn.primary,#loginBtn) {
+  background:var(--flare)!important;
+  border-color:var(--flare)!important;
+}
+html body.f360-contact-inspired.f360-account-flow.auth-page #authContent > .af-card :is(.auth-btn.primary,#loginBtn):hover {
+  background:#d9432a!important;
+  border-color:#d9432a!important;
+}
+html body.f360-contact-inspired.f360-account-flow.auth-page #authContent > .af-card :is(.auth-link,a) {
+  color:var(--flare)!important;
+}
