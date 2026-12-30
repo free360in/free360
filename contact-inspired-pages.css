@@ -167,3 +167,26 @@ html body.f360-contact-inspired.admin-chat-inspired :is(input,textarea,.messages
   html body.f360-contact-inspired.account-design-page #guestTrackSection .track-page-card {grid-column:2;grid-row:2/span 2;width:100%;max-width:none!important;margin:0!important}
   html body.f360-contact-inspired.account-design-page #guestTrackSection #result {grid-column:1/-1}
 }
+/* Resolve legacy high-specificity card/heading rules seen on the deployed site. */
+html body.f360-contact-inspired.about-page #main .shopfront-split-card > .card-p {
+  padding:0!important;border:0!important;box-shadow:none!important;background:transparent!important;
+}
+html body.f360-contact-inspired.about-page #main .shopfront-split-card h2 {
+  display:flex!important;align-items:center;gap:12px;width:auto!important;
+  font-size:clamp(1.2rem,2vw,1.65rem)!important;letter-spacing:-.025em!important;
+}
+html body.f360-contact-inspired.about-page #main .shopfront-split-card h2::before {margin:0!important}
+html body.f360-contact-inspired.about-page #main > .section:not(:first-of-type) {padding-block:14px 22px!important}
+html body.f360-contact-inspired.policy-page :is(.policy-main,#dashboard) .policy-section-card h2,
+html body.f360-contact-inspired.privacy-page #main section.policy-card h2 {
+  font-size:clamp(1.12rem,2vw,1.45rem)!important;letter-spacing:-.025em!important;
+  display:flex!important;align-items:center;gap:12px;
+}
+html body.f360-contact-inspired.policy-page :is(.policy-main,#dashboard) .policy-card > .policy-section-card,
+html body.f360-contact-inspired.privacy-page #main section.policy-card {
+  padding:16px 18px!important;
+}
+@media(max-width:640px){
+  html body.f360-contact-inspired.policy-page :is(.policy-main,#dashboard) .policy-card > .policy-section-card,
+  html body.f360-contact-inspired.privacy-page #main section.policy-card {padding:13px 14px!important}
+}
