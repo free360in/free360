@@ -294,7 +294,7 @@
       initBrandAndProductTrust();
       initOfferOpening();
       var scripts=[];
-      if(!hasCanonicalHeader||!hasCanonicalFooter)scripts.push(loadScriptOnce('/shopfront-assets/js/main.js'));
+      scripts.push(loadScriptOnce('/shopfront-assets/js/main.js'));
       scripts.push(loadScriptOnce('/profile-menu.js?v=global-2'));
       scripts.push(loadScriptOnce('/category-search.js?v=global-2'));
       scripts.push(loadScriptOnce('/brand-case-flow.js?v=cases-flow-3'));
