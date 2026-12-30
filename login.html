@@ -28,12 +28,13 @@
 <link rel="stylesheet" href="/contact-heading-accents.css?v=1">
 <link rel="stylesheet" href="/login-unified.css?v=8">
 <style id="checkout-entry-style">
-.checkout-entry{display:grid;gap:14px;margin-top:22px}
+.checkout-entry{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:22px}
 .checkout-entry .entry-action{width:100%;min-height:52px;font-size:16px;font-weight:700}
+.checkout-entry>.entry-action{grid-column:span 1}
 .entry-divider{display:flex;align-items:center;gap:12px;color:#8b817b;margin:4px 0}
 .entry-divider::before,.entry-divider::after{content:"";height:1px;background:#eadfd8;flex:1}
 .entry-social-title{text-align:center;margin:0;font-weight:700;color:#272323}
-.entry-socials{display:grid;grid-template-columns:1fr;gap:10px}
+.entry-socials{display:grid;grid-template-columns:1fr;gap:10px;grid-column:1/-1}
 .entry-socials .auth-social{min-height:48px}
 #accountPanel[hidden]{display:none}
 @media (min-width:700px){.entry-socials{grid-template-columns:repeat(3,1fr)}}
@@ -101,7 +102,7 @@
           </div>
         </div>
         </div>
-        <div class="af-card" id="accountPanel" hidden>
+        <div class="af-card" id="accountPanel" hidden style="display:none">
         <div class="auth-tabs" id="authTabs" aria-label="Account action">
           <button class="auth-tab chip active" id="loginTab" type="button" aria-pressed="true">Sign in</button>
           <button class="auth-tab chip" id="signupTab" type="button" aria-pressed="false">Create new account</button>
@@ -357,7 +358,7 @@
     $('signupTab').addEventListener('click', () => changeMode('signup'));
     function openAccountPanel(nextMode) {
       $('checkoutEntry').hidden = true;
-      $('accountPanel').hidden = false;
+      $('accountPanel').hidden = false; $('accountPanel').style.display = 'block';
       changeMode(nextMode);
       $('authTitle').textContent = nextMode === 'login' ? 'Welcome back!' : 'Welcome to FREE360!';
       $('authSubtitle').hidden = false;
@@ -628,7 +629,7 @@
       } catch (error) {
         if (error.status !== 401) message('Unable to check your existing session. You can still try signing in.', true);
       }
-      $('loading').hidden = true; $('authContent').hidden = false; render(); $('accountPanel').hidden = true; $('checkoutEntry').hidden = false; $('authTitle').textContent = 'Sign in or create an account to continue your order.'; $('authSubtitle').hidden = true;
+      $('loading').hidden = true; $('authContent').hidden = false; render(); $('accountPanel').hidden = true; $('accountPanel').style.display = 'none'; $('checkoutEntry').hidden = false; $('authTitle').textContent = 'Sign in or create an account to continue your order.'; $('authSubtitle').hidden = true;
       const socialError = new URLSearchParams(location.search).get('social_error');
       const socialMessages = {
         cancelled: 'Social login cancel kar diya gaya.',
