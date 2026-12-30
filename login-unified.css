@@ -49,19 +49,21 @@ html body.f360-contact-inspired.f360-account-flow.auth-page #authContent > .af-i
   border-radius:0!important;
 }
 
-/* Welcome Back heading panel without decorative dividers or shield. */
+
+/* Open login heading on the same warm background as Contact. */
+html body.f360-contact-inspired.f360-account-flow.auth-page .auth-main {
+  background:#fff3eb!important;
+}
 html body.f360-contact-inspired.f360-account-flow.auth-page #authContent > .af-intro {
-  display:block!important;
-  background:linear-gradient(115deg,#fffaf6 0%,#fff0e6 100%)!important;
-  border:1px solid #eadfd8!important;border-radius:16px!important;
-  padding:clamp(18px,3vw,28px)!important;margin:0 0 16px!important;
-  box-shadow:0 3px 12px rgba(22,22,22,.045)!important;
+  display:block!important;background:transparent!important;
+  border:0!important;border-radius:0!important;box-shadow:none!important;
+  padding:0!important;margin:0 0 22px!important;
 }
 html body.f360-contact-inspired.f360-account-flow.auth-page #authContent > .af-intro .af-icon {
   display:none!important;
 }
 html body.f360-contact-inspired.f360-account-flow.auth-page #authContent > .af-intro #authTitle {
-  padding:0!important;margin:0 0 8px!important;border:0!important;
+  padding:0!important;margin:0 0 10px!important;border:0!important;
 }
 html body.f360-contact-inspired.f360-account-flow.auth-page #authContent > .af-intro #authTitle::after,
 html body.f360-contact-inspired.f360-account-flow.auth-page #authContent > .af-intro #authTitle::before {
