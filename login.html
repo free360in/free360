@@ -27,7 +27,17 @@
 <link rel="stylesheet" href="/account-welcome-refinements.css?v=1">
 <link rel="stylesheet" href="/contact-heading-accents.css?v=1">
 <link rel="stylesheet" href="/login-unified.css?v=8">
-</head>
+<style id="checkout-entry-style">
+.checkout-entry{display:grid;gap:14px;margin-top:22px}
+.checkout-entry .entry-action{width:100%;min-height:52px;font-size:16px;font-weight:700}
+.entry-divider{display:flex;align-items:center;gap:12px;color:#8b817b;margin:4px 0}
+.entry-divider::before,.entry-divider::after{content:"";height:1px;background:#eadfd8;flex:1}
+.entry-social-title{text-align:center;margin:0;font-weight:700;color:#272323}
+.entry-socials{display:grid;grid-template-columns:1fr;gap:10px}
+.entry-socials .auth-social{min-height:48px}
+#accountPanel[hidden]{display:none}
+@media (min-width:700px){.entry-socials{grid-template-columns:repeat(3,1fr)}}
+</style></head>
 <body class="f360-contact-inspired f360-account-flow auth-page free360-core-page free360-bold-theme">
   <!-- Reusable icons matching the requested envelope and secure phone design. -->
   <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden">
@@ -75,13 +85,24 @@
       <div id="loading" role="status">Checking your account...</div>
       <div id="authContent" hidden>
         <div class="af-intro">
-        <h1 class="auth-title" id="authTitle">Welcome Back</h1>
-        <p class="auth-subtitle" id="authSubtitle">Sign in to continue your order.</p>
+        <h1 class="auth-title" id="authTitle">Sign in or create an account to continue your order.</h1>
+        <p class="auth-subtitle" id="authSubtitle" hidden></p>
+        <div id="checkoutEntry" class="checkout-entry" aria-label="Choose how to continue">
+          <button class="entry-action btn-e btn-cobalt" id="entrySignIn" type="button">Sign in</button>
+          <button class="entry-action btn-e btn-ghost" id="entryCreateAccount" type="button">Create an account</button>
+          <div class="entry-divider"><span>or</span></div>
+          <p class="entry-social-title">Continue with</p>
+          <div class="auth-socials entry-socials">
+            <button class="auth-social chip" type="button" data-provider="google"><svg class="auth-icon" width="20" height="20" aria-hidden="true"><use href="#icon-google"/></svg>Continue with Google</button>
+            <button class="auth-social chip" type="button" data-provider="facebook"><svg class="auth-icon" width="20" height="20" aria-hidden="true"><use href="#icon-facebook"/></svg>Continue with Facebook</button>
+            <button class="auth-social chip" type="button" data-provider="instagram"><svg class="auth-icon" width="20" height="20" aria-hidden="true"><use href="#icon-instagram"/></svg>Continue with Instagram</button>
+          </div>
         </div>
-        <div class="af-card">
+        </div>
+        <div class="af-card" id="accountPanel" hidden>
         <div class="auth-tabs" id="authTabs" aria-label="Account action">
-          <button class="auth-tab chip active" id="loginTab" type="button" aria-pressed="true">Login</button>
-          <button class="auth-tab chip" id="signupTab" type="button" aria-pressed="false">Create Account</button>
+          <button class="auth-tab chip active" id="loginTab" type="button" aria-pressed="true">Sign in</button>
+          <button class="auth-tab chip" id="signupTab" type="button" aria-pressed="false">Create new account</button>
         </div>
         <div class="auth-methods" id="authMethods" aria-label="Sign-in method">
           <button class="auth-method chip active" id="emailMethod" type="button" aria-pressed="true"><svg class="auth-icon" width="20" height="20" aria-hidden="true"><use href="#icon-email"/></svg>Email Address</button>
@@ -155,7 +176,7 @@
           <div class="auth-socials">
             <button class="auth-social chip" type="button" data-provider="facebook"><svg class="auth-icon" width="20" height="20" aria-hidden="true"><use href="#icon-facebook"/></svg>Facebook</button>
             <button class="auth-social chip" type="button" data-provider="instagram"><svg class="auth-icon" width="20" height="20" aria-hidden="true"><use href="#icon-instagram"/></svg>Instagram</button>
-            <button class="auth-social chip" type="button" data-provider="google"><svg class="auth-icon" width="20" height="20" aria-hidden="true"><use href="#icon-google"/></svg>Gmail</button>
+            <button class="auth-social chip" type="button" data-provider="google"><svg class="auth-icon" width="20" height="20" aria-hidden="true"><use href="#icon-google"/></svg>Google</button>
           </div>
         </section>        </div>
 
@@ -332,6 +353,18 @@
     }));
     $('loginTab').addEventListener('click', () => changeMode('login'));
     $('signupTab').addEventListener('click', () => changeMode('signup'));
+    function openAccountPanel(nextMode) {
+      $('checkoutEntry').hidden = true;
+      $('accountPanel').hidden = false;
+      changeMode(nextMode);
+      $('authTitle').textContent = nextMode === 'login' ? 'Welcome back!' : 'Welcome to FREE360!';
+      $('authSubtitle').hidden = false;
+      $('authSubtitle').textContent = nextMode === 'login'
+        ? 'Sign in to continue your order.'
+        : 'Create your account and complete your order.';
+    }
+    $('entrySignIn').addEventListener('click', () => openAccountPanel('login'));
+    $('entryCreateAccount').addEventListener('click', () => openAccountPanel('signup'));
     $('emailMethod').addEventListener('click', () => changeMethod('email'));
     $('mobileMethod').addEventListener('click', () => changeMethod('mobile'));
     for (const id of ['loginPhone','signupPhone']) $(id).addEventListener('input', event => {
@@ -593,7 +626,7 @@
       } catch (error) {
         if (error.status !== 401) message('Unable to check your existing session. You can still try signing in.', true);
       }
-      $('loading').hidden = true; $('authContent').hidden = false; render();
+      $('loading').hidden = true; $('authContent').hidden = false; render(); $('accountPanel').hidden = true; $('checkoutEntry').hidden = false; $('authTitle').textContent = 'Sign in or create an account to continue your order.'; $('authSubtitle').hidden = true;
       const socialError = new URLSearchParams(location.search).get('social_error');
       const socialMessages = {
         cancelled: 'Social login cancel kar diya gaya.',
