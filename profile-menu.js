@@ -12,9 +12,8 @@
   function open(){panel.hidden=false;toggle.setAttribute('aria-expanded','true');}
 
   function setAccountState(loggedIn){
-    if(loginLink) loginLink.hidden=loggedIn;
-    if(dashboardLink) dashboardLink.hidden=!loggedIn;
-    if(logoutButton) logoutButton.hidden=!loggedIn;
+    // The profile menu intentionally exposes only Dashboard.
+    if(dashboardLink) dashboardLink.hidden=false;
   }
 
   async function syncAccountState(){
