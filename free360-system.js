@@ -368,3 +368,18 @@
     })
     .catch(function(error){console.error('[FREE360 shared layout]',error);});
 })();
+
+
+/* Cart open-after-add guard. */
+(function(){
+  'use strict';
+  document.addEventListener('click', function(event){
+    var button=event.target && event.target.closest ? event.target.closest('.add-btn[data-add]') : null;
+    if(!button || button.disabled) return;
+    window.setTimeout(function(){
+      if(location.pathname.replace(/\\/+$/,'')!='/cart.html' && location.pathname.replace(/\\/+$/,'')!='/cart'){
+        location.href='/cart.html';
+      }
+    }, 450);
+  }, true);
+})();
