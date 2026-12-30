@@ -702,3 +702,117 @@ body.free360-bold-theme .free360-launch-offer-section .btn-e{
     font-size:.78rem;
   }
 }
+
+/* --------------------------------------------------------------------------
+   Shared FREE360 page system — excludes brand/model pages.
+   Contact Us is the reference implementation for typography and hierarchy.
+   -------------------------------------------------------------------------- */
+body.free360-bold-theme:not(.brand-page-body),
+body.free360-bold-theme:not(.brand-page-body) input,
+body.free360-bold-theme:not(.brand-page-body) textarea,
+body.free360-bold-theme:not(.brand-page-body) select,
+body.free360-bold-theme:not(.brand-page-body) button {
+  font-family: "Manrope", system-ui, sans-serif !important;
+}
+body.free360-bold-theme:not(.brand-page-body) :is(h1,h2,h3,h4,h5) {
+  font-family: "Sora", system-ui, sans-serif !important;
+  letter-spacing: -.035em;
+}
+body.free360-bold-theme:not(.brand-page-body) :is(.site-header,.auth-header,.policy-header) {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+body.free360-bold-theme.home-page :is(h1,h2,h3,h4,h5) {
+  font-family: "Sora", system-ui, sans-serif !important;
+}
+body.free360-bold-theme:not(.home-page):not(.brand-page-body) .section {
+  padding-top: clamp(28px, 4.5vw, 48px) !important;
+  padding-bottom: clamp(28px, 4.5vw, 48px) !important;
+}
+body.free360-bold-theme:not(.home-page):not(.brand-page-body) .section-head {
+  margin-bottom: 18px !important;
+}
+body.free360-bold-theme:not(.home-page):not(.brand-page-body) :is(.section-head h1,.account-page-heading h1,.auth-title,.policy-card h1,.policy-main h1) {
+  position: relative;
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+  padding-bottom: 10px;
+  font-size: clamp(1.72rem, 3.5vw, 2.75rem) !important;
+  line-height: 1.08 !important;
+  font-weight: 700 !important;
+}
+body.free360-bold-theme:not(.home-page):not(.brand-page-body) :is(.section-head h1,.account-page-heading h1,.auth-title,.policy-card h1,.policy-main h1)::after {
+  content: "";
+  display: block;
+  width: 40px;
+  height: 4px;
+  margin-top: 10px;
+  border-radius: 99px;
+  background: var(--free360-accent);
+}
+body.free360-bold-theme:not(.home-page):not(.brand-page-body) :is(.section-head h2,.shopfront-split-card h2,.policy-card h2,.dashboard-panel h2,.panel h2) {
+  position: relative;
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+  margin-top: 0;
+  padding: 0 0 9px 12px;
+  border-left: 4px solid var(--free360-accent);
+  font-weight: 700 !important;
+  line-height: 1.12;
+}
+body.free360-bold-theme:not(.home-page):not(.brand-page-body) :is(.section-head h2,.shopfront-split-card h2,.policy-card h2,.dashboard-panel h2,.panel h2)::after {
+  content: "";
+  display: block;
+  width: 32px;
+  height: 3px;
+  margin-top: 8px;
+  border-radius: 99px;
+  background: linear-gradient(90deg, var(--free360-accent), #ffb39f);
+}
+body.free360-bold-theme:not(.home-page):not(.brand-page-body) :is(.section-head .eyebrow,.shopfront-split-card .eyebrow,.policy-card .eyebrow,.auth-card .eyebrow) {
+  display: block;
+  width: fit-content;
+  margin-bottom: 8px !important;
+  padding: 0 !important;
+  background: transparent !important;
+  color: var(--free360-accent-dark) !important;
+  font-family: "Manrope", system-ui, sans-serif !important;
+  font-size: .68rem;
+  font-weight: 800 !important;
+  letter-spacing: .12em;
+}
+body.free360-bold-theme:not(.home-page):not(.brand-page-body) :is(.shopfront-split-card,.card-p,.auth-card,.track-page-card,.policy-card,.account-page-panel,.dashboard-panel) {
+  border-radius: 14px !important;
+}
+body.free360-bold-theme:not(.home-page):not(.brand-page-body) :is(.shopfront-split-card,.card-p,.auth-card,.track-page-card,.policy-card,.account-page-panel,.dashboard-panel) h3 {
+  font-family: "Sora", system-ui, sans-serif !important;
+  font-weight: 600 !important;
+}
+body.free360-bold-theme:not(.home-page):not(.brand-page-body) .shopfront-split-card,
+body.free360-bold-theme:not(.home-page):not(.brand-page-body) .card-p,
+body.free360-bold-theme:not(.home-page):not(.brand-page-body) .auth-card,
+body.free360-bold-theme:not(.home-page):not(.brand-page-body) .track-page-card,
+body.free360-bold-theme:not(.home-page):not(.brand-page-body) .policy-card {
+  padding: clamp(18px, 3vw, 30px) !important;
+}
+body.free360-bold-theme:not(.home-page):not(.brand-page-body) .policy-card h2 {
+  margin-top: 24px;
+}
+body.free360-bold-theme:not(.home-page):not(.brand-page-body) .policy-card h2:first-of-type {
+  margin-top: 18px;
+}
+@media (max-width: 640px) {
+  body.free360-bold-theme:not(.home-page):not(.brand-page-body) .section {
+    padding-top: 24px !important;
+    padding-bottom: 34px !important;
+  }
+  body.free360-bold-theme:not(.home-page):not(.brand-page-body) :is(.shopfront-split-card,.card-p,.auth-card,.track-page-card,.policy-card) {
+    padding: 18px 15px !important;
+  }
+  body.free360-bold-theme:not(.home-page):not(.brand-page-body) :is(.section-head h1,.account-page-heading h1,.auth-title,.policy-card h1,.policy-main h1) {
+    font-size: clamp(1.58rem, 8vw, 2.15rem) !important;
+  }
+}
