@@ -291,8 +291,7 @@
         event.preventDefault();
         if(card.classList.contains('is-opening'))return;
         card.classList.add('is-opening');
-        var reduced=window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        window.setTimeout(function(){window.location.href=href;},reduced?0:420);
+        window.location.href=href;
       });
     });
   }
