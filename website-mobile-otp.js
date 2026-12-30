@@ -4,7 +4,8 @@
   const PURPOSE_TITLES = {
     signup: "Create your FREE360 account",
     login: "Sign in with mobile OTP",
-    forgot_password: "Reset your password"
+    forgot_password: "Reset your password",
+    entry: "Continue with mobile OTP"
   };
 
   const WIDGET_ID = "366c766c7153393035393232";
@@ -395,7 +396,7 @@
   ) {
     const phone = String(expectedPhone || "").replace(/\D/g, "");
 
-    if (![ "signup", "login", "forgot_password" ].includes(purpose)) {
+    if (![ "signup", "login", "forgot_password", "entry" ].includes(purpose)) {
       if (typeof onError === "function") onError("Invalid verification purpose.");
       return;
     }
@@ -459,5 +460,9 @@
 
   window.openWebsiteMobileForgotPasswordOTP = function (phone, onVerified, onError) {
     return window.openWebsiteMobileOTP(onVerified, onError, "forgot_password", phone);
+  };
+
+  window.openWebsiteMobileEntryOTP = function (phone, onVerified, onError) {
+    return window.openWebsiteMobileOTP(onVerified, onError, "entry", phone);
   };
 })();
