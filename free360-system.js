@@ -411,22 +411,9 @@
 })();
 
 
-/* Empty-cart checkout route guard: keep the notice themed on every entry page. */
+/* Universal empty-cart checkout notice. */
 (function(){
-  'use strict';
-  function cartHasItems(){
-    try{
-      var raw=localStorage.getItem('free360_cart') || localStorage.getItem('cart') || '[]';
-      var items=JSON.parse(raw);
-      return Array.isArray(items) ? items.length>0 : !!items;
-    }catch(error){ return false; }
-  }
-  function checkCheckoutRoute(){
-    if(!/[?&]checkout=1(?:&|$)/.test(location.search) || cartHasItems())return;
-    window.setTimeout(function(){
-      if(!cartHasItems()) window.alert('Please add a mobile case before checkout.');
-    },700);
-  }
-  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',checkCheckoutRoute);
-  else checkCheckoutRoute();
+  var hasItems=function(){try{var v=JSON.parse(localStorage.getItem('free360_cart')||'[]');return Array.isArray(v)&&v.length>0;}catch(e){return false;}};
+  var check=function(){if(/[?&]checkout=1(?:&|$)/.test(location.search)&&!hasItems())setTimeout(function(){if(!hasItems()&&typeof window.alert==='function')window.alert('Please add a mobile case before checkout.');},900);};
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',check);else check();
 })();
