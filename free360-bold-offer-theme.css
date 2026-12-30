@@ -1135,3 +1135,23 @@ html body.free360-bold-theme.auth-page :is(.auth-btn.primary,.auth-submit):hover
 html body.free360-bold-theme.auth-page .auth-link {
   color:#d23e28!important;
 }
+
+/* Bold Offer checkout surface — keeps the existing theme tokens and shell. */
+.f360-checkout-modal{position:fixed;inset:0;z-index:2147483000;display:grid;place-items:center;padding:clamp(14px,4vw,32px);background:rgba(10,16,28,.68);backdrop-filter:blur(6px);overflow:auto}
+.f360-checkout-modal[hidden],#thankYouPage[hidden]{display:none!important}
+.f360-checkout-card{position:relative;box-sizing:border-box;width:min(100%,760px);max-height:calc(100dvh - 28px);overflow:auto;padding:clamp(20px,4vw,36px);border:1px solid rgba(23,24,29,.12);border-radius:22px;background:#fff;color:#17181d;box-shadow:0 24px 80px rgba(0,0,0,.28)}
+.f360-checkout-close{position:absolute;top:14px;right:14px;width:40px;height:40px;border-radius:50%;font-size:24px;line-height:1}
+.f360-checkout-form{display:grid;gap:18px}
+.f360-checkout-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.f360-checkout-grid label{display:grid;gap:6px;color:#17181d;font-weight:700;font-size:.88rem}
+.f360-checkout-grid label span{font-weight:400;color:#667085}
+.f360-checkout-grid input,.f360-checkout-grid select{width:100%;box-sizing:border-box;min-height:44px;padding:10px 12px;border:1px solid #d9dce5;border-radius:10px;background:#fff;color:#17181d;font:inherit}
+.f360-checkout-payment{display:grid;gap:9px;padding:14px;border:1px solid #e2e5ec;border-radius:14px;background:#fafbfc}
+.f360-checkout-payment p{margin:0 0 2px}
+.f360-checkout-payment label{display:flex;gap:9px;align-items:flex-start;font-size:.92rem}
+.f360-checkout-note,.f360-checkout-message{margin:0;color:#596171;font-size:.9rem;line-height:1.45}
+.f360-checkout-message[data-state="error"],.f360-checkout-message.error{color:#b42318}
+.f360-checkout-message[data-state="success"]{color:#067647}
+.f360-checkout-saved{display:grid;gap:10px;padding:14px;border:1px dashed #c8ceda;border-radius:14px}
+.f360-checkout-saved p{margin:0}
+@media(max-width:640px){.f360-checkout-grid{grid-template-columns:1fr}.f360-checkout-card{border-radius:16px;padding:22px 16px}.f360-checkout-close{top:9px;right:9px}}
