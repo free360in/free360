@@ -12,7 +12,7 @@ body.free360-brand-directory{
 }
 .free360-brand-trustbar strong{color:#171717}.free360-brand-trustbar span{margin:0 10px;color:#ff6245}
 .free360-brand-hero{
-  margin-top:16px;padding:clamp(58px,9vw,108px) 20px;
+  margin-top:0;padding:clamp(58px,9vw,108px) 20px;
   background:linear-gradient(135deg,#171717 0%,#30211e 52%,#ff6245 100%);
   color:#fff;position:relative;isolation:isolate
 }
