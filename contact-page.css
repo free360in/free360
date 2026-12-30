@@ -533,3 +533,32 @@ body.free360-contact-page .contact-form-heading h2 {
   clear: both !important;
   margin-left: 0 !important;
 }
+
+
+/* Shared FREE360 offer panel treatment — matches the compact Brands seller strip. */
+body.free360-contact-page .contact-offer{
+  gap:10px;
+  margin-top:13px;
+  padding:10px 14px;
+  border:1px solid rgba(255,98,69,.55);
+  border-radius:10px;
+  background:#171717;
+  box-shadow:0 8px 20px rgba(23,23,23,.10);
+}
+body.free360-contact-page .contact-offer-icon{
+  flex:0 0 30px;
+  width:30px;
+  height:30px;
+  border-radius:8px;
+  background:#ff6245;
+  color:#fff;
+  font-size:.92rem;
+}
+body.free360-contact-page .contact-offer strong{color:#fff}
+body.free360-contact-page .contact-offer p{color:rgba(255,255,255,.78)}
+@media(max-width:560px){
+  body.free360-contact-page .contact-offer{
+    margin-top:11px;
+    padding:9px 11px;
+  }
+}
