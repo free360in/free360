@@ -55,6 +55,14 @@
     @media(max-width:639px){.home-brand-menu{padding:14px 0 16px}.home-brand-menu-head{margin-bottom:9px}.home-brand-menu-item{flex-basis:84px;min-height:84px;padding:9px}.home-brand-menu-item--named{min-height:94px}.home-brand-menu-logo{width:40px;height:40px}.home-brand-menu-control{width:31px;height:31px}}
     .hero-brand-menu{margin:18px 0 6px;padding:14px 0 0;background:transparent;border:0}
     .hero-copy{min-width:0}
+    .hero-image-slider{position:relative;background:#f7eee8}
+    .hero-image-slider .hero-slide{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .6s ease,visibility .6s ease}
+    .hero-image-slider .hero-slide.is-active{opacity:1;visibility:visible}
+    .hero-image-slider .hero-slide img{width:100%;height:100%;object-fit:cover}
+    .hero-slider-dots{position:absolute;left:50%;bottom:14px;z-index:2;display:flex;gap:7px;transform:translateX(-50%);padding:6px 9px;border-radius:999px;background:rgba(255,255,255,.82);box-shadow:0 4px 14px rgba(23,24,29,.12)}
+    .hero-slider-dot{width:8px;height:8px;padding:0;border:0;border-radius:50%;background:#c9c4be;cursor:pointer}
+    .hero-slider-dot.is-active{background:var(--flare);transform:scale(1.2)}
+    @media(max-width:639px){.hero-slider-dots{bottom:10px}.hero-slider-dot{width:7px;height:7px}}
     .hero-launch-badge{margin-bottom:8px}
     .hero-launch-badge{display:inline-flex;align-items:center;padding:7px 11px;border:1px solid rgba(255,86,54,.35);border-radius:999px;background:#fff7f2;color:#c45343;font-size:.68rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
     .hero-offer-trust{display:flex;flex-wrap:wrap;gap:8px 14px;margin:-12px 0 18px;color:var(--ink-soft);font-size:.78rem;font-weight:600}
@@ -158,8 +166,21 @@
           </div>
         </div>
         <div class="hero-media reveal">
-          <div class="frame">
-            <img src="/assets/phone-cases-hero-right-1920x640.png" alt="FREE360 premium mobile protection product" width="1280" height="1600">
+          <div class="frame hero-image-slider" aria-label="FREE360 mobile case gallery">
+            <div class="hero-slide is-active">
+              <img src="/assets/products/samsung-galaxy-m53-5g/1000413900.webp" alt="FREE360 mobile case design" width="800" height="1000">
+            </div>
+            <div class="hero-slide">
+              <img src="/assets/products/samsung-galaxy-m53-5g/1000413902.webp" alt="FREE360 premium mobile case design" width="800" height="1000" loading="lazy">
+            </div>
+            <div class="hero-slide">
+              <img src="/assets/products/samsung-galaxy-m53-5g/1000413904.webp" alt="FREE360 stylish phone cover design" width="800" height="1000" loading="lazy">
+            </div>
+            <div class="hero-slider-dots" aria-label="Choose hero image">
+              <button class="hero-slider-dot is-active" type="button" data-hero-slide="0" aria-label="Show mobile case image 1" aria-pressed="true"></button>
+              <button class="hero-slider-dot" type="button" data-hero-slide="1" aria-label="Show mobile case image 2" aria-pressed="false"></button>
+              <button class="hero-slider-dot" type="button" data-hero-slide="2" aria-label="Show mobile case image 3" aria-pressed="false"></button>
+            </div>
           </div>
           <span class="hero-drop-tag">Just dropped</span>
           <div class="hero-badge">
@@ -171,6 +192,27 @@
         </div>
       </div>
     </section>
+
+  <script>
+    (function(){
+      var slides=[].slice.call(document.querySelectorAll('.hero-slide'));
+      var dots=[].slice.call(document.querySelectorAll('.hero-slider-dot'));
+      if(!slides.length)return;
+      var current=0;
+      var timer;
+      function show(index){
+        current=(index+slides.length)%slides.length;
+        slides.forEach(function(slide,i){slide.classList.toggle('is-active',i===current);});
+        dots.forEach(function(dot,i){dot.classList.toggle('is-active',i===current);dot.setAttribute('aria-pressed',i===current?'true':'false');});
+      }
+      function start(){
+        window.clearInterval(timer);
+        timer=window.setInterval(function(){show(current+1);},4200);
+      }
+      dots.forEach(function(dot){dot.addEventListener('click',function(){show(Number(dot.getAttribute('data-hero-slide')));start();});});
+      start();
+    })();
+  </script>
 
   <script>
     (function(){
