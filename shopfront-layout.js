@@ -349,6 +349,7 @@
         insertMarkup(parts[1],null);
         hasCanonicalFooter=true;
       }
+      resetNonHomeScroll();
       initFooterGroups();
       initBrandAndProductTrust();
       initOfferOpening();
