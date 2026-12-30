@@ -379,3 +379,65 @@ body.free360-brand-directory .free360-hero-supplied-image{
 
 /* Temporarily remove search box from hero */
 body.free360-brand-directory .free360-brand-hero .free360-brand-search{display:none !important}
+
+/* Keep mobile hero at the supplied image size */
+@media (max-width:900px){
+  body.free360-brand-directory .free360-brand-hero{
+    display:block;
+    position:relative;
+    width:100%;
+    height:auto;
+    min-height:0 !important;
+    aspect-ratio:1080 / 768;
+    padding:0 !important;
+    background:#f2f0ee !important;
+    overflow:hidden !important;
+  }
+  body.free360-brand-directory .free360-hero-case-art{
+    position:absolute !important;
+    inset:0 !important;
+    width:100%;
+    height:100%;
+    aspect-ratio:auto;
+    z-index:0;
+  }
+  body.free360-brand-directory .free360-hero-mobile-image{
+    display:block !important;
+    position:absolute;
+    inset:0;
+    width:100%;
+    height:100%;
+    object-fit:contain;
+  }
+  body.free360-brand-directory .free360-brand-hero-inner{
+    position:absolute !important;
+    inset:0 auto auto 0;
+    width:55%;
+    max-width:400px !important;
+    margin:0 !important;
+    padding:22px 18px 0 !important;
+    background:transparent !important;
+    box-sizing:border-box;
+    text-align:left !important;
+    z-index:3;
+  }
+  body.free360-brand-directory .free360-brand-hero h1{
+    max-width:360px !important;
+    margin:0 0 8px !important;
+    font-size:2rem !important;
+    line-height:1.05 !important;
+    color:#171717 !important;
+    -webkit-text-fill-color:#171717 !important;
+    text-align:left !important;
+    text-shadow:none !important;
+  }
+  body.free360-brand-directory .free360-brand-lead{
+    max-width:360px !important;
+    margin:0 !important;
+    color:#3f3a37 !important;
+    font-size:.86rem !important;
+    line-height:1.4 !important;
+    text-align:left !important;
+  }
+  body.free360-brand-directory .free360-brand-hero .free360-brand-search{display:none !important}
+}
