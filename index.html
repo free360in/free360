@@ -37,7 +37,8 @@
 <script src="/home-model-search.js?v=1" defer></script>
   <style id="home-brand-menu">
     .home-brand-menu{padding:18px 0 20px;background:#fff3eb;border-top:1px solid rgba(234,223,216,.75);border-bottom:1px solid rgba(234,223,216,.75)}
-    .home-brand-menu-head{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:12px}
+    .home-brand-menu-head{display:flex;align-items:center;justify-content:flex-end;gap:16px;margin-bottom:12px}
+    .home-brand-menu-accessible-title{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
     .home-brand-menu-kicker{margin:0;color:#c45343;font:700 .7rem/1 var(--ff-mono,monospace);letter-spacing:.14em;text-transform:uppercase}
     .home-brand-menu-title{margin:4px 0 0;color:#17181d;font:800 clamp(1.25rem,2.2vw,1.7rem)/1.1 var(--ff-display,"Bricolage Grotesque",system-ui,sans-serif);letter-spacing:-.03em}
     .home-brand-menu-controls{display:flex;gap:7px;flex:0 0 auto}
@@ -45,11 +46,11 @@
     .home-brand-menu-control:hover{background:#fff0e9}
     .home-brand-menu-track{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding:2px 2px 8px;overscroll-behavior-inline:contain;scrollbar-width:none}
     .home-brand-menu-track::-webkit-scrollbar{display:none}
-    .home-brand-menu-item{display:flex;align-items:center;gap:9px;flex:0 0 158px;min-height:62px;padding:10px 12px;border:1px solid #eadfd8;border-radius:14px;background:#fff;color:#17181d;text-decoration:none;box-shadow:0 3px 12px rgba(22,22,22,.045);scroll-snap-align:start;transition:transform .18s ease,border-color .18s ease}
+    .home-brand-menu-item{display:grid;place-items:center;flex:0 0 78px;min-height:78px;padding:10px;border:1px solid #eadfd8;border-radius:14px;background:#fff;color:#17181d;text-decoration:none;box-shadow:0 3px 12px rgba(22,22,22,.045);scroll-snap-align:start;transition:transform .18s ease,border-color .18s ease}
     .home-brand-menu-item:hover{transform:translateY(-2px);border-color:#ff6245}
-    .home-brand-menu-mark{display:grid;place-items:center;width:34px;height:34px;flex:0 0 34px;border-radius:50%;background:#fff0e9;color:#c45343;font:800 .82rem/1 var(--ff-display,"Bricolage Grotesque",system-ui,sans-serif)}
-    .home-brand-menu-name{font:700 .88rem/1.15 var(--ff-body,"DM Sans",system-ui,sans-serif)}
-    @media(max-width:639px){.home-brand-menu{padding:14px 0 16px}.home-brand-menu-head{margin-bottom:9px}.home-brand-menu-item{flex-basis:145px;min-height:58px;padding:9px 10px}.home-brand-menu-control{width:31px;height:31px}}
+    .home-brand-menu-logo{display:block;width:46px;height:46px;object-fit:contain}
+    .home-brand-menu-item[title="Apple"] .home-brand-menu-logo{width:42px;height:42px}
+    @media(max-width:639px){.home-brand-menu{padding:14px 0 16px}.home-brand-menu-head{margin-bottom:9px}.home-brand-menu-item{flex-basis:70px;min-height:70px;padding:9px}.home-brand-menu-logo{width:40px;height:40px}.home-brand-menu-control{width:31px;height:31px}}
     .hero-brand-menu{margin:18px 0 6px;padding:14px 0 0;background:transparent;border:0}
     .hero-copy{min-width:0}
     .hero-grid{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr)}
@@ -79,36 +80,33 @@
           <p class="lead">Premium mobile cases, complimentary 360° skin and accessories made for the phone you carry every day.</p>
           <!-- brand menu replaces the business identity column -->
           <div class="home-brand-menu hero-brand-menu" aria-labelledby="hero-brand-menu-title">
-            <div class="home-brand-menu-head">
-              <div>
-                <p class="home-brand-menu-kicker">Brand Menu</p>
-                <h2 class="home-brand-menu-title" id="hero-brand-menu-title">Shop by phone brand</h2>
-              </div>
+            <div class="home-brand-menu-head" aria-label="Brand menu controls">
+              <span class="home-brand-menu-accessible-title">Phone brands</span>
               <div class="home-brand-menu-controls" aria-label="Rotate brand menu">
                 <button class="home-brand-menu-control" type="button" data-brand-scroll="-1" aria-label="Show previous brands">‹</button>
                 <button class="home-brand-menu-control" type="button" data-brand-scroll="1" aria-label="Show next brands">›</button>
               </div>
             </div>
             <div class="home-brand-menu-track" id="homeBrandMenu" tabindex="0" role="region" aria-label="Phone brands">
-              <a class="home-brand-menu-item" href="/brands.html#allBrands"><span class="home-brand-menu-mark">A</span><span class="home-brand-menu-name">Apple</span></a>
-              <a class="home-brand-menu-item" href="/brands.html#allBrands"><span class="home-brand-menu-mark">S</span><span class="home-brand-menu-name">Samsung</span></a>
-              <a class="home-brand-menu-item" href="/brands.html#allBrands"><span class="home-brand-menu-mark">V</span><span class="home-brand-menu-name">Vivo</span></a>
-              <a class="home-brand-menu-item" href="/brands.html#allBrands"><span class="home-brand-menu-mark">O</span><span class="home-brand-menu-name">Oppo</span></a>
-              <a class="home-brand-menu-item" href="/brands.html#allBrands"><span class="home-brand-menu-mark">1+</span><span class="home-brand-menu-name">OnePlus</span></a>
-              <a class="home-brand-menu-item" href="/brands.html#allBrands"><span class="home-brand-menu-mark">R</span><span class="home-brand-menu-name">Redmi</span></a>
-              <a class="home-brand-menu-item" href="/brands.html#allBrands"><span class="home-brand-menu-mark">X</span><span class="home-brand-menu-name">Xiaomi / Mi</span></a>
-              <a class="home-brand-menu-item" href="/brands.html#allBrands"><span class="home-brand-menu-mark">R</span><span class="home-brand-menu-name">Realme</span></a>
-              <a class="home-brand-menu-item" href="/brands.html#allBrands"><span class="home-brand-menu-mark">M</span><span class="home-brand-menu-name">Motorola</span></a>
-              <a class="home-brand-menu-item" href="/brands.html#allBrands"><span class="home-brand-menu-mark">N</span><span class="home-brand-menu-name">Nothing</span></a>
-              <a class="home-brand-menu-item" href="/brands.html#allBrands"><span class="home-brand-menu-mark">iQ</span><span class="home-brand-menu-name">iQOO</span></a>
-              <a class="home-brand-menu-item" href="/brands.html#allBrands"><span class="home-brand-menu-mark">P</span><span class="home-brand-menu-name">Google Pixel</span></a>
-              <a class="home-brand-menu-item" href="/brands.html#allBrands"><span class="home-brand-menu-mark">P</span><span class="home-brand-menu-name">Poco</span></a>
-              <a class="home-brand-menu-item" href="/brands.html#allBrands"><span class="home-brand-menu-mark">I</span><span class="home-brand-menu-name">Infinix</span></a>
-              <a class="home-brand-menu-item" href="/brands.html#allBrands"><span class="home-brand-menu-mark">T</span><span class="home-brand-menu-name">Tecno</span></a>
-              <a class="home-brand-menu-item" href="/brands.html#allBrands"><span class="home-brand-menu-mark">N</span><span class="home-brand-menu-name">Nokia</span></a>
-              <a class="home-brand-menu-item" href="/brands.html#allBrands"><span class="home-brand-menu-mark">H</span><span class="home-brand-menu-name">Honor</span></a>
-              <a class="home-brand-menu-item" href="/brands.html#allBrands"><span class="home-brand-menu-mark">H</span><span class="home-brand-menu-name">Huawei</span></a>
-              <a class="home-brand-menu-item" href="/brands.html#allBrands"><span class="home-brand-menu-mark">I</span><span class="home-brand-menu-name">Itel</span></a>
+              <a class="home-brand-menu-item" href="/brands.html#allBrands" aria-label="Apple" title="Apple"><img class="home-brand-menu-logo" src="https://cdn.simpleicons.org/apple/171717" alt="Apple logo" loading="lazy"></a>
+              <a class="home-brand-menu-item" href="/brands.html#allBrands" aria-label="Samsung" title="Samsung"><img class="home-brand-menu-logo" src="https://cdn.simpleicons.org/samsung/171717" alt="Samsung logo" loading="lazy"></a>
+              <a class="home-brand-menu-item" href="/brands.html#allBrands" aria-label="Vivo" title="Vivo"><img class="home-brand-menu-logo" src="https://cdn.simpleicons.org/vivo/171717" alt="Vivo logo" loading="lazy"></a>
+              <a class="home-brand-menu-item" href="/brands.html#allBrands" aria-label="Oppo" title="Oppo"><img class="home-brand-menu-logo" src="https://cdn.simpleicons.org/oppo/171717" alt="Oppo logo" loading="lazy"></a>
+              <a class="home-brand-menu-item" href="/brands.html#allBrands" aria-label="OnePlus" title="OnePlus"><img class="home-brand-menu-logo" src="https://cdn.simpleicons.org/oneplus/171717" alt="OnePlus logo" loading="lazy"></a>
+              <a class="home-brand-menu-item" href="/brands.html#allBrands" aria-label="Redmi" title="Redmi"><img class="home-brand-menu-logo" src="https://cdn.simpleicons.org/redmi/171717" alt="Redmi logo" loading="lazy"></a>
+              <a class="home-brand-menu-item" href="/brands.html#allBrands" aria-label="Xiaomi / Mi" title="Xiaomi / Mi"><img class="home-brand-menu-logo" src="https://cdn.simpleicons.org/xiaomi/171717" alt="Xiaomi / Mi logo" loading="lazy"></a>
+              <a class="home-brand-menu-item" href="/brands.html#allBrands" aria-label="Realme" title="Realme"><img class="home-brand-menu-logo" src="https://cdn.simpleicons.org/realme/171717" alt="Realme logo" loading="lazy"></a>
+              <a class="home-brand-menu-item" href="/brands.html#allBrands" aria-label="Motorola" title="Motorola"><img class="home-brand-menu-logo" src="https://cdn.simpleicons.org/motorola/171717" alt="Motorola logo" loading="lazy"></a>
+              <a class="home-brand-menu-item" href="/brands.html#allBrands" aria-label="Nothing" title="Nothing"><img class="home-brand-menu-logo" src="https://cdn.simpleicons.org/nothing/171717" alt="Nothing logo" loading="lazy"></a>
+              <a class="home-brand-menu-item" href="/brands.html#allBrands" aria-label="iQOO" title="iQOO"><img class="home-brand-menu-logo" src="https://cdn.simpleicons.org/iqoo/171717" alt="iQOO logo" loading="lazy"></a>
+              <a class="home-brand-menu-item" href="/brands.html#allBrands" aria-label="Google Pixel" title="Google Pixel"><img class="home-brand-menu-logo" src="https://cdn.simpleicons.org/googlepixel/171717" alt="Google Pixel logo" loading="lazy"></a>
+              <a class="home-brand-menu-item" href="/brands.html#allBrands" aria-label="Poco" title="Poco"><img class="home-brand-menu-logo" src="https://cdn.simpleicons.org/poco/171717" alt="Poco logo" loading="lazy"></a>
+              <a class="home-brand-menu-item" href="/brands.html#allBrands" aria-label="Infinix" title="Infinix"><img class="home-brand-menu-logo" src="https://cdn.simpleicons.org/infinix/171717" alt="Infinix logo" loading="lazy"></a>
+              <a class="home-brand-menu-item" href="/brands.html#allBrands" aria-label="Tecno" title="Tecno"><img class="home-brand-menu-logo" src="https://cdn.simpleicons.org/tecno/171717" alt="Tecno logo" loading="lazy"></a>
+              <a class="home-brand-menu-item" href="/brands.html#allBrands" aria-label="Nokia" title="Nokia"><img class="home-brand-menu-logo" src="https://cdn.simpleicons.org/nokia/171717" alt="Nokia logo" loading="lazy"></a>
+              <a class="home-brand-menu-item" href="/brands.html#allBrands" aria-label="Honor" title="Honor"><img class="home-brand-menu-logo" src="https://cdn.simpleicons.org/honor/171717" alt="Honor logo" loading="lazy"></a>
+              <a class="home-brand-menu-item" href="/brands.html#allBrands" aria-label="Huawei" title="Huawei"><img class="home-brand-menu-logo" src="https://cdn.simpleicons.org/huawei/171717" alt="Huawei logo" loading="lazy"></a>
+              <a class="home-brand-menu-item" href="/brands.html#allBrands" aria-label="Itel" title="Itel"><img class="home-brand-menu-logo" src="https://cdn.simpleicons.org/itel/171717" alt="Itel logo" loading="lazy"></a>
             </div>
           </div>
           <div class="hero-cta sf-action-group">
