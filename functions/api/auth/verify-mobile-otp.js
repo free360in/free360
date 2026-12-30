@@ -198,7 +198,7 @@ export async function onRequestPost({ request, env }) {
       body?.accessToken || ""
     ).trim();
 
-    const purpose = String(
+    let purpose = String(
       body?.purpose || "signup"
     ).trim();
 
@@ -208,7 +208,7 @@ export async function onRequestPost({ request, env }) {
 
     // VALIDATE PURPOSE
 
-    if (!["signup", "login", "change_phone", "forgot_password"].includes(purpose)) {
+    if (!["signup", "login", "entry", "change_phone", "forgot_password"].includes(purpose)) {
       return json({
         success: false,
         error: "Invalid verification purpose."
@@ -440,6 +440,13 @@ export async function onRequestPost({ request, env }) {
       phone,
       `91${phone}`
     ).first();
+
+    if (purpose === "entry") {
+      purpose = user && Number(user.phone_verified) === 1 && user.account_status === "active"
+        ? "login"
+        : "signup";
+    }
+
 
     // VALIDATE SIGNUP
 
