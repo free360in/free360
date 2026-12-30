@@ -669,3 +669,36 @@ body.free360-bold-theme footer.f360r .f360r-trust-item span{
     line-height:1.15!important;
   }
 }
+
+
+/* Shared FREE360 offer panel treatment — same compact seller-strip palette across pages. */
+body.free360-bold-theme .free360-launch-offer-section .card-p{
+  margin-top:14px!important;
+  padding:16px 18px!important;
+  background:#171717!important;
+  border:1px solid rgba(255,98,69,.55)!important;
+  border-radius:10px!important;
+  box-shadow:0 8px 20px rgba(23,23,23,.10)!important;
+  color:#fff!important;
+}
+body.free360-bold-theme .free360-launch-offer-section .card-p p{
+  margin:0 0 8px!important;
+  color:rgba(255,255,255,.78)!important;
+  font-size:.86rem;
+  line-height:1.5;
+}
+body.free360-bold-theme .free360-launch-offer-section .card-p p:last-of-type{margin-bottom:12px!important}
+body.free360-bold-theme .free360-launch-offer-section .btn-e{
+  min-height:38px;
+  padding:9px 15px!important;
+  font-size:.82rem;
+}
+@media(max-width:699px){
+  body.free360-bold-theme .free360-launch-offer-section .card-p{
+    margin-top:12px!important;
+    padding:13px 14px!important;
+  }
+  body.free360-bold-theme .free360-launch-offer-section .card-p p{
+    font-size:.78rem;
+  }
+}
