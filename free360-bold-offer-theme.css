@@ -1100,13 +1100,14 @@ body.free360-bold-theme footer.f360r .f360r-market {
   background: linear-gradient(135deg, var(--footer-cobalt), var(--footer-cobalt-deep)) !important;
   border-color: var(--footer-cobalt) !important;
 }
-body.free360-bold-theme footer.f360r :is(.f360r-offer-copy h2 em, .f360r-market-heading em, .f360r-group summary::after, .f360r-connect > h3::after) {
-  background-color: var(--footer-accent) !important;
-  color: var(--footer-accent) !important;
+body.free360-bold-theme footer.f360r .f360r-offer-copy h2 em,
+body.free360-bold-theme footer.f360r .f360r-market-heading em {
+  color: #FF9B85 !important;
+  background: transparent !important;
 }
 body.free360-bold-theme footer.f360r .f360r-group summary::after,
 body.free360-bold-theme footer.f360r .f360r-connect > h3::after {
-  color: transparent !important;
+  background-color: #FF9B85 !important;
 }
 body.free360-bold-theme footer.f360r .f360r-trust-item svg {
   color: var(--footer-accent) !important;
