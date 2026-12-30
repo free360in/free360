@@ -1236,8 +1236,11 @@ body.home-page .footer-policy-link a{font-family:var(--ff-body);font-size:.95rem
 }
 .sf-action-group > :is(a,button){
   box-sizing:border-box;
-  min-height:46px;
+  min-height:50px;
   margin:0;
+}
+.sf-action-group > .btn-e{
+  min-width:220px;
 }
 @media(max-width:600px){
   .sf-action-group{
@@ -1250,5 +1253,8 @@ body.home-page .footer-policy-link a{font-family:var(--ff-body);font-size:.95rem
     min-width:0;
     max-width:100%;
     justify-content:center;
+  }
+  .sf-action-group > .btn-e{
+    min-width:0;
   }
 }
