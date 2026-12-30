@@ -190,3 +190,12 @@ html body.f360-contact-inspired.privacy-page #main section.policy-card {
   html body.f360-contact-inspired.policy-page :is(.policy-main,#dashboard) .policy-card > .policy-section-card,
   html body.f360-contact-inspired.privacy-page #main section.policy-card {padding:13px 14px!important}
 }
+
+/* Shipping and Returns pages use the default Shopfront theme paper background. */
+html body.f360-contact-inspired:is(.shipping-policy-page,.refund-policy-page) {
+  background:var(--paper,#faf9f6)!important;
+  color:var(--ink,#17181d)!important;
+}
+html body.f360-contact-inspired:is(.shipping-policy-page,.refund-policy-page) .policy-main {
+  background:var(--paper,#faf9f6)!important;
+}
