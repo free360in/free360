@@ -355,13 +355,26 @@
       initFooterGroups();
       initBrandAndProductTrust();
       initOfferOpening();
-      var scripts=[];
-      scripts.push(loadScriptOnce('/free360-store-ui.js?v=cart-open-3'));
+        /* Restore the checkout shell for the cart -> index.html?checkout=1 route. */
+  function ensureCheckoutRouteShell(){
+    if(!/[?&]checkout=1(?:&|$)/.test(location.search) || document.getElementById('checkoutModal'))return;
+    var wrap=document.createElement('div');
+    wrap.innerHTML='<div id="checkoutModal" hidden aria-hidden="true" style="position:fixed;inset:0;z-index:9998;overflow:auto;background:rgba(20,20,20,.55);padding:22px 16px"><section style="max-width:620px;margin:4vh auto;background:#fff;border-radius:18px;padding:24px;box-shadow:0 20px 60px rgba(0,0,0,.25);font-family:inherit"><button id="checkoutClose" type="button" style="float:right;border:0;background:transparent;font-size:24px;cursor:pointer" aria-label="Close checkout">×</button><h2>Complete your order</h2><p>Enter your delivery details and choose your payment option.</p><form id="checkoutForm"><input name="name" placeholder="Full name" required style="width:100%;padding:12px;margin:6px 0"><input name="email" type="email" placeholder="Email address" required style="width:100%;padding:12px;margin:6px 0"><input name="phone" inputmode="numeric" placeholder="Mobile number" required style="width:100%;padding:12px;margin:6px 0"><input name="houseFlat" placeholder="House / flat" required style="width:100%;padding:12px;margin:6px 0"><input name="area" placeholder="Area / locality" required style="width:100%;padding:12px;margin:6px 0"><input name="landmark" placeholder="Landmark (optional)" style="width:100%;padding:12px;margin:6px 0"><input name="city" placeholder="City" required style="width:100%;padding:12px;margin:6px 0"><input name="state" placeholder="State" required style="width:100%;padding:12px;margin:6px 0"><input name="pincode" inputmode="numeric" placeholder="PIN code" required style="width:100%;padding:12px;margin:6px 0"><select name="deliveryMode" style="width:100%;padding:12px;margin:6px 0"><option value="standard">Standard Home Delivery</option></select><fieldset style="border:0;padding:10px 0"><legend>Payment option</legend><label><input type="radio" name="advance" value="30" checked> ₹30 advance + remaining balance on delivery</label><br><label><input type="radio" name="advance" value="full"> Pay full amount online</label></fieldset><p id="checkoutMessage" role="status"></p><button id="payNow" type="submit" style="width:100%;padding:14px;border:0;border-radius:10px;background:#ff6245;color:#fff;font-weight:700">Continue to Payment →</button></form></section></div><button id="checkout" type="button" hidden aria-hidden="true">Checkout</button>';
+    document.body.appendChild(wrap.firstElementChild);
+    document.body.appendChild(wrap.lastElementChild);
+  }
+  ensureCheckoutRouteShell();
+var scripts=[];
+      scripts.push(loadScriptOnce('/free360-store-ui.js?v=cart-open-3'));\n      if(/[?&]checkout=1(?:&|$)/.test(location.search)){\n        scripts.push(loadScriptOnce('https://checkout.razorpay.com/v1/checkout.js'));\n        scripts.push(loadScriptOnce('/shopfront-store.js?v=checkout-route-1'));\n      }
       scripts.push(loadScriptOnce('/profile-menu.js?v=global-3'));
       scripts.push(loadScriptOnce('/category-search.js?v=global-2'));
       scripts.push(loadScriptOnce('/brand-case-flow.js?v=cases-flow-3'));
       scripts.push(loadScriptOnce('/website-chat.js?v=chat-1'));
       return Promise.all(scripts).then(function(result){
+        if(/[?&]checkout=1(?:&|$)/.test(location.search)){
+          var checkoutTrigger=document.getElementById('checkout');
+          if(checkoutTrigger)checkoutTrigger.click();
+        }
         resetNonHomeScroll();
         return result;
       });
