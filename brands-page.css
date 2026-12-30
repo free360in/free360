@@ -219,3 +219,41 @@ body.free360-brand-directory .free360-hero-supplied-image{
     right:0;
   }
 }
+
+/* Desktop-only hero composition */
+@media (min-width:701px){
+  body.free360-brand-directory .free360-brand-hero{
+    background:#f2f0ee !important;
+  }
+  body.free360-brand-directory .free360-brand-hero::after{display:none}
+  body.free360-brand-directory .free360-brand-hero-inner{
+    text-align:left;
+    margin-left:clamp(24px,7vw,120px);
+    margin-right:auto;
+    max-width:560px;
+  }
+  body.free360-brand-directory .free360-brand-hero h1{
+    color:#171717 !important;
+    text-shadow:none;
+    margin-left:0;
+    margin-right:0;
+    max-width:560px;
+  }
+  body.free360-brand-directory .free360-brand-lead{
+    color:#3f3a37 !important;
+    margin-left:0;
+    margin-right:0;
+    max-width:520px;
+  }
+  body.free360-brand-directory .free360-brand-search{
+    margin-left:0;
+    margin-right:0;
+  }
+}
+@media (max-width:700px){
+  body.free360-brand-directory .free360-brand-hero{
+    background:#111 !important;
+  }
+  body.free360-brand-directory .free360-brand-hero::after{display:none}
+  body.free360-brand-directory .free360-hero-supplied-image{display:none !important}
+}
