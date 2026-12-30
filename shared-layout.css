@@ -517,3 +517,19 @@ body.free360-shared-page #dashboard > .dashboard-sidebar > .nav-label:first-chil
     justify-content: flex-start;
   }
 }
+
+/* Seller information above the shared footer */
+.free360-global-seller {
+  box-sizing:border-box; max-width:1088px; width:calc(100% - 32px);
+  margin:16px auto 2px; padding:10px;
+  display:flex; align-items:center; justify-content:center; gap:10px;
+  background:#171717; border:0; border-radius:12px;
+  color:rgba(255,255,255,.82); box-shadow:0 8px 20px rgba(23,23,23,.10);
+  font-size:.78rem; line-height:1.35;
+}
+.free360-global-seller strong {color:#fff; font-weight:800; letter-spacing:.01em}
+.free360-global-seller span {margin:0; color:#ff8b75}
+.free360-global-seller .seller-brand-accent {color:#ff6245!important; font-weight:700}
+@media(max-width:699px) {
+  .free360-global-seller {width:calc(100% - 28px); margin:10px auto 2px; padding:9px 2px; gap:6px; flex-wrap:wrap; font-size:.72rem}
+}
