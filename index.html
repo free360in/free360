@@ -35,6 +35,8 @@
   <link rel="stylesheet" href="/free360-bold-offer-theme.css?v=23">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Sora:wght@500;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="/home-model-search.css?v=1">
 <script src="/home-model-search.js?v=1" defer></script>
+  <script src="https://checkout.razorpay.com/v1/checkout.js" defer></script>
+  <script src="/shopfront-store.js?v=checkout-flow-1" defer></script>
 </head>
 <body class="home-page free360-bold-theme">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -451,7 +453,61 @@
         </form>
       </div>
     </section>
-  </main>
+  
+    <section id="checkoutModal" class="f360-checkout-modal" hidden aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="checkoutTitle">
+      <div class="f360-checkout-card">
+        <button id="checkoutClose" class="icon-btn f360-checkout-close" type="button" aria-label="Close checkout">×</button>
+        <div class="section-head account-page-heading">
+          <span class="eyebrow">Secure checkout</span>
+          <h2 id="checkoutTitle">Complete your order</h2>
+          <p>Enter your delivery details and choose your payment option.</p>
+        </div>
+        <form id="checkoutForm" class="f360-checkout-form">
+          <div class="f360-checkout-grid">
+            <label>Full name<input name="name" type="text" autocomplete="name" required maxlength="80"></label>
+            <label>Email address<input name="email" type="email" autocomplete="email" required maxlength="160"></label>
+            <label>Mobile number<input name="phone" type="tel" inputmode="numeric" autocomplete="tel" required maxlength="10"></label>
+            <label>House / flat<input name="houseFlat" type="text" autocomplete="address-line1" required maxlength="140"></label>
+            <label>Area / locality<input name="area" type="text" autocomplete="address-line2" required maxlength="160"></label>
+            <label>Landmark <span>(optional)</span><input name="landmark" type="text" autocomplete="off" maxlength="140"></label>
+            <label>City<input name="city" type="text" autocomplete="address-level2" required maxlength="100"></label>
+            <label>State<input name="state" type="text" autocomplete="address-level1" required maxlength="80"></label>
+            <label>PIN code<input name="pincode" type="text" inputmode="numeric" autocomplete="postal-code" required maxlength="6"></label>
+            <label>Delivery mode<select id="deliveryModeSelect" name="deliveryMode"><option value="standard">Standard Home Delivery</option></select></label>
+          </div>
+          <div id="savedAddressBox" class="f360-checkout-saved" hidden>
+            <p id="savedAddressText"></p>
+            <div id="savedAddressList"></div>
+            <button id="useSavedAddress" class="btn-e btn-ghost" type="button">Use saved address</button>
+            <button id="addNewAddress" class="btn-e btn-ghost" type="button">Add new address</button>
+          </div>
+          <div class="f360-checkout-payment">
+            <p><strong>Payment option</strong></p>
+            <label><input type="radio" name="advance" value="30" checked> ₹30 advance + remaining balance on delivery</label>
+            <label><input type="radio" name="advance" value="full"> Pay full amount online</label>
+          </div>
+          <p id="bengaluruOfferHint" class="f360-checkout-note"></p>
+          <p id="bengaluruOrderEstimate" class="f360-checkout-note"></p>
+          <p id="checkoutMessage" class="f360-checkout-message" role="status"></p>
+          <button id="payNow" class="btn-e btn-cobalt btn-lg" type="submit">Continue to Payment →</button>
+        </form>
+      </div>
+    </section>
+    <section id="thankYouPage" hidden aria-labelledby="thankYouTitle">
+      <div class="shell account-page-panel">
+        <span class="eyebrow">Order confirmed</span>
+        <h2 id="thankYouTitle">Thank you for your order</h2>
+        <p id="thankYouMessage"></p>
+        <p>Order ID: <strong id="thankYouOrderId"></strong></p>
+        <p>Status: <strong id="thankYouStatus"></strong></p>
+        <p>Payment: <strong id="thankYouPaymentMode"></strong></p>
+        <p>Total: <strong id="thankYouTotal"></strong></p>
+        <p>Paid now: <strong id="thankYouPaid"></strong></p>
+        <p>Balance: <strong id="thankYouBalance"></strong></p>
+        <div id="thankYouNotifications" hidden></div>
+      </div>
+    </section>
+</main>
 
   <!-- FREE360 new screenshot-reference responsive footer -->
   
