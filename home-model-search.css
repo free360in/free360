@@ -1,0 +1,25 @@
+/* Home-only model search popup. Standard header search styling is unchanged. */
+html.home-model-modal-open {overflow:hidden!important}
+body.home-page #homeAllModels {cursor:pointer;white-space:nowrap}
+body.home-page #homeModelSearchDialog {
+  position:fixed!important;inset:0!important;
+  width:min(520px,calc(100vw - 36px))!important;
+  max-width:none!important;max-height:calc(100dvh - 36px)!important;
+  margin:auto!important;padding:22px!important;box-sizing:border-box;
+  color:#161616!important;background:#fff3eb!important;border:1px solid #eadfd8!important;border-radius:16px!important;
+  box-shadow:0 16px 48px rgba(22,22,22,.20)!important;overflow:auto!important;
+  font-family:"Manrope",system-ui,sans-serif!important;
+}
+body.home-page #homeModelSearchDialog:not([open]) {display:none!important}
+body.home-page #homeModelSearchDialog::backdrop {background:rgba(17,23,34,.62)}
+body.home-page #homeModelSearchDialog .home-model-search-heading {display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 16px}
+body.home-page #homeModelSearchTitle {font:800 clamp(1.5rem,4vw,2rem)/1.1 "Bricolage Grotesque",system-ui,sans-serif!important;letter-spacing:-.04em;color:#161616!important;margin:0!important;text-align:left!important}
+body.home-page #homeModelSearchTitle::after {content:"";display:block;width:34px;height:3px;border-radius:99px;background:#ff6245;margin-top:8px}
+body.home-page .home-model-search-close {display:grid;place-items:center;flex:0 0 36px;width:36px;height:36px;border:1px solid #eadfd8;border-radius:10px;background:#fff;color:#161616;font:600 25px/1 system-ui,sans-serif;cursor:pointer}
+body.home-page #homeModelSearchDialog #siteSearchBox {position:static!important;inset:auto!important;display:block!important;transform:none!important;width:100%!important;max-width:none!important;margin:0!important;padding:0!important;background:transparent!important;border:0!important;box-shadow:none!important}
+body.home-page #homeModelSearchDialog #siteSearchInput {width:100%!important;box-sizing:border-box;border:1px solid #eadfd8!important;border-radius:10px!important;background:#fff!important;color:#161616!important;font:500 .95rem/1.4 "Manrope",system-ui,sans-serif!important;min-height:48px!important}
+body.home-page #homeModelSearchDialog #siteSearchInput:focus {outline:0!important;border-color:#ff6245!important;box-shadow:0 0 0 3px rgba(255,98,69,.14)!important}
+body.home-page #homeModelSearchDialog #siteSearchResults {max-height:min(360px,50dvh);overflow:auto}
+body.home-page #homeModelSearchDialog .site-search-result {background:#fff;border:1px solid #eadfd8;border-radius:10px;margin-bottom:6px;color:#161616!important}
+body.home-page #homeModelSearchDialog .site-search-result:hover,body.home-page #homeModelSearchDialog .site-search-result:focus {background:#fff0e8;color:#d23e28!important;border-color:#ff6245}
+@media(max-width:480px){body.home-page #homeModelSearchDialog{padding:16px!important}}
