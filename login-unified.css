@@ -72,3 +72,19 @@ html body.f360-contact-inspired.f360-account-flow.auth-page #authContent > .af-i
 html body.f360-contact-inspired.f360-account-flow.auth-page #authContent > .af-intro #authSubtitle {
   margin:0!important;padding:0!important;border:0!important;
 }
+
+/* Remove the outer frame around the login content at all viewport sizes. */
+html body.f360-contact-inspired.f360-account-flow.auth-page .auth-main,
+html body.f360-contact-inspired.f360-account-flow.auth-page .auth-main > .auth-card,
+html body.f360-contact-inspired.f360-account-flow.auth-page .auth-main > .auth-card > #authContent {
+  background-color:transparent!important;background-image:none!important;
+  border:0!important;border-radius:0!important;outline:0!important;
+  box-shadow:none!important;
+}
+html body.f360-contact-inspired.f360-account-flow.auth-page .auth-main {
+  background:#fff3eb!important;
+}
+html body.f360-contact-inspired.f360-account-flow.auth-page #authContent > .af-intro {
+  background:transparent!important;border:0!important;border-radius:0!important;
+  box-shadow:none!important;padding:0!important;
+}
