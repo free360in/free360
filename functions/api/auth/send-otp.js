@@ -73,6 +73,7 @@ export async function onRequestPost({ request, env }) {
     const allowedPurposes = [
       "signup",
       "login",
+      "entry",
       "email_verification"
     ];
 
