@@ -355,13 +355,17 @@
 
       const verified = await postJSON("/api/auth/verify-mobile-otp", {
         accessToken,
-        purpose: state.purpose
+        purpose: verified.purpose
       });
+
+      const purposeMatches = state.purpose === "entry"
+        ? ["login", "signup"].includes(verified.purpose)
+        : verified.purpose === state.purpose;
 
       if (
         verified.verified !== true ||
         verified.phone !== state.phone ||
-        verified.purpose !== state.purpose ||
+        !purposeMatches ||
         !/^[a-f0-9]{64}$/.test(verified.verificationToken || "")
       ) {
         throw new Error("Mobile verification could not be confirmed.");
