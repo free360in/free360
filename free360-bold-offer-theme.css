@@ -1032,3 +1032,8 @@ html body.about-page .shopfront-split-card {
     border-radius: 18px !important;
   }
 }
+
+/* Footer finish: remove the decorative top boundary line on every customer page. */
+body.free360-bold-theme footer.f360r{
+  border-top:0!important;
+}
