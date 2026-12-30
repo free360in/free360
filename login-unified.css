@@ -29,3 +29,22 @@ html body.f360-contact-inspired.f360-account-flow.auth-page #authContent > .af-i
   background:transparent!important;
   border-radius:0!important;
 }
+
+/* Remove every outer shell layer on mobile and desktop; keep only the form card white. */
+html body.f360-contact-inspired.f360-account-flow.auth-page .auth-main,
+html body.f360-contact-inspired.f360-account-flow.auth-page .auth-main > .auth-card,
+html body.f360-contact-inspired.f360-account-flow.auth-page .auth-main > .auth-card > #authContent {
+  background:transparent!important;
+  border:0!important;
+  box-shadow:none!important;
+}
+html body.f360-contact-inspired.f360-account-flow.auth-page .auth-main > .auth-card {
+  padding-left:clamp(18px,3vw,32px)!important;
+  padding-right:clamp(18px,3vw,32px)!important;
+}
+html body.f360-contact-inspired.f360-account-flow.auth-page #authContent > .af-intro {
+  background:transparent!important;
+  border:0!important;
+  border-bottom:1px solid #eadfd8!important;
+  border-radius:0!important;
+}
