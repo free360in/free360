@@ -372,3 +372,196 @@ body.free360-bold-theme .site-footer .footer-bottom {
     align-items: stretch;
   }
 }
+
+
+/* Clean Bold Offer cascade: replace Shopfront tokens on approved pages. */
+body.free360-bold-theme {
+  --ink: #171717;
+  --ink-soft: #6b625f;
+  --ink-faint: #9b8d86;
+  --paper: #fff8f3;
+  --sand: #ffe7dc;
+  --sand-deep: #ffd4c5;
+  --cobalt: #ff6245;
+  --cobalt-deep: #d23e28;
+  --flare: #ffb000;
+  --line: #ead7cf;
+  --white: #ffffff;
+  --shadow-sm: 0 2px 8px rgba(23,23,23,.06), 0 8px 22px rgba(23,23,23,.06);
+  --shadow-md: 0 12px 30px rgba(23,23,23,.12);
+  --shadow-lg: 0 24px 60px rgba(23,23,23,.16);
+  --free360-ink: #171717;
+  --free360-muted: #6b625f;
+  --free360-line: #ead7cf;
+  --free360-soft: #fff8f3;
+  --free360-accent: #ff6245;
+  --free360-accent-dark: #d23e28;
+  --free360-gold: #ffb000;
+  --free360-white: #ffffff;
+}
+
+/* Header: intentionally distinct from the Shopfront bone/cobalt shell. */
+body.free360-bold-theme .site-header,
+body.free360-bold-theme .auth-header,
+body.free360-bold-theme .policy-header {
+  background: #171717 !important;
+  color: #ffffff !important;
+  border-bottom: 1px solid #34302e !important;
+  box-shadow: 0 8px 24px rgba(23,23,23,.18) !important;
+}
+body.free360-bold-theme .site-header .brand,
+body.free360-bold-theme .site-header .main-nav a,
+body.free360-bold-theme .site-header .icon-btn,
+body.free360-bold-theme .auth-header .brand,
+body.free360-bold-theme .auth-header a {
+  color: #ffffff !important;
+}
+body.free360-bold-theme .site-header .brand-tagline {
+  color: #ffffff !important;
+}
+body.free360-bold-theme .site-header .brand-tagline .gift {
+  color: #ffd24a !important;
+}
+body.free360-bold-theme .site-header .brand-tagline .phone {
+  color: #ff8b72 !important;
+}
+body.free360-bold-theme .site-header .main-nav a::after {
+  background: #ff6245 !important;
+}
+body.free360-bold-theme .site-header .main-nav a:hover {
+  color: #ffb5a5 !important;
+}
+body.free360-bold-theme .site-header .icon-btn:hover {
+  background: #302725 !important;
+  color: #ffd24a !important;
+}
+body.free360-bold-theme .site-header .cart-count {
+  background: #ffb000 !important;
+  color: #171717 !important;
+  border-color: #171717 !important;
+}
+
+/* Mobile menu: same Bold Offer palette, with working drawer controls. */
+body.free360-bold-theme .drawer {
+  background: #171717 !important;
+  border-left-color: #3b302c !important;
+  box-shadow: -18px 0 44px rgba(0,0,0,.32) !important;
+}
+body.free360-bold-theme .drawer-backdrop {
+  background: rgba(0,0,0,.62) !important;
+}
+body.free360-bold-theme .drawer-head .icon-btn,
+body.free360-bold-theme .drawer nav a,
+body.free360-bold-theme .drawer .free360-mobile-policy-menu summary {
+  color: #ffffff !important;
+}
+body.free360-bold-theme .drawer nav a {
+  border-bottom-color: #3b302c !important;
+}
+body.free360-bold-theme .drawer nav a:hover,
+body.free360-bold-theme .drawer .free360-mobile-policy-menu summary:hover {
+  background: #302725 !important;
+  color: #ffb5a5 !important;
+}
+body.free360-bold-theme .drawer .free360-mobile-policy-links {
+  background: #241f1d !important;
+}
+body.free360-bold-theme .drawer .drawer-offer {
+  background: linear-gradient(135deg, #ff6245 0%, #d23e28 100%) !important;
+  border-color: #ff8b72 !important;
+  color: #ffffff !important;
+}
+body.free360-bold-theme .drawer .drawer-offer h2,
+body.free360-bold-theme .drawer .drawer-offer p {
+  color: #ffffff !important;
+}
+body.free360-bold-theme .drawer .drawer-offer h2 em {
+  color: #ffd24a !important;
+}
+body.free360-bold-theme .drawer .drawer-offer-kicker {
+  color: #ffe0d7 !important;
+}
+body.free360-bold-theme .drawer .drawer-foot .btn-cobalt {
+  background: #ff6245 !important;
+  border-color: #ff6245 !important;
+  color: #ffffff !important;
+}
+
+/* Buttons and interactive cards use the Bold Offer orange/gold system. */
+body.free360-bold-theme .btn-e,
+body.free360-bold-theme .auth-btn,
+body.free360-bold-theme .add-btn,
+body.free360-bold-theme .chip,
+body.free360-bold-theme .nav-btn,
+body.free360-bold-theme .account-shortcut,
+body.free360-bold-theme .quick-card {
+  font-family: "DM Sans", system-ui, sans-serif !important;
+}
+body.free360-bold-theme .btn-e.btn-cobalt,
+body.free360-bold-theme .auth-btn.primary,
+body.free360-bold-theme .add-btn,
+body.free360-bold-theme .drawer-foot .btn-e {
+  background: #ff6245 !important;
+  border-color: #ff6245 !important;
+  color: #ffffff !important;
+}
+body.free360-bold-theme .btn-e.btn-cobalt:hover,
+body.free360-bold-theme .auth-btn.primary:hover,
+body.free360-bold-theme .add-btn:hover,
+body.free360-bold-theme .drawer-foot .btn-e:hover {
+  background: #d23e28 !important;
+  border-color: #d23e28 !important;
+}
+body.free360-bold-theme .btn-e.btn-ghost,
+body.free360-bold-theme .btn-e.btn-outline,
+body.free360-bold-theme .auth-btn.btn-ghost,
+body.free360-bold-theme .nav-btn:not(.danger),
+body.free360-bold-theme .account-shortcut,
+body.free360-bold-theme .quick-card {
+  background: #ffffff !important;
+  border-color: #ff6245 !important;
+  color: #171717 !important;
+}
+body.free360-bold-theme .btn-e.btn-ghost:hover,
+body.free360-bold-theme .btn-e.btn-outline:hover,
+body.free360-bold-theme .auth-btn.btn-ghost:hover,
+body.free360-bold-theme .nav-btn:not(.danger):hover,
+body.free360-bold-theme .account-shortcut:hover,
+body.free360-bold-theme .quick-card:hover {
+  background: #fff0e8 !important;
+  border-color: #d23e28 !important;
+  color: #d23e28 !important;
+}
+body.free360-bold-theme .chip.active,
+body.free360-bold-theme .auth-tab.active,
+body.free360-bold-theme .auth-method.active {
+  background: #fff0e8 !important;
+  border-color: #ff6245 !important;
+  color: #d23e28 !important;
+}
+
+/* Stronger page surfaces so inherited Shopfront backgrounds cannot leak through. */
+body.free360-bold-theme .hero {
+  background: linear-gradient(135deg, #ffe7dc 0%, #fff8f3 58%, #ffd4c5 100%) !important;
+}
+body.free360-bold-theme .section,
+body.free360-bold-theme .page-content,
+body.free360-bold-theme .auth-main,
+body.free360-bold-theme .policy-main,
+body.free360-bold-theme main {
+  color: #171717;
+}
+body.free360-bold-theme .marquee,
+body.free360-bold-theme .announce {
+  background: #171717 !important;
+  color: #ffffff !important;
+}
+body.free360-bold-theme .marquee span::after {
+  background: #ffd24a !important;
+}
+body.free360-bold-theme .site-footer,
+body.free360-bold-theme .auth-footer,
+body.free360-bold-theme footer.footer {
+  background: #171717 !important;
+  border-top: 4px solid #ff6245 !important;
+}
