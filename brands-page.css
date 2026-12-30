@@ -87,7 +87,7 @@ body.free360-brand-directory{
 }
 @media (max-width:420px){.free360-brand-search button{font-size:.78rem;padding:12px}.free360-brand-list-card{gap:5px}.free360-brand-list-card strong{font-size:.7rem}.free360-brand-list-card small{font-size:.58rem}.free360-brand-list-logo{width:36px}}
 
-/* Final hero contrast override: keep the Brands hero readable above the global Bold theme. */
+/* Final hero contrast override v10: keep the Brands hero readable above the global Bold theme. */
 body.free360-brand-directory .free360-brand-hero{
   background:linear-gradient(135deg,#0b0b0c 0%,#171717 68%,#2a1917 100%) !important;
 }
