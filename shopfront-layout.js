@@ -9,7 +9,7 @@
 
   var normalizedPath=location.pathname.replace(/\/+$/,'').replace(/\.html$/,'')||'/';
   var isHomePage = body.classList.contains('home-page') || normalizedPath==='/' || normalizedPath==='/index';
-  var corePageSlugs=['/about','/contact','/login','/dashboard','/cart','/track-order','/privacy-policy','/shipping-policy','/refund-policy','/product-lavender','/product-midnight','/product-ocean','/change-email-test','/change-password-test','/email-otp-test','/logout-all-test','/mobile-otp-test','/password-reset-test','/profile-test'];
+  var corePageSlugs=['/about','/contact','/login','/dashboard','/cart','/track-order','/privacy-policy','/shipping-policy','/refund-policy','/product-lavender','/product-midnight','/product-ocean'];
   // The homepage has its own Shopfront shell and must not receive core-page overrides.
   var isCorePage=!isHomePage && corePageSlugs.indexOf(normalizedPath)!==-1;
   if(isCorePage){
