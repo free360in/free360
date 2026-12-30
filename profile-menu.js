@@ -1,22 +1,8 @@
 (function(){'use strict';
-  var wrap=document.getElementById('profileMenu');
   var toggle=document.getElementById('profileMenuToggle');
-  var panel=document.getElementById('profileMenuPanel');
-  if(!wrap||!toggle||!panel)return;
+  if(!toggle)return;
 
-  var loginLink=document.getElementById('profileLoginLink');
-  var dashboardLink=document.getElementById('profileDashboardLink');
-  var logoutButton=document.getElementById('profileLogoutButton');
-
-  function close(){panel.hidden=true;toggle.setAttribute('aria-expanded','false');}
-  function open(){panel.hidden=false;toggle.setAttribute('aria-expanded','true');}
-
-  function setAccountState(loggedIn){
-    // The profile menu intentionally exposes only Dashboard.
-    if(dashboardLink) dashboardLink.hidden=false;
-  }
-
-  async function syncAccountState(){
+  async function isLoggedIn(){
     try{
       var response=await fetch('/api/auth/me',{
         credentials:'same-origin',
@@ -24,33 +10,23 @@
         headers:{Accept:'application/json'}
       });
       var data=await response.json().catch(function(){return {};});
-      setAccountState(Boolean(response.ok && data.authenticated!==false && data.user));
+      return Boolean(response.ok && data.authenticated!==false && data.user);
     }catch(error){
-      setAccountState(false);
+      return false;
     }
   }
 
-  toggle.addEventListener('click',function(e){e.stopPropagation();panel.hidden?open():close();});
-  document.addEventListener('click',function(e){if(!wrap.contains(e.target))close();});
-  document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});
-  panel.querySelectorAll('a').forEach(function(a){a.addEventListener('click',close);});
+  toggle.setAttribute('aria-haspopup','false');
+  toggle.removeAttribute('aria-expanded');
 
-  if(logoutButton){
-    logoutButton.addEventListener('click',async function(){
-      logoutButton.disabled=true;
-      try{
-        await fetch('/api/auth/logout',{
-          method:'POST',
-          credentials:'same-origin',
-          headers:{Accept:'application/json'}
-        });
-        window.location.href='/index.html';
-      }catch(error){
-        logoutButton.disabled=false;
-      }
-    });
-  }
-
-  setAccountState(false);
-  syncAccountState();
+  toggle.addEventListener('click',async function(event){
+    event.preventDefault();
+    event.stopPropagation();
+    toggle.disabled=true;
+    try{
+      window.location.href=(await isLoggedIn())?'/dashboard.html':'/login.html';
+    }catch(error){
+      window.location.href='/login.html';
+    }
+  });
 })();
