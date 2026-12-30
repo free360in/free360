@@ -356,7 +356,7 @@
       initBrandAndProductTrust();
       initOfferOpening();
       var scripts=[];
-      scripts.push(loadScriptOnce('/free360-store-ui.js?v=cart-open-2'));
+      scripts.push(loadScriptOnce('/free360-store-ui.js?v=cart-open-3'));
       scripts.push(loadScriptOnce('/profile-menu.js?v=global-3'));
       scripts.push(loadScriptOnce('/category-search.js?v=global-2'));
       scripts.push(loadScriptOnce('/brand-case-flow.js?v=cases-flow-3'));
@@ -382,4 +382,30 @@
       }
     }, 450);
   }, true);
+})();
+
+/* FREE360 themed replacement for the legacy native empty-cart alert. */
+(function(){
+  'use strict';
+  var nativeAlert=window.alert.bind(window);
+  window.alert=function(message){
+    var text=String(message||'');
+    if(!/mobile case before checkout/i.test(text)) return nativeAlert(message);
+    var modal=document.getElementById('free360CheckoutNotice');
+    if(!modal){
+      modal=document.createElement('div');
+      modal.id='free360CheckoutNotice';
+      modal.innerHTML='<div class="f360-notice-backdrop" data-close="1"></div><section class="f360-notice-card" role="alertdialog" aria-modal="true" aria-labelledby="f360NoticeTitle"><div class="f360-notice-kicker">FREE360 CHECKOUT</div><h2 id="f360NoticeTitle">Your cart is empty</h2><p class="f360-notice-message"></p><button type="button" class="f360-notice-button" data-close="1">Continue shopping</button></section>';
+      var style=document.createElement('style');
+      style.textContent='#free360CheckoutNotice{position:fixed;inset:0;z-index:10000;display:grid;place-items:center;padding:18px}#free360CheckoutNotice[hidden]{display:none}.f360-notice-backdrop{position:absolute;inset:0;background:rgba(22,22,22,.42);backdrop-filter:blur(3px)}.f360-notice-card{position:relative;width:min(100%,430px);box-sizing:border-box;background:#fff;border:1px solid #eadfd8;border-radius:16px;padding:26px 24px 22px;box-shadow:0 18px 55px rgba(22,22,22,.22);text-align:center;font-family:inherit}.f360-notice-kicker{color:#d23e28;font-size:11px;font-weight:800;letter-spacing:.12em;margin-bottom:8px}.f360-notice-card h2{margin:0;color:#161616;font-size:24px;line-height:1.15}.f360-notice-message{margin:12px 0 20px;color:#6c625d;font-size:15px;line-height:1.5}.f360-notice-button{min-height:46px;width:100%;border:1px solid #ff6245;border-radius:10px;background:#ff6245;color:#fff;font:800 14px inherit;cursor:pointer}.f360-notice-button:hover{background:#d23e28;border-color:#d23e28}';
+      document.head.appendChild(style);
+      document.body.appendChild(modal);
+      var close=function(){modal.hidden=true;document.body.style.overflow='';};
+      modal.querySelectorAll('[data-close]').forEach(function(button){button.addEventListener('click',close);});
+    }
+    modal.querySelector('.f360-notice-message').textContent='Please add a product before checkout.';
+    modal.hidden=false;
+    document.body.style.overflow='hidden';
+    modal.querySelector('.f360-notice-button').focus();
+  };
 })();
