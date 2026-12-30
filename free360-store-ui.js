@@ -190,7 +190,7 @@
         return;
       }
       
-       + (qty > 1 ? qty + " × " : "") + (name || "item") + " to cart");
+       
     }
 
     syncStoredCount(false);
