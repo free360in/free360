@@ -393,6 +393,16 @@
 
   <main>
 
+    <!-- Hidden compatibility fields retained for existing profile/account scripts.
+         The My Profile section is intentionally not rendered in the dashboard UI. -->
+    <section id="section-profile" class="section dashboard-section" hidden aria-hidden="true">
+      <form id="profileForm">
+        <input id="fullName" type="text">
+        <input id="profileEmail" type="email">
+        <input id="profilePhone" type="tel">
+      </form>
+    </section>
+
     <div id="globalMessage" class="notice dashboard-message" role="status" hidden></div>
 
 
