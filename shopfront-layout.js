@@ -243,7 +243,7 @@
           brandNote.className='free360-brand-trust';
           brandNote.setAttribute('role','note');
           brandNote.setAttribute('aria-label','FREE360 seller and complimentary skin information');
-          brandNote.innerHTML='<strong>Sold by Mobile Access</strong><span class="free360-divider" aria-hidden="true">|</span><span>FREE360</span><span class="free360-divider" aria-hidden="true">|</span><span>HAMDANIT®</span>';
+          brandNote.innerHTML='<strong>Sold by Mobile Access</strong><span class="free360-divider" aria-hidden="true">|</span><span class="seller-brand-accent">FREE360</span><span class="free360-divider" aria-hidden="true">|</span><span class="seller-brand-accent">HAMDANIT®</span>';
           brandTarget.insertBefore(brandNote,brandTarget.firstChild);
         }
       }

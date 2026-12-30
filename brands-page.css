@@ -490,3 +490,6 @@ body.free360-brand-directory .free360-brand-hero-inner{
 body.free360-brand-directory .free360-brand-hero .free360-hero-case-art{
   display:block !important;
 }
+
+/* Brand seller names */
+.free360-brand-trust .seller-brand-accent { color: #ff6245 !important; font-weight: 700 !important; }
