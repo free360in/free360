@@ -85,9 +85,9 @@
     setCanonicalStyle(/\/free360-core-pages\.css(?:[?#]|$)/i,'/free360-core-pages.css?v=13');
   }
   var sharedStyle = document.querySelector('link[rel="stylesheet"][href*="/free360-layout.css"]');
-  setCanonicalStyle(/\/shopfront-assets\/css\/style\.css(?:[?#]|$)/i,'/free360-base.css?v=7ddb4ed',sharedStyle);
-  setCanonicalStyle(/\/shared-layout\.css(?:[?#]|$)/i,'/free360-layout.css?v=compact-seller-4');
-  setCanonicalStyle(/\/main-menu\.css(?:[?#]|$)/i,'/free360-menu.css?v=shopfront-drawer-29');
+  setCanonicalStyle(/\/(?:free360-base|shopfront-assets\/css\/style)\.css(?:[?#]|$)/i,'/free360-base.css?v=bold-offer-v2',sharedStyle);
+  setCanonicalStyle(/\/(?:free360-layout|shared-layout)\.css(?:[?#]|$)/i,'/free360-layout.css?v=bold-offer-v2');
+  setCanonicalStyle(/\/(?:free360-menu|main-menu)\.css(?:[?#]|$)/i,'/free360-menu.css?v=bold-offer-v2');
 
   function findCanonicalStyle(pattern){
     var found=null;
