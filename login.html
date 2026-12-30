@@ -53,12 +53,12 @@ html body.free360-bold-theme.auth-page #authContent:not(.account-panel-open) .ch
 html body.free360-bold-theme.auth-page .checkout-entry .entry-action{min-height:48px!important;padding:12px 14px!important;border-radius:999px!important;font:700 .92rem/1.25 "DM Sans",system-ui,sans-serif!important;letter-spacing:0!important;}
 html body.free360-bold-theme.auth-page .checkout-entry .btn-cobalt{border:1px solid var(--free360-accent,#ff6245)!important;background:var(--free360-accent,#ff6245)!important;color:#fff!important;}
 html body.free360-bold-theme.auth-page .checkout-entry .btn-cobalt:hover{border-color:var(--free360-accent-dark,#d23e28)!important;background:var(--free360-accent-dark,#d23e28)!important;}
-html body.free360-bold-theme.auth-page .checkout-entry .btn-ghost{border:1px solid var(--free360-ink,#161616)!important;background:#fff!important;color:var(--free360-ink,#161616)!important;}
-html body.free360-bold-theme.auth-page .checkout-entry .btn-ghost:hover{border-color:var(--free360-accent)!important;background:var(--free360-soft)!important;color:var(--free360-dark,#d23e28)!important;}
+html body.free360-bold-theme.auth-page .checkout-entry .btn-ghost{border:1px solid var(--free360-accent,#ff6245)!important;background:var(--free360-accent,#ff6245)!important;color:#fff!important;}
+html body.free360-bold-theme.auth-page .checkout-entry .btn-ghost:hover{border-color:var(--free360-accent-dark,#d23e28)!important;background:var(--free360-accent-dark,#d23e28)!important;color:#fff!important;}
 html body.free360-bold-theme.auth-page .entry-social-title{font:700 .76rem/1.3 "DM Mono",monospace!important;letter-spacing:.1em;text-transform:uppercase;color:var(--free360-muted,#6c625d)!important;}
 html body.free360-bold-theme.auth-page .entry-socials{gap:10px!important;margin:0!important;}
-html body.free360-bold-theme.auth-page .entry-socials .auth-social{min-height:46px!important;padding:11px 12px!important;border:1px solid var(--free360-line,#eadfd8)!important;border-radius:999px!important;background:#fff!important;color:var(--free360-ink,#161616)!important;font:700 .86rem/1.2 "DM Sans",system-ui,sans-serif!important;}
-html body.free360-bold-theme.auth-page .entry-socials .auth-social:hover{border-color:var(--free360-accent)!important;background:var(--free360-soft)!important;color:var(--free360-dark,#d23e28)!important;}
+html body.free360-bold-theme.auth-page .entry-socials .auth-social{min-height:46px!important;padding:11px 12px!important;border:1px solid var(--free360-accent,#ff6245)!important;border-radius:999px!important;background:var(--free360-accent,#ff6245)!important;color:#fff!important;font:700 .86rem/1.2 "DM Sans",system-ui,sans-serif!important;}
+html body.free360-bold-theme.auth-page .entry-socials .auth-social:hover{border-color:var(--free360-accent-dark,#d23e28)!important;background:var(--free360-accent-dark,#d23e28)!important;color:#fff!important;}
 html body.free360-bold-theme.auth-page .entry-divider{margin:16px 0 2px!important;color:var(--free360-muted,#6c625d)!important;}
 html body.free360-bold-theme.auth-page .entry-divider::before,html body.free360-bold-theme.auth-page .entry-divider::after{background:var(--free360-line,#eadfd8)!important;}
 html body.free360-bold-theme.auth-page .entry-otp-options{gap:10px!important;margin-top:2px!important;}
@@ -108,7 +108,7 @@ html body.free360-bold-theme.auth-page .entry-otp-options{gap:10px!important;mar
   </svg>
   <header class="auth-header shell d-flex align-items-center justify-content-between py-3">
     <a class="auth-logo brand" href="/index.html">FREE<span>360</span><small>STYLE YOUR DEVICE</small></a>
-    <a class="auth-back btn-e btn-ghost" href="/index.html">&#8592; Back to Store</a>
+    <a class="auth-back btn-e btn-ghost" id="authBack" href="/index.html">&#8592; Back to Store</a>
   </header>
   <main class="auth-main">
     <section class="auth-card" aria-label="Account access">
@@ -730,6 +730,11 @@ html body.free360-bold-theme.auth-page .entry-otp-options{gap:10px!important;mar
         if (requireSession(await api('me'))) { location.replace(destination); return; }
       } catch (error) {
         if (error.status !== 401) message('Unable to check your existing session. You can still try signing in.', true);
+      }
+      const authBack = $('authBack');
+      if (authBack && checkout) {
+        authBack.href = '/cart.html';
+        authBack.textContent = '← Back to Cart';
       }
       $('loading').hidden = true; $('authContent').hidden = false; $('authContent').classList.remove('account-panel-open'); render(); $('accountPanel').hidden = true; $('accountPanel').style.display = 'none'; $('checkoutEntry').hidden = false; $('authTitle').textContent = 'Sign in or create an account to continue your order.'; $('authSubtitle').hidden = true;
       const socialError = new URLSearchParams(location.search).get('social_error');
