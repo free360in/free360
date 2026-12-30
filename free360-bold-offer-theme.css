@@ -1096,3 +1096,22 @@ body.free360-bold-theme .drawer .free360-mobile-policy-links a:hover{
   background:#fff0e8 !important;
   color:#d23e28 !important;
 }
+
+
+/* Match Bold Offer headers to the exact Shopfront header palette. */
+body.free360-bold-theme .site-header,
+body.free360-bold-theme .auth-header,
+body.free360-bold-theme .policy-header {
+  background: rgba(250, 249, 246, .82) !important;
+  color: #17181d !important;
+  border-bottom: 1px solid #e3ded4 !important;
+  box-shadow: 0 6px 24px rgba(23, 24, 29, .06) !important;
+}
+body.free360-bold-theme .site-header .brand,
+body.free360-bold-theme .site-header .main-nav a,
+body.free360-bold-theme .site-header .icon-btn,
+body.free360-bold-theme .auth-header .brand,
+body.free360-bold-theme .auth-header a,
+body.free360-bold-theme .policy-header a {
+  color: #17181d !important;
+}
