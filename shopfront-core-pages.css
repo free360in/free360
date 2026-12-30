@@ -1201,3 +1201,84 @@ body.shopfront-core-page #dashboard > .dashboard-sidebar > .nav-label:first-chil
     flex:1 1 0;
   }
 }
+
+/* Shared account-style page heading for Cart and all Track Order states. */
+body.shopfront-core-page.account-design-page .page-content .account-page-heading{
+  box-sizing:border-box;
+  width:100%;
+  max-width:none;
+  margin:0 0 clamp(18px,2.8vw,28px);
+  padding:clamp(22px,3vw,36px);
+  border:1px solid var(--line);
+  border-left:5px solid var(--cobalt);
+  border-radius:var(--radius);
+  background:var(--white);
+  box-shadow:var(--shadow-sm);
+}
+body.shopfront-core-page.account-design-page .account-page-heading .eyebrow{
+  display:block;
+  margin-bottom:9px;
+  color:var(--cobalt);
+  font:700 .75rem/1.4 var(--ff-body);
+  letter-spacing:.12em;
+  text-transform:uppercase;
+}
+body.shopfront-core-page.account-design-page .account-page-heading h1{
+  margin:0 0 8px;
+  font-size:clamp(2rem,4.2vw,3.3rem);
+  line-height:1.08;
+}
+body.shopfront-core-page.account-design-page .account-page-heading p{
+  max-width:680px;
+  margin:0;
+  font-size:clamp(.96rem,1.5vw,1.08rem);
+}
+body.shopfront-core-page.account-design-page .account-page-panel{
+  box-sizing:border-box;
+  padding:clamp(20px,3vw,36px);
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  background:var(--white);
+  box-shadow:var(--shadow-sm);
+}
+body.shopfront-core-page.account-design-page .account-page-panel .cart-page-items{margin-top:0;}
+body.shopfront-core-page.account-design-page .account-page-panel .cart-page-empty{
+  background:var(--paper);
+  box-shadow:none;
+}
+body.shopfront-core-page.account-design-page .account-page-panel .cart-page-total{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:baseline;
+  gap:8px;
+  margin:clamp(18px,2.5vw,28px) 0;
+  padding-top:16px;
+  border-top:1px solid var(--line);
+}
+body.shopfront-core-page.account-design-page #guestTrackSection .free360-track-business,
+body.shopfront-core-page.account-design-page #guestTrackSection .track-account-prompt,
+body.shopfront-core-page.account-design-page #guestTrackSection .track-page-card{
+  box-sizing:border-box;
+  width:100%;
+  max-width:none;
+  margin:0 0 clamp(16px,2.5vw,24px);
+}
+body.shopfront-core-page.account-design-page #guestTrackSection .track-account-prompt{
+  padding:clamp(20px,3vw,32px);
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  background:var(--white);
+  box-shadow:var(--shadow-sm);
+}
+body.shopfront-core-page.account-design-page #guestTrackSection .track-account-prompt p{margin:5px 0 16px;}
+body.shopfront-core-page.account-design-page #guestTrackSection .track-page-card{
+  padding:clamp(20px,3vw,36px);
+}
+body.shopfront-core-page.account-design-page #guestTrackSection #result:not(:empty){
+  margin-top:clamp(16px,2.5vw,24px);
+}
+@media(max-width:620px){
+  body.shopfront-core-page.account-design-page .page-content>.section{padding:24px 0 32px;}
+  body.shopfront-core-page.account-design-page .page-content .account-page-heading{padding:20px;}
+  body.shopfront-core-page.account-design-page .account-page-panel{padding:18px;}
+}
