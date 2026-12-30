@@ -12,10 +12,103 @@
   <script src="/free360-layout.js?v=compact-seller-4" defer></script>
   <script src="/free360-menu-fix.js?v=1" defer></script>
   <link rel="stylesheet" href="/free360-bold-offer-theme.css?v=23">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Sora:wght@500;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="/contact-inspired-pages.css?v=2">
-<link rel="stylesheet" href="/contact-heading-accents.css?v=1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Sora:wght@500;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="/contact-inspired-pages.css?v=3">
+<link rel="stylesheet" href="/contact-heading-accents.css?v=2">
+<style id="cart-page-alignment">
+/* Cart page alignment with Track Your Order and account pages. */
+html body.cart-page {
+  background:#fff3eb!important;
+  color:#161616!important;
+}
+html body.cart-page .page-content {
+  background:#fff3eb!important;
+  padding:0!important;
+}
+html body.cart-page .page-content > .section {
+  background:transparent!important;
+  padding:22px 0 48px!important;
+}
+html body.cart-page .page-content > .section > .shell {
+  width:100%!important;
+  max-width:1180px!important;
+  margin:0 auto!important;
+  padding:0 clamp(18px,3vw,32px)!important;
+  box-sizing:border-box!important;
+}
+html body.cart-page .account-page-heading {
+  background:transparent!important;
+  border:0!important;
+  box-shadow:none!important;
+  padding:0 0 18px!important;
+  margin:0 0 14px!important;
+}
+html body.cart-page .account-page-heading h1 {
+  color:#161616!important;
+  margin:0 0 10px!important;
+}
+html body.cart-page .account-page-heading p {
+  color:#6c625d!important;
+  margin:0!important;
+}
+html body.cart-page .account-page-panel {
+  background:#fff!important;
+  border:1px solid #eadfd8!important;
+  border-radius:12px!important;
+  box-shadow:0 3px 12px rgba(22,22,22,.045)!important;
+  padding:clamp(16px,3vw,28px)!important;
+}
+html body.cart-page .cart-page-items,
+html body.cart-page .cart-page-empty {
+  background:transparent!important;
+  border:0!important;
+  box-shadow:none!important;
+  padding:0!important;
+}
+html body.cart-page .cart-page-item {
+  background:#fff!important;
+  border:1px solid #eadfd8!important;
+  border-radius:10px!important;
+  box-shadow:none!important;
+  margin:0 0 10px!important;
+  padding:13px 14px!important;
+}
+html body.cart-page .cart-page-item button,
+html body.cart-page .sf-action-group .btn-e {
+  min-height:46px!important;
+  border-radius:10px!important;
+  font-weight:800!important;
+}
+html body.cart-page .cart-page-item button {
+  border:1px solid #ff6245!important;
+  background:#fff0e8!important;
+  color:#d23e28!important;
+}
+html body.cart-page .sf-action-group .btn-e,
+html body.cart-page .sf-action-group .btn-cobalt {
+  background:#ff6245!important;
+  border:1px solid #ff6245!important;
+  color:#fff!important;
+}
+html body.cart-page .sf-action-group .btn-e:hover,
+html body.cart-page .sf-action-group .btn-cobalt:hover {
+  background:#d23e28!important;
+  border-color:#d23e28!important;
+}
+html body.cart-page .cart-page-total {
+  color:#161616!important;
+  border-top:1px solid #eadfd8!important;
+  padding-top:14px!important;
+  margin-top:14px!important;
+}
+html body.cart-page .free360-business-note {
+  background:#fff0e8!important;
+  border:1px solid #ffd2c4!important;
+  color:#d23e28!important;
+  border-radius:10px!important;
+}
+</style>
 </head>
-<body class="f360-contact-inspired account-design-page free360-bold-theme">
+<body class="f360-contact-inspired account-design-page free360-bold-theme cart-page">
   <header class="site-header">
   <a href="/" class="brand">FREE360</a>
   <nav class="site-nav" aria-label="Main navigation">
