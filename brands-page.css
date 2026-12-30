@@ -137,3 +137,14 @@ body.free360-brand-directory .free360-brand-lead{
     line-height:1.5;
   }
 }
+
+/* Desktop Phone Finder column theme alignment */
+@media (min-width:701px){
+  body.free360-brand-directory .free360-brand-seo-copy{
+    background:#fff;
+    border:1px solid #ead7cf;
+    border-radius:12px;
+    box-shadow:0 8px 20px rgba(23,23,23,.06);
+    box-sizing:border-box;
+  }
+}
