@@ -133,7 +133,7 @@
    * navigation does not wait for two origin requests on every page load.
    * A background refresh keeps the cache current without blocking the shell.
    */
-  var SHELL_CACHE_VERSION='2026-12-31-seller-banner-1';
+  var SHELL_CACHE_VERSION='2026-12-31-seller-identity-2';
 
   function readShellCache(url){
     try{
@@ -243,7 +243,7 @@
           brandNote.className='free360-brand-trust';
           brandNote.setAttribute('role','note');
           brandNote.setAttribute('aria-label','FREE360 seller and complimentary skin information');
-          brandNote.innerHTML='<strong>Sold by Mobile Access</strong><span class="free360-divider" aria-hidden="true">|</span><span>FREE360</span><span class="free360-divider" aria-hidden="true">|</span><span>Complimentary 360° phone skin included with eligible orders.</span>';
+          brandNote.innerHTML='<strong>Sold by Mobile Access</strong><span class="free360-divider" aria-hidden="true">|</span><span>FREE360</span><span class="free360-divider" aria-hidden="true">|</span><span>HAMDANIT®</span><span class="free360-divider" aria-hidden="true">|</span><span>Complimentary 360° phone skin included with eligible orders.</span>';
           brandTarget.insertBefore(brandNote,brandTarget.firstChild);
         }
       }
@@ -320,7 +320,7 @@
   /* Always rebuild the shared shell from the canonical Home components. */
   var hasCanonicalHeader=false;
   var hasCanonicalFooter=false;
-  Promise.all([fetchText('/components/shared-header.html'),fetchText('/components/shared-footer.html?v=2')])
+  Promise.all([fetchText('/components/shared-header.html'),fetchText('/components/shared-footer.html?v=3')])
     .then(function(parts){
       if(!hasCanonicalHeader){
         var main=document.querySelector('main') || document.querySelector('body > .container');
