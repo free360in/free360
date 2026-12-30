@@ -1,0 +1,19 @@
+/* Login unified layout: same open heading and single card rhythm as Track Your Order. */
+html body.f360-contact-inspired.f360-account-flow.auth-page .auth-main {background:#fff3eb!important;padding:22px 0 48px!important}
+html body.f360-contact-inspired.f360-account-flow.auth-page .auth-main .auth-card {max-width:1180px!important;margin:0 auto!important;padding:0 clamp(18px,3vw,32px)!important}
+html body.f360-contact-inspired.f360-account-flow.auth-page #authContent:not([hidden]) {display:block!important}
+html body.f360-contact-inspired.f360-account-flow.auth-page #authContent > .af-intro {display:grid!important;grid-template-columns:minmax(0,1fr) 48px!important;column-gap:14px!important;width:100%!important;max-width:none!important;padding:0 0 18px!important;margin:0 0 14px!important;border-bottom:1px solid #eadfd8!important;box-sizing:border-box}
+html body.f360-contact-inspired.f360-account-flow.auth-page #authContent > .af-intro .af-icon {grid-column:2!important;grid-row:1/span 2!important;width:48px!important;height:48px!important;margin:0!important;background:#fff0e8!important;color:#d23e28!important;border-radius:12px!important}
+html body.f360-contact-inspired.f360-account-flow.auth-page #authContent > .af-intro :is(h1,p) {grid-column:1!important}
+html body.f360-contact-inspired.f360-account-flow.auth-page #authContent > .af-card {display:block!important;width:100%!important;max-width:680px!important;margin:0 auto!important;padding:clamp(21px,3vw,30px)!important;background:#fff!important;border:1px solid #eadfd8!important;border-radius:12px!important;box-shadow:0 3px 12px rgba(22,22,22,.045)!important;box-sizing:border-box}
+html body.f360-contact-inspired.f360-account-flow.auth-page #authContent > .af-card :is(.auth-tabs,.auth-methods) {margin-top:0!important}
+html body.f360-contact-inspired.f360-account-flow.auth-page #authContent > .af-card #socialSection {display:block!important;margin:18px 0 0!important;padding:16px 0 0!important;border-top:1px solid #eadfd8!important}
+html body.f360-contact-inspired.f360-account-flow.auth-page #authContent > .af-card #socialSection .auth-social-title {padding:0!important;margin:0 0 10px!important;border:0!important;color:#161616!important;font:800 1rem/1.25 "Bricolage Grotesque",system-ui,sans-serif!important;letter-spacing:0!important;text-transform:none!important}
+html body.f360-contact-inspired.f360-account-flow.auth-page #authContent > .af-card #socialSection .auth-socials {display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px!important;margin:0!important}
+html body.f360-contact-inspired.f360-account-flow.auth-page #authContent > .af-card #socialSection .auth-social {min-height:44px!important;padding:10px 8px!important;border:1px solid #eadfd8!important;border-radius:10px!important;background:#fff!important;color:#161616!important;font:700 .86rem/1.25 "Manrope",system-ui,sans-serif!important}
+html body.f360-contact-inspired.f360-account-flow.auth-page #authContent > .af-card #socialSection .auth-social:hover {background:#fff0e8!important;border-color:#ff6245!important;color:#d23e28!important}
+@media(max-width:640px) {
+ html body.f360-contact-inspired.f360-account-flow.auth-page #authContent > .af-intro {grid-template-columns:minmax(0,1fr) 42px!important;column-gap:8px!important}
+ html body.f360-contact-inspired.f360-account-flow.auth-page #authContent > .af-intro .af-icon {width:42px!important;height:42px!important}
+ html body.f360-contact-inspired.f360-account-flow.auth-page #authContent > .af-card #socialSection .auth-socials {grid-template-columns:minmax(0,1fr)!important}
+}
