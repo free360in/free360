@@ -1037,3 +1037,44 @@ html body.about-page .shopfront-split-card {
 body.free360-bold-theme footer.f360r{
   border-top:0!important;
 }
+
+/* --------------------------------------------------------------------------
+   Footer-only Shopfront alignment
+   Keep the existing footer layout, spacing and markup; normalize only fonts
+   and theme colors so legacy footer overrides cannot win in the cascade.
+   -------------------------------------------------------------------------- */
+body.free360-bold-theme footer.f360r,
+body.free360-bold-theme footer.f360r .f360r-shell {
+  background: var(--ink) !important;
+  color: var(--white) !important;
+  font-family: var(--ff-body) !important;
+}
+body.free360-bold-theme footer.f360r {
+  border-top: 5px solid var(--flare) !important;
+}
+body.free360-bold-theme footer.f360r :is(h2, h3, summary, .f360r-market-heading, .f360r-brandname, .f360r-business-title, .f360r-trademark-copy) {
+  font-family: var(--ff-display) !important;
+}
+body.free360-bold-theme footer.f360r :is(p, a, span, address, .f360r-business-subtitle, .f360r-business-address-text, .f360r-legal) {
+  font-family: var(--ff-body) !important;
+}
+body.free360-bold-theme footer.f360r .f360r-offer,
+body.free360-bold-theme footer.f360r .f360r-market {
+  background: linear-gradient(135deg, var(--cobalt), var(--cobalt-deep)) !important;
+  border-color: var(--cobalt) !important;
+}
+body.free360-bold-theme footer.f360r .f360r-market-tile {
+  background: var(--paper) !important;
+  color: var(--ink) !important;
+}
+body.free360-bold-theme footer.f360r .f360r-market-tile * {
+  color: var(--ink) !important;
+}
+body.free360-bold-theme footer.f360r .f360r-columns,
+body.free360-bold-theme footer.f360r .f360r-trust {
+  border-color: rgba(255,255,255,.24) !important;
+}
+body.free360-bold-theme footer.f360r .f360r-offer-copy h2 em,
+body.free360-bold-theme footer.f360r .f360r-market-heading em {
+  color: var(--flare) !important;
+}
