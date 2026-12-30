@@ -188,7 +188,7 @@ body.free360-bold-theme .auth-main {
   min-height: calc(100vh - 150px);
   padding: clamp(34px, 7vw, 80px) 18px !important;
 }
-body.free360-bold-theme .auth-card {
+body.free360-bold-theme:not(.auth-page) .auth-card {
   max-width: 620px !important;
   background: var(--free360-white) !important;
   border: 1px solid var(--free360-line) !important;
