@@ -816,3 +816,38 @@ body.free360-bold-theme:not(.home-page):not(.brand-page-body) .policy-card h2:fi
     font-size: clamp(1.58rem, 8vw, 2.15rem) !important;
   }
 }
+
+/* Final footer correction: compact Connect With Us icons to match the approved sample. */
+body.free360-bold-theme footer.f360r .f360r-social{
+  display:flex!important;
+  align-items:center!important;
+  gap:10px!important;
+  flex-wrap:nowrap!important;
+}
+body.free360-bold-theme footer.f360r .f360r-social-icon{
+  width:34px!important;
+  height:34px!important;
+  min-width:34px!important;
+  min-height:34px!important;
+  border-radius:9px!important;
+  display:grid!important;
+  place-items:center!important;
+  flex:0 0 34px!important;
+  box-shadow:0 4px 10px rgba(0,0,0,.22)!important;
+}
+body.free360-bold-theme footer.f360r .f360r-social-icon svg{
+  width:68%!important;
+  height:68%!important;
+}
+@media(max-width:699px){
+  body.free360-bold-theme footer.f360r .f360r-social{
+    gap:9px!important;
+  }
+  body.free360-bold-theme footer.f360r .f360r-social-icon{
+    width:34px!important;
+    height:34px!important;
+    min-width:34px!important;
+    min-height:34px!important;
+    flex-basis:34px!important;
+  }
+}
