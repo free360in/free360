@@ -1038,115 +1038,20 @@ body.free360-bold-theme footer.f360r{
   border-top:0!important;
 }
 
-/* --------------------------------------------------------------------------
-   Footer-only Shopfront alignment
-   Keep the existing footer layout, spacing and markup; normalize only fonts
-   and theme colors so legacy footer overrides cannot win in the cascade.
-   -------------------------------------------------------------------------- */
+
+/* Restore FREE360 Bold Offer footer palette */
 body.free360-bold-theme footer.f360r,
 body.free360-bold-theme footer.f360r .f360r-shell {
-  background: var(--ink) !important;
-  color: var(--white) !important;
-  font-family: var(--ff-body) !important;
-}
-body.free360-bold-theme footer.f360r {
-  border-top: 5px solid var(--flare) !important;
-}
-body.free360-bold-theme footer.f360r :is(h2, h3, summary, .f360r-market-heading, .f360r-brandname, .f360r-business-title, .f360r-trademark-copy) {
-  font-family: var(--ff-display) !important;
-}
-body.free360-bold-theme footer.f360r :is(p, a, span, address, .f360r-business-subtitle, .f360r-business-address-text, .f360r-legal) {
-  font-family: var(--ff-body) !important;
-}
-body.free360-bold-theme footer.f360r .f360r-offer,
-body.free360-bold-theme footer.f360r .f360r-market {
-  background: linear-gradient(135deg, var(--cobalt), var(--cobalt-deep)) !important;
-  border-color: var(--cobalt) !important;
-}
-body.free360-bold-theme footer.f360r .f360r-market-tile {
-  background: var(--paper) !important;
-  color: var(--ink) !important;
-}
-body.free360-bold-theme footer.f360r .f360r-market-tile * {
-  color: var(--ink) !important;
-}
-body.free360-bold-theme footer.f360r .f360r-columns,
-body.free360-bold-theme footer.f360r .f360r-trust {
-  border-color: rgba(255,255,255,.24) !important;
-}
-body.free360-bold-theme footer.f360r .f360r-offer-copy h2 em,
-body.free360-bold-theme footer.f360r .f360r-market-heading em {
-  color: var(--flare) !important;
-}
-
-/* --------------------------------------------------------------------------
-   Approved footer palette — Sample 1
-   Soft coral-peach + cobalt blue + deep navy. Layout remains unchanged.
-   -------------------------------------------------------------------------- */
-body.free360-bold-theme footer.f360r {
-  --footer-accent: #FF9B85;
-  --footer-navy: #071A3D;
-  --footer-cobalt: #2743E6;
-  --footer-cobalt-deep: #1B31B5;
-  --footer-paper: #FAF9F6;
-  border-top-color: var(--footer-accent) !important;
-  background: var(--footer-navy) !important;
-}
-body.free360-bold-theme footer.f360r .f360r-shell {
-  background: var(--footer-navy) !important;
-}
-body.free360-bold-theme footer.f360r .f360r-offer,
-body.free360-bold-theme footer.f360r .f360r-market {
-  background: linear-gradient(135deg, var(--footer-cobalt), var(--footer-cobalt-deep)) !important;
-  border-color: var(--footer-cobalt) !important;
-}
-body.free360-bold-theme footer.f360r .f360r-offer-copy h2 em,
-body.free360-bold-theme footer.f360r .f360r-market-heading em {
-  color: #FF9B85 !important;
-  background: transparent !important;
-}
-body.free360-bold-theme footer.f360r .f360r-group summary::after,
-body.free360-bold-theme footer.f360r .f360r-connect > h3::after {
-  background-color: #FF9B85 !important;
-}
-body.free360-bold-theme footer.f360r .f360r-trust-item svg {
-  color: var(--footer-accent) !important;
-  stroke: var(--footer-accent) !important;
-}
-body.free360-bold-theme footer.f360r .f360r-market-tile {
-  background: var(--footer-paper) !important;
-}
-
-/* White footer surface and readable text */
-body.free360-bold-theme footer.f360r,
-body.free360-bold-theme footer.f360r .f360r-shell {
-  background: #fff !important;
-  color: #17243b !important;
+  background: #111722 !important;
+  color: #fff !important;
   border-top: 0 !important;
 }
-body.free360-bold-theme footer.f360r :is(h2,h3,summary,p,a,span,strong,address) {
-  color: #17243b !important;
-}
-body.free360-bold-theme footer.f360r :is(.f360r-offer,.f360r-market) {
-  background: #fff !important;
-  border-color: #dce3ed !important;
-}
-body.free360-bold-theme footer.f360r :is(.f360r-columns,.f360r-trust,.f360r-legal) {
-  border-color: #dce3ed !important;
+body.free360-bold-theme footer.f360r .f360r-offer,
+body.free360-bold-theme footer.f360r .f360r-market {
+  background: linear-gradient(135deg,#202635,#171b27) !important;
+  border-color: #ff6245 !important;
 }
 body.free360-bold-theme footer.f360r .f360r-offer-copy h2 em {
-  color: #b54832 !important;
+  color: #ffd24a !important;
   background: transparent !important;
-}
-body.free360-bold-theme footer.f360r .f360r-trust-item svg {
-  color: #2743e6 !important;
-  stroke: #2743e6 !important;
-}
-
-/* Approved footer background */
-body.free360-bold-theme footer.f360r,
-body.free360-bold-theme footer.f360r .f360r-shell {
-  background: #F2B57B !important;
-  color: #17243b !important;
-  border-top: 0 !important;
 }
