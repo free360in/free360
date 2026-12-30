@@ -143,3 +143,33 @@ html body.f360-contact-inspired.f360-account-flow.auth-page #authContent > .af-i
   content:none!important;
   display:none!important;
 }
+
+
+/* Final mobile fix: Welcome Back heading/subtitle stay on the peach page background.
+   Only the login controls remain inside the white card. */
+html body.f360-contact-inspired.f360-account-flow.auth-page .auth-main > .auth-card,
+html body.f360-contact-inspired.f360-account-flow.auth-page .auth-main .auth-card {
+  background:transparent!important;
+  border:0!important;
+  box-shadow:none!important;
+  padding-top:0!important;
+}
+html body.f360-contact-inspired.f360-account-flow.auth-page #authContent {
+  background:transparent!important;
+}
+html body.f360-contact-inspired.f360-account-flow.auth-page #authContent > .af-intro {
+  background:#fff3eb!important;
+  border:0!important;
+  box-shadow:none!important;
+  padding:0!important;
+  margin:0 0 22px!important;
+}
+html body.f360-contact-inspired.f360-account-flow.auth-page #authContent > .af-intro #authTitle,
+html body.f360-contact-inspired.f360-account-flow.auth-page #authContent > .af-intro #authSubtitle {
+  background:transparent!important;
+}
+html body.f360-contact-inspired.f360-account-flow.auth-page #authContent > .af-card {
+  background:#fff!important;
+  border:1px solid #eadfd8!important;
+  box-shadow:0 3px 12px rgba(22,22,22,.045)!important;
+}
