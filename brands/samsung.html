@@ -276,7 +276,7 @@
       var fallback=button.querySelector('.phone-back-fallback');
       fallback.hidden=false;
       image.addEventListener('load',function(){if(image.naturalWidth>0)fallback.hidden=true},{once:true});
-      image.addEventListener('error',function(){var pics=image.dataset.picsSrc;if(pics && !image.dataset.triedPics){image.dataset.triedPics='1';image.src=pics;return;}image.hidden=true;fallback.hidden=false;});
+      image.addEventListener('error',function(){var pics=image.dataset.picsSrc;if(pics && !image.dataset.triedPics){image.dataset.triedPics='1';image.src=pics;return;}if(!image.dataset.triedFallback){image.dataset.triedFallback='1';image.hidden=false;image.src='https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-m13.jpg';return;}image.hidden=true;fallback.hidden=false;});
       button.addEventListener('click',function(){
         var url=new URL(location.href); url.searchParams.set('model',modelName(model)); history.pushState({model:modelName(model)},'',url);
         comingTitle.textContent=modelName(model)+' — Models are coming soon'; coming.classList.add('is-visible'); coming.scrollIntoView({behavior:'smooth',block:'start'});
