@@ -22,9 +22,9 @@
   <style>
     :root{--samsung-ink:#17345f;--samsung-blue:#0b63ce;--samsung-soft:#f5f8fd;--samsung-line:#e2e8f0;--samsung-orange:#ff6245}
     .samsung-model-page,main.samsung-model-page{min-height:100vh;background:#f7f8fb;color:#182230;padding:2px 4px 64px!important}
-    .samsung-model-shell{width:100%;max-width:none;margin:0;padding-top:1px}
-    .samsung-breadcrumb{font-size:12px;color:#7a8797;margin:0 0 0 0;padding:0 4px}.samsung-breadcrumb a{color:#7a8797;text-decoration:none}.samsung-breadcrumb strong{color:var(--samsung-blue)}
-        .samsung-model-hero{background:#fff;border:1px solid var(--samsung-line);border-radius:24px;padding:clamp(22px,4vw,42px);box-shadow:0 14px 38px rgba(30,51,80,.07)}
+    .samsung-model-shell{width:100%;max-width:none;margin:0}
+    .samsung-breadcrumb{position:absolute;top:8px;left:12px;font-size:12px;color:#7a8797;margin:0;padding:0}.samsung-breadcrumb a{color:#7a8797;text-decoration:none}.samsung-breadcrumb strong{color:var(--samsung-blue)}
+        .samsung-model-hero{position:relative;background:#fff;border:1px solid var(--samsung-line);border-radius:24px;padding:clamp(22px,4vw,42px);box-shadow:0 14px 38px rgba(30,51,80,.07)}
     .samsung-brand-lockup{display:flex;align-items:center;gap:16px}
     .samsung-logo-wrap{width:64px;height:64px;border-radius:18px;background:#f3f7fc;display:grid;place-items:center;flex:0 0 auto}
     .samsung-logo-wrap img{width:50px;height:50px;object-fit:contain}
@@ -82,8 +82,8 @@
 <body class="free360-bold-theme free360-samsung-model-page">
   <main id="main" class="samsung-model-page">
     <div class="samsung-model-shell">
-      <nav class="samsung-breadcrumb" aria-label="Breadcrumb"><a href="/brands.html">All Brands</a><span aria-hidden="true"> › </span><strong>Samsung</strong></nav>
       <section class="samsung-model-hero" aria-labelledby="samsung-page-title">
+        <nav class="samsung-breadcrumb" aria-label="Breadcrumb"><a href="/brands.html">All Brands</a><span aria-hidden="true"> › </span><strong>Samsung</strong></nav>
         <div class="samsung-brand-lockup">
           <span class="samsung-logo-wrap"><img src="https://cdn.simpleicons.org/samsung/17345f" alt="Samsung logo"></span>
           <div>
