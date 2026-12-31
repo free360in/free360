@@ -11,7 +11,7 @@
   <link rel="stylesheet" href="/free360-menu.css?v=bold-offer-v2">
   <link rel="stylesheet" href="/free360-layout.css?v=footer-wordmark-1">
   <link rel="stylesheet" href="/free360-bold-offer-theme.css?v=footer-wordmark-1">
-  <link rel="stylesheet" href="/brands/samsung.css?v=4">
+  <link rel="stylesheet" href="/brands/samsung.css?v=5">
   <script src="/free360-system.js?v=footer-wordmark-1" defer></script>
   <script src="/free360-menu-fix.js?v=1" defer></script>
 </head>
@@ -96,7 +96,6 @@
       section.innerHTML='<div class="samsung-section-heading"><h2>Samsung '+seriesName+'</h2><span>'+series[seriesName].length+' models</span></div><div class="samsung-model-grid"></div>';
       var grid=section.querySelector('.samsung-model-grid'); series[seriesName].forEach(function(model){grid.appendChild(card(seriesName,model))}); sections.appendChild(section);
     });
-    document.getElementById('samsung-title').insertAdjacentHTML('afterend','<span class="sr-only">'+total+' Samsung model cards</span>');
     function filter(){var q=(search.value||'').trim().toLowerCase();document.querySelectorAll('.samsung-model-card').forEach(function(card){card.hidden=!!q&&card.dataset.model.indexOf(q)<0});document.querySelectorAll('.samsung-model-section').forEach(function(section){section.hidden=!section.querySelector('.samsung-model-card:not([hidden])')})}
     search.addEventListener('input',filter); document.getElementById('samsungSearchButton').addEventListener('click',filter);
     document.getElementById('backToModels').addEventListener('click',function(){coming.classList.remove('is-visible');var url=new URL(location.href);url.searchParams.delete('model');history.pushState({},'',url);document.getElementById('samsung-title').scrollIntoView({behavior:'smooth',block:'start'})});
