@@ -579,19 +579,3 @@ body.free360-shared-page #dashboard > .dashboard-sidebar > .nav-label:first-chil
 @media(max-width:699px) {
   .free360-global-seller.free360-brand-trust {padding-block:6px}
 }
-
-
-/* Approved clean FREE360 shared header */
-body.free360-shared-page .site-header{background:#fff!important;border-bottom:1px solid #e5eaf1!important;box-shadow:0 4px 18px rgba(22,22,22,.04)}
-body.free360-shared-page .brand-lockup{display:flex;flex-direction:column;align-items:flex-start;gap:2px;line-height:1}
-body.free360-shared-page .brand-wordmark{display:inline-flex;align-items:baseline;gap:0;font-family:var(--shared-ff-display);font-size:1.42rem;font-weight:800;letter-spacing:-.055em;line-height:1;color:var(--ink)}
-body.free360-shared-page .brand-wordmark-main{color:#102b57}
-body.free360-shared-page .brand-wordmark-accent{color:#f47b20}
-body.free360-shared-page .brand-tagline{display:block;white-space:nowrap;font-family:var(--shared-ff-body);font-size:clamp(7px,1.05vw,10px);font-weight:600;letter-spacing:-.015em;color:var(--ink-soft)}
-body.free360-shared-page .site-header .main-nav a,body.free360-shared-page .site-header .icon-btn{color:#102b57}
-body.free360-shared-page .site-header .main-nav a:hover,body.free360-shared-page .site-header .icon-btn:hover{color:#f47b20}
-@media(max-width:639px){
- body.free360-shared-page .site-header .nav-wrap{min-height:70px;gap:8px}
- body.free360-shared-page .brand-wordmark{font-size:1.18rem}
- body.free360-shared-page .brand-tagline{font-size:7px;line-height:1;margin-top:1px}
-}
