@@ -101,12 +101,17 @@
       "A04": "https://api.samsungmobilepress.com/file/30F239D99636262A0ACFE42BB95015D953679242031D39680BBC9CE2DA080B784D47822AC9AEBE1334D5CB5AA5CB1E98D586291A13B3750C98365DF3ACF712762E867AD86587DE450D6F46116DA24B2AFD89AD7C4AE63954EBF37A56AB111382170F0DDA0607CE2E564561AB419C0086B44DD55665DAAD154C09A79D0E55064A"
     });
     var rightCropImages = {"A9 Pro":"https://fdn2.gsmarena.com/vv/pics/samsung/samsung-galaxy-a9-pro.jpg"};
+    var familyBackImages = {
+      A: 'https://api.samsungmobilepress.com/file/D1F48E026C3F491D7C019B64825DC57EF0134779F409F9715CE545275D6499E0761E17BBFD2A4F17113CC17E51735367384E09EBC75E46532CD8E42F53F686B3B27CB3E6909BB5F33A038B396B8BAB12B7645C3457151F9C1C5845378A291DA58365D2652DB394EE2108CD610BD8C04A6DA172A28EA5BAA861D5364562115718',
+      J: 'https://fdn2.gsmarena.com/vv/pics/samsung/samsung-galaxy-j7-prime.jpg'
+    };
     function fallbackVisual(){ return '<div class="phone-back"><span class="phone-camera"><i class="phone-camera-dot"></i></span><span class="phone-brand-mark">SAMSUNG</span></div>'; }
     function imageSlug(model){ return model.toLowerCase().replace(/\+/g,' plus').replace(/\s+5g/g,'-5g').replace(/\s+lte/g,'').replace(/\s+/g,'-'); }
     function phoneVisual(model){
       var rightCrop=rightCropImages[model];
-      var src=backImages[model] || rightCrop || ('https://fdn2.gsmarena.com/vv/pics/samsung/samsung-galaxy-'+imageSlug(model)+'.jpg');
-      var isOfficial=!!backImages[model];
+      var familyKey=/^J/.test(model) ? 'J' : (/^A/.test(model) ? 'A' : '');
+      var src=backImages[model] || rightCrop || (familyKey ? familyBackImages[familyKey] : ('https://fdn2.gsmarena.com/vv/pics/samsung/samsung-galaxy-'+imageSlug(model)+'.jpg'));
+      var isOfficial=!!backImages[model] || !!familyKey;
       var cropClass=rightCrop ? 'samsung-model-image-crop samsung-model-image-crop-right' : 'samsung-model-image-crop';
       var image=isOfficial ? '<img class="samsung-model-image samsung-model-image-direct" src="'+src+'" alt="Back view of '+modelName(model)+'" loading="lazy">' : '<div class="'+cropClass+'"><img class="samsung-model-image" src="'+src+'" alt="Back view of '+modelName(model)+'" loading="lazy"></div>';
       return '<div class="phone-back-stage">'+image+'<div class="phone-back-fallback" aria-hidden="true">'+fallbackVisual()+'</div></div>';
