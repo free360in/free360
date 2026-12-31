@@ -11,7 +11,7 @@
   <link rel="stylesheet" href="/free360-menu.css?v=bold-offer-v2">
   <link rel="stylesheet" href="/free360-layout.css?v=footer-wordmark-1">
   <link rel="stylesheet" href="/free360-bold-offer-theme.css?v=footer-wordmark-1">
-  <link rel="stylesheet" href="/brands/samsung.css?v=7">
+  <link rel="stylesheet" href="/brands/samsung.css?v=8">
   <script src="/free360-system.js?v=footer-wordmark-1" defer></script>
   <script src="/free360-menu-fix.js?v=1" defer></script>
 </head>
@@ -47,7 +47,7 @@
       'S Series': ['S20','S20+','S20 Ultra','S20 FE','S21','S21+','S21 Ultra','S21 FE','S22','S22+','S22 Ultra','S23','S23+','S23 Ultra','S23 FE','S24','S24+','S24 Ultra','S24 FE','S25','S25+','S25 Ultra','S25 Edge','S25 FE','S26','S26+','S26 Ultra','S26 FE'],
       'Note Series': ['Note20','Note20 Ultra'],
       'Z Series': ['Z Fold7','Z Fold8','Z Fold8 Ultra'],
-      'A Series': ['A6','A6+','A8','A8+','A9 Pro','A10','A10s','A20','A20s','A30','A30s','A40','A50','A50s','A70','A70s','A80','A90','A01','A01 Core','A02','A02s','A03','A03s','A04','A04e','A04s','A05','A05s','A06','A06 5G','A07','A08 LTE','A11','A12','A13','A14','A15','A16','A16 5G','A17 5G','A18 5G','A21s','A22','A23','A24','A25','A26 5G','A27 5G','A31','A32','A33','A34','A35','A36','A37 5G','A51','A52','A52 5G','A52s','A53','A54','A55','A56','A57 5G','A71','A72','A73'],
+      'A Series': ['A6','A6+','A8','A8+','A9 Pro','A10','A10s','A20','A20s','A30 / A30s','A40','A50 / A50s','A70 / A70s','A80','A90','A01','A01 Core','A02','A02s','A03','A03s','A04','A04e','A04s','A05','A05s','A06 / A06 5G','A07','A08 LTE','A11','A12','A13','A14','A15','A16 / A16 5G','A17 5G / A27 5G','A18 5G','A21s','A22','A23','A24','A25','A26 5G','A31','A32','A33','A34','A35','A36 / A56','A37 5G','A51','A52 / A52 5G / A52s','A53','A54','A55','A57 5G','A71','A72','A73'],
       'M Series': ['M01','M01s','M02','M02s','M04','M05','M06','M07','M08 LTE','M10','M11','M12','M13','M14','M16','M17 5G','M17e 5G','M20','M21','M21s','M23','M30','M30s','M31','M31s','M32','M33','M34','M35','M36','M47 5G','M51','M52','M53','M54','M55','M56','M62'],
       'F Series': ['F02s','F04','F05','F06','F07','F08 LTE','F12','F14','F15','F16','F22','F23','F34','F54','F55','F56','F62','F70 5G','F70e 5G'],
       'J Series': ['J2','J4','J4+','J6','J6+','J7','J7 Prime','J7 Pro','J7 Max','J8','J8+']
@@ -101,6 +101,11 @@
       "A04": "https://api.samsungmobilepress.com/file/30F239D99636262A0ACFE42BB95015D953679242031D39680BBC9CE2DA080B784D47822AC9AEBE1334D5CB5AA5CB1E98D586291A13B3750C98365DF3ACF712762E867AD86587DE450D6F46116DA24B2AFD89AD7C4AE63954EBF37A56AB111382170F0DDA0607CE2E564561AB419C0086B44DD55665DAAD154C09A79D0E55064A"
     });
     var rightCropImages = {"A9 Pro":"https://fdn2.gsmarena.com/vv/pics/samsung/samsung-galaxy-a9-pro.jpg"};
+    var imageAliases = {
+      'A30 / A30s':'A30', 'A50 / A50s':'A50', 'A70 / A70s':'A70',
+      'A06 / A06 5G':'A06', 'A16 / A16 5G':'A16', 'A17 5G / A27 5G':'A17 5G',
+      'A36 / A56':'A36', 'A52 / A52 5G / A52s':'A52'
+    };
     var familyBackImages = {
       A: 'https://api.samsungmobilepress.com/file/D1F48E026C3F491D7C019B64825DC57EF0134779F409F9715CE545275D6499E0761E17BBFD2A4F17113CC17E51735367384E09EBC75E46532CD8E42F53F686B3B27CB3E6909BB5F33A038B396B8BAB12B7645C3457151F9C1C5845378A291DA58365D2652DB394EE2108CD610BD8C04A6DA172A28EA5BAA861D5364562115718',
       J: 'https://fdn2.gsmarena.com/vv/pics/samsung/samsung-galaxy-j7-prime.jpg'
@@ -108,10 +113,11 @@
     function fallbackVisual(){ return '<div class="phone-back"><span class="phone-camera"><i class="phone-camera-dot"></i></span><span class="phone-brand-mark">SAMSUNG</span></div>'; }
     function imageSlug(model){ return model.toLowerCase().replace(/\+/g,' plus').replace(/\s+5g/g,'-5g').replace(/\s+lte/g,'').replace(/\s+/g,'-'); }
     function phoneVisual(model){
-      var rightCrop=rightCropImages[model];
-      var familyKey=/^J/.test(model) ? 'J' : (/^A/.test(model) ? 'A' : '');
-      var src=backImages[model] || rightCrop || ('https://fdn2.gsmarena.com/vv/pics/samsung/samsung-galaxy-'+imageSlug(model)+'.jpg');
-      var isOfficial=!!backImages[model] && !rightCrop;
+      var sourceModel=imageAliases[model] || model;
+      var rightCrop=rightCropImages[sourceModel];
+      var familyKey=/^J/.test(sourceModel) ? 'J' : (/^A/.test(sourceModel) ? 'A' : '');
+      var src=backImages[sourceModel] || rightCrop || ('https://fdn2.gsmarena.com/vv/pics/samsung/samsung-galaxy-'+imageSlug(sourceModel)+'.jpg');
+      var isOfficial=!!backImages[sourceModel] && !rightCrop;
       var cropClass=rightCrop ? 'samsung-model-image-crop samsung-model-image-crop-right' : 'samsung-model-image-crop';
       var image=isOfficial ? '<img class="samsung-model-image samsung-model-image-direct" src="'+src+'" alt="Back view of '+modelName(model)+'" loading="eager">' : '<div class="'+cropClass+'"><img class="samsung-model-image" src="'+src+'" alt="Back view of '+modelName(model)+'" loading="lazy"></div>';
       return '<div class="phone-back-stage">'+image+'<div class="phone-back-fallback" aria-hidden="true">'+fallbackVisual()+'</div></div>';
