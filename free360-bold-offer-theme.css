@@ -457,6 +457,24 @@ body.free360-bold-theme .site-header .cart-count {
   border-color: #171717 !important;
 }
 
+/* Cart icon: keep the shared header cart consistently FREE360 orange. */
+body.free360-bold-theme .site-header #cartBtn {
+  color: #ff6245 !important;
+}
+body.free360-bold-theme .site-header #cartBtn:hover,
+body.free360-bold-theme .site-header #cartBtn:focus-visible {
+  background: #fff0e8 !important;
+  color: #ff6245 !important;
+}
+body.free360-bold-theme .site-header #cartBtn svg {
+  stroke: currentColor !important;
+}
+body.free360-bold-theme .site-header #cartBtn .cart-count {
+  background: #ff6245 !important;
+  color: #ffffff !important;
+  border-color: #ffffff !important;
+}
+
 /* Mobile menu: same Bold Offer palette, with working drawer controls. */
 body.free360-bold-theme .drawer {
   background: #171717 !important;
