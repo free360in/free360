@@ -353,27 +353,27 @@
         throw new Error("Invalid OTP verification response.");
       }
 
-      const verified = await postJSON("/api/auth/verify-mobile-otp", {
+      const verificationResult = await postJSON("/api/auth/verify-mobile-otp", {
         accessToken,
-        purpose: verified.purpose
+        purpose: state.purpose
       });
 
       const purposeMatches = state.purpose === "entry"
         ? ["login", "signup"].includes(verified.purpose)
-        : verified.purpose === state.purpose;
+        : verificationResult.purpose === state.purpose;
 
       if (
-        verified.verified !== true ||
-        verified.phone !== state.phone ||
+        verificationResult.verified !== true ||
+        verificationResult.phone !== state.phone ||
         !purposeMatches ||
-        !/^[a-f0-9]{64}$/.test(verified.verificationToken || "")
+        !/^[a-f0-9]{64}$/.test(verificationResult.verificationToken || "")
       ) {
         throw new Error("Mobile verification could not be confirmed.");
       }
 
       const callback = state.onVerified;
       const verifiedResult = {
-        ...verified,
+        ...verificationResult,
         success: true,
         verified: true,
         phone: state.phone,
