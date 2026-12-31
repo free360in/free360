@@ -580,3 +580,102 @@ body.free360-shared-page #dashboard > .dashboard-sidebar > .nav-label:first-chil
   .free360-global-seller.free360-brand-trust {padding-block:6px}
 }
 
+
+
+/* Shared header refinement: text lockup and compact icon actions. */
+body.free360-shared-page .site-header .brand-text-link {
+  min-width: 0;
+  text-decoration: none;
+}
+body.free360-shared-page .site-header .brand-lockup {
+  gap: 3px;
+}
+body.free360-shared-page .site-header .brand-wordmark {
+  display: block;
+  color: #17181d;
+  font-family: var(--shared-ff-display);
+  font-size: clamp(1.25rem, 2.2vw, 1.55rem);
+  font-weight: 850;
+  line-height: 1;
+  letter-spacing: -.045em;
+  white-space: nowrap;
+}
+body.free360-shared-page .site-header .brand-tagline {
+  display: block;
+  color: #ff6245 !important;
+  font-family: var(--shared-ff-body) !important;
+  font-size: clamp(.58rem, .9vw, .72rem) !important;
+  font-weight: 700 !important;
+  line-height: 1.15 !important;
+  letter-spacing: -.01em !important;
+  white-space: nowrap;
+}
+body.free360-shared-page .site-header .nav-wrap {
+  gap: clamp(14px, 2.4vw, 28px);
+}
+body.free360-shared-page .site-header .nav-actions {
+  gap: 7px;
+}
+body.free360-shared-page .site-header .nav-actions .icon-btn {
+  --sz: 42px;
+  width: var(--sz);
+  height: var(--sz);
+  border: 1px solid transparent;
+  border-radius: 12px;
+  color: #17181d;
+  transition: background .18s var(--shared-ease), border-color .18s var(--shared-ease), color .18s var(--shared-ease), transform .18s var(--shared-ease);
+}
+body.free360-shared-page .site-header .nav-actions .icon-btn:hover,
+body.free360-shared-page .site-header .nav-actions .icon-btn:focus-visible {
+  background: #fff0e8;
+  border-color: #ffd2c5;
+  color: #d23e28;
+  transform: translateY(-1px);
+}
+body.free360-shared-page .site-header .nav-actions .icon-btn:focus-visible {
+  outline: 2px solid rgba(255,98,69,.35);
+  outline-offset: 2px;
+}
+body.free360-shared-page .site-header .nav-actions .icon-btn svg {
+  width: 21px;
+  height: 21px;
+  stroke-width: 2.15;
+}
+body.free360-shared-page .site-header .nav-actions #cartBtn .cart-count {
+  top: 2px;
+  right: 0;
+  min-width: 18px;
+  height: 18px;
+  border: 2px solid #fff;
+  background: #ff6245;
+  color: #fff;
+  font-size: .62rem;
+}
+@media (max-width: 639px) {
+  body.free360-shared-page .site-header .shell {
+    padding-inline: 14px;
+  }
+  body.free360-shared-page .site-header .nav-wrap {
+    min-height: 68px;
+    gap: 10px;
+  }
+  body.free360-shared-page .site-header .brand-wordmark {
+    font-size: 1.2rem;
+  }
+  body.free360-shared-page .site-header .brand-tagline {
+    font-size: .56rem !important;
+  }
+  body.free360-shared-page .site-header .nav-actions {
+    gap: 3px;
+  }
+  body.free360-shared-page .site-header .nav-actions .icon-btn {
+    --sz: 38px;
+    width: var(--sz);
+    height: var(--sz);
+    border-radius: 10px;
+  }
+  body.free360-shared-page .site-header .nav-actions .icon-btn svg {
+    width: 20px;
+    height: 20px;
+  }
+}
