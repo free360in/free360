@@ -2,7 +2,7 @@ body.samsung-model-page{background:#f7f8fb;color:#17233f}
 .samsung-model-main{max-width:1180px;margin:0 auto;padding:18px 18px 64px}
 .samsung-intro{background:#fff;border:1px solid #dce4f0;border-radius:22px;padding:18px 22px 20px;box-shadow:0 12px 30px rgba(23,35,63,.06)}
 .samsung-intro-row{display:flex;align-items:center;gap:14px}
-.samsung-logo{width:116px;height:69px;border-radius:10px;object-fit:contain;background:#1428a0;padding:8px 7px;box-sizing:border-box;flex:none;transform:translateY(-6px)}
+.samsung-logo{width:116px;height:69px;border-radius:10px;object-fit:contain;background:#1428a0;padding:8px 7px;box-sizing:border-box;flex:none;transform:translateY(-14px)}
 .samsung-intro-line{width:2px;height:52px;background:#ff6245;border-radius:99px;flex:none}
 .samsung-intro h1{margin:0;transform:translateY(6px);font-family:"Bricolage Grotesque",system-ui,sans-serif!important;font-size:18px!important;line-height:1.08!important;font-weight:800!important;letter-spacing:-.035em;color:#17233f}
 .samsung-intro p{margin:5px 0 0;color:#657189;font-size:.92rem}
@@ -20,7 +20,7 @@ body.samsung-model-page{background:#f7f8fb;color:#17233f}
 .samsung-section-heading span{font-size:.78rem;color:#78859d;font-weight:700}
 .samsung-model-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
 .samsung-model-card{min-width:0;border:1px solid #dce4f0;border-radius:16px;background:#fff;padding:9px;text-align:left;box-shadow:0 8px 20px rgba(23,35,63,.045);transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease;cursor:pointer}
-.samsung-model-card:hover{transform:translateY(-3px);border-color:#ff6245;box-shadow:0 14px 28px rgba(23,35,63,.12)}
+.samsung-model-card:hover{transform:translateY(-10px);border-color:#ff6245;box-shadow:0 14px 28px rgba(23,35,63,.12)}
 .samsung-model-card:focus-visible{outline:3px solid rgba(255,98,69,.3);outline-offset:2px}
 .phone-back-stage{height:154px;border-radius:11px;background:linear-gradient(145deg,#eef3ff,#f8f9fc);display:grid;place-items:center;overflow:hidden;position:relative}
 .samsung-model-image-crop{width:100%;height:100%;overflow:hidden;display:flex;align-items:center;justify-content:center;flex:none}
