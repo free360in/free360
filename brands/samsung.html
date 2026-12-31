@@ -11,7 +11,7 @@
   <link rel="stylesheet" href="/free360-menu.css?v=bold-offer-v2">
   <link rel="stylesheet" href="/free360-layout.css?v=footer-wordmark-1">
   <link rel="stylesheet" href="/free360-bold-offer-theme.css?v=footer-wordmark-1">
-  <link rel="stylesheet" href="/brands/samsung.css?v=5">
+  <link rel="stylesheet" href="/brands/samsung.css?v=6">
   <script src="/free360-system.js?v=footer-wordmark-1" defer></script>
   <script src="/free360-menu-fix.js?v=1" defer></script>
 </head>
@@ -113,7 +113,7 @@
       var src=backImages[model] || rightCrop || (familyKey ? familyBackImages[familyKey] : ('https://fdn2.gsmarena.com/vv/pics/samsung/samsung-galaxy-'+imageSlug(model)+'.jpg'));
       var isOfficial=!!backImages[model] || (familyKey==='A' && !rightCrop);
       var cropClass=rightCrop ? 'samsung-model-image-crop samsung-model-image-crop-right' : 'samsung-model-image-crop';
-      var image=isOfficial ? '<img class="samsung-model-image samsung-model-image-direct" src="'+src+'" alt="Back view of '+modelName(model)+'" loading="lazy">' : '<div class="'+cropClass+'"><img class="samsung-model-image" src="'+src+'" alt="Back view of '+modelName(model)+'" loading="lazy"></div>';
+      var image=isOfficial ? '<img class="samsung-model-image samsung-model-image-direct" src="'+src+'" alt="Back view of '+modelName(model)+'" loading="eager">' : '<div class="'+cropClass+'"><img class="samsung-model-image" src="'+src+'" alt="Back view of '+modelName(model)+'" loading="lazy"></div>';
       return '<div class="phone-back-stage">'+image+'<div class="phone-back-fallback" aria-hidden="true">'+fallbackVisual()+'</div></div>';
     }
     function card(seriesName, model){
@@ -121,7 +121,8 @@
       button.innerHTML=phoneVisual(model)+'<strong>'+modelName(model)+'</strong><small>Cases &amp; accessories</small><span class="model-action">View options</span>';
       var image=button.querySelector('.samsung-model-image');
       var fallback=button.querySelector('.phone-back-fallback');
-      fallback.hidden=true;
+      fallback.hidden=false;
+      image.addEventListener('load',function(){if(image.naturalWidth>0)fallback.hidden=true},{once:true});
       image.addEventListener('error',function(){image.hidden=true;fallback.hidden=false},{once:true});
       button.addEventListener('click',function(){
         var url=new URL(location.href); url.searchParams.set('model',modelName(model)); history.pushState({model:modelName(model)},'',url);
