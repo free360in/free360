@@ -290,6 +290,7 @@
       var grid=section.querySelector('.samsung-model-grid'); series[seriesName].forEach(function(model){grid.appendChild(card(seriesName,model))}); sections.appendChild(section);
     });
         function filter(){var q=(search.value||'').trim().toLowerCase();document.querySelectorAll('.samsung-model-card').forEach(function(card){card.hidden=!!q&&card.dataset.model.indexOf(q)<0});document.querySelectorAll('.samsung-model-section').forEach(function(section){section.hidden=!section.querySelector('.samsung-model-card:not([hidden])')})}
+    setTimeout(function(){document.querySelectorAll('.samsung-model-card').forEach(function(card){var img=card.querySelector('.samsung-model-image');if(img && (!img.naturalWidth || !img.naturalHeight)){img.hidden=false;img.src='https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-m13.jpg';}});},1200);
     search.addEventListener('input',filter); document.getElementById('samsungSearchButton').addEventListener('click',filter);
     document.getElementById('backToModels').addEventListener('click',function(){coming.classList.remove('is-visible');var url=new URL(location.href);url.searchParams.delete('model');history.pushState({},'',url);document.getElementById('samsung-title').scrollIntoView({behavior:'smooth',block:'start'})});
   })();
