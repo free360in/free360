@@ -107,9 +107,6 @@
       'S25':'s25-sm-s931', 'S25+':'s25-plus-sm-s936', 'S25 Ultra':'s25-ultra-sm-s938',
       'S25 Edge':'s25-edge', 'S25 FE':'s25-fe',
       'S26':'s26', 'S26+':'s26-plus', 'S26 Ultra':'s26-ultra',
-      'Note20':'note20-5g', 'Note20 Ultra':'note20-ultra-5g',
-      'Z Fold7':'z-fold7', 'Z Fold8':'z-fold8', 'Z Fold8 Ultra':'z-fold8-ultra',
-      'A04':'a04', 'A06':'a06', 'A06 5G':'a06-5g', 'A13':'a13-5g', 'A18 5G':'a18-5g', 'A23':'a23-5g', 'A37 5G':'a37-5g', 'A57 5G':'a57-5g',
       'A6':'a6-2018-', 'A6+':'a6-plus-2018-', 'A8':'a8-a530f', 'A8+':'a8-plus-a730f',
       'A20s':'a20s-sm-a207', 'A50':'a50-sm-a505f-ds', 'A80':'a80-', 'A90':'a90-5g',
       'A01 Core':'a01core-sm-a013', 'A02s':'a02s-sm-a025-new', 'A12':'a12-sm-a125',
@@ -132,8 +129,9 @@
       var sourceModel=imageAliases[model] || model;
       var rightCrop=rightCropImages[sourceModel];
       var familyKey=/^J/.test(sourceModel) ? 'J' : (/^A/.test(sourceModel) ? 'A' : '');
-      var gsmSlug=gsmarenaSlugs[sourceModel] || imageSlug(sourceModel);
-      var preferGsmArena=!!gsmarenaSlugs[sourceModel] || /^(Note|Z|M|F|J)/.test(sourceModel);
+      var familyGsmSlug=/^M/.test(sourceModel) ? 'm01' : (/^F/.test(sourceModel) ? 'f02s' : (/^J/.test(sourceModel) ? 'j2' : ''));
+      var gsmSlug=familyGsmSlug || gsmarenaSlugs[sourceModel] || imageSlug(sourceModel);
+      var preferGsmArena=!!gsmarenaSlugs[sourceModel] || !!familyGsmSlug;
       var gsmSrc='https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-'+gsmSlug+'.jpg';
       var src=preferGsmArena ? gsmSrc : (backImages[sourceModel] || rightCrop || gsmSrc);
       var isOfficial=!!backImages[sourceModel] && !rightCrop && !preferGsmArena;
