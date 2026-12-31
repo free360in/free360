@@ -2003,6 +2003,8 @@ function fillCheckoutAddress(address) {
 function closeCheckoutAddressMenus() {
   document.querySelectorAll('[data-address-menu]').forEach(menu => {
     menu.hidden = true;
+    const row = menu.closest('[data-checkout-address-row]');
+    if (row) row.style.zIndex = '0';
   });
 }
 
@@ -2040,6 +2042,7 @@ function showAddressActionPanel(address, mode) {
     const message = $('#checkoutMessage');
     if (message) message.textContent = 'Edit your delivery address and save the changes.';
     panel.hidden = true;
+    document.getElementById('newAddressFields')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
   }
 }
 
@@ -2107,7 +2110,8 @@ function renderCheckoutAddresses() {
   box.hidden = false;
   checkoutAddresses.forEach(address => {
     const row = document.createElement('div');
-    row.style.cssText = 'position:relative;display:block;margin:8px 0';
+    row.dataset.checkoutAddressRow = '1';
+    row.style.cssText = 'position:relative;display:block;margin:8px 0;z-index:0';
 
     const selectButton = document.createElement('button');
     selectButton.type = 'button';
@@ -2132,7 +2136,7 @@ function renderCheckoutAddresses() {
     });
 
     const menuWrap = document.createElement('div');
-    menuWrap.style.cssText = 'position:absolute;right:10px;top:50%;transform:translateY(-50%);z-index:2';
+    menuWrap.style.cssText = 'position:absolute;right:10px;top:50%;transform:translateY(-50%);z-index:100';
     const menuButton = document.createElement('button');
     menuButton.type = 'button';
     menuButton.textContent = '⋯';
@@ -2141,13 +2145,14 @@ function renderCheckoutAddresses() {
     const menu = document.createElement('div');
     menu.hidden = true;
     menu.dataset.addressMenu = '1';
-    menu.style.cssText = 'position:absolute;right:0;top:48px;z-index:3;width:210px;padding:6px;border:1px solid #ead8d0;border-radius:12px;background:#fff;box-shadow:0 12px 28px rgba(22,22,22,.16)';
+    menu.style.cssText = 'position:absolute;right:0;bottom:48px;top:auto;z-index:1000;width:210px;padding:6px;border:1px solid #ead8d0;border-radius:12px;background:#fff;box-shadow:0 12px 28px rgba(22,22,22,.16);pointer-events:auto';
 
     const mobileAction = document.createElement('button');
     mobileAction.type = 'button';
     mobileAction.textContent = 'Update mobile number';
-    mobileAction.style.cssText = 'display:block;width:100%;padding:10px;border:0;border-radius:8px;background:#fff;text-align:left;color:#171717;cursor:pointer';
+    mobileAction.style.cssText = 'display:block;width:100%;padding:10px;border:0;border-radius:8px;background:#fff;text-align:left;color:#171717;cursor:pointer;position:relative;z-index:1001;pointer-events:auto';
     mobileAction.addEventListener('click', event => {
+      event.preventDefault();
       event.stopPropagation();
       selectedCheckoutAddressId = String(address.id || '');
       showAddressActionPanel(address, 'mobile');
@@ -2156,8 +2161,9 @@ function renderCheckoutAddresses() {
     const addressAction = document.createElement('button');
     addressAction.type = 'button';
     addressAction.textContent = 'Update delivery address';
-    addressAction.style.cssText = 'display:block;width:100%;padding:10px;border:0;border-radius:8px;background:#fff;text-align:left;color:#171717;cursor:pointer';
+    addressAction.style.cssText = 'display:block;width:100%;padding:10px;border:0;border-radius:8px;background:#fff;text-align:left;color:#171717;cursor:pointer;position:relative;z-index:1001;pointer-events:auto';
     addressAction.addEventListener('click', event => {
+      event.preventDefault();
       event.stopPropagation();
       selectedCheckoutAddressId = String(address.id || '');
       showAddressActionPanel(address, 'address');
@@ -2165,10 +2171,15 @@ function renderCheckoutAddresses() {
 
     menu.append(mobileAction, addressAction);
     menuButton.addEventListener('click', event => {
+      event.preventDefault();
       event.stopPropagation();
       const shouldOpen = menu.hidden;
       closeCheckoutAddressMenus();
       menu.hidden = !shouldOpen;
+      row.style.zIndex = shouldOpen ? '50' : '0';
+    });
+    menu.addEventListener('click', event => {
+      event.stopPropagation();
     });
     menuWrap.append(menuButton, menu);
     row.append(selectButton, menuWrap);
