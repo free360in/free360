@@ -111,7 +111,7 @@
       var rightCrop=rightCropImages[model];
       var familyKey=/^J/.test(model) ? 'J' : (/^A/.test(model) ? 'A' : '');
       var src=backImages[model] || rightCrop || (familyKey ? familyBackImages[familyKey] : ('https://fdn2.gsmarena.com/vv/pics/samsung/samsung-galaxy-'+imageSlug(model)+'.jpg'));
-      var isOfficial=!!backImages[model] || !!familyKey;
+      var isOfficial=!!backImages[model] || (familyKey==='A' && !rightCrop);
       var cropClass=rightCrop ? 'samsung-model-image-crop samsung-model-image-crop-right' : 'samsung-model-image-crop';
       var image=isOfficial ? '<img class="samsung-model-image samsung-model-image-direct" src="'+src+'" alt="Back view of '+modelName(model)+'" loading="lazy">' : '<div class="'+cropClass+'"><img class="samsung-model-image" src="'+src+'" alt="Back view of '+modelName(model)+'" loading="lazy"></div>';
       return '<div class="phone-back-stage">'+image+'<div class="phone-back-fallback" aria-hidden="true">'+fallbackVisual()+'</div></div>';
