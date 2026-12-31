@@ -378,25 +378,33 @@
   }
   ensureCheckoutRouteShell();
 var scripts=[];
-      scripts.push(loadScriptOnce('/free360-store-ui.js?v=cart-open-3'));
-      if(/[?&]checkout=1(?:&|$)/.test(location.search)){
-        scripts.push(loadScriptOnce('/shopfront-store.js?v=checkout-payment-fix-4'));
-      }
-      scripts.push(loadScriptOnce('/profile-menu.js?v=global-5'));
-      scripts.push(loadScriptOnce('/category-search.js?v=global-2'));
-      scripts.push(loadScriptOnce('/brand-case-flow.js?v=cases-flow-3'));
-      scripts.push(loadScriptOnce('/website-chat.js?v=chat-1'));
-      return Promise.all(scripts).then(function(result){
-        if(/[?&]checkout=1(?:&|$)/.test(location.search)){
+      scripts.push(loadScriptOnce('/free360-store-ui.js?v=cart-open-3').catch(function(error){ console.warn('[FREE360 store UI]', error); }));
+      var checkoutMode=/[?&]checkout=1(?:&|$)/.test(location.search);
+      var checkoutStorePromise=checkoutMode
+        ? loadScriptOnce('/shopfront-store.js?v=checkout-payment-fix-5')
+        : Promise.resolve();
+      if(checkoutMode){
+        checkoutStorePromise.then(function(){
           var checkoutStart=typeof window.free360OpenCheckout==='function'
             ? window.free360OpenCheckout()
             : (document.getElementById('checkout') && document.getElementById('checkout').click());
-          Promise.resolve(checkoutStart).finally(function(){
+          return Promise.resolve(checkoutStart).finally(function(){
             if(typeof window.free360FinishCheckoutRoute==='function'){
               window.free360FinishCheckoutRoute();
             }
           });
-        }
+        }).catch(function(error){
+          console.error('[FREE360 checkout]', error);
+          if(typeof window.free360FinishCheckoutRoute==='function'){
+            window.free360FinishCheckoutRoute();
+          }
+        });
+      }
+      scripts.push(loadScriptOnce('/profile-menu.js?v=global-5').catch(function(error){ console.warn('[FREE360 profile]', error); }));
+      scripts.push(loadScriptOnce('/category-search.js?v=global-2').catch(function(error){ console.warn('[FREE360 search]', error); }));
+      scripts.push(loadScriptOnce('/brand-case-flow.js?v=cases-flow-3').catch(function(error){ console.warn('[FREE360 brands]', error); }));
+      scripts.push(loadScriptOnce('/website-chat.js?v=chat-1').catch(function(error){ console.warn('[FREE360 chat]', error); }));
+      return Promise.all(scripts).then(function(result){
         resetNonHomeScroll();
         return result;
       });
