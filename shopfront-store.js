@@ -2048,13 +2048,20 @@ function renderCheckoutAddresses() {
   if (preferredButton) preferredButton.click();
 }
 
+function fetchCheckoutWithTimeout(url, options = {}, timeout = 8000) {
+  const controller = new AbortController();
+  const timer = window.setTimeout(() => controller.abort(), timeout);
+  return fetch(url, { ...options, signal: controller.signal })
+    .finally(() => window.clearTimeout(timer));
+}
+
 async function loadCheckoutAddresses() {
   const box = $('#savedAddressBox');
   if (box) box.hidden = true;
   setNewAddressFieldsVisible(true);
 
   try {
-    const response = await fetch('/api/auth/addresses', {
+    const response = await fetchCheckoutWithTimeout('/api/auth/addresses', {
       method: 'GET',
       credentials: 'same-origin',
       cache: 'no-store',
@@ -2146,7 +2153,7 @@ async function openCheckout() {
   }
 
   try {
-    const response = await fetch('/api/auth/me', {
+    const response = await fetchCheckoutWithTimeout('/api/auth/me', {
       method: 'GET',
       credentials: 'same-origin',
       cache: 'no-store',
@@ -2155,6 +2162,7 @@ async function openCheckout() {
     session = await response.json().catch(() => ({}));
     const loggedIn = response.ok && session.authenticated !== false && session.user;
     if (!loggedIn) {
+      finishCheckoutRoute();
       window.location.href = '/login.html?next=checkout';
       return;
     }
@@ -2165,29 +2173,30 @@ async function openCheckout() {
   }
 
   const user = session.user;
-  const nameInput = $('#checkoutForm input[name="name"]');
-  const emailInput = $('#checkoutForm input[name="email"]');
-  const phoneInput = $('#checkoutForm input[name="phone"]');
+  setCheckoutFieldValue('name', user.fullName || user.name || '');
+  setCheckoutFieldValue('email', user.email || '');
+  setCheckoutFieldValue(
+    'phone',
+    String(user.phone || '').replace(/^(\+91|91)/, '').replace(/\D/g, '').slice(-10)
+  );
 
-  if (nameInput) nameInput.value = user.fullName || user.name || '';
-  if (emailInput) emailInput.value = user.email || '';
-  if (phoneInput) {
-    phoneInput.value = String(user.phone || '')
-      .replace(/^(\+91|91)/, '')
-      .replace(/\D/g, '')
-      .slice(-10);
+  if (!checkoutModal) {
+    finishCheckoutRoute();
+    return;
   }
-
-  if (!checkoutModal) return;
-
-  await loadCheckoutAddresses();
 
   closeCart();
   finishCheckoutRoute();
   checkoutModal.hidden = false;
   checkoutModal.setAttribute('aria-hidden', 'false');
+  if (!verificationPending) setCheckoutMessage('Loading saved addresses...');
 
-  if (!verificationPending) setCheckoutMessage('');
+  loadCheckoutAddresses().then(() => {
+    if (!verificationPending && !checkoutAddresses.length) {
+      setCheckoutMessage('');
+    }
+  });
+
   syncBodyScroll();
 }
 
