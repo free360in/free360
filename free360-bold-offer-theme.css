@@ -1234,3 +1234,14 @@ body.free360-bold-theme .site-header .nav-actions #cartBtn .cart-count {
   body.free360-bold-theme .site-header .brand-text-link .brand-wordmark { font-size: 1.2rem !important; }
   body.free360-bold-theme .site-header .brand-text-link .brand-tagline { font-size: .56rem !important; }
 }
+
+
+/* FREE360 wordmark: no gap, FREE dark and 360 coral. */
+body.free360-bold-theme .brand-wordmark-free,
+body.free360-bold-theme .f360r-footer-brand .brand-wordmark-free { color:#17181d !important; }
+body.free360-bold-theme .brand-wordmark-360,
+body.free360-bold-theme .f360r-footer-brand .brand-wordmark-360 { color:#ff6245 !important; }
+body.free360-bold-theme .f360r-footer-brand { text-decoration:none !important; white-space:nowrap; }
+body.free360-bold-theme .f360r-footer-brand .brand-wordmark-free,
+body.free360-bold-theme .f360r-footer-brand .brand-wordmark-360 { font-family:"Sora","DM Sans",system-ui,sans-serif !important; font-weight:800 !important; letter-spacing:-.045em !important; }
+body.free360-bold-theme .f360r-footer-brand { font-size:clamp(1.05rem,2vw,1.45rem) !important; line-height:1 !important; }
