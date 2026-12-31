@@ -87,6 +87,33 @@
     }
   
     header[data-free360-shared-header]{border-bottom:0!important}
+
+    /* Samsung visual model-page composition */
+    .samsung-logo-wrap{background:#1428a0!important;display:grid;place-items:center;overflow:hidden}
+    .samsung-logo-wordmark{color:#fff;font-family:Arial,Helvetica,sans-serif;font-weight:900;font-size:18px;letter-spacing:.06em;line-height:1;white-space:nowrap}
+    .samsung-model-hero{box-shadow:0 10px 28px rgba(18,55,105,.08)}
+    .samsung-search{min-height:54px;border-color:#abc7e9;box-shadow:0 5px 14px rgba(28,78,135,.08)}
+    .samsung-search span{color:#173e72}
+    .samsung-search input{font-size:16px}
+    .samsung-search button{background:#ff650d;border-radius:11px;padding:12px 20px}
+    .samsung-model-hero section[aria-labelledby="popular-samsung-title"]{background:#eaf5ff;border-radius:18px;padding:18px 14px 14px;margin-left:-14px;margin-right:-14px}
+    .samsung-model-hero section[aria-labelledby="popular-samsung-title"] .samsung-section-heading h2{font-size:22px}
+    .samsung-popular-card{min-width:168px;border-color:#d7e6f7;border-radius:13px;text-align:center;box-shadow:0 5px 12px rgba(34,73,119,.08);padding:10px}
+    .samsung-popular-card:before{content:"";display:block;width:46px;height:68px;margin:0 auto 9px;border-radius:8px;background:linear-gradient(145deg,#dce7f4,#768ba8);border:3px solid #fff;box-shadow:0 4px 8px rgba(24,54,91,.2)}
+    .samsung-popular-card strong{font-size:14px}
+    .samsung-model-hero section[aria-labelledby="browse-series-title"]{padding-top:18px}
+    .samsung-series-button{padding:10px 16px;border-color:#b9d1ed}
+    .samsung-series-button.active,.samsung-series-button:hover{background:#ff650d;border-color:#ff650d}
+    @media (max-width:760px){
+      .samsung-logo-wordmark{font-size:12px;letter-spacing:.045em}
+      .samsung-search{min-height:48px}
+      .samsung-search input{font-size:14px}
+      .samsung-model-hero section[aria-labelledby="popular-samsung-title"]{margin-left:-14px;margin-right:-14px;padding:14px 10px 10px}
+      .samsung-model-hero section[aria-labelledby="popular-samsung-title"] .samsung-section-heading h2{font-size:18px}
+      .samsung-popular-card{min-width:142px}
+      .samsung-popular-card:before{width:38px;height:56px}
+    }
+
 </style>
 </head>
 <body class="free360-bold-theme free360-samsung-model-page">
@@ -94,7 +121,7 @@
     <div class="samsung-model-shell">
       <section class="samsung-model-hero" aria-labelledby="samsung-page-title">
         <div class="samsung-brand-lockup">
-          <span class="samsung-logo-wrap"><img src="https://cdn.simpleicons.org/samsung/17345f" alt="Samsung logo"></span>
+          <span class="samsung-logo-wrap" aria-label="Samsung"><span class="samsung-logo-wordmark">SAMSUNG</span></span>
           <span class="samsung-brand-divider" aria-hidden="true"></span>
           <div>
             <h1 id="samsung-page-title">Samsung Phone Cases, Covers &amp; Accessories</h1>
