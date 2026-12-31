@@ -3120,6 +3120,30 @@ function showThankYou(
 // RAZORPAY CHECKOUT
 // =========================================
 
+function loadRazorpaySdk() {
+  if (window.Razorpay) return Promise.resolve(true);
+  const existing = document.querySelector('script[data-free360-razorpay]');
+  if (existing) {
+    return new Promise(resolve => {
+      const finish = () => resolve(Boolean(window.Razorpay));
+      existing.addEventListener('load', finish, { once: true });
+      existing.addEventListener('error', finish, { once: true });
+      window.setTimeout(finish, 8000);
+    });
+  }
+  return new Promise(resolve => {
+    const script = document.createElement('script');
+    script.src = 'https://checkout.razorpay.com/v1/checkout.js';
+    script.async = true;
+    script.dataset.free360Razorpay = '1';
+    const finish = () => resolve(Boolean(window.Razorpay));
+    script.addEventListener('load', finish, { once: true });
+    script.addEventListener('error', finish, { once: true });
+    window.setTimeout(finish, 8000);
+    document.head.appendChild(script);
+  });
+}
+
 checkoutForm?.addEventListener(
   'submit',
   async event => {
@@ -3142,10 +3166,10 @@ checkoutForm?.addEventListener(
 
     }
 
-    if (!window.Razorpay) {
+    if (!await loadRazorpaySdk()) {
 
       setCheckoutMessage(
-        'Secure payment could not load. Please refresh the page.',
+        'Payment service could not load. Please try again.',
         'error'
       );
 
