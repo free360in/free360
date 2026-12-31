@@ -1,6 +1,9 @@
 (function(){
 'use strict';
 
+if (window.__FREE360_SHOPFRONT_STORE_LOADED__) return;
+window.__FREE360_SHOPFRONT_STORE_LOADED__ = true;
+
 // =========================================
 // FREE360 SHOPFRONT STORE JAVASCRIPT
 // Functional cart, search, account and checkout logic
