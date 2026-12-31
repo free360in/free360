@@ -138,7 +138,7 @@
       var src=preferGsmArena ? gsmSrc : (backImages[sourceModel] || rightCrop || gsmSrc);
       var isOfficial=!!backImages[sourceModel] && !rightCrop && !preferGsmArena;
       var cropClass='samsung-model-image-crop samsung-model-image-crop-right';
-      var image=isOfficial ? '<img class="samsung-model-image samsung-model-image-direct" src="'+src+'"' alt="Back view of '+modelName(model)+'" loading="eager">' : '<div class="'+cropClass+'"><img class="samsung-model-image" src="'+src+'"' alt="Back view of '+modelName(model)+'" loading="eager"></div>';
+      var image=isOfficial ? '<img class="samsung-model-image samsung-model-image-direct" src="'+src+'" alt="Back view of '+modelName(model)+'" loading="eager">' : '<div class="'+cropClass+'"><img class="samsung-model-image" src="'+src+'" alt="Back view of '+modelName(model)+'" loading="eager"></div>';
       return '<div class="phone-back-stage">'+image+'<div class="phone-back-fallback" aria-hidden="true">'+fallbackVisual()+'</div></div>';
     }
     function card(seriesName, model){
