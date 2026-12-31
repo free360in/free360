@@ -386,18 +386,20 @@ var scripts=[];
       scripts.push(loadScriptOnce('/free360-store-ui.js?v=cart-open-3').catch(function(error){ console.warn('[FREE360 store UI]', error); }));
       var checkoutMode=/[?&]checkout=1(?:&|$)/.test(location.search);
       var checkoutStorePromise=checkoutMode
-        ? loadScriptOnce('/shopfront-store.js?v=checkout-payment-fix-6')
+        ? loadScriptOnce('/shopfront-store.js?v=checkout-payment-fix-7')
         : Promise.resolve();
       if(checkoutMode){
         checkoutStorePromise.then(function(){
-          var checkoutStart=typeof window.free360OpenCheckout==='function'
-            ? window.free360OpenCheckout()
-            : (document.getElementById('checkout') && document.getElementById('checkout').click());
-          return Promise.resolve(checkoutStart).finally(function(){
-            if(typeof window.free360FinishCheckoutRoute==='function'){
-              window.free360FinishCheckoutRoute();
-            }
-          });
+          window.setTimeout(function(){
+            var checkoutStart=typeof window.free360OpenCheckout==='function'
+              ? window.free360OpenCheckout()
+              : (document.getElementById('checkout') && document.getElementById('checkout').click());
+            Promise.resolve(checkoutStart).finally(function(){
+              if(typeof window.free360FinishCheckoutRoute==='function'){
+                window.free360FinishCheckoutRoute();
+              }
+            });
+          }, 0);
         }).catch(function(error){
           console.error('[FREE360 checkout]', error);
           if(typeof window.free360FinishCheckoutRoute==='function'){
