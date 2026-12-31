@@ -679,3 +679,14 @@ body.free360-shared-page .site-header .nav-actions #cartBtn .cart-count {
     height: 20px;
   }
 }
+
+
+/* Final left-edge spacing correction for shared header. */
+body.free360-shared-page .site-header .shell {
+  padding-inline: clamp(10px, 2vw, 24px);
+}
+@media (max-width: 639px) {
+  body.free360-shared-page .site-header .shell {
+    padding-inline: 8px;
+  }
+}
