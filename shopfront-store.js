@@ -1988,6 +1988,98 @@ function fillCheckoutAddress(address) {
   if (message) message.textContent = 'Saved delivery address selected.';
 }
 
+function closeCheckoutAddressMenus() {
+  document.querySelectorAll('[data-address-menu]').forEach(menu => {
+    menu.hidden = true;
+  });
+}
+
+function showAddressActionPanel(address, mode) {
+  const panel = $('#addressActionPanel');
+  if (!panel || !address) return;
+
+  closeCheckoutAddressMenus();
+  panel.replaceChildren();
+  panel.hidden = false;
+  setNewAddressFieldsVisible(false);
+
+  const heading = document.createElement('strong');
+  heading.textContent = mode === 'mobile' ? 'Update mobile number' : 'Update delivery address';
+  heading.style.cssText = 'display:block;color:#171717;font-size:16px;margin-bottom:10px';
+
+  if (mode === 'mobile') {
+    const input = document.createElement('input');
+    input.id = 'checkoutMobileEditInput';
+    input.inputMode = 'numeric';
+    input.maxLength = 10;
+    input.placeholder = 'Enter mobile number';
+    input.value = String(address.phone || '').replace(/\D/g, '').slice(-10);
+    input.style.cssText = 'width:100%;box-sizing:border-box;padding:13px 14px;border:1px solid #ead8d0;border-radius:12px;background:#fff';
+    const save = document.createElement('button');
+    save.type = 'button';
+    save.id = 'saveCheckoutMobileEdit';
+    save.textContent = 'Save mobile number';
+    save.style.cssText = 'width:100%;margin-top:10px;padding:12px;border:0;border-radius:12px;background:#ff6245;color:#fff;font-weight:800;cursor:pointer';
+    panel.append(heading, input, save);
+  } else {
+    selectedCheckoutAddressId = String(address.id || '');
+    fillCheckoutAddress(address);
+    setNewAddressFieldsVisible(true);
+    const message = $('#checkoutMessage');
+    if (message) message.textContent = 'Edit your delivery address and save the changes.';
+    panel.hidden = true;
+  }
+}
+
+async function saveEditedCheckoutMobile() {
+  const addressId = selectedCheckoutAddressId;
+  const input = $('#checkoutMobileEditInput');
+  if (!addressId || !input) return;
+
+  const phone = input.value.replace(/\D/g, '');
+  if (!/^[6-9]\d{9}$/.test(phone)) {
+    const message = $('#checkoutMessage');
+    if (message) message.textContent = 'Enter a valid 10-digit mobile number.';
+    return;
+  }
+
+  const current = checkoutAddresses.find(address => String(address.id) === String(addressId)) || {};
+  const button = $('#saveCheckoutMobileEdit');
+  if (button) button.disabled = true;
+
+  try {
+    const response = await fetch('/api/auth/addresses', {
+      method: 'POST',
+      credentials: 'same-origin',
+      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify({
+        action: 'update',
+        addressId,
+        fullName: current.fullName || current.name || '',
+        phone,
+        houseFlat: current.houseFlat || '',
+        area: current.area || '',
+        landmark: current.landmark || '',
+        city: current.city || '',
+        state: current.state || '',
+        pincode: current.pincode || '',
+        isDefault: current.isDefault === true
+      })
+    });
+    const data = await response.json().catch(() => ({}));
+    if (!response.ok) throw new Error(data.error || 'Mobile number could not be updated.');
+
+    await loadCheckoutAddresses();
+    const message = $('#checkoutMessage');
+    if (message) message.textContent = 'Mobile number updated successfully.';
+  } catch (error) {
+    const message = $('#checkoutMessage');
+    if (message) message.textContent = error.message || 'Mobile number could not be updated.';
+  } finally {
+    if (button) button.disabled = false;
+  }
+}
+
 function renderCheckoutAddresses() {
   const box = $('#savedAddressBox');
   const list = $('#savedAddressList');
@@ -2003,7 +2095,7 @@ function renderCheckoutAddresses() {
   box.hidden = false;
   checkoutAddresses.forEach(address => {
     const row = document.createElement('div');
-    row.style.cssText = 'display:flex;gap:8px;align-items:stretch;margin:8px 0';
+    row.style.cssText = 'position:relative;display:flex;gap:8px;align-items:stretch;margin:8px 0';
 
     const selectButton = document.createElement('button');
     selectButton.type = 'button';
@@ -2018,6 +2110,7 @@ function renderCheckoutAddresses() {
     selectButton.append(title, detail);
 
     selectButton.addEventListener('click', () => {
+      closeCheckoutAddressMenus();
       selectedCheckoutAddressId = String(address.id || '');
       list.querySelectorAll('[data-address-id]').forEach(item => {
         item.style.borderColor = item === selectButton ? '#ff6245' : '#ead8d0';
@@ -2026,33 +2119,53 @@ function renderCheckoutAddresses() {
       fillCheckoutAddress(address);
     });
 
-    const editButton = document.createElement('button');
-    editButton.type = 'button';
-    editButton.textContent = 'Edit';
-    editButton.style.cssText = 'padding:0 14px;border:1px solid #ff6245;border-radius:12px;background:#fff;color:#d23e28;font-weight:800;cursor:pointer';
-    editButton.addEventListener('click', event => {
+    const menuWrap = document.createElement('div');
+    menuWrap.style.cssText = 'position:relative;flex:0 0 42px';
+    const menuButton = document.createElement('button');
+    menuButton.type = 'button';
+    menuButton.textContent = '⋯';
+    menuButton.setAttribute('aria-label', 'Address options');
+    menuButton.style.cssText = 'width:42px;height:42px;border:1px solid #ead8d0;border-radius:12px;background:#fff;color:#171717;font-size:22px;line-height:1;cursor:pointer';
+    const menu = document.createElement('div');
+    menu.hidden = true;
+    menu.dataset.addressMenu = '1';
+    menu.style.cssText = 'position:absolute;right:0;top:48px;z-index:3;width:210px;padding:6px;border:1px solid #ead8d0;border-radius:12px;background:#fff;box-shadow:0 12px 28px rgba(22,22,22,.16)';
+
+    const mobileAction = document.createElement('button');
+    mobileAction.type = 'button';
+    mobileAction.textContent = 'Update mobile number';
+    mobileAction.style.cssText = 'display:block;width:100%;padding:10px;border:0;border-radius:8px;background:#fff;text-align:left;color:#171717;cursor:pointer';
+    mobileAction.addEventListener('click', event => {
       event.stopPropagation();
       selectedCheckoutAddressId = String(address.id || '');
-      fillCheckoutAddress(address);
-      setNewAddressFieldsVisible(true);
-      const message = $('#checkoutMessage');
-      if (message) message.textContent = 'Edit your saved address and save the changes.';
+      showAddressActionPanel(address, 'mobile');
     });
 
-    row.append(selectButton, editButton);
+    const addressAction = document.createElement('button');
+    addressAction.type = 'button';
+    addressAction.textContent = 'Update delivery address';
+    addressAction.style.cssText = 'display:block;width:100%;padding:10px;border:0;border-radius:8px;background:#fff;text-align:left;color:#171717;cursor:pointer';
+    addressAction.addEventListener('click', event => {
+      event.stopPropagation();
+      selectedCheckoutAddressId = String(address.id || '');
+      showAddressActionPanel(address, 'address');
+    });
+
+    menu.append(mobileAction, addressAction);
+    menuButton.addEventListener('click', event => {
+      event.stopPropagation();
+      const shouldOpen = menu.hidden;
+      closeCheckoutAddressMenus();
+      menu.hidden = !shouldOpen;
+    });
+    menuWrap.append(menuButton, menu);
+    row.append(selectButton, menuWrap);
     list.append(row);
   });
 
   const preferred = checkoutAddresses.find(address => address.isDefault) || checkoutAddresses[0];
   const preferredButton = list.querySelector(`[data-address-id="${String(preferred.id || '')}"]`);
   if (preferredButton) preferredButton.click();
-}
-
-function fetchCheckoutWithTimeout(url, options = {}, timeout = 8000) {
-  const controller = new AbortController();
-  const timer = window.setTimeout(() => controller.abort(), timeout);
-  return fetch(url, { ...options, signal: controller.signal })
-    .finally(() => window.clearTimeout(timer));
 }
 
 async function loadCheckoutAddresses() {
@@ -2139,8 +2252,16 @@ document.addEventListener('input', event => {
 });
 
 document.addEventListener('click', event => {
-  if (event.target.closest('#addNewAddress')) clearNewAddressFields();
+  if (event.target.closest('#addNewAddress')) {
+    closeCheckoutAddressMenus();
+    $('#addressActionPanel').hidden = true;
+    clearNewAddressFields();
+  }
   if (event.target.closest('#saveAddressEdit')) saveEditedCheckoutAddress();
+  if (event.target.closest('#saveCheckoutMobileEdit')) saveEditedCheckoutMobile();
+  if (!event.target.closest('[data-address-menu]') && !event.target.closest('[aria-label="Address options"]')) {
+    closeCheckoutAddressMenus();
+  }
 });
 
 async function openCheckout() {
