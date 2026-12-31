@@ -25,7 +25,8 @@
     .samsung-model-shell{width:100%;max-width:none;margin:0}
     .samsung-breadcrumb{position:absolute;top:8px;left:12px;font-size:12px;color:#7a8797;margin:0;padding:0}.samsung-breadcrumb a{color:#7a8797;text-decoration:none}.samsung-breadcrumb strong{color:var(--samsung-blue)}
         .samsung-model-hero{position:relative;background:#fff;border:1px solid var(--samsung-line);border-radius:24px;padding:8px clamp(14px,4vw,42px) clamp(22px,4vw,42px);box-shadow:0 14px 38px rgba(30,51,80,.07)}
-    .samsung-brand-lockup{display:flex;align-items:center;gap:15px}
+    .samsung-brand-lockup{display:flex;flex-direction:row;align-items:center;gap:15px}
+    .samsung-brand-lockup > div{min-width:0}
     .samsung-brand-divider{width:1px;height:64px;background:#ff6245;flex:0 0 1px}
     .samsung-logo-wrap{width:84px;height:64px;border-radius:12px;background:#1428a0;display:grid;place-items:center;flex:0 0 auto}
     .samsung-logo-wrap img{width:60px;height:60px;object-fit:contain;filter:brightness(0) invert(1);transform:scale(1.18)}
@@ -73,6 +74,7 @@
     @media (max-width:760px){
       .samsung-model-page{padding:2px 4px 44px!important}
       .samsung-model-hero{border-radius:18px;padding:8px 14px 20px}
+      .samsung-brand-lockup{flex-direction:row;align-items:center;gap:15px}
       .samsung-logo-wrap{width:60px;height:50px;border-radius:10px}.samsung-logo-wrap img{width:48px;height:38px;transform:scale(1.18)}
       .samsung-search button{display:none}
       .samsung-model-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
