@@ -378,6 +378,13 @@
   }
   ensureCheckoutRouteShell();
   if(checkoutRoutePending){
+    var checkoutShell=document.getElementById('checkoutModal');
+    if(checkoutShell){
+      checkoutShell.hidden=false;
+      checkoutShell.setAttribute('aria-hidden','false');
+    }
+  }
+  if(checkoutRoutePending){
     window.setTimeout(function(){
       if(typeof window.free360FinishCheckoutRoute==='function') window.free360FinishCheckoutRoute();
     },5000);
