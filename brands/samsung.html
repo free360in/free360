@@ -295,8 +295,14 @@
       var picsSrc='https://fdn2.gsmarena.com/vv/pics/samsung/samsung-galaxy-'+gsmSlug+'-1.jpg';
       var src=articleImages[sourceModel] || (preferGsmArena ? gsmSrc : (backImages[sourceModel] || rightCrop || gsmSrc));
       if(src && usedImageSources[src]){
-        if(!usedImageSources[gsmSrc] && gsmSrc!==src){src=gsmSrc;picsSrc='https://fdn2.gsmarena.com/vv/pics/samsung/samsung-galaxy-'+gsmSlug+'-1.jpg';}
-        else{src='';}
+        if(!usedImageSources[gsmSrc] && gsmSrc!==src){
+          src=gsmSrc;
+          picsSrc='https://fdn2.gsmarena.com/vv/pics/samsung/samsung-galaxy-'+gsmSlug+'-1.jpg';
+        } else {
+          // Never blank a card when a source is shared or unavailable. Keep a visible phone image.
+          src=backImages[sourceModel] || (familyBackImages[familyKey] || gsmSrc);
+          picsSrc='https://fdn2.gsmarena.com/vv/pics/samsung/samsung-galaxy-'+gsmSlug+'-1.jpg';
+        }
       }
       if(src){usedImageSources[src]=sourceModel;}
       var isOfficial=!!src && !!backImages[sourceModel] && !rightCrop && !preferGsmArena;
