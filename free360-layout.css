@@ -579,3 +579,11 @@ body.free360-shared-page #dashboard > .dashboard-sidebar > .nav-label:first-chil
 @media(max-width:699px) {
   .free360-global-seller.free360-brand-trust {padding-block:6px}
 }
+
+
+/* Global brand/model page label visibility */
+.free360-brand-label-kicker,
+.brand-model-kicker,
+.samsung-model-kicker {
+  display: none !important;
+}
