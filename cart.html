@@ -201,6 +201,7 @@ html body.cart-page .cart-action-buttons .btn-ghost {
   </main>
   <footer class="site-footer"><div class="shell">© 2026 FREE360. All rights reserved.</div></footer>
   <script>
+  (() => {
     const CART_KEY = "free360_cart";
     const MAX_QTY = 5;
     const itemsNode = document.getElementById("cartPageItems");
@@ -274,6 +275,7 @@ html body.cart-page .cart-action-buttons .btn-ghost {
     renderCartPage();
     window.addEventListener("storage", renderCartPage);
     window.addEventListener("free360-cart-updated", renderCartPage);
+  })();
   </script>
 </body>
 </html>
