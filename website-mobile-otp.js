@@ -42,11 +42,11 @@
     style.textContent = [
       ".website-mobile-otp-dialog{width:min(calc(100% - 32px),520px);max-width:520px;padding:0;border:0;border-radius:24px;background:transparent;color:#18222d;box-shadow:0 24px 70px rgba(10,25,38,.28);}",
       ".website-mobile-otp-dialog::backdrop{background:rgba(7,18,28,.68);backdrop-filter:blur(3px);}",
-      ".website-mobile-otp-card{position:relative;display:grid;gap:18px;padding:30px 26px 26px;border:1px solid #e3ded4;border-radius:24px;background:#fff;color:#18222d;font-family:"DM Sans",var(--ff-body,Arial,sans-serif);}",
+      ".website-mobile-otp-card{position:relative;display:grid;gap:18px;padding:30px 26px 26px;border:1px solid #e3ded4;border-radius:24px;background:#fff;color:#18222d;font-family:\"DM Sans\",var(--ff-body,Arial,sans-serif);}",
       ".website-mobile-otp-close{position:absolute;top:14px;right:16px;width:36px;height:36px;border:0;border-radius:50%;background:transparent;color:#6c625d;font-size:28px;line-height:1;cursor:pointer;}",
       ".website-mobile-otp-close:hover{background:#f0eee9;color:#18222d;}",
       ".website-mobile-otp-kicker{margin:0;color:#d23e28;font:700 .72rem/1.2 var(--ff-mono,monospace);letter-spacing:.12em;text-transform:uppercase;}",
-      ".website-mobile-otp-card h2{margin:0;color:#161616;font:800 clamp(1.55rem,5vw,2rem)/1.08 "Bricolage Grotesque",var(--ff-display,Arial,sans-serif);letter-spacing:-.045em;}",
+      ".website-mobile-otp-card h2{margin:0;color:#161616;font:800 clamp(1.55rem,5vw,2rem)/1.08 \"Bricolage Grotesque\",var(--ff-display,Arial,sans-serif);letter-spacing:-.045em;}",
       ".website-mobile-otp-copy{margin:0;color:#6c625d;font-size:.95rem;line-height:1.5;}",
       ".website-mobile-otp-phone{display:flex;align-items:center;gap:10px;padding:13px 15px;border:1px solid #e3ded4;border-radius:14px;background:#fff3eb;color:#161616;font-weight:700;letter-spacing:.04em;}",
       ".website-mobile-otp-phone span:first-child{color:#d23e28;}",
