@@ -690,3 +690,14 @@ body.free360-shared-page .site-header .shell {
     padding-inline: 8px;
   }
 }
+
+
+/* Shared FREE360 wordmark colors for header and footer. */
+body.free360-shared-page .brand-wordmark-free,
+body.free360-shared-page .f360r-footer-brand .brand-wordmark-free { color:#17181d; }
+body.free360-shared-page .brand-wordmark-360,
+body.free360-shared-page .f360r-footer-brand .brand-wordmark-360 { color:#ff6245; }
+body.free360-shared-page .f360r-footer-brand { text-decoration:none; white-space:nowrap; }
+body.free360-shared-page .f360r-footer-brand .brand-wordmark-free,
+body.free360-shared-page .f360r-footer-brand .brand-wordmark-360 { font-family:"Sora","DM Sans",system-ui,sans-serif; font-weight:800; letter-spacing:-.045em; }
+body.free360-shared-page .f360r-footer-brand { font-size:clamp(1.05rem,2vw,1.45rem); line-height:1; }
