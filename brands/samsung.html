@@ -11,7 +11,7 @@
   <link rel="stylesheet" href="/free360-menu.css?v=bold-offer-v2">
   <link rel="stylesheet" href="/free360-layout.css?v=footer-wordmark-1">
   <link rel="stylesheet" href="/free360-bold-offer-theme.css?v=footer-wordmark-1">
-  <link rel="stylesheet" href="/brands/samsung.css?v=9">
+  <link rel="stylesheet" href="/brands/samsung.css?v=10">
   <script src="/free360-system.js?v=footer-wordmark-1" defer></script>
   <script src="/free360-menu-fix.js?v=1" defer></script>
 </head>
@@ -101,6 +101,11 @@
       "A04": "https://api.samsungmobilepress.com/file/30F239D99636262A0ACFE42BB95015D953679242031D39680BBC9CE2DA080B784D47822AC9AEBE1334D5CB5AA5CB1E98D586291A13B3750C98365DF3ACF712762E867AD86587DE450D6F46116DA24B2AFD89AD7C4AE63954EBF37A56AB111382170F0DDA0607CE2E564561AB419C0086B44DD55665DAAD154C09A79D0E55064A"
     });
     var rightCropImages = {"A9 Pro":"https://fdn2.gsmarena.com/vv/pics/samsung/samsung-galaxy-a9-pro.jpg"};
+    var gsmarenaSlugs = {
+      'A8':'a8-a530f', 'A8+':'a8-plus-a730f', 'A50':'a50-sm-a505f-ds',
+      'A14':'a14-4g', 'A16':'a16-5g', 'A32':'a32-5g', 'A33':'a33-5g',
+      'A52':'a52-4g', 'A72':'a72-4g', 'A73':'a73-5g'
+    };
     var imageAliases = {
       'A30 / A30s':'A30', 'A50 / A50s':'A50', 'A70 / A70s':'A70',
       'A06 / A06 5G':'A06', 'A16 / A16 5G':'A16', 'A17 5G / A27 5G':'A17 5G',
@@ -116,7 +121,8 @@
       var sourceModel=imageAliases[model] || model;
       var rightCrop=rightCropImages[sourceModel];
       var familyKey=/^J/.test(sourceModel) ? 'J' : (/^A/.test(sourceModel) ? 'A' : '');
-      var src=backImages[sourceModel] || rightCrop || ('https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-'+imageSlug(sourceModel)+'.jpg');
+      var gsmSlug=gsmarenaSlugs[sourceModel] || imageSlug(sourceModel);
+      var src=backImages[sourceModel] || rightCrop || ('https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-'+gsmSlug+'.jpg');
       var isOfficial=!!backImages[sourceModel] && !rightCrop;
       var cropClass='samsung-model-image-crop samsung-model-image-crop-right';
       var image=isOfficial ? '<img class="samsung-model-image samsung-model-image-direct" src="'+src+'" alt="Back view of '+modelName(model)+'" loading="eager">' : '<div class="'+cropClass+'"><img class="samsung-model-image" src="'+src+'" alt="Back view of '+modelName(model)+'" loading="eager"></div>';
