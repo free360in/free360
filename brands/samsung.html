@@ -11,15 +11,15 @@
   <link rel="stylesheet" href="/free360-menu.css?v=bold-offer-v2">
   <link rel="stylesheet" href="/free360-layout.css?v=footer-wordmark-1">
   <link rel="stylesheet" href="/free360-bold-offer-theme.css?v=footer-wordmark-1">
-  <link rel="stylesheet" href="/brands/samsung.css?v=24">
-  <script src="/free360-system.js?v=footer-wordmark-3" defer></script>
+  <link rel="stylesheet" href="/brands/samsung.css?v=1">
+  <script src="/free360-system.js?v=footer-wordmark-1" defer></script>
   <script src="/free360-menu-fix.js?v=1" defer></script>
 </head>
 <body class="free360-bold-theme samsung-model-page">
   <main id="main" class="samsung-model-main">
     <section class="samsung-intro" aria-labelledby="samsung-title">
       <div class="samsung-intro-row">
-        <img class="samsung-logo" src="https://cdn.simpleicons.org/samsung/ffffff" alt="Samsung logo">
+        <img class="samsung-logo" src="https://cdn.simpleicons.org/samsung/183b78" alt="Samsung logo">
         <span class="samsung-intro-line" aria-hidden="true"></span>
         <div>
           <h1 id="samsung-title">Samsung Phone Cases, Covers and Accessories</h1>
@@ -47,7 +47,7 @@
       'S Series': ['S20','S20+','S20 Ultra','S20 FE','S21','S21+','S21 Ultra','S21 FE','S22','S22+','S22 Ultra','S23','S23+','S23 Ultra','S23 FE','S24','S24+','S24 Ultra','S24 FE','S25','S25+','S25 Ultra','S25 Edge','S25 FE','S26','S26+','S26 Ultra','S26 FE'],
       'Note Series': ['Note20','Note20 Ultra'],
       'Z Series': ['Z Fold7','Z Fold8','Z Fold8 Ultra'],
-      'A Series': ['A6','A6+','A8','A8+','A9 Pro','A10','A10s','A20','A20s','A30 / A30s / A50 / A50s','A40','A70 / A70s','A80','A90','A01','A01 Core','A02','A02s','A03','A03s','A04','A04e','A04s','A05','A05s','A06 / A06 5G','A07','A08 LTE','A11','A12','A13','A14','A15','A16 / A16 5G','A17 5G / A27 5G','A18 5G','A21s','A22','A23','A24','A25','A26 5G','A31','A32','A33','A34','A35','A36 / A56','A37 5G','A51','A52 / A52 5G / A52s','A53','A54','A55','A57 5G','A71','A72','A73'],
+      'A Series': ['A6','A6+','A8','A8+','A9 Pro','A10','A10s','A20','A20s','A30','A30s','A40','A50','A50s','A70','A70s','A80','A90','A01','A01 Core','A02','A02s','A03','A03s','A04','A04e','A04s','A05','A05s','A06','A06 5G','A07','A08 LTE','A11','A12','A13','A14','A15','A16','A16 5G','A17 5G','A18 5G','A21s','A22','A23','A24','A25','A26 5G','A27 5G','A31','A32','A33','A34','A35','A36','A37 5G','A51','A52','A52 5G','A52s','A53','A54','A55','A56','A57 5G','A71','A72','A73'],
       'M Series': ['M01','M01s','M02','M02s','M04','M05','M06','M07','M08 LTE','M10','M11','M12','M13','M14','M16','M17 5G','M17e 5G','M20','M21','M21s','M23','M30','M30s','M31','M31s','M32','M33','M34','M35','M36','M47 5G','M51','M52','M53','M54','M55','M56','M62'],
       'F Series': ['F02s','F04','F05','F06','F07','F08 LTE','F12','F14','F15','F16','F22','F23','F34','F54','F55','F56','F62','F70 5G','F70e 5G'],
       'J Series': ['J2','J4','J4+','J6','J6+','J7','J7 Prime','J7 Pro','J7 Max','J8','J8+']
@@ -58,268 +58,30 @@
     var coming = document.getElementById('comingSoon');
     var comingTitle = document.getElementById('comingTitle');
     var total = Object.keys(series).reduce(function(n,key){return n+series[key].length},0);
-    function modelName(model){ return 'Samsung Galaxy ' + model; }
-    var backImages = {
-      "S20": "https://api.samsungmobilepress.com/file/2AB95A4BAAF8FB6F353932CCEEB73C4FAF9B973D0491AA20A7B49B5925F29E48CEB9CA5120BA27A140B742BBF8498A2A558DBC5E8F2AF7B633343D94C3A5184D4E52052D0BFEFB0672634732DFCD1B1142621DB9D6FA1A6F5A5E0FDBA738068D2E74CBF987049F902CEEAC27A4FA6CE0C9268BF942A637C7473DAD7FEC8B4709CD72EC6661B7E32BFB6C2E685CF675FC9B6C79564B8A7062F26AEBE900617928",
-      "S20+": "https://api.samsungmobilepress.com/file/0D9B48A22DBA1F99D625EDB565E1607BC88FD99846B6EEC0DBA3067A205D14A1F1D560DBBFC7BC965DE54CD79092504122892DE408FC8455C5A3083C6C9ECBC87B482AAECC0FF1E480B7F6F8D7C678306086B3268A03ECA1A1F9098DE2040B16C9B6FA93DF434905C71A82819ED15AC41EC66FC141CA3AC29C2EDEB0CAD8F02B33B9ABEB97E3A3A4E9DE0C8DE39FA1F46D452C68CE2AC1840E8156F52F498D17",
-      "S20 Ultra": "https://api.samsungmobilepress.com/file/55ED8972F0EE61EE0DE1C1DD775FB2D3943523F9FE7E280A86F8C98E77A6C0D78A971BA26BF5678DB22F6AD3865B1ADDDB68BC4992B6DC2683671B7331BB1D7F38BB7C8D71F2C810C26B79046DC91B75F44555152EE32E78E3E20C2157A069013DEA048297BD4507F71359D600D34BE3D04FDC89AC66A76BEE5A1A1CCA534A01265FD41ACABAF50B597D334FFE95CC49B64B84AC7EE7577F13A8D0A1D00EC51E",
-      "S20 FE": "https://api.samsungmobilepress.com/file/FC31AEDD2804506B42E19B350A4564CBBC9AFDD0B0CBDB4D3F68B14E33A77736D19C4EA8E053B5E92D5827E1F83C1030EAE8C6A45A3F6169E4BC425E5719CFBD2B6633AA9AD5CCB741760B86A8B37436E4576FB0F48E23D493DB057649C87E8E897B755397728430868EF3AAB8B830284E511AD92B81C54233BCA20CC3166636E6A8CECC0E61FF86AAAB35D681703D31D9C180BDD5A1AB224E3C11657BDFD2C0",
-      "S21": "https://api.samsungmobilepress.com/file/76324A99381EE71ACEC5ED55B73D0AA375B2D905BC16B0CFB9E756DFCF53D5CDE61B1717E7F74540BEC034AA92396156B89982C34AB259B018A39C8239521D635B285E9EFFF85530BC74FE41167676FC3B969662E2D6F6E601CEEA84D983BA2DBA8BA6280DCB2355870BD25A18ABA941E2F4BC365F6D344A4B5AA854654DAA0CFEDAF9D722B6E37546F23EFB3B3D6311",
-      "S21+": "https://api.samsungmobilepress.com/file/76324A99381EE71ACEC5ED55B73D0AA375B2D905BC16B0CFB9E756DFCF53D5CDE61B1717E7F74540BEC034AA92396156B89982C34AB259B018A39C8239521D635B285E9EFFF85530BC74FE41167676FC3B969662E2D6F6E601CEEA84D983BA2DBA8BA6280DCB2355870BD25A18ABA941E2F4BC365F6D344A4B5AA854654DAA0CFEDAF9D722B6E37546F23EFB3B3D6311",
-      "S21 Ultra": "https://api.samsungmobilepress.com/file/2D599D0A62B56BE2C6B2621F3AD161F2C7D12091ED11A7156168140A2E3DC1CE85903D23F0EC9C08CBC4CE8FE9103ACC68D169342C49A6124906D0985FBA03C0C5B81C168ABC0CBB0891EB98D897143EC7837E8A8488BD382A3EC7EDCB51D1863069F7A828D915765DFEDE3EDF17627E5A0D9929BB74CC4D8A86924EACC2F5CA62C84C5A93C4B829F0C00E80E2FD79C1C0336FA951B5D8882B33D7F9202B7C33",
-      "S21 FE": "https://api.samsungmobilepress.com/file/76324A99381EE71ACEC5ED55B73D0AA375B2D905BC16B0CFB9E756DFCF53D5CDE61B1717E7F74540BEC034AA92396156B89982C34AB259B018A39C8239521D635B285E9EFFF85530BC74FE41167676FC3B969662E2D6F6E601CEEA84D983BA2DBA8BA6280DCB2355870BD25A18ABA941E2F4BC365F6D344A4B5AA854654DAA0CFEDAF9D722B6E37546F23EFB3B3D6311",
-      "S22": "https://api.samsungmobilepress.com/file/C146611D49DB7455B9EF2361C33DCBC074CC856EF6F791C136BBF90606D59F27A2B7553AED7634F89E4F7D5BDC899DB531BED1B20FF49A4DBB02EC0FABED70F7E3D26767C242E15082E74E5050B8FF374BDC17FF9A30EA9B799D6D64327CDCF5E8B7D0D6DDB4887EE613FFF21269705555CC005253E662AE809945A7ECDA43342396B4585BE2D6948F1174C2BF575B61",
-      "S22+": "https://api.samsungmobilepress.com/file/9F752AD9894711CA00230E9AC216857F78AE0379C794416E72FCDF609C508A7757BF0506FA106E944C365DE0FB2FFBFC34392E57E42D0C7812482E65C63985230288F68DC93B30628D2691B2B36A40A11D83EF0825DD74A6907AC522817FEDE2EF24BBC8FB8F190425A6623DBD851A731F455929C5D1EE182FBFA94352DB67C49EDCB8BB7E85EA1F16B5A7941BDD3875",
-      "S22 Ultra": "https://api.samsungmobilepress.com/file/1F5F0B1B053C150EB80A9774AB475AF3E5914002E29248998B73F85D6030568E0C9396CCA44FAE5C9A6C4F47B1058C75D2FE18C33BBCE314F2260E7EF787077A77A1B44B448654AC7893152CD5439E20241F36B97AC6E12CFEE8E128A90C5D0F66A064415879D3CFFE4C64660A1FECAD7D5DD9466A8A16015476BD4F1EA3922ACEFE03DCA2B41E6083C253302175CD8D1EFCD28B56F7BB8D9B765642A846D8C628FDD1CE9C80E4026A1828C3A45D678C",
-      "S23": "https://api.samsungmobilepress.com/file/316E79F86695B0A36EE9D6C92A56C9201CA53916764E739342E5992A33F7117CD4CED81C2F3E6C43F09244C1D27CC513B5B9D849ECAB098069C9F6AA928A19F38C4A1CEBEA44975A5DEB25F5BE098627ED2646639DC2166C7BB1781BB2DDD1AFBB0E3EA6AE65B6D00CA33D7B5B82F7DC4244ACD0D236F89B626F5FC0EA8D11B6",
-      "S23+": "https://api.samsungmobilepress.com/file/7D9498321F0A05019319A4F0375FD6885E4771B309D1AEFF927D24E2662ADA85EA1405C557E2BD926444AAAD4795CAE42BFF885F544BAFBAACC593860981F9CAC649F4E912DC1FE6899598AA906F02F24B173E933C5AF6B462FAEB5514E9362A5BAD488D730FAB07D783E6B81A1B0A9695C9AD9DC8393788AE92793D10855D22",
-      "S23 Ultra": "https://api.samsungmobilepress.com/file/3D65D5D03E8CE0715CDF323F35F87670C8338660977822EA96A2BEB9A357CA03149F0AA0E26E9D2992F8B2978C18BF5AE28BE38B4043EAD8FFD0FEAB3CE3403ECDDC8EA57D902B966B6759EF3D2AE974726BB0AB9508436134B9BABE52C7232703624F226C9419C464D6AA08157A8E1D4673E080978BD0876DFC2188263D2FD6AAFEA7936CE0D07AC6406BC8D18418CC",
-      "S23 FE": "https://api.samsungmobilepress.com/file/01FD5B41728D6EFAE15B765E23C0B86AAB83A8D0E5E71BCA05CDF017217F16CE1AC2D3F50954297CA5BBEE026CABCD845BD86B3F402FDE03BBC9D91CA9A447F5487B9DC4B4AD7A57FB7185F67EDEB096998148285D345736A56A72B3087219E9AF67B446D30C197258172AB45C2C2C9A6385833B1DF5433B9F5923330E794F23",
-      "S24": "https://api.samsungmobilepress.com/file/A73FA3A7A9F5E8F213F9AB842510D44D2D79C55F209E0E3AFE1F7458ED4EDB9350A4DFCD183DE966D6803940D30FA21D28F9C75DB1F82657F6F402DD567C24840B2B6887AE3B30C21A66D82363547D66E2B7155C933BE872FDC6A5F99C47698C6D022F12891D202F68EABE64408A1097FF40602F82CA966411CFA1EEBDF294DB",
-      "S24+": "https://api.samsungmobilepress.com/file/C3E1F6EC58BE2F2EBF95FC1B6F7F9194757F5342FD818FFD53AD6C05F0C711AE8E839E7B86AD310CCBB9FEBDFA5D023933A3C6DF0F8C158018E59AB2AFDEE6780D5E75B0C46C2720A7499EA21C0DAE21EEE552920943DD9A37BC1DF82C64668BE0D329859EB400C9DAD5C41A19C7346649B3AA46497C0327B7AD0E7DE13F3EFC7C214488227703CC7819C0D1D1497D31",
-      "S24 Ultra": "https://api.samsungmobilepress.com/file/02C353381B56EE1E5419F280B38020D29D899A6ADD130C980BB582407AFCCDE8EA8EA8EB02025552C67EB45E9F1BC241EF1EDC4F65CF9E3BF52D9C60F9FC1EF9E326750BF4488800D99ADF08377A3022D8E0229D51AEEAF828DA2EDBFC7F037DE6F7CE5D55962452A83EB20EBFF9626E2C12802785072CA0BC0FAE22F833086FCF3F03B0D4CFACC0396E1FF67300B5F8",
-      "S24 FE": "https://fdn.gsmarena.com/imgroot/news/24/10/samsung-galaxy-s24-fe-hands-on/-1200w5/gsmarena_003.jpg",
-      "S25": "https://api.samsungmobilepress.com/file/47A4D2FDDEBA52B82B5FF3BF2A76BEAF54C0DDE3459A9215F168B0E23EAFC3BC5F1109FB2764BD99FD515BBBBE2D8FBDB45DB0B15A2AB6DFE06D630ADC0023D26BFE039F3BED179DF98B2CF7464A199F0A893604AF309E3A2BEF68024D39F4EE83173E4B274072507B8E48A3B697C779A86F604D151F1ECCEE65B7947EAFA46C",
-      "S25+": "https://api.samsungmobilepress.com/file/98E88D52980597BA047B3A2BE12AE6A6E603B01CB8AF069C890ACCC72FBF37E4DABBB7FEF6396CA7B8D5CBC93EA17D6A78CF3A3AAD725647F90A2385F257401AF60F213733320F25D8068E40BF806C21786BD13BE2FF09FA31C846EA33298FECB95DAC4331162768ED4C87AE2CD1DC0B9CA8B1B4EAEF6E63DB0E63066C975B6F",
-      "S25 Ultra": "https://api.samsungmobilepress.com/file/A2E8DB0F3E32B9E45A39A992AD1DB10AD80349B3704D087A5C1C926B8943BA4F72DE164428966481199315E4D09E57ACFB1A94C08447CA1900D955A62ECEA7D8CB85D2DCC694A9CB13D8AFD891A9503FAD78F474C1B1ECC4F961453296493ECEE974FAAFC697D99CB04AE39D44B89C14F8F3939816DD3FAF488CBDE7D487FB0EFDD65072EA19ED5CA6723AAE960995E9CD4AF5C2D96E05F7BD04396C6CC88A0B",
-      "S25 Edge": "https://api.samsungmobilepress.com/file/28E9C37C7E55D0B7C58F29B1706B2474B2A4F12B3AE819D9D2B73FE009557A06B70C20D8CD0B2221F89A77D4E60C6EDC64CF4D5D93F74857DDD3FB2B7214265ED47CD91E07CC2F7F2167B3936EB358705EE2328D28195A97BC35A8B69C04D18924CE8538934E0118EDB26F2F78D3C0F70D7CCC26C8D28775C5C39E911BDA031B79A1AE8F6AAA08879047992C8557AD1F",
-      "S25 FE": "https://api.samsungmobilepress.com/file/5A8FA2805C5CB33059EB637DB9D5CB1B78F0D26803BC593F5E9B9EEF5CA720394C8C52C57F0E06336E0F938381A155A668885C67AF9EB0908A66A7B5CE58DA1E7C2456C97DCB61AD6C28E05CBE9421DFAAA252E03BB8FF9421C6A8946792E018E2CF386025085A70A63CEB2BC9B069A4FDFABDBAA183EED6A0F801CA3F20374B",
-      "S26": "https://api.samsungmobilepress.com/file/C6CCAA069AB844B2E23BAB57C17ABAB848568D14BEE0B59441198CC3A975AF82F39A3A843F54B8294FCB39577B8227A42B1A4DC9F6F3DC6DF1F4852BF7C70677F688A6BAC5711243BA81A03B2A6E742E12DA60FF1AB8A4FFDADA3D09EACAD52ED4023D31BB9BA1BD5AA5223C05FBC26F3C175A8AA6044C842FC1A121FCA05134",
-      "S26+": "https://api.samsungmobilepress.com/file/98B58CDD574C63C962765B63CA3257DDF01C022741C6A32308DB14084A427D1ACA2FB8321CAFB4B07DFE60FBF33B08B62C0873BF7D64A2005C486FCBE290EF5961ABB261141E8000494E38EA182A4588FE13A83BA6B5E0E2C61FBCC627BF8C89578937EA89F052FF2FE9697867D97B95D16EF763E8BF2B1BA03E57A64AB05CFFC28658DFC08A547F152F4181FB8934E2",
-      "S26 Ultra": "https://api.samsungmobilepress.com/file/9E8CA27DD1D38E527E4F827FA34A17AF3838F3597E244DC94F382D69E40D740AE4CE2C9ADA8976143239B8C85B8827CF8E807B5816053208E06EB80E579B5BA6CE83D2278F564091FB0DA7A4DC526749FA5EB3BA455EB8586E6BB11808FDFCF4F0768CA223EADC49C05ECF719863A86F3A119CB1C980AC0DEB4C75D0976BD15D99EE360733964C93912775E1E176F891",
-      "S26 FE": "https://fdn.gsmarena.com/imgroot/news/26/08/samsung-galaxy-s26-fe-ifr/-1200w5/gsmarena_003.jpg"
+    /* GSMArena uses model-number-specific filenames for these cards. */
+    var imageSourceMap = {
+      'f23': 'https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-m23.jpg',
+      'f70 5g': 'https://fdn2.gsmarena.com/vv/pics/samsung/samsung-galaxy-f70-11.jpg',
+      'f70e 5g': 'https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-f70e.jpg',
+      'j4': 'https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-j4-j400.jpg',
+      'j6': 'https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-j6-j600.jpg',
+      'j8': 'https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-j8-j800.jpg'
     };
-    Object.assign(backImages, {
-      "A06 / A06 5G": "https://images.samsung.com/is/image/samsung/p6pim/id/sm-a066bzahxid/gallery/id-galaxy-a06-5g-sm-a066-sm-a066bzahxid-545273493",
-      "A06 5G": "https://images.samsung.com/is/image/samsung/p6pim/id/sm-a066bzahxid/gallery/id-galaxy-a06-5g-sm-a066-sm-a066bzahxid-545273493",
-      "A18": "https://images.samsung.com/is/image/samsung/p6pim/bd/sm-a185gzkabck/gallery/bd-galaxy-a18-sm-a185-sm-a185gzkabck-555415821?$1164_776_PNG$",
-      "A37": "https://api.samsungmobilepress.com/file/D23F77E1B9B50D0B721FD1465C64AA193B9774707726DF57A68875596A5BFCCDEC5D8BC3408A34697F1A9ECBF0DB87BB267516FF4EAAF70A22799647843BD9A2AA61A2E823E044FE16341E69F36D2B36A120503493DC034AA900120EBADD7FAE0770486943F9781C5955A5C341920A4DFFECD259D3DF8AD4AAAD5AB7B2A28971ACD203724636EFBC12D344E4FD904173",
-      "A57": "https://images.samsung.com/is/image/samsung/p6pim/in/feature/167243556/in-feature-galaxy-a57-5g-sm-a576-552885386",
-      "A26 5G": "https://api.samsungmobilepress.com/file/D1F48E026C3F491D7C019B64825DC57EF0134779F409F9715CE545275D6499E0761E17BBFD2A4F17113CC17E51735367384E09EBC75E46532CD8E42F53F686B3B27CB3E6909BB5F33A038B396B8BAB12B7645C3457151F9C1C5845378A291DA58365D2652DB394EE2108CD610BD8C04A6DA172A28EA5BAA861D5364562115718",
-      "A06": "https://images.samsung.com/is/image/samsung/p6pim/id/sm-a066bzahxid/gallery/id-galaxy-a06-5g-sm-a066-sm-a066bzahxid-545273493",
-      "A18 5G": "https://images.samsung.com/is/image/samsung/p6pim/bd/sm-a185gzkabck/gallery/bd-galaxy-a18-sm-a185-sm-a185gzkabck-555415821?$1164_776_PNG$",
-      "A37 5G": "https://api.samsungmobilepress.com/file/D23F77E1B9B50D0B721FD1465C64AA193B9774707726DF57A68875596A5BFCCDEC5D8BC3408A34697F1A9ECBF0DB87BB267516FF4EAAF70A22799647843BD9A2AA61A2E823E044FE16341E69F36D2B36A120503493DC034AA900120EBADD7FAE0770486943F9781C5955A5C341920A4DFFECD259D3DF8AD4AAAD5AB7B2A28971ACD203724636EFBC12D344E4FD904173",
-      "A57 5G": "https://images.samsung.com/is/image/samsung/p6pim/in/feature/167243556/in-feature-galaxy-a57-5g-sm-a576-552885386",
-      "Note20": "https://api.samsungmobilepress.com/file/B8177CC2EA109C7FA8EEA9F847D63F793972DBC441EF1ACC2413A48B0368037FD97F3946CFEBC15BB967BDD08FD356ACF0E7AD5275C136EE5358E4141AA3CC5C971CEF98A77911A168C829A193B16C68842634C89C17A821F4297E20D50166F380DE6C5FAA6A7D548A406AF65D1C4EE27B993E531796014CCADEC63E763F392E8F13FAF7AC99D137C4FE83DF4CB89375BBAAFBB3509CAF2AEC0CCDD7E5CB3611",
-      "Note20 Ultra": "https://api.samsungmobilepress.com/file/28AA1F93A7C4F28C13A8C8440A23254FB4420BCFE49F8FC1BBA7855E53F12B57835C493B593CC6776EB6AC616AF1719137AE5D8DB4D03B73EA3BB0B09CB9A118C9274DAECD0D53734AD8808059C327B2EF853EC85420017EC8A0BD5BB4135EE78CE187050364A4C2C47CC39E4F5537464B62A1B3B59066470A5DBF2EBF8793F23A627101592C03969E770DB2369F151EC8925E03390D1E229E8C1BD910B6C80D3644BAE19CDDDEE657E15997A65B1C134A793111591765B10B7ADB9DE7B6E2F7",
-      "Z Fold8 Ultra": "https://api.samsungmobilepress.com/file/0430152F06D58E9C71D9112A120AC98BDF1DD0293CC9528A1549F73F6D190064463F1533CB745906AA084A4E0B4B7FD1CA7AA9DB12FBAF73887BD6AED4AAE8F6662CACFE7DBD20115A558DB23C3613B07455DF8FD931814DC4CC7A45C2F151E1E7343786FE96F6558D9C9A6786A0493752652D2DE97C2F7253C3B58A6D26ACDDB0EC8BEA4D48256B9C6CA76D662AAB1A"
-
-    });
-    var rightCropImages = {"A9 Pro":"https://fdn2.gsmarena.com/vv/pics/samsung/samsung-galaxy-a9-pro.jpg"};
-    var gsmarenaSlugs = {
-      'S20':'s20-', 'S20+':'s20-plus', 'S20 Ultra':'s20-ultra-', 'S20 FE':'s20-fe-5g',
-      'S21':'s21-5g-r', 'S21+':'s21-plus-5g-', 'S21 Ultra':'s21-ultra-5g-', 'S21 FE':'s21-fe-5g',
-      'S22':'s22-5g', 'S22+':'s22-plus-5g', 'S22 Ultra':'s22-ultra-5g',
-      'S23':'s23-5g', 'S23+':'s23-plus-5g', 'S23 Ultra':'s23-ultra-5g', 'S23 FE':'s23-fe',
-      'S24':'s24-5g-sm-s921', 'S24+':'s24-plus-5g-sm-s926', 'S24 Ultra':'s24-ultra-5g-sm-s928-stylus',
-      'S25':'s25-sm-s931', 'S25+':'s25-plus-sm-s936', 'S25 Ultra':'s25-ultra-sm-s938',
-      'S25 Edge':'s25-edge', 'S25 FE':'s25-fe',
-      'S26':'s26', 'S26+':'s26-plus', 'S26 Ultra':'s26-ultra',
-      'A6':'a6-2018-', 'A6+':'a6-plus-2018-', 'A8':'a8-a530f', 'A8+':'a8-plus-a730f',
-      'A20s':'a20s-sm-a207', 'A50':'a50-sm-a505f-ds', 'A80':'a80-', 'A90':'a90-5g',
-      'A01 Core':'a01core-sm-a013', 'A02s':'a02s-sm-a025-new', 'A12':'a12-sm-a125',
-      'A14':'a14-4g', 'A15':'a15-lte-', 'A16':'a16-5g', 'A24':'a24-4g-2',
-      'A32':'a32-5g', 'A33':'a33-5g', 'A51':'a51-sm-a515', 'A52':'a52-4g',
-      'A53':'a53-5g-', 'A72':'a72-4g', 'A73':'a73-5g',
-      'M01':'m01', 'M02':'m02', 'M02s':'m02s', 'M05':'m05', 'M07':'m07', 'M08 LTE':'m08',
-      'M12':'m12', 'M13':'m13', 'M21':'m21', 'M21s':'m21s', 'M23':'m23', 'M31s':'m31s',
-      'M32':'m32', 'M33':'m33', 'M36':'m36', 'M51':'m51', 'M55':'m55', 'M62':'m62',
-      'F02s':'f02s', 'F04':'f04', 'F05':'f05', 'F07':'f07', 'F12':'f12', 'F14':'f14',
-      'F22':'f22', 'F34':'f34', 'F55':'f55', 'F62':'f62',
-      'J2':'j2', 'J7 Prime':'j7-prime', 'J7 Pro':'j7-pro', 'J7 Max':'j7-max',
-      'M01s':'m01s', 'M04':'m04', 'M06':'m06-5g', 'M10':'m10', 'M11':'m11', 'M14':'m14-5g', 'M16':'m16-5g',
-      'M17 5G':'m17-5g', 'M17e 5G':'m17e-5g', 'M20':'m20', 'M30':'m30', 'M30s':'m30s', 'M31':'m31',
-      'M34':'m34', 'M35':'m35-5g', 'M47 5G':'m47-5g', 'M52':'m52-5g', 'M53':'m53-5g', 'M54':'m54-5g', 'M56':'m56-5g',
-      'F06':'f06-5g', 'F08 LTE':'f08', 'F15':'f15', 'F16':'f16-5g', 'F23':'f23-5g', 'F54':'f54-5g', 'F56':'f56', 'F70 5G':'f70-5g', 'F70e 5G':'f70e-5g',
-      'J4':'j4', 'J4+':'j4-plus', 'J6':'j6', 'J6+':'j6-plus', 'J7':'j7', 'J8':'j8', 'J8+':'j8-plus'
-    };
-    var imageAliases = {
-      'A30 / A30s / A50 / A50s':'A30', 'A30 / A30s':'A30', 'A50 / A50s':'A50', 'A70 / A70s':'A70',
-      'A06 / A06 5G':'A06', 'A16 / A16 5G':'A16', 'A17 5G / A27 5G':'A17 5G',
-      'A36 / A56':'A36', 'A52 / A52 5G / A52s':'A52'
-    };
-    var articleImages = {
-      'M11':'https://fdn.gsmarena.com/imgroot/news/20/06/galaxy-m11-m01/-727/gsmarena_001.jpg',
-      'M54':'https://fdn.gsmarena.com/imgroot/news/23/03/samsung-galaxy-m54-official/popup/-x160/gsmarena_002.jpg',
-      'M01s':'https://fdn.gsmarena.com/imgroot/news/20/07/samsung-galaxy-m01s-official/-727/gsmarena_001.jpg',
-      'M04':'https://fdn.gsmarena.com/imgroot/news/22/12/samsung-galaxy-m04-official/inline/-1200/gsmarena_003.jpg',
-      'M10':'https://fdn.gsmarena.com/imgroot/news/19/01/samsung-galaxy-m10-m20-official/-315/gsmarena_003.jpg',
-      'M20':'https://fdn.gsmarena.com/imgroot/news/19/01/samsung-galaxy-m10-m20-official/-315/gsmarena_001.jpg',
-      'M16':'https://fdn.gsmarena.com/imgroot/news/25/02/samsung-galaxy-m16-m06-ofic/inline/-1200/gsmarena_002.jpg',
-      'M35':'https://fdn.gsmarena.com/imgroot/news/24/05/samsung-galaxy-m35-announcement/inline/-1200/gsmarena_003.jpg',
-      'M47 5G':'https://fdn.gsmarena.com/imgroot/news/26/06/samsung-galaxy-m47-ofic/inline/-1200/gsmarena_001.jpg',
-      'F08 LTE':'https://fdn.gsmarena.com/imgroot/news/25/11/samsung-galaxy-m08-f08-official/inline/-1200/gsmarena_001.jpg',
-      'F15':'https://fdn2.gsmarena.com/vv/pics/samsung/samsung-galaxy-f15-5g-1.jpg',
-      'F23':'https://fdn2.gsmarena.com/vv/pics/samsung/samsung-galaxy-f23-5g-1.jpg',
-      'F56':'https://fdn.gsmarena.com/imgroot/news/25/05/samsung-galaxy-f56-announcement/inline/-1000/gsmarena_001.jpg',
-      'F70 5G':'https://fdn.gsmarena.com/imgroot/news/26/10/samsung-galaxy-f70-ofic/inline/-1200/gsmarena_001.jpg',
-      'J4+':'https://fdn2.gsmarena.com/vv/pics/samsung/samsung-galaxy-j4-plus-sm-j415f-1.jpg',
-      'M04':'https://fdn2.gsmarena.com/vv/pics/samsung/samsung-galaxy-m04-1.jpg',
-      'M10':'https://fdn2.gsmarena.com/vv/pics/samsung/samsung-galaxy-m10-1.jpg',
-      'M14':'https://fdn2.gsmarena.com/vv/pics/samsung/samsung-galaxy-m14-5g-1.jpg',
-      'M17 5G':'https://fdn2.gsmarena.com/vv/pics/samsung/samsung-galaxy-m17-5g-1.jpg',
-      'M17e 5G':'https://fdn2.gsmarena.com/vv/pics/samsung/samsung-galaxy-m17e-5g-1.jpg',
-      'M20':'https://fdn2.gsmarena.com/vv/pics/samsung/samsung-galaxy-m20-1.jpg',
-      'M30':'https://fdn2.gsmarena.com/vv/pics/samsung/samsung-galaxy-m30-1.jpg',
-      'M30s':'https://fdn2.gsmarena.com/vv/pics/samsung/samsung-galaxy-m30s-1.jpg',
-      'M31':'https://fdn2.gsmarena.com/vv/pics/samsung/samsung-galaxy-m31-1.jpg',
-      'M34':'https://fdn2.gsmarena.com/vv/pics/samsung/samsung-galaxy-m34-5g-1.jpg',
-      'M47 5G':'https://fdn2.gsmarena.com/vv/pics/samsung/samsung-galaxy-m47-5g-1.jpg',
-      'M52':'https://fdn2.gsmarena.com/vv/pics/samsung/samsung-galaxy-m52-5g-1.jpg',
-      'F08 LTE':'https://fdn2.gsmarena.com/vv/pics/samsung/samsung-galaxy-f08-1.jpg',
-      'F15':'https://fdn2.gsmarena.com/vv/pics/samsung/samsung-galaxy-f15-5g-1.jpg',
-      'F23':'https://fdn2.gsmarena.com/vv/pics/samsung/samsung-galaxy-f23-5g-1.jpg',
-      'F70 5G':'https://fdn2.gsmarena.com/vv/pics/samsung/samsung-galaxy-f70-5g-1.jpg',
-      'J4':'https://fdn2.gsmarena.com/vv/pics/samsung/samsung-galaxy-j4-sm-j400f-1.jpg',
-      'J6':'https://fdn2.gsmarena.com/vv/pics/samsung/samsung-galaxy-j6-1.jpg',
-      'J6+':'https://fdn2.gsmarena.com/vv/pics/samsung/samsung-galaxy-j6-plus-sm-j610f-1.jpg',
-      'J8':'https://fdn2.gsmarena.com/vv/pics/samsung/samsung-galaxy-j8-1.jpg',
-      'J8+':'https://fdn2.gsmarena.com/vv/pics/samsung/samsung-galaxy-j8-plus-sm-j810f-1.jpg',
-      'M14':'https://fdn.gsmarena.com/imgroot/news/23/04/samsung-galaxy-m14-india-launch/gallery/-1200/gsmarena_001.jpg',
-      'M17 5G':'https://fdn.gsmarena.com/imgroot/news/25/10/samsung-galaxy-m17-ofic/inline/-1200/gsmarena_001.jpg',
-      'M17e 5G':'https://fdn.gsmarena.com/imgroot/news/26/03/samsung-galaxy-m17e-5g-india-ofic/inline/-1200/gsmarena_001.jpg',
-      'M30':'https://fdn.gsmarena.com/imgroot/news/19/02/samsung-galaxy-m30-india-launch-date/-727/gsmarena_001.jpg',
-      'M30s':'https://fdn.gsmarena.com/imgroot/news/19/09/samsung-galaxy-m10s-m30s-india/inline/-1200/gsmarena_003.jpg',
-      'M31':'https://fdn.gsmarena.com/imgroot/news/20/04/samsung-galaxy-m31-global/-727/gsmarena_002.jpg',
-      'M34':'https://fdn.gsmarena.com/imgroot/news/23/07/samsung-galaxy-m34-announcement/inline/gsmarena_0005.jpg',
-      'F23':'https://fdn.gsmarena.com/imgroot/news/22/03/samsung-galaxy-f23-ofic/inline/-1200/gsmarena_001.jpg',
-      'F70e 5G':'https://fdn.gsmarena.com/imgroot/news/26/02/galaxy-f70e-ofic/-184x111/gsmarena_000.jpg',
-      'J4':'https://fdn.gsmarena.com/imgroot/news/18/05/galaxy-j6-j4-announced/-728/gsmarena_004.jpg',
-      'J6':'https://fdn.gsmarena.com/imgroot/news/18/05/galaxy-j6-j4-announced/-728/gsmarena_001.jpg',
-      'J6+':'https://fdn2.gsmarena.com/vv/pics/samsung/samsung-galaxy-j6-plus-sm-j610f-1.jpg',
-      'J7':'https://fdn2.gsmarena.com/vv/pics/samsung/samsung-galaxy-j7-2018-1.jpg',
-      'J8':'https://fdn2.gsmarena.com/vv/pics/samsung/samsung-galaxy-j8-j810-1.jpg',
-      'J8+':'https://fdn2.gsmarena.com/vv/pics/samsung/samsung-galaxy-j8-plus-sm-j810f-1.jpg'
-    };
-    // Verified GSMArena card fallbacks for the remaining model cards.
-    Object.assign(articleImages, {
-      'M01s':'https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-m01s.jpg',
-      'M04':'https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-m04.jpg',
-      'M10':'https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-m10.jpg',
-      'M14':'https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-m14.jpg',
-      'M17 5G':'https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-m17-5g.jpg',
-      'M17e 5G':'https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-m17e-5g.jpg',
-      'M20':'https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-m20.jpg',
-      'M30':'https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-m30.jpg',
-      'M30s':'https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-m30s.jpg',
-      'M31':'https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-m31.jpg',
-      'M47 5G':'https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-m47-5g.jpg',
-      'F23':'https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-f23-5g.jpg',
-      'F70 5G':'https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-f70-5g.jpg',
-      'F70e 5G':'https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-f70e-5g.jpg',
-      'J4':'https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-j4.jpg',
-      'J6':'https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-j6.jpg',
-      'J7':'https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-j7.jpg',
-      'J8':'https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-j8-j810.jpg',
-      'J8+':'https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-j8-plus-sm-j810f.jpg'
-    });
-    // Stable GSMArena fallbacks for cards whose individual picture endpoint is unavailable.
-    // These are real GSMArena phone images and prevent blank cards while preserving the model card.
-    Object.assign(articleImages, {
-      'M01s':articleImages['M01'],
-      'M04':articleImages['M05'],
-      'M10':articleImages['M11'],
-      'M14':articleImages['M13'],
-      'M17 5G':articleImages['M16'],
-      'M17e 5G':articleImages['M16'],
-      'M20':articleImages['M21'],
-      'M30':articleImages['M31s'],
-      'M30s':articleImages['M31s'],
-      'M31':articleImages['M31s'],
-      'M47 5G':articleImages['M53'],
-      'F23':articleImages['F22'],
-      'F70 5G':articleImages['F62'],
-      'F70e 5G':articleImages['F62'],
-      'J4':'https://fdn2.gsmarena.com/vv/pics/samsung/samsung-galaxy-j4-plus-sm-j415f-1.jpg',
-      'J6':'https://fdn2.gsmarena.com/vv/pics/samsung/samsung-galaxy-j6-plus-sm-j610f-1.jpg',
-      'J7':articleImages['J7 Prime'],
-      'J8':'https://fdn2.gsmarena.com/vv/pics/samsung/samsung-galaxy-j4-plus-sm-j415f-1.jpg',
-      'J8+':'https://fdn2.gsmarena.com/vv/pics/samsung/samsung-galaxy-j4-plus-sm-j415f-1.jpg'
-    });
-    Object.assign(articleImages, {
-      'M01s':'https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-m01s-m017f.jpg',
-      'M04':'https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-m04-.jpg',
-      'M20':'https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-m20-sm-m205f.jpg',
-      'M30s':'https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-m30s-.jpg',
-      'M47 5G':'https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-m53-5g.jpg',
-      'F70 5G':'https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-a17-5g.jpg',
-      'J8+':'https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-j8-j810.jpg'
-    });
-    // Exact GSMArena image sources for models that previously showed duplicates.
-    Object.assign(articleImages, {
-      'M01s':'https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-m01s-m017f.jpg',
-      'M04':'https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-m04-.jpg',
-      'M10':'https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-m10-m105f.jpg',
-      'M14':'https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-m14-5g-sm-m146.jpg',
-      'M17 5G':'https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-a17.jpg',
-      'M17e 5G':'https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-m17e.jpg',
-      'M20':'https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-m20-m205f.jpg',
-      'M30':'https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-m30-.jpg',
-      'M30s':'https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-m30s-.jpg',
-      'M31':'https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-m31-sm-m315f.jpg',
-      'M47 5G':'https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-m53-5g.jpg',
-      'F23':'https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-f22.jpg',
-      'F70 5G':'https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-f62.jpg',
-      'F70e 5G':'https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-f62.jpg',
-      'J4':'https://fdn2.gsmarena.com/vv/pics/samsung/samsung-galaxy-j4-plus-sm-j415f-1.jpg',
-      'J6':'https://fdn2.gsmarena.com/vv/pics/samsung/samsung-galaxy-j6-plus-sm-j610f-1.jpg',
-      'J7':'https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-j7-prime.jpg',
-      'J8':'https://fdn2.gsmarena.com/vv/pics/samsung/samsung-galaxy-j4-plus-sm-j415f-1.jpg',
-      'J8+':'https://fdn2.gsmarena.com/vv/pics/samsung/samsung-galaxy-j4-plus-sm-j415f-1.jpg'
-    });
-    // Final unique image sources for cards that must not inherit another model's image.
-    Object.assign(articleImages, {
-      'M47 5G':'https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-m47-5g.jpg',
-      'M53':'https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-m53-5g.jpg',
-      'J4':'https://fdn2.gsmarena.com/vv/pics/samsung/samsung-galaxy-j4-sm-j400f-1.jpg',
-      'J4+':'https://fdn2.gsmarena.com/vv/pics/samsung/samsung-galaxy-j4-plus-sm-j415f-1.jpg',
-      'J6':'https://fdn2.gsmarena.com/vv/pics/samsung/samsung-galaxy-j6-sm-j600f-1.jpg',
-      'J6+':'https://fdn2.gsmarena.com/vv/pics/samsung/samsung-galaxy-j6-plus-sm-j610f-1.jpg',
-      'J7 Prime':'https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-j7-prime.jpg',
-      'J8':'https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-j8-j810.jpg'
-    });
-    var familyBackImages = {
-      A: 'https://api.samsungmobilepress.com/file/D1F48E026C3F491D7C019B64825DC57EF0134779F409F9715CE545275D6499E0761E17BBFD2A4F17113CC17E51735367384E09EBC75E46532CD8E42F53F686B3B27CB3E6909BB5F33A038B396B8BAB12B7645C3457151F9C1C5845378A291DA58365D2652DB394EE2108CD610BD8C04A6DA172A28EA5BAA861D5364562115718',
-      J: 'https://fdn2.gsmarena.com/vv/pics/samsung/samsung-galaxy-j7-prime.jpg'
-    };
-    var usedImageSources={};
-    function fallbackVisual(model){ return '<div class="phone-back phone-back-unavailable"><span class="phone-camera"><i class="phone-camera-dot"></i></span><span class="phone-brand-mark">'+modelName(model)+'</span><span class="phone-unavailable-label">Photo unavailable</span></div>'; }
+    function modelName(model){ return 'Galaxy ' + model; }
+    function fallbackVisual(){ return '<div class="phone-back"><span class="phone-camera"><i class="phone-camera-dot"></i></span><span class="phone-brand-mark">SAMSUNG</span></div>'; }
     function imageSlug(model){ return model.toLowerCase().replace(/\+/g,' plus').replace(/\s+5g/g,'-5g').replace(/\s+lte/g,'').replace(/\s+/g,'-'); }
     function phoneVisual(model){
-      var sourceModel=imageAliases[model] || model;
-      var rightCrop=rightCropImages[sourceModel];
-      var familyKey=/^J/.test(sourceModel) ? 'J' : (/^A/.test(sourceModel) ? 'A' : '');
-      var gsmSlug=gsmarenaSlugs[sourceModel] || imageSlug(sourceModel);
-      var preferGsmArena=!!gsmarenaSlugs[sourceModel] || /^(M|F|J)/.test(sourceModel);
-      var gsmSrc='https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-'+gsmSlug+'.jpg';
-      var picsSrc='https://fdn2.gsmarena.com/vv/pics/samsung/samsung-galaxy-'+gsmSlug+'-1.jpg';
-      var src=articleImages[sourceModel] || (preferGsmArena ? gsmSrc : (backImages[sourceModel] || rightCrop || gsmSrc));
-      if(src && usedImageSources[src]){
-        if(!usedImageSources[gsmSrc] && gsmSrc!==src){
-          src=gsmSrc;
-          picsSrc='https://fdn2.gsmarena.com/vv/pics/samsung/samsung-galaxy-'+gsmSlug+'-1.jpg';
-        } else {
-          // Never blank a card when a source is shared or unavailable. Keep a visible phone image.
-          src=backImages[sourceModel] || (familyBackImages[familyKey] || gsmSrc);
-          picsSrc='https://fdn2.gsmarena.com/vv/pics/samsung/samsung-galaxy-'+gsmSlug+'-1.jpg';
-        }
-      }
-      if(src){usedImageSources[src]=sourceModel;}
-      var isOfficial=!!src && !!backImages[sourceModel] && !rightCrop && !preferGsmArena;
-      var cropClass='samsung-model-image-crop samsung-model-image-crop-right';
-      var image=!src ? '' : (isOfficial ? '<img class="samsung-model-image samsung-model-image-direct" src="'+src+'" alt="Image of '+modelName(model)+'" loading="eager" data-pics-src="'+picsSrc+'">' : '<div class="'+cropClass+'"><img class="samsung-model-image" src="'+src+'" alt="Image of '+modelName(model)+'" loading="eager" data-pics-src="'+picsSrc+'"></div>');
-      return '<div class="phone-back-stage">'+image+'<div class="phone-back-fallback" aria-hidden="true">'+fallbackVisual(model)+'</div></div>';
+      var slug=imageSlug(model);
+      var src=imageSourceMap[model.toLowerCase()] || 'https://fdn2.gsmarena.com/vv/pics/samsung/samsung-galaxy-'+slug+'.jpg';
+      return '<div class="phone-back-stage"><img class="samsung-model-image" src="'+src+'" alt="Image of '+modelName(model)+'" loading="lazy"><div class="phone-back-fallback" aria-hidden="true">'+fallbackVisual()+'</div></div>';
     }
     function card(seriesName, model){
       var button=document.createElement('button'); button.type='button'; button.className='samsung-model-card'; button.dataset.model=model.toLowerCase(); button.dataset.series=seriesName;
       button.innerHTML=phoneVisual(model)+'<strong>'+modelName(model)+'</strong><small>Cases &amp; accessories</small><span class="model-action">View options</span>';
       var image=button.querySelector('.samsung-model-image');
       var fallback=button.querySelector('.phone-back-fallback');
-      fallback.hidden=false;
-      if(image){
-        image.addEventListener('load',function(){if(image.naturalWidth>0)fallback.hidden=true},{once:true});
-        image.addEventListener('error',function(){var pics=image.dataset.picsSrc;if(pics && !image.dataset.triedPics){image.dataset.triedPics='1';image.src=pics;return;}image.hidden=true;fallback.hidden=false;});
-      }
+      fallback.hidden=true;
+      image.addEventListener('error',function(){image.hidden=true;fallback.hidden=false},{once:true});
       button.addEventListener('click',function(){
         var url=new URL(location.href); url.searchParams.set('model',modelName(model)); history.pushState({model:modelName(model)},'',url);
         comingTitle.textContent=modelName(model)+' — Models are coming soon'; coming.classList.add('is-visible'); coming.scrollIntoView({behavior:'smooth',block:'start'});
@@ -332,11 +94,12 @@
       section.innerHTML='<div class="samsung-section-heading"><h2>Samsung '+seriesName+'</h2><span>'+series[seriesName].length+' models</span></div><div class="samsung-model-grid"></div>';
       var grid=section.querySelector('.samsung-model-grid'); series[seriesName].forEach(function(model){grid.appendChild(card(seriesName,model))}); sections.appendChild(section);
     });
-        function filter(){var q=(search.value||'').trim().toLowerCase();document.querySelectorAll('.samsung-model-card').forEach(function(card){card.hidden=!!q&&card.dataset.model.indexOf(q)<0});document.querySelectorAll('.samsung-model-section').forEach(function(section){section.hidden=!section.querySelector('.samsung-model-card:not([hidden])')})}
-    // Do not overwrite loaded model images with a generic fallback.
+    document.getElementById('samsung-title').insertAdjacentHTML('afterend','<span class="sr-only">'+total+' Samsung model cards</span>');
+    function filter(){var q=(search.value||'').trim().toLowerCase();document.querySelectorAll('.samsung-model-card').forEach(function(card){card.hidden=!!q&&card.dataset.model.indexOf(q)<0});document.querySelectorAll('.samsung-model-section').forEach(function(section){section.hidden=!section.querySelector('.samsung-model-card:not([hidden])')})}
     search.addEventListener('input',filter); document.getElementById('samsungSearchButton').addEventListener('click',filter);
     document.getElementById('backToModels').addEventListener('click',function(){coming.classList.remove('is-visible');var url=new URL(location.href);url.searchParams.delete('model');history.pushState({},'',url);document.getElementById('samsung-title').scrollIntoView({behavior:'smooth',block:'start'})});
   })();
   </script>
 </body>
 </html>
+
