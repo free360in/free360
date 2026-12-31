@@ -8,9 +8,9 @@ body:is(.home-page,.free360-shared-page,.free360-menu-page) .drawer nav{display:
 body:is(.home-page,.free360-shared-page,.free360-menu-page) .drawer nav a{display:block;padding:12px 10px;border-radius:8px;color:var(--ink,#17181d)!important;font-weight:600}
 body:is(.home-page,.free360-shared-page,.free360-menu-page) .drawer nav a:hover{background:#f1f3ff;color:var(--cobalt,#2743e6)!important}
 
-/* FREE360 desktop Bold Offer navigation fix. */
-@media(min-width:901px){body:is(.home-page,.free360-shared-page,.free360-menu-page) .main-nav{display:flex!important}body:is(.home-page,.free360-shared-page,.free360-menu-page) .nav-toggle{display:none!important}}
-@media(max-width:900px){body:is(.home-page,.free360-shared-page,.free360-menu-page) .main-nav{display:none!important}body:is(.home-page,.free360-shared-page,.free360-menu-page) .nav-toggle{display:inline-grid!important}}
+/* Use the same complete drawer menu on desktop and mobile. */
+body:is(.home-page,.free360-shared-page,.free360-menu-page) .main-nav{display:none!important}
+body:is(.home-page,.free360-shared-page,.free360-menu-page) .nav-toggle{display:inline-grid!important}
 
 /* FREE360 mobile header width fix — keep all controls inside the viewport. */
 @media(max-width:620px){
