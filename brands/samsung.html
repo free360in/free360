@@ -138,6 +138,10 @@
       'A06 / A06 5G':'A06', 'A16 / A16 5G':'A16', 'A17 5G / A27 5G':'A17 5G',
       'A36 / A56':'A36', 'A52 / A52 5G / A52s':'A52'
     };
+    var articleImages = {
+      'M11':'https://fdn.gsmarena.com/imgroot/news/20/06/galaxy-m11-m01/-727/gsmarena_001.jpg',
+      'M54':'https://fdn.gsmarena.com/imgroot/news/23/03/samsung-galaxy-m54-official/popup/-x160/gsmarena_002.jpg'
+    };
     var familyBackImages = {
       A: 'https://api.samsungmobilepress.com/file/D1F48E026C3F491D7C019B64825DC57EF0134779F409F9715CE545275D6499E0761E17BBFD2A4F17113CC17E51735367384E09EBC75E46532CD8E42F53F686B3B27CB3E6909BB5F33A038B396B8BAB12B7645C3457151F9C1C5845378A291DA58365D2652DB394EE2108CD610BD8C04A6DA172A28EA5BAA861D5364562115718',
       J: 'https://fdn2.gsmarena.com/vv/pics/samsung/samsung-galaxy-j7-prime.jpg'
@@ -152,7 +156,7 @@
       var preferGsmArena=!!gsmarenaSlugs[sourceModel] || /^(M|F|J)/.test(sourceModel);
       var gsmSrc='https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-'+gsmSlug+'.jpg';
       var picsSrc='https://fdn2.gsmarena.com/vv/pics/samsung/samsung-galaxy-'+gsmSlug+'.jpg';
-      var src=preferGsmArena ? gsmSrc : (backImages[sourceModel] || rightCrop || gsmSrc);
+      var src=articleImages[sourceModel] || (preferGsmArena ? gsmSrc : (backImages[sourceModel] || rightCrop || gsmSrc));
       var isOfficial=!!backImages[sourceModel] && !rightCrop && !preferGsmArena;
       var cropClass='samsung-model-image-crop samsung-model-image-crop-right';
       var image=isOfficial ? '<img class="samsung-model-image samsung-model-image-direct" src="'+src+'" alt="Image of '+modelName(model)+'" loading="eager" data-pics-src="'+picsSrc+'">' : '<div class="'+cropClass+'"><img class="samsung-model-image" src="'+src+'" alt="Image of '+modelName(model)+'" loading="eager" data-pics-src="'+picsSrc+'"></div>';
