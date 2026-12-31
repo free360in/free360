@@ -271,6 +271,7 @@
       A: 'https://api.samsungmobilepress.com/file/D1F48E026C3F491D7C019B64825DC57EF0134779F409F9715CE545275D6499E0761E17BBFD2A4F17113CC17E51735367384E09EBC75E46532CD8E42F53F686B3B27CB3E6909BB5F33A038B396B8BAB12B7645C3457151F9C1C5845378A291DA58365D2652DB394EE2108CD610BD8C04A6DA172A28EA5BAA861D5364562115718',
       J: 'https://fdn2.gsmarena.com/vv/pics/samsung/samsung-galaxy-j7-prime.jpg'
     };
+    var usedImageSources={};
     function fallbackVisual(model){ return '<div class="phone-back phone-back-unavailable"><span class="phone-camera"><i class="phone-camera-dot"></i></span><span class="phone-brand-mark">'+modelName(model)+'</span><span class="phone-unavailable-label">Photo unavailable</span></div>'; }
     function imageSlug(model){ return model.toLowerCase().replace(/\+/g,' plus').replace(/\s+5g/g,'-5g').replace(/\s+lte/g,'').replace(/\s+/g,'-'); }
     function phoneVisual(model){
@@ -282,9 +283,14 @@
       var gsmSrc='https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-'+gsmSlug+'.jpg';
       var picsSrc='https://fdn2.gsmarena.com/vv/pics/samsung/samsung-galaxy-'+gsmSlug+'-1.jpg';
       var src=articleImages[sourceModel] || (preferGsmArena ? gsmSrc : (backImages[sourceModel] || rightCrop || gsmSrc));
-      var isOfficial=!!backImages[sourceModel] && !rightCrop && !preferGsmArena;
+      if(src && usedImageSources[src]){
+        if(!usedImageSources[gsmSrc] && gsmSrc!==src){src=gsmSrc;picsSrc='https://fdn2.gsmarena.com/vv/pics/samsung/samsung-galaxy-'+gsmSlug+'-1.jpg';}
+        else{src='';}
+      }
+      if(src){usedImageSources[src]=sourceModel;}
+      var isOfficial=!!src && !!backImages[sourceModel] && !rightCrop && !preferGsmArena;
       var cropClass='samsung-model-image-crop samsung-model-image-crop-right';
-      var image=isOfficial ? '<img class="samsung-model-image samsung-model-image-direct" src="'+src+'" alt="Image of '+modelName(model)+'" loading="eager" data-pics-src="'+picsSrc+'">' : '<div class="'+cropClass+'"><img class="samsung-model-image" src="'+src+'" alt="Image of '+modelName(model)+'" loading="eager" data-pics-src="'+picsSrc+'"></div>';
+      var image=!src ? '' : (isOfficial ? '<img class="samsung-model-image samsung-model-image-direct" src="'+src+'" alt="Image of '+modelName(model)+'" loading="eager" data-pics-src="'+picsSrc+'">' : '<div class="'+cropClass+'"><img class="samsung-model-image" src="'+src+'" alt="Image of '+modelName(model)+'" loading="eager" data-pics-src="'+picsSrc+'"></div>');
       return '<div class="phone-back-stage">'+image+'<div class="phone-back-fallback" aria-hidden="true">'+fallbackVisual(model)+'</div></div>';
     }
     function card(seriesName, model){
