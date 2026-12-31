@@ -399,7 +399,7 @@ var scripts=[];
                 window.free360FinishCheckoutRoute();
               }
             });
-          }, 0);
+          }, 600);
         }).catch(function(error){
           console.error('[FREE360 checkout]', error);
           if(typeof window.free360FinishCheckoutRoute==='function'){
