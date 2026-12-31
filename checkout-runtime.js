@@ -1859,7 +1859,7 @@ const checkoutButton = $('#payNow');
 const checkoutMessage = $('#checkoutMessage');
 
 // Keep the visible address fields synchronized with the form values used by payment.
-$('[data-address-field]').forEach(input => {
+document.querySelectorAll('[data-address-field]').forEach(input => {
   input.addEventListener('input', () => {
     const hidden = checkoutForm?.querySelector(`[name="${input.dataset.addressField}"]`);
     if (hidden) hidden.value = input.value;
