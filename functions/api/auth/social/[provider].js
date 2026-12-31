@@ -22,7 +22,7 @@ function providerFromContext(context) {
 }
 
 function loginDestination(request, next) {
-  return next === "checkout" ? "/index.html" : "/dashboard.html";
+  return next === "checkout" ? "/cart.html?checkout=1" : "/dashboard.html";
 }
 
 async function exchangeCode(config, provider, code, verifier) {
