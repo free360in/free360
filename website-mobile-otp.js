@@ -359,7 +359,7 @@
       });
 
       const purposeMatches = state.purpose === "entry"
-        ? ["login", "signup"].includes(verified.purpose)
+        ? ["login", "signup"].includes(verificationResult.purpose)
         : verificationResult.purpose === state.purpose;
 
       if (
