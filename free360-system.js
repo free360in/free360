@@ -13,7 +13,7 @@
     document.documentElement.classList.add('checkout-route-pending');
     var checkoutRouteStyle=document.createElement('style');
     checkoutRouteStyle.setAttribute('data-free360-checkout-route','1');
-    checkoutRouteStyle.textContent='html.checkout-route-pending body>*{visibility:hidden!important}html.checkout-route-pending #free360CheckoutRouteLoading{visibility:visible!important;position:fixed;inset:0;z-index:2147483647;display:grid;place-items:center;background:#fff3eb;color:#161616;font:700 15px/1.4 "DM Sans",system-ui,sans-serif}';
+    checkoutRouteStyle.textContent='html.checkout-route-pending body>*{visibility:visible!important}html.checkout-route-pending #free360CheckoutRouteLoading{display:none!important}';
     document.head.appendChild(checkoutRouteStyle);
     var checkoutRouteLoading=document.createElement('div');
     checkoutRouteLoading.id='free360CheckoutRouteLoading';
