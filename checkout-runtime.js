@@ -2296,8 +2296,9 @@ async function openCheckout() {
 
   closeCart();
   finishCheckoutRoute();
-  checkoutModal.hidden = false;
-  checkoutModal.setAttribute('aria-hidden', 'false');
+  /* Do not expose the address form before authentication is confirmed. */
+  checkoutModal.hidden = true;
+  checkoutModal.setAttribute('aria-hidden', 'true');
   if (!verificationPending) setCheckoutMessage('Checking your account...');
 
   try {
@@ -2324,6 +2325,8 @@ async function openCheckout() {
   }
 
   const user = session.user;
+  checkoutModal.hidden = false;
+  checkoutModal.setAttribute('aria-hidden', 'false');
   setCheckoutFieldValue('name', user.fullName || user.name || '');
   setCheckoutFieldValue('email', user.email || '');
   setCheckoutFieldValue(
