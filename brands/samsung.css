@@ -2,11 +2,11 @@ body.samsung-model-page{background:#f7f8fb;color:#17233f}
 .samsung-model-main{max-width:1180px;margin:0 auto;padding:18px 18px 64px}
 .samsung-intro{background:#fff;border:1px solid #dce4f0;border-radius:22px;padding:18px 22px 20px;box-shadow:0 12px 30px rgba(23,35,63,.06)}
 .samsung-intro-row{display:flex;align-items:center;gap:14px}
-.samsung-logo{width:116px;height:69px;border-radius:10px;object-fit:contain;background:#1428a0;padding:8px 7px;box-sizing:border-box;flex:none;transform:translateY(-14px)}
+.samsung-logo{width:104px;height:62px;border-radius:10px;object-fit:contain;background:#1428a0;padding:7px 6px;box-sizing:border-box;flex:none;transform:translateY(-14px)}
 .samsung-intro-line{width:2px;height:52px;background:#ff6245;border-radius:99px;flex:none}
 .samsung-intro h1{margin:0;transform:translateY(6px);font-family:"Bricolage Grotesque",system-ui,sans-serif!important;font-size:18px!important;line-height:1.08!important;font-weight:800!important;letter-spacing:-.035em;color:#17233f}
 .samsung-intro p{margin:5px 0 0;color:#657189;font-size:.92rem}
-.samsung-search-row{display:flex;gap:9px;margin-top:18px}
+.samsung-search-row{display:flex;gap:9px;margin-top:10px}
 .samsung-search-row input{min-width:0;flex:1;border:1px solid #dce4f0;border-radius:12px;padding:13px 14px;font:600 .94rem inherit;color:#17233f;background:#fbfcff;outline:none}
 .samsung-search-row input:focus{border-color:#ff6245;box-shadow:0 0 0 3px rgba(255,98,69,.14)}
 .samsung-search-row button,.samsung-model-card .model-action{border:0;border-radius:12px;background:#ff6245;color:#fff;font-weight:800;padding:0 18px;cursor:pointer}
@@ -45,5 +45,5 @@ body.samsung-model-page{background:#f7f8fb;color:#17233f}
 .samsung-coming-soon p{margin:0;color:#657189}
 .samsung-back-link{margin-top:14px;border:0;background:transparent;color:#d23e28;font-weight:800;cursor:pointer;padding:0}
 @media(max-width:980px){.samsung-model-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
-@media(max-width:680px){.samsung-model-main{padding:10px 10px 42px}.samsung-intro{padding:14px}.samsung-logo{width:96px;height:57px;padding:7px 6px;align-self:flex-start;transform:translateY(0)}.samsung-intro-line{height:44px;align-self:flex-start;margin-top:6px}.samsung-intro-row>div{align-self:flex-start}.samsung-intro h1{transform:translateY(0)}.samsung-intro p{font-size:.78rem}.samsung-search-row button{padding:0 13px}.samsung-model-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.phone-back-stage{height:126px}.samsung-model-image-crop{width:100%}.phone-back{width:46px;height:101px}.samsung-model-card{padding:6px;border-radius:12px}.samsung-model-card strong{font-size:.68rem;min-height:28px}.samsung-model-card small{font-size:.59rem}.samsung-model-card .model-action{font-size:.6rem;padding:8px 4px}.samsung-coming-soon.is-visible{align-items:flex-start}.samsung-coming-soon .phone-back-stage{width:100px;height:126px}.samsung-coming-soon h2{font-size:1.12rem}}
+@media(max-width:680px){.samsung-model-main{padding:10px 10px 42px}.samsung-intro{padding:14px}.samsung-search-row{margin-top:8px}.samsung-logo{width:86px;height:51px;padding:6px 5px;align-self:flex-start;transform:translateY(0)}.samsung-intro-line{height:44px;align-self:flex-start;margin-top:6px}.samsung-intro-row>div{align-self:flex-start}.samsung-intro h1{transform:translateY(0)}.samsung-intro p{font-size:.78rem}.samsung-search-row button{padding:0 13px}.samsung-model-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.phone-back-stage{height:126px}.samsung-model-image-crop{width:100%}.phone-back{width:46px;height:101px}.samsung-model-card{padding:6px;border-radius:12px}.samsung-model-card strong{font-size:.68rem;min-height:28px}.samsung-model-card small{font-size:.59rem}.samsung-model-card .model-action{font-size:.6rem;padding:8px 4px}.samsung-coming-soon.is-visible{align-items:flex-start}.samsung-coming-soon .phone-back-stage{width:100px;height:126px}.samsung-coming-soon h2{font-size:1.12rem}}
 @media(max-width:390px){.samsung-model-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
