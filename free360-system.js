@@ -377,6 +377,11 @@
     document.body.appendChild(wrap.lastElementChild);
   }
   ensureCheckoutRouteShell();
+  if(checkoutRoutePending){
+    window.setTimeout(function(){
+      if(typeof window.free360FinishCheckoutRoute==='function') window.free360FinishCheckoutRoute();
+    },5000);
+  }
 var scripts=[];
       scripts.push(loadScriptOnce('/free360-store-ui.js?v=cart-open-3').catch(function(error){ console.warn('[FREE360 store UI]', error); }));
       var checkoutMode=/[?&]checkout=1(?:&|$)/.test(location.search);
