@@ -1954,15 +1954,25 @@ function checkoutAddressText(address) {
 function setNewAddressFieldsVisible(visible) {
   const fields = $('#newAddressFields');
   const button = $('#addNewAddress');
+  const saveButton = $('#saveAddressEdit');
   if (fields) fields.hidden = !visible;
   if (button) button.textContent = visible ? '× Hide address form' : '＋ Add new address';
+  if (saveButton) saveButton.hidden = !visible || !selectedCheckoutAddressId;
+}
+
+function setCheckoutFieldValue(name, value) {
+  const form = $('#checkoutForm');
+  const hidden = form?.querySelector(`[name="${name}"]`);
+  const visible = form?.querySelector(`[data-address-field="${name}"]`);
+  if (hidden) hidden.value = value || '';
+  if (visible) visible.value = value || '';
 }
 
 function fillCheckoutAddress(address) {
-  const form = $('#checkoutForm');
-  if (!form || !address) return;
+  if (!address) return;
   const values = {
     name: address.fullName || address.name || '',
+    email: address.email || '',
     phone: String(address.phone || '').replace(/\D/g, '').slice(-10),
     houseFlat: address.houseFlat || '',
     area: address.area || '',
@@ -1971,10 +1981,7 @@ function fillCheckoutAddress(address) {
     state: address.state || '',
     pincode: address.pincode || ''
   };
-  Object.entries(values).forEach(([name, value]) => {
-    const input = form.querySelector(`[name="${name}"]`);
-    if (input && value !== undefined) input.value = value;
-  });
+  Object.entries(values).forEach(([name, value]) => setCheckoutFieldValue(name, value));
   updateCitySuggestions();
   setNewAddressFieldsVisible(false);
   const message = $('#checkoutMessage');
@@ -1995,25 +2002,45 @@ function renderCheckoutAddresses() {
 
   box.hidden = false;
   checkoutAddresses.forEach(address => {
-    const button = document.createElement('button');
-    button.type = 'button';
-    button.dataset.addressId = String(address.id || '');
-    button.style.cssText = 'display:block;width:100%;text-align:left;margin:8px 0;padding:12px;border:1px solid #ead8d0;border-radius:12px;background:#fff;color:#171717;cursor:pointer';
+    const row = document.createElement('div');
+    row.style.cssText = 'display:flex;gap:8px;align-items:stretch;margin:8px 0';
+
+    const selectButton = document.createElement('button');
+    selectButton.type = 'button';
+    selectButton.dataset.addressId = String(address.id || '');
+    selectButton.style.cssText = 'flex:1;min-width:0;text-align:left;padding:12px;border:1px solid #ead8d0;border-radius:12px;background:#fff;color:#171717;cursor:pointer';
+
     const title = document.createElement('strong');
     title.textContent = address.fullName || address.name || 'Saved address';
     const detail = document.createElement('span');
     detail.style.cssText = 'display:block;margin-top:4px;color:#6c625d;font-size:13px;line-height:1.45';
     detail.textContent = `${address.phone ? '+91 ' + String(address.phone).replace(/^\+?91/, '') + ' · ' : ''}${checkoutAddressText(address)}`;
-    button.append(title, detail);
-    button.addEventListener('click', () => {
+    selectButton.append(title, detail);
+
+    selectButton.addEventListener('click', () => {
       selectedCheckoutAddressId = String(address.id || '');
-      list.querySelectorAll('button').forEach(item => {
-        item.style.borderColor = item === button ? '#ff6245' : '#ead8d0';
-        item.style.background = item === button ? '#fff1ec' : '#fff';
+      list.querySelectorAll('[data-address-id]').forEach(item => {
+        item.style.borderColor = item === selectButton ? '#ff6245' : '#ead8d0';
+        item.style.background = item === selectButton ? '#fff1ec' : '#fff';
       });
       fillCheckoutAddress(address);
     });
-    list.append(button);
+
+    const editButton = document.createElement('button');
+    editButton.type = 'button';
+    editButton.textContent = 'Edit';
+    editButton.style.cssText = 'padding:0 14px;border:1px solid #ff6245;border-radius:12px;background:#fff;color:#d23e28;font-weight:800;cursor:pointer';
+    editButton.addEventListener('click', event => {
+      event.stopPropagation();
+      selectedCheckoutAddressId = String(address.id || '');
+      fillCheckoutAddress(address);
+      setNewAddressFieldsVisible(true);
+      const message = $('#checkoutMessage');
+      if (message) message.textContent = 'Edit your saved address and save the changes.';
+    });
+
+    row.append(selectButton, editButton);
+    list.append(row);
   });
 
   const preferred = checkoutAddresses.find(address => address.isDefault) || checkoutAddresses[0];
@@ -2043,19 +2070,69 @@ async function loadCheckoutAddresses() {
 }
 
 function clearNewAddressFields() {
-  const form = $('#checkoutForm');
-  ['houseFlat', 'area', 'landmark', 'city', 'state', 'pincode'].forEach(name => {
-    const input = form?.querySelector(`[name="${name}"]`);
-    if (input) input.value = '';
-  });
+  ['name', 'email', 'phone', 'houseFlat', 'area', 'landmark', 'city', 'state', 'pincode']
+    .forEach(name => setCheckoutFieldValue(name, ''));
   selectedCheckoutAddressId = '';
   setNewAddressFieldsVisible(true);
   const message = $('#checkoutMessage');
   if (message) message.textContent = 'Enter your new delivery address.';
 }
 
+async function saveEditedCheckoutAddress() {
+  const form = $('#checkoutForm');
+  const addressId = selectedCheckoutAddressId;
+  if (!form || !addressId) return;
+
+  const get = name => String(form.querySelector(`[name="${name}"]`)?.value || '').trim();
+  const button = $('#saveAddressEdit');
+  if (button) button.disabled = true;
+
+  try {
+    const current = checkoutAddresses.find(address => String(address.id) === String(addressId)) || {};
+    const response = await fetch('/api/auth/addresses', {
+      method: 'POST',
+      credentials: 'same-origin',
+      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify({
+        action: 'update',
+        addressId,
+        fullName: get('name'),
+        phone: get('phone').replace(/\D/g, ''),
+        houseFlat: get('houseFlat'),
+        area: get('area'),
+        landmark: get('landmark'),
+        city: get('city'),
+        state: get('state'),
+        pincode: get('pincode').replace(/\D/g, ''),
+        isDefault: current.isDefault === true
+      })
+    });
+    const data = await response.json().catch(() => ({}));
+    if (!response.ok) throw new Error(data.error || 'Address could not be updated.');
+
+    await loadCheckoutAddresses();
+    setCheckoutFieldValue('email', get('email'));
+    const message = $('#checkoutMessage');
+    if (message) message.textContent = 'Address updated successfully.';
+  } catch (error) {
+    const message = $('#checkoutMessage');
+    if (message) message.textContent = error.message || 'Address could not be updated.';
+  } finally {
+    if (button) button.disabled = false;
+  }
+}
+
+document.addEventListener('input', event => {
+  const field = event.target.closest('[data-address-field]');
+  if (!field) return;
+  const name = field.dataset.addressField;
+  const hidden = $('#checkoutForm')?.querySelector(`[name="${name}"]`);
+  if (hidden) hidden.value = field.value;
+});
+
 document.addEventListener('click', event => {
   if (event.target.closest('#addNewAddress')) clearNewAddressFields();
+  if (event.target.closest('#saveAddressEdit')) saveEditedCheckoutAddress();
 });
 
 async function openCheckout() {
