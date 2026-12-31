@@ -140,7 +140,20 @@
     };
     var articleImages = {
       'M11':'https://fdn.gsmarena.com/imgroot/news/20/06/galaxy-m11-m01/-727/gsmarena_001.jpg',
-      'M54':'https://fdn.gsmarena.com/imgroot/news/23/03/samsung-galaxy-m54-official/popup/-x160/gsmarena_002.jpg'
+      'M54':'https://fdn.gsmarena.com/imgroot/news/23/03/samsung-galaxy-m54-official/popup/-x160/gsmarena_002.jpg',
+      'M01s':'https://fdn.gsmarena.com/imgroot/news/20/07/samsung-galaxy-m01s-official/-727/gsmarena_001.jpg',
+      'M04':'https://fdn.gsmarena.com/imgroot/news/22/12/samsung-galaxy-m04-official/inline/-1200/gsmarena_003.jpg',
+      'M10':'https://fdn.gsmarena.com/imgroot/news/19/01/samsung-galaxy-m10-m20-official/-315/gsmarena_003.jpg',
+      'M20':'https://fdn.gsmarena.com/imgroot/news/19/01/samsung-galaxy-m10-m20-official/-315/gsmarena_001.jpg',
+      'M16':'https://fdn.gsmarena.com/imgroot/news/25/02/samsung-galaxy-m16-m06-ofic/inline/-1200/gsmarena_002.jpg',
+      'M35':'https://fdn.gsmarena.com/imgroot/news/24/05/samsung-galaxy-m35-announcement/inline/-1200/gsmarena_003.jpg',
+      'M47 5G':'https://fdn.gsmarena.com/imgroot/news/26/06/samsung-galaxy-m47-ofic/inline/-1200/gsmarena_001.jpg',
+      'F08 LTE':'https://fdn.gsmarena.com/imgroot/news/25/11/samsung-galaxy-m08-f08-official/inline/-1200/gsmarena_001.jpg',
+      'F15':'https://fdn2.gsmarena.com/vv/pics/samsung/samsung-galaxy-f15-5g-1.jpg',
+      'F23':'https://fdn2.gsmarena.com/vv/pics/samsung/samsung-galaxy-f23-5g-1.jpg',
+      'F56':'https://fdn.gsmarena.com/imgroot/news/25/05/samsung-galaxy-f56-announcement/inline/-1000/gsmarena_001.jpg',
+      'F70 5G':'https://fdn.gsmarena.com/imgroot/news/26/10/samsung-galaxy-f70-ofic/inline/-1200/gsmarena_001.jpg',
+      'J4+':'https://fdn2.gsmarena.com/vv/pics/samsung/samsung-galaxy-j4-plus-sm-j415f-1.jpg'
     };
     var familyBackImages = {
       A: 'https://api.samsungmobilepress.com/file/D1F48E026C3F491D7C019B64825DC57EF0134779F409F9715CE545275D6499E0761E17BBFD2A4F17113CC17E51735367384E09EBC75E46532CD8E42F53F686B3B27CB3E6909BB5F33A038B396B8BAB12B7645C3457151F9C1C5845378A291DA58365D2652DB394EE2108CD610BD8C04A6DA172A28EA5BAA861D5364562115718',
@@ -155,7 +168,7 @@
       var gsmSlug=gsmarenaSlugs[sourceModel] || imageSlug(sourceModel);
       var preferGsmArena=!!gsmarenaSlugs[sourceModel] || /^(M|F|J)/.test(sourceModel);
       var gsmSrc='https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-'+gsmSlug+'.jpg';
-      var picsSrc='https://fdn2.gsmarena.com/vv/pics/samsung/samsung-galaxy-'+gsmSlug+'.jpg';
+      var picsSrc='https://fdn2.gsmarena.com/vv/pics/samsung/samsung-galaxy-'+gsmSlug+'-1.jpg';
       var src=articleImages[sourceModel] || (preferGsmArena ? gsmSrc : (backImages[sourceModel] || rightCrop || gsmSrc));
       var isOfficial=!!backImages[sourceModel] && !rightCrop && !preferGsmArena;
       var cropClass='samsung-model-image-crop samsung-model-image-crop-right';
