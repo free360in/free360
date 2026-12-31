@@ -378,10 +378,12 @@
   }
   ensureCheckoutRouteShell();
   if(checkoutRoutePending){
+    /* Keep the checkout shell hidden until checkout-runtime confirms the session.
+     * This prevents the address form from flashing before the login redirect. */
     var checkoutShell=document.getElementById('checkoutModal');
     if(checkoutShell){
-      checkoutShell.hidden=false;
-      checkoutShell.setAttribute('aria-hidden','false');
+      checkoutShell.hidden=true;
+      checkoutShell.setAttribute('aria-hidden','true');
     }
   }
   if(checkoutRoutePending){
