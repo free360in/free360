@@ -100,12 +100,15 @@
       "A13": "https://api.samsungmobilepress.com/file/84D96C0EE1360EC73C8988A4405F18111407D9D0AE4D53F47297F06C6D1F943716272360186081CD25AA9A67198906279371BE535CFC6BE8394C6B58E2AC99D52DBD79AD4E4C7E632DC152CC95E2606846E30FE65FB61E76B1A17ECF63B8F821E2485A6C3202C9238B5995A9766E56DF896E9CB06F2C22B668CB95584767C587E346540E03784B784BA746585E9AD6C7",
       "A04": "https://api.samsungmobilepress.com/file/30F239D99636262A0ACFE42BB95015D953679242031D39680BBC9CE2DA080B784D47822AC9AEBE1334D5CB5AA5CB1E98D586291A13B3750C98365DF3ACF712762E867AD86587DE450D6F46116DA24B2AFD89AD7C4AE63954EBF37A56AB111382170F0DDA0607CE2E564561AB419C0086B44DD55665DAAD154C09A79D0E55064A"
     });
+    var rightCropImages = {"A9 Pro":"https://fdn2.gsmarena.com/vv/pics/samsung/samsung-galaxy-a9-pro.jpg"};
     function fallbackVisual(){ return '<div class="phone-back"><span class="phone-camera"><i class="phone-camera-dot"></i></span><span class="phone-brand-mark">SAMSUNG</span></div>'; }
     function imageSlug(model){ return model.toLowerCase().replace(/\+/g,' plus').replace(/\s+5g/g,'-5g').replace(/\s+lte/g,'').replace(/\s+/g,'-'); }
     function phoneVisual(model){
-      var src=backImages[model] || ('https://fdn2.gsmarena.com/vv/pics/samsung/samsung-galaxy-'+imageSlug(model)+'.jpg');
+      var rightCrop=rightCropImages[model];
+      var src=backImages[model] || rightCrop || ('https://fdn2.gsmarena.com/vv/pics/samsung/samsung-galaxy-'+imageSlug(model)+'.jpg');
       var isOfficial=!!backImages[model];
-      var image=isOfficial ? '<img class="samsung-model-image samsung-model-image-direct" src="'+src+'" alt="Back view of '+modelName(model)+'" loading="lazy">' : '<div class="samsung-model-image-crop"><img class="samsung-model-image" src="'+src+'" alt="Back view of '+modelName(model)+'" loading="lazy"></div>';
+      var cropClass=rightCrop ? 'samsung-model-image-crop samsung-model-image-crop-right' : 'samsung-model-image-crop';
+      var image=isOfficial ? '<img class="samsung-model-image samsung-model-image-direct" src="'+src+'" alt="Back view of '+modelName(model)+'" loading="lazy">' : '<div class="'+cropClass+'"><img class="samsung-model-image" src="'+src+'" alt="Back view of '+modelName(model)+'" loading="lazy"></div>';
       return '<div class="phone-back-stage">'+image+'<div class="phone-back-fallback" aria-hidden="true">'+fallbackVisual()+'</div></div>';
     }
     function card(seriesName, model){
