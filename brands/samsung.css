@@ -25,6 +25,7 @@ body.samsung-model-page{background:#f7f8fb;color:#17233f}
 .phone-back-stage{height:154px;border-radius:11px;background:linear-gradient(145deg,#eef3ff,#f8f9fc);display:grid;place-items:center;overflow:hidden;position:relative}
 .samsung-model-image-crop{width:58px;height:100%;overflow:hidden;display:flex;align-items:center;justify-content:flex-start;flex:none}
 .samsung-model-image{height:100%;width:auto;max-width:none;object-fit:contain;display:block;mix-blend-mode:multiply}
+.samsung-model-image-crop-right .samsung-model-image{transform:translateX(-50%)}
 .samsung-model-image-direct{width:100%;height:100%;object-fit:contain;padding:10px;box-sizing:border-box;mix-blend-mode:multiply}
 .phone-back-fallback{display:grid;place-items:center;width:100%;height:100%}
 .phone-back{width:57px;height:124px;border-radius:14px;background:linear-gradient(145deg,#243a71,#102452);box-shadow:10px 11px 20px rgba(13,28,64,.22);position:relative;border:2px solid rgba(255,255,255,.55)}
