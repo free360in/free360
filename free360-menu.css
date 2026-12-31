@@ -545,3 +545,39 @@ body.free360-bold-theme .drawer nav .free360-mobile-policy-links>a:hover{
   background:#fff0e8 !important;
   color:#d23e28 !important;
 }
+
+
+/* Final responsive header lock: the canonical header uses .brand-text-link. */
+@media (max-width:900px){
+  body:is(.home-page,.free360-shared-page,.free360-menu-page) .site-header .brand-text-link,
+  body:is(.home-page,.free360-shared-page,.free360-menu-page) .site-header .brand-logo-link{
+    flex:1 1 auto;
+    min-width:0;
+    max-width:calc(100% - 176px);
+  }
+  body:is(.home-page,.free360-shared-page,.free360-menu-page) .site-header .brand-lockup{
+    min-width:0;
+    max-width:100%;
+    overflow:hidden;
+  }
+  body:is(.home-page,.free360-shared-page,.free360-menu-page) .site-header .brand-wordmark,
+  body:is(.home-page,.free360-shared-page,.free360-menu-page) .site-header .brand-tagline{
+    max-width:100%;
+    overflow:hidden;
+    text-overflow:ellipsis;
+  }
+  body:is(.home-page,.free360-shared-page,.free360-menu-page) .site-header .nav-actions{
+    flex:0 0 160px;
+    min-width:160px;
+  }
+}
+@media (max-width:380px){
+  body:is(.home-page,.free360-shared-page,.free360-menu-page) .site-header .brand-text-link,
+  body:is(.home-page,.free360-shared-page,.free360-menu-page) .site-header .brand-logo-link{
+    max-width:calc(100% - 152px);
+  }
+  body:is(.home-page,.free360-shared-page,.free360-menu-page) .site-header .nav-actions{
+    flex-basis:152px;
+    min-width:152px;
+  }
+}
