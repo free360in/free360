@@ -381,7 +381,7 @@ var scripts=[];
       scripts.push(loadScriptOnce('/free360-store-ui.js?v=cart-open-3').catch(function(error){ console.warn('[FREE360 store UI]', error); }));
       var checkoutMode=/[?&]checkout=1(?:&|$)/.test(location.search);
       var checkoutStorePromise=checkoutMode
-        ? loadScriptOnce('/shopfront-store.js?v=checkout-payment-fix-5')
+        ? loadScriptOnce('/shopfront-store.js?v=checkout-payment-fix-6')
         : Promise.resolve();
       if(checkoutMode){
         checkoutStorePromise.then(function(){
