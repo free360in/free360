@@ -380,8 +380,7 @@
 var scripts=[];
       scripts.push(loadScriptOnce('/free360-store-ui.js?v=cart-open-3'));
       if(/[?&]checkout=1(?:&|$)/.test(location.search)){
-        scripts.push(loadScriptOnce('https://checkout.razorpay.com/v1/checkout.js').catch(function(error){ console.warn('[FREE360 Razorpay] script could not load', error); }));
-        scripts.push(loadScriptOnce('/shopfront-store.js?v=checkout-payment-fix-3'));
+        scripts.push(loadScriptOnce('/shopfront-store.js?v=checkout-payment-fix-4'));
       }
       scripts.push(loadScriptOnce('/profile-menu.js?v=global-5'));
       scripts.push(loadScriptOnce('/category-search.js?v=global-2'));
