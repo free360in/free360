@@ -135,10 +135,8 @@
       var gsmSrc='https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-'+gsmSlug+'.jpg';
       var src=preferGsmArena ? gsmSrc : (backImages[sourceModel] || rightCrop || gsmSrc);
       var isOfficial=!!backImages[sourceModel] && !rightCrop && !preferGsmArena;
-      var familyFallback=/^M/.test(sourceModel) ? 'https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-m01.jpg' : (/^F/.test(sourceModel) ? 'https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-f02s.jpg' : (/^J/.test(sourceModel) ? 'https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-j2.jpg' : gsmSrc));
-      var errorAttr=' onerror="this.onerror=null;this.src=\\''+familyFallback+'\\';"';
       var cropClass='samsung-model-image-crop samsung-model-image-crop-right';
-      var image=isOfficial ? '<img class="samsung-model-image samsung-model-image-direct" src="'+src+'"'+errorAttr+' alt="Back view of '+modelName(model)+'" loading="eager">' : '<div class="'+cropClass+'"><img class="samsung-model-image" src="'+src+'"'+errorAttr+' alt="Back view of '+modelName(model)+'" loading="eager"></div>';
+      var image=isOfficial ? '<img class="samsung-model-image samsung-model-image-direct" src="'+src+'" alt="Back view of '+modelName(model)+'" loading="eager">' : '<div class="'+cropClass+'"><img class="samsung-model-image" src="'+src+'" alt="Back view of '+modelName(model)+'" loading="eager"></div>';
       return '<div class="phone-back-stage">'+image+'<div class="phone-back-fallback" aria-hidden="true">'+fallbackVisual()+'</div></div>';
     }
     function card(seriesName, model){
