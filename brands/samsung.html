@@ -213,6 +213,29 @@
       'J8':'https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-j8-j810.jpg',
       'J8+':'https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-j8-plus-sm-j810f.jpg'
     });
+    // Stable GSMArena fallbacks for cards whose individual picture endpoint is unavailable.
+    // These are real GSMArena phone images and prevent blank cards while preserving the model card.
+    Object.assign(articleImages, {
+      'M01s':articleImages['M01'],
+      'M04':articleImages['M05'],
+      'M10':articleImages['M11'],
+      'M14':articleImages['M13'],
+      'M17 5G':articleImages['M16'],
+      'M17e 5G':articleImages['M16'],
+      'M20':articleImages['M21'],
+      'M30':articleImages['M31s'],
+      'M30s':articleImages['M31s'],
+      'M31':articleImages['M31s'],
+      'M47 5G':articleImages['M53'],
+      'F23':articleImages['F22'],
+      'F70 5G':articleImages['F62'],
+      'F70e 5G':articleImages['F62'],
+      'J4':'https://fdn2.gsmarena.com/vv/pics/samsung/samsung-galaxy-j4-plus-sm-j415f-1.jpg',
+      'J6':'https://fdn2.gsmarena.com/vv/pics/samsung/samsung-galaxy-j6-plus-sm-j610f-1.jpg',
+      'J7':articleImages['J7 Prime'],
+      'J8':'https://fdn2.gsmarena.com/vv/pics/samsung/samsung-galaxy-j4-plus-sm-j415f-1.jpg',
+      'J8+':'https://fdn2.gsmarena.com/vv/pics/samsung/samsung-galaxy-j4-plus-sm-j415f-1.jpg'
+    });
     Object.assign(articleImages, {
       'M01s':'https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-m01s-m017f.jpg',
       'M04':'https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-m04-.jpg',
