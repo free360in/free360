@@ -2099,12 +2099,12 @@ function renderCheckoutAddresses() {
   box.hidden = false;
   checkoutAddresses.forEach(address => {
     const row = document.createElement('div');
-    row.style.cssText = 'position:relative;display:flex;gap:8px;align-items:stretch;margin:8px 0';
+    row.style.cssText = 'position:relative;display:block;margin:8px 0';
 
     const selectButton = document.createElement('button');
     selectButton.type = 'button';
     selectButton.dataset.addressId = String(address.id || '');
-    selectButton.style.cssText = 'flex:1;min-width:0;text-align:left;padding:12px;border:1px solid #ead8d0;border-radius:12px;background:#fff;color:#171717;cursor:pointer';
+    selectButton.style.cssText = 'display:block;width:100%;box-sizing:border-box;min-width:0;text-align:left;padding:12px 64px 12px 12px;border:1px solid #ead8d0;border-radius:12px;background:#fff;color:#171717;cursor:pointer';
 
     const title = document.createElement('strong');
     title.textContent = address.fullName || address.name || 'Saved address';
@@ -2124,12 +2124,12 @@ function renderCheckoutAddresses() {
     });
 
     const menuWrap = document.createElement('div');
-    menuWrap.style.cssText = 'position:relative;flex:0 0 42px';
+    menuWrap.style.cssText = 'position:absolute;right:10px;top:50%;transform:translateY(-50%);z-index:2';
     const menuButton = document.createElement('button');
     menuButton.type = 'button';
     menuButton.textContent = '⋯';
     menuButton.setAttribute('aria-label', 'Address options');
-    menuButton.style.cssText = 'width:42px;height:42px;border:1px solid #ead8d0;border-radius:12px;background:#fff;color:#171717;font-size:22px;line-height:1;cursor:pointer';
+    menuButton.style.cssText = 'width:42px;height:42px;border:1px solid #ead8d0;border-radius:12px;background:#fff;color:#171717;font-size:22px;line-height:1;cursor:pointer;display:grid;place-items:center'
     const menu = document.createElement('div');
     menu.hidden = true;
     menu.dataset.addressMenu = '1';
