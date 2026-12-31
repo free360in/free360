@@ -58,12 +58,12 @@
     var coming = document.getElementById('comingSoon');
     var comingTitle = document.getElementById('comingTitle');
     var total = Object.keys(series).reduce(function(n,key){return n+series[key].length},0);
-    function modelName(model){ return 'Galaxy ' + model; }
+    function modelName(model){ return 'Samsung Galaxy ' + model; }
     function fallbackVisual(){ return '<div class="phone-back"><span class="phone-camera"><i class="phone-camera-dot"></i></span><span class="phone-brand-mark">SAMSUNG</span></div>'; }
     function imageSlug(model){ return model.toLowerCase().replace(/\+/g,' plus').replace(/\s+5g/g,'-5g').replace(/\s+lte/g,'').replace(/\s+/g,'-'); }
     function phoneVisual(model){
       var slug=imageSlug(model);
-      return '<div class="phone-back-stage"><img class="samsung-model-image" src="https://fdn2.gsmarena.com/vv/pics/samsung/samsung-galaxy-'+slug+'.jpg" alt="Back view of '+modelName(model)+'" loading="lazy"><div class="phone-back-fallback" aria-hidden="true">'+fallbackVisual()+'</div></div>';
+      return '<div class="phone-back-stage"><div class="samsung-model-image-crop"><img class="samsung-model-image" src="https://fdn2.gsmarena.com/vv/pics/samsung/samsung-galaxy-'+slug+'.jpg" alt="Back view of '+modelName(model)+'" loading="lazy"></div><div class="phone-back-fallback" aria-hidden="true">'+fallbackVisual()+'</div></div>';
     }
     function card(seriesName, model){
       var button=document.createElement('button'); button.type='button'; button.className='samsung-model-card'; button.dataset.model=model.toLowerCase(); button.dataset.series=seriesName;
@@ -84,8 +84,7 @@
       section.innerHTML='<div class="samsung-section-heading"><h2>Samsung '+seriesName+'</h2><span>'+series[seriesName].length+' models</span></div><div class="samsung-model-grid"></div>';
       var grid=section.querySelector('.samsung-model-grid'); series[seriesName].forEach(function(model){grid.appendChild(card(seriesName,model))}); sections.appendChild(section);
     });
-    document.getElementById('samsung-title').insertAdjacentHTML('afterend','<span class="sr-only">'+total+' Samsung model cards</span>');
-    function filter(){var q=(search.value||'').trim().toLowerCase();document.querySelectorAll('.samsung-model-card').forEach(function(card){card.hidden=!!q&&card.dataset.model.indexOf(q)<0});document.querySelectorAll('.samsung-model-section').forEach(function(section){section.hidden=!section.querySelector('.samsung-model-card:not([hidden])')})}
+        function filter(){var q=(search.value||'').trim().toLowerCase();document.querySelectorAll('.samsung-model-card').forEach(function(card){card.hidden=!!q&&card.dataset.model.indexOf(q)<0});document.querySelectorAll('.samsung-model-section').forEach(function(section){section.hidden=!section.querySelector('.samsung-model-card:not([hidden])')})}
     search.addEventListener('input',filter); document.getElementById('samsungSearchButton').addEventListener('click',filter);
     document.getElementById('backToModels').addEventListener('click',function(){coming.classList.remove('is-visible');var url=new URL(location.href);url.searchParams.delete('model');history.pushState({},'',url);document.getElementById('samsung-title').scrollIntoView({behavior:'smooth',block:'start'})});
   })();
