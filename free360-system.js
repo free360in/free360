@@ -380,7 +380,7 @@
 var scripts=[];
       scripts.push(loadScriptOnce('/free360-store-ui.js?v=cart-open-3'));
       if(/[?&]checkout=1(?:&|$)/.test(location.search)){
-        scripts.push(loadScriptOnce('/shopfront-store.js?v=checkout-address-5'));
+        scripts.push(loadScriptOnce('/shopfront-store.js?v=checkout-direct-1'));
       }
       scripts.push(loadScriptOnce('/profile-menu.js?v=global-5'));
       scripts.push(loadScriptOnce('/category-search.js?v=global-2'));
@@ -388,8 +388,14 @@ var scripts=[];
       scripts.push(loadScriptOnce('/website-chat.js?v=chat-1'));
       return Promise.all(scripts).then(function(result){
         if(/[?&]checkout=1(?:&|$)/.test(location.search)){
-          var checkoutTrigger=document.getElementById('checkout');
-          if(checkoutTrigger)checkoutTrigger.click();
+          var checkoutStart=typeof window.free360OpenCheckout==='function'
+            ? window.free360OpenCheckout()
+            : (document.getElementById('checkout') && document.getElementById('checkout').click());
+          Promise.resolve(checkoutStart).finally(function(){
+            if(typeof window.free360FinishCheckoutRoute==='function'){
+              window.free360FinishCheckoutRoute();
+            }
+          });
         }
         resetNonHomeScroll();
         return result;
