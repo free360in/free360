@@ -2172,6 +2172,10 @@ function renderCheckoutAddresses() {
   if (preferredButton) preferredButton.click();
 }
 
+function fetchCheckoutWithTimeout(url, options = {}) {
+  return fetch(url, options);
+}
+
 async function loadCheckoutAddresses() {
   const box = $('#savedAddressBox');
   if (box) box.hidden = true;
@@ -2277,6 +2281,17 @@ async function openCheckout() {
     return;
   }
 
+  if (!checkoutModal) {
+    finishCheckoutRoute();
+    return;
+  }
+
+  closeCart();
+  finishCheckoutRoute();
+  checkoutModal.hidden = false;
+  checkoutModal.setAttribute('aria-hidden', 'false');
+  if (!verificationPending) setCheckoutMessage('Checking your account...');
+
   try {
     const response = await fetchCheckoutWithTimeout('/api/auth/me', {
       method: 'GET',
@@ -2286,14 +2301,17 @@ async function openCheckout() {
     });
     session = await response.json().catch(() => ({}));
     const loggedIn = response.ok && session.authenticated !== false && session.user;
+
     if (!loggedIn) {
-      finishCheckoutRoute();
+      checkoutModal.hidden = true;
+      checkoutModal.setAttribute('aria-hidden', 'true');
+      syncBodyScroll();
       window.location.href = '/login.html?next=checkout';
       return;
     }
   } catch {
-    finishCheckoutRoute();
-    setCheckoutMessage('Login check failed. Please try again.', 'error');
+    setCheckoutMessage('Account verification failed. Please refresh and try again.', 'error');
+    syncBodyScroll();
     return;
   }
 
@@ -2305,15 +2323,6 @@ async function openCheckout() {
     String(user.phone || '').replace(/^(\+91|91)/, '').replace(/\D/g, '').slice(-10)
   );
 
-  if (!checkoutModal) {
-    finishCheckoutRoute();
-    return;
-  }
-
-  closeCart();
-  finishCheckoutRoute();
-  checkoutModal.hidden = false;
-  checkoutModal.setAttribute('aria-hidden', 'false');
   if (!verificationPending) setCheckoutMessage('Loading saved addresses...');
 
   loadCheckoutAddresses().then(() => {
