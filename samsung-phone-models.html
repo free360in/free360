@@ -114,6 +114,19 @@
       .samsung-popular-card:before{width:38px;height:56px}
     }
 
+
+    .samsung-section-heading{align-items:center}
+    .samsung-popular-controls{display:flex;gap:8px;align-items:center}
+    .samsung-popular-controls .samsung-scroll-button{position:static;transform:none;width:34px;height:34px;font-size:21px}
+    .samsung-sort-row{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:28px 0 8px;padding:0 8px;color:var(--samsung-ink);font-size:24px;font-weight:800}
+    .samsung-sort-control{display:flex;align-items:center;gap:8px;border:1px solid #b9d1ed;border-radius:10px;background:#fff;padding:8px 12px;font-size:14px;font-weight:700;color:#17345f}
+    .samsung-sort-control select{border:0;background:transparent;color:#17345f;font:700 14px inherit;outline:0}
+    @media (max-width:760px){
+      .samsung-sort-row{font-size:18px;margin-top:22px}
+      .samsung-sort-control{font-size:12px;padding:7px 9px}
+      .samsung-sort-control select{font-size:12px}
+    }
+
 </style>
 </head>
 <body class="free360-bold-theme free360-samsung-model-page">
@@ -131,14 +144,13 @@
         <form class="samsung-search" id="samsungModelSearchForm" role="search">
           <span aria-hidden="true">⌕</span>
           <label class="sr-only" for="samsungModelSearch">Search Samsung phone models</label>
-          <input id="samsungModelSearch" type="search" placeholder="Search Samsung models..." autocomplete="off">
+          <input id="samsungModelSearch" type="search" placeholder="Search Samsung models (e.g. Galaxy S24, A55, Z Fold6)..." autocomplete="off">
           <button type="submit">Search</button>
         </form>
 
         <section class="samsung-section" aria-labelledby="popular-samsung-title">
-          <div class="samsung-section-heading"><h2 id="popular-samsung-title">Popular Samsung Models</h2><p>Swipe to explore</p></div>
+          <div class="samsung-section-heading"><h2 id="popular-samsung-title">Popular Samsung Models</h2><div class="samsung-popular-controls"><button class="samsung-scroll-button" type="button" data-scroll-target="popularSamsung" data-scroll-by="-1" aria-label="Previous popular models">‹</button><button class="samsung-scroll-button" type="button" data-scroll-target="popularSamsung" data-scroll-by="1" aria-label="Next popular models">›</button></div></div>
           <div class="samsung-scroll-wrap">
-            <button class="samsung-scroll-button prev" type="button" data-scroll-target="popularSamsung" data-scroll-by="-1" aria-label="Previous popular models">‹</button>
             <div class="samsung-horizontal" id="popularSamsung">
               <a class="samsung-popular-card" href="/index.html?brand=Samsung&model=Galaxy%20S26#collection" data-model="Galaxy S26"><strong>Galaxy S26</strong><small>View cases →</small></a>
               <a class="samsung-popular-card" href="/index.html?brand=Samsung&model=Galaxy%20S26%20Ultra#collection" data-model="Galaxy S26 Ultra"><strong>Galaxy S26 Ultra</strong><small>View cases →</small></a>
@@ -146,7 +158,6 @@
               <a class="samsung-popular-card" href="/index.html?brand=Samsung&model=Galaxy%20A56#collection" data-model="Galaxy A56"><strong>Galaxy A56</strong><small>View cases →</small></a>
               <a class="samsung-popular-card" href="/index.html?brand=Samsung&model=Galaxy%20M17#collection" data-model="Galaxy M17"><strong>Galaxy M17</strong><small>View cases →</small></a>
             </div>
-            <button class="samsung-scroll-button next" type="button" data-scroll-target="popularSamsung" data-scroll-by="1" aria-label="Next popular models">›</button>
           </div>
         </section>
 
@@ -163,6 +174,8 @@
           </div>
         </section>
       </section>
+
+      <section class="samsung-sort-row" aria-label="Model sorting"><span>Samsung Phone Models</span><label class="samsung-sort-control">Sort by: <select id="samsungSort"><option>Popular</option><option>Name A–Z</option></select></label></section>
 
       <div class="samsung-model-sections" id="samsungModelSections">
         <section class="samsung-series-section" data-series-section="s" aria-labelledby="samsung-s-series-title">
