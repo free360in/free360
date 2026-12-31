@@ -1,3 +1,4 @@
+(function(){
 'use strict';
 
 // =========================================
@@ -3552,3 +3553,5 @@ window.free360FinishCheckoutRoute = finishCheckoutRoute;  async function updateA
 
 // END OF FREE360 COMPLETE JAVASCRIPT
 // =========================================
+
+})();
