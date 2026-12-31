@@ -335,7 +335,7 @@
   /* Always rebuild the shared shell from the canonical Home components. */
   var hasCanonicalHeader=false;
   var hasCanonicalFooter=false;
-  Promise.all([fetchText('/components/shared-header.html?v=header-text-lockup-1'),fetchText('/components/shared-footer.html?v=6')])
+  Promise.all([fetchText('/components/shared-header.html?v=header-text-lockup-2'),fetchText('/components/shared-footer.html?v=6')])
     .then(function(parts){
       if(!hasCanonicalHeader){
         var main=document.querySelector('main') || document.querySelector('body > .container');
