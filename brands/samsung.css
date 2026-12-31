@@ -4,7 +4,7 @@ body.samsung-model-page{background:#f7f8fb;color:#17233f}
 .samsung-intro-row{display:flex;align-items:center;gap:14px}
 .samsung-logo{width:58px;height:58px;border-radius:16px;object-fit:contain;background:#eef3ff;padding:8px;flex:none}
 .samsung-intro-line{width:2px;height:52px;background:#ff6245;border-radius:99px;flex:none}
-.samsung-intro h1{margin:0;font:800 clamp(.72rem,1.5vw,1.15rem)/1.08 "Bricolage Grotesque",system-ui,sans-serif;letter-spacing:-.035em;color:#17233f}
+.samsung-intro h1{margin:0;font-family:"Bricolage Grotesque",system-ui,sans-serif!important;font-size:clamp(.72rem,1.5vw,1.15rem)!important;line-height:1.08!important;font-weight:800!important;letter-spacing:-.035em;color:#17233f}
 .samsung-intro p{margin:5px 0 0;color:#657189;font-size:.92rem}
 .samsung-search-row{display:flex;gap:9px;margin-top:18px}
 .samsung-search-row input{min-width:0;flex:1;border:1px solid #dce4f0;border-radius:12px;padding:13px 14px;font:600 .94rem inherit;color:#17233f;background:#fbfcff;outline:none}
