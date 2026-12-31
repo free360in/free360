@@ -1972,7 +1972,7 @@ function fillCheckoutAddress(address) {
   if (!address) return;
   const values = {
     name: address.fullName || address.name || '',
-    email: address.email || '',
+    email: address.email !== undefined ? address.email : String($('#checkoutForm input[name="email"]')?.value || ''),
     phone: String(address.phone || '').replace(/\D/g, '').slice(-10),
     houseFlat: address.houseFlat || '',
     area: address.area || '',
@@ -2088,6 +2088,7 @@ async function saveEditedCheckoutAddress() {
   if (button) button.disabled = true;
 
   try {
+    const editedEmail = get('email');
     const current = checkoutAddresses.find(address => String(address.id) === String(addressId)) || {};
     const response = await fetch('/api/auth/addresses', {
       method: 'POST',
@@ -2111,7 +2112,7 @@ async function saveEditedCheckoutAddress() {
     if (!response.ok) throw new Error(data.error || 'Address could not be updated.');
 
     await loadCheckoutAddresses();
-    setCheckoutFieldValue('email', get('email'));
+    setCheckoutFieldValue('email', editedEmail);
     const message = $('#checkoutMessage');
     if (message) message.textContent = 'Address updated successfully.';
   } catch (error) {
