@@ -120,7 +120,13 @@
       'A01 Core':'a01core-sm-a013', 'A02s':'a02s-sm-a025-new', 'A12':'a12-sm-a125',
       'A14':'a14-4g', 'A15':'a15-lte-', 'A16':'a16-5g', 'A24':'a24-4g-2',
       'A32':'a32-5g', 'A33':'a33-5g', 'A51':'a51-sm-a515', 'A52':'a52-4g',
-      'A53':'a53-5g-', 'A72':'a72-4g', 'A73':'a73-5g'
+      'A53':'a53-5g-', 'A72':'a72-4g', 'A73':'a73-5g',
+      'M01':'m01', 'M02':'m02', 'M02s':'m02s', 'M05':'m05', 'M07':'m07', 'M08 LTE':'m08',
+      'M12':'m12', 'M13':'m13', 'M21':'m21', 'M21s':'m21s', 'M23':'m23', 'M31s':'m31s',
+      'M32':'m32', 'M33':'m33', 'M36':'m36', 'M51':'m51', 'M55':'m55', 'M62':'m62',
+      'F02s':'f02s', 'F04':'f04', 'F05':'f05', 'F07':'f07', 'F12':'f12', 'F14':'f14',
+      'F22':'f22', 'F34':'f34', 'F55':'f55', 'F62':'f62',
+      'J2':'j2', 'J7 Prime':'j7-prime', 'J7 Pro':'j7-pro', 'J7 Max':'j7-max'
     };
     var imageAliases = {
       'A30 / A30s / A50 / A50s':'A30', 'A30 / A30s':'A30', 'A50 / A50s':'A50', 'A70 / A70s':'A70',
@@ -131,21 +137,21 @@
       A: 'https://api.samsungmobilepress.com/file/D1F48E026C3F491D7C019B64825DC57EF0134779F409F9715CE545275D6499E0761E17BBFD2A4F17113CC17E51735367384E09EBC75E46532CD8E42F53F686B3B27CB3E6909BB5F33A038B396B8BAB12B7645C3457151F9C1C5845378A291DA58365D2652DB394EE2108CD610BD8C04A6DA172A28EA5BAA861D5364562115718',
       J: 'https://fdn2.gsmarena.com/vv/pics/samsung/samsung-galaxy-j7-prime.jpg'
     };
-    function fallbackVisual(){ return '<div class="phone-back"><span class="phone-camera"><i class="phone-camera-dot"></i></span><span class="phone-brand-mark">SAMSUNG</span></div>'; }
+    function fallbackVisual(model){ return '<div class="phone-back phone-back-unavailable"><span class="phone-camera"><i class="phone-camera-dot"></i></span><span class="phone-brand-mark">'+modelName(model)+'</span><span class="phone-unavailable-label">Photo unavailable</span></div>'; }
     function imageSlug(model){ return model.toLowerCase().replace(/\+/g,' plus').replace(/\s+5g/g,'-5g').replace(/\s+lte/g,'').replace(/\s+/g,'-'); }
     function phoneVisual(model){
       var sourceModel=imageAliases[model] || model;
       var rightCrop=rightCropImages[sourceModel];
       var familyKey=/^J/.test(sourceModel) ? 'J' : (/^A/.test(sourceModel) ? 'A' : '');
-      var familyGsmSlug=/^M/.test(sourceModel) ? 'm01' : (/^F/.test(sourceModel) ? 'f02s' : (/^J/.test(sourceModel) ? 'j2' : ''));
-      var gsmSlug=familyGsmSlug || gsmarenaSlugs[sourceModel] || imageSlug(sourceModel);
+      var gsmSlug=gsmarenaSlugs[sourceModel] || imageSlug(sourceModel);
       var preferGsmArena=!!gsmarenaSlugs[sourceModel] || /^(M|F|J)/.test(sourceModel);
       var gsmSrc='https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-'+gsmSlug+'.jpg';
+      var picsSrc='https://fdn2.gsmarena.com/vv/pics/samsung/samsung-galaxy-'+gsmSlug+'.jpg';
       var src=preferGsmArena ? gsmSrc : (backImages[sourceModel] || rightCrop || gsmSrc);
       var isOfficial=!!backImages[sourceModel] && !rightCrop && !preferGsmArena;
       var cropClass='samsung-model-image-crop samsung-model-image-crop-right';
-      var image=isOfficial ? '<img class="samsung-model-image samsung-model-image-direct" src="'+src+'" alt="Back view of '+modelName(model)+'" loading="eager">' : '<div class="'+cropClass+'"><img class="samsung-model-image" src="'+src+'" alt="Back view of '+modelName(model)+'" loading="eager"></div>';
-      return '<div class="phone-back-stage">'+image+'<div class="phone-back-fallback" aria-hidden="true">'+fallbackVisual()+'</div></div>';
+      var image=isOfficial ? '<img class="samsung-model-image samsung-model-image-direct" src="'+src+'" alt="Image of '+modelName(model)+'" loading="eager" data-pics-src="'+picsSrc+'">' : '<div class="'+cropClass+'"><img class="samsung-model-image" src="'+src+'" alt="Image of '+modelName(model)+'" loading="eager" data-pics-src="'+picsSrc+'"></div>';
+      return '<div class="phone-back-stage">'+image+'<div class="phone-back-fallback" aria-hidden="true">'+fallbackVisual(model)+'</div></div>';
     }
     function card(seriesName, model){
       var button=document.createElement('button'); button.type='button'; button.className='samsung-model-card'; button.dataset.model=model.toLowerCase(); button.dataset.series=seriesName;
@@ -154,7 +160,7 @@
       var fallback=button.querySelector('.phone-back-fallback');
       fallback.hidden=false;
       image.addEventListener('load',function(){if(image.naturalWidth>0)fallback.hidden=true},{once:true});
-      image.addEventListener('error',function(){image.hidden=true;fallback.hidden=false},{once:true});
+      image.addEventListener('error',function(){var pics=image.dataset.picsSrc;if(pics && !image.dataset.triedPics){image.dataset.triedPics='1';image.src=pics;return;}image.hidden=true;fallback.hidden=false;});
       button.addEventListener('click',function(){
         var url=new URL(location.href); url.searchParams.set('model',modelName(model)); history.pushState({model:modelName(model)},'',url);
         comingTitle.textContent=modelName(model)+' — Models are coming soon'; coming.classList.add('is-visible'); coming.scrollIntoView({behavior:'smooth',block:'start'});
