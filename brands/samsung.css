@@ -2,7 +2,7 @@ body.samsung-model-page{background:#f7f8fb;color:#17233f}
 .samsung-model-main{max-width:1180px;margin:0 auto;padding:18px 18px 64px}
 .samsung-intro{background:#fff;border:1px solid #dce4f0;border-radius:22px;padding:18px 22px 20px;box-shadow:0 12px 30px rgba(23,35,63,.06)}
 .samsung-intro-row{display:flex;align-items:center;gap:14px}
-.samsung-logo{width:58px;height:58px;border-radius:16px;object-fit:contain;background:#eef3ff;padding:8px;flex:none}
+.samsung-logo{width:68px;height:58px;border-radius:16px;object-fit:contain;background:#eef3ff;padding:8px;flex:none}
 .samsung-intro-line{width:2px;height:52px;background:#ff6245;border-radius:99px;flex:none}
 .samsung-intro h1{margin:0;font-family:"Bricolage Grotesque",system-ui,sans-serif!important;font-size:clamp(.72rem,1.5vw,1.15rem)!important;line-height:1.08!important;font-weight:800!important;letter-spacing:-.035em;color:#17233f}
 .samsung-intro p{margin:5px 0 0;color:#657189;font-size:.92rem}
@@ -25,7 +25,6 @@ body.samsung-model-page{background:#f7f8fb;color:#17233f}
 .phone-back-stage{height:154px;border-radius:11px;background:linear-gradient(145deg,#eef3ff,#f8f9fc);display:grid;place-items:center;overflow:hidden;position:relative}
 .samsung-model-image-crop{width:100%;height:100%;overflow:hidden;display:flex;align-items:center;justify-content:center;flex:none}
 .samsung-model-image{height:100%;width:auto;max-width:100%;object-fit:contain;display:block;mix-blend-mode:multiply}
-
 .samsung-model-image-direct{width:100%;height:100%;object-fit:contain;padding:10px;box-sizing:border-box;mix-blend-mode:multiply}
 .phone-back-fallback{display:grid;place-items:center;width:100%;height:100%}
 .phone-back{width:57px;height:124px;border-radius:14px;background:linear-gradient(145deg,#243a71,#102452);box-shadow:10px 11px 20px rgba(13,28,64,.22);position:relative;border:2px solid rgba(255,255,255,.55)}
@@ -46,5 +45,5 @@ body.samsung-model-page{background:#f7f8fb;color:#17233f}
 .samsung-coming-soon p{margin:0;color:#657189}
 .samsung-back-link{margin-top:14px;border:0;background:transparent;color:#d23e28;font-weight:800;cursor:pointer;padding:0}
 @media(max-width:980px){.samsung-model-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
-@media(max-width:680px){.samsung-model-main{padding:10px 10px 42px}.samsung-intro{padding:14px}.samsung-logo{width:48px;height:48px}.samsung-intro-line{height:44px}.samsung-intro p{font-size:.78rem}.samsung-search-row button{padding:0 13px}.samsung-model-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.phone-back-stage{height:126px}.samsung-model-image-crop{width:100%}.phone-back{width:46px;height:101px}.samsung-model-card{padding:6px;border-radius:12px}.samsung-model-card strong{font-size:.68rem;min-height:28px}.samsung-model-card small{font-size:.59rem}.samsung-model-card .model-action{font-size:.6rem;padding:8px 4px}.samsung-coming-soon.is-visible{align-items:flex-start}.samsung-coming-soon .phone-back-stage{width:100px;height:126px}.samsung-coming-soon h2{font-size:1.12rem}}
+@media(max-width:680px){.samsung-model-main{padding:10px 10px 42px}.samsung-intro{padding:14px}.samsung-logo{width:56px;height:48px}.samsung-intro-line{height:44px}.samsung-intro p{font-size:.78rem}.samsung-search-row button{padding:0 13px}.samsung-model-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.phone-back-stage{height:126px}.samsung-model-image-crop{width:100%}.phone-back{width:46px;height:101px}.samsung-model-card{padding:6px;border-radius:12px}.samsung-model-card strong{font-size:.68rem;min-height:28px}.samsung-model-card small{font-size:.59rem}.samsung-model-card .model-action{font-size:.6rem;padding:8px 4px}.samsung-coming-soon.is-visible{align-items:flex-start}.samsung-coming-soon .phone-back-stage{width:100px;height:126px}.samsung-coming-soon h2{font-size:1.12rem}}
 @media(max-width:390px){.samsung-model-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
