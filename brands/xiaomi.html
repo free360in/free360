@@ -47,7 +47,7 @@
     ];
     var grid=document.getElementById('modelGrid'), search=document.getElementById('xiaomiSearch');
     function slug(value){ return value.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,''); }
-    function imageCandidates(model){var key=model.toLowerCase().trim(),map=window.FREE360_LOCAL_MODEL_IMAGES||{},first=map[key]||map[key.replace(/^xiaomi\\s+/,'')]||map['xiaomi '+key];if(!first){var hit=Object.keys(map).find(function(k){return k.endsWith(key)||key.endsWith(k);});first=hit?map[hit]:'';}return first?[first]:[];}
+    function imageCandidates(model){var key=model.toLowerCase().trim(),map=window.FREE360_LOCAL_MODEL_IMAGES||{},first=map[key]||map['__default'];if(!first){var hit=Object.keys(map).find(function(k){return k.endsWith(key)||key.endsWith(k);});first=hit?map[hit]:'';}return first?[first]:[];}
     function card(model){
       var button=document.createElement('button'); button.type='button'; button.className='xiaomi-model-card'; button.dataset.model=model.toLowerCase();
       var candidates=imageCandidates(model);
