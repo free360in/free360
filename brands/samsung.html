@@ -11,7 +11,7 @@
   <link rel="stylesheet" href="/free360-menu.css?v=bold-offer-v2">
   <link rel="stylesheet" href="/free360-layout.css?v=footer-wordmark-1">
   <link rel="stylesheet" href="/free360-bold-offer-theme.css?v=footer-wordmark-1">
-  <link rel="stylesheet" href="/brands/samsung.css?v=24">
+  <link rel="stylesheet" href="/brands/samsung.css?v=23">
   <script src="/free360-system.js?v=footer-wordmark-1" defer></script>
   <script src="/free360-menu-fix.js?v=1" defer></script>
 </head>
@@ -74,7 +74,7 @@
     function imageCandidates(model){
       var key=model.toLowerCase(), slug=imageSlug(model), root='https://fdn2.gsmarena.com/vv/bigpic/';
       var first=imageSourceMap[key];
-      var list=[first,root+'samsung-galaxy-'+slug+'.jpg',root+'samsung-galaxy-'+slug+'-5g.jpg',root+'samsung-galaxy-'+slug+'-4g.jpg',root+'samsung-galaxy-'+slug+'-new.jpg',root+'samsung-galaxy-'+slug+'-.jpg',root+'samsung-galaxy-'+slug+'-r1.jpg'];
+      var list=[first,root+'samsung-galaxy-'+slug+'.jpg',root+'samsung-galaxy-'+slug+'-5g.jpg',root+'samsung-galaxy-'+slug+'-5g-r.jpg',root+'samsung-galaxy-'+slug+'-5g-.jpg',root+'samsung-galaxy-'+slug+'-4g.jpg',root+'samsung-galaxy-'+slug+'-new.jpg',root+'samsung-galaxy-'+slug+'-.jpg',root+'samsung-galaxy-'+slug+'-r.jpg',root+'samsung-galaxy-'+slug+'-r1.jpg'];
       return list.filter(function(url,index){return url&&list.indexOf(url)===index;});
     }
     function phoneVisual(model){
