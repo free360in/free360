@@ -129,11 +129,25 @@
   </style>
 
 
-    <style id="free360-home-hero-video">
-      body.home-page .hero.hero-video-section{padding:0!important;margin:0!important;background:#000!important;overflow:hidden}
-      .hero-video-wrap{width:100%;max-width:none;line-height:0;background:#000;overflow:hidden}
-      .hero-video{display:block;width:100%;height:auto;max-height:calc(100vh - 96px);object-fit:cover;object-position:center;background:#000}
-      @media(max-width:639px){.hero-video{max-height:none;aspect-ratio:16/9;object-fit:cover}}
+    <style id="free360-home-hero-offers">
+      body.home-page .hero.hero-offer-section{padding:0!important;margin:0!important;background:linear-gradient(135deg,#fff7f2 0%,#fff 48%,#fff2ec 100%);overflow:hidden}
+      .hero-offer-shell{min-height:clamp(260px,38vw,430px);display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:34px 18px;box-sizing:border-box;position:relative}
+      .hero-offer-shell::before,.hero-offer-shell::after{content:"";position:absolute;border-radius:999px;pointer-events:none}
+      .hero-offer-shell::before{width:260px;height:260px;left:-90px;top:-100px;background:rgba(255,98,69,.11)}
+      .hero-offer-shell::after{width:210px;height:210px;right:-70px;bottom:-100px;background:rgba(255,183,77,.13)}
+      .hero-offer-kicker{position:relative;z-index:1;color:#ff6245;font:800 .78rem/1 system-ui,sans-serif;letter-spacing:.15em;text-transform:uppercase;margin-bottom:15px}
+      .hero-offer-viewport{position:relative;z-index:1;overflow:hidden;width:min(900px,100%);height:clamp(102px,13vw,148px)}
+      .hero-offer-track{height:100%;animation:free360OfferSlide 16s cubic-bezier(.7,0,.3,1) infinite}
+      .hero-offer-slide{height:100%;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:10px;padding:0 12px;box-sizing:border-box}
+      .hero-offer-slide strong{font-family:"Bricolage Grotesque",system-ui,sans-serif;font-size:clamp(2rem,5vw,4.5rem);line-height:.98;letter-spacing:-.055em;color:#17233f}
+      .hero-offer-slide span{font:700 clamp(.95rem,1.7vw,1.35rem)/1.25 system-ui,sans-serif;color:#53617b}
+      .hero-offer-slide em{font-style:normal;color:#ff6245}
+      .hero-offer-dots{position:relative;z-index:1;display:flex;gap:7px;margin-top:17px}
+      .hero-offer-dots i{display:block;width:7px;height:7px;border-radius:50%;background:#ffc3b6}
+      .hero-offer-dots i:first-child{background:#ff6245}
+      @keyframes free360OfferSlide{0%,20%{transform:translateY(0)}25%,45%{transform:translateY(-100%)}50%,70%{transform:translateY(-200%)}75%,95%{transform:translateY(-300%)}100%{transform:translateY(0)}}
+      @media(max-width:639px){.hero-offer-shell{min-height:280px;padding:28px 14px}.hero-offer-slide strong{font-size:clamp(1.85rem,10vw,2.8rem)}.hero-offer-slide span{font-size:.95rem;max-width:330px}.hero-offer-kicker{font-size:.68rem}}
+      @media(prefers-reduced-motion:reduce){.hero-offer-track{animation:none}}
     </style>
   </head>
 <body class="home-page free360-bold-theme">
@@ -141,12 +155,19 @@
 
   <!-- announcement -->
   <main id="main">
-    <!-- hero video -->
-    <section class="hero hero-video-section" aria-label="FREE360 homepage hero video">
-      <div class="hero-video-wrap">
-        <video class="hero-video" autoplay muted loop playsinline preload="auto" aria-label="FREE360 mobile protection showcase">
-          <source src="/assets/hero/free360-home-hero.mp4" type="video/mp4">
-        </video>
+    <!-- rotating offer hero -->
+    <section class="hero hero-offer-section" aria-label="FREE360 welcome and launch offers">
+      <div class="hero-offer-shell">
+        <span class="hero-offer-kicker">FREE360 • Welcome Offer</span>
+        <div class="hero-offer-viewport">
+          <div class="hero-offer-track">
+            <div class="hero-offer-slide"><strong>Welcome <em>Offer</em></strong><span>Make every order a little more special.</span></div>
+            <div class="hero-offer-slide"><strong>Website <em>Launch Offer</em></strong><span>With any order, get a free complimentary 360° skin.</span></div>
+            <div class="hero-offer-slide"><strong>Free 360° <em>Skin</em></strong><span>Complimentary skin included with your eligible order.</span></div>
+            <div class="hero-offer-slide"><strong>Cases from <em>₹149</em></strong><span>Premium mobile cases made for your device.</span></div>
+          </div>
+        </div>
+        <div class="hero-offer-dots" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
       </div>
     </section>
 
