@@ -284,9 +284,10 @@
     (function flattenOppoModels(){
       var modelSections=[].slice.call(document.querySelectorAll('.oppo-model-section'));
       if(!modelSections.length) return;
-      var masterGrid=modelSections[0].querySelector('.oppo-model-grid');
-      var cards=[];
-      modelSections.forEach(function(section){
+      var masterSection=modelSections[0];
+      var masterGrid=masterSection.querySelector('.oppo-model-grid');
+      var cards=[].slice.call(masterGrid.querySelectorAll('.oppo-model-card'));
+      modelSections.slice(1).forEach(function(section){
         cards=cards.concat([].slice.call(section.querySelectorAll('.oppo-model-card')));
         section.remove();
       });
