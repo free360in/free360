@@ -57,6 +57,7 @@
     var coming = document.getElementById('comingSoon');
     var comingTitle = document.getElementById('comingTitle');
     var total = Object.keys(series).reduce(function(n,key){return n+series[key].length},0);
+    /* LOCKED IMAGE SYSTEM: keep model image mappings isolated from layout changes. */
     /* GSMArena uses model-number-specific filenames for these cards. */
     var imageSourceMap = {
       'f23': 'https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-m23.jpg',
@@ -92,6 +93,8 @@
       'm47 5g': 'https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-m47.jpg',
       'm52': 'https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-m32-5g-.jpg',
     };
+    /* Lock the approved image registry so runtime/page code cannot overwrite URLs. */
+    Object.freeze(imageSourceMap);
     function modelName(model){ return 'Galaxy ' + model; }
     function fallbackVisual(){ return '<div class="phone-back"><span class="phone-camera"><i class="phone-camera-dot"></i></span><span class="phone-brand-mark">SAMSUNG</span></div>'; }
     function imageSlug(model){ return model.toLowerCase().replace(/\+/g,' plus').replace(/\s+5g/g,'-5g').replace(/\s+lte/g,'').replace(/\s+/g,'-'); }
@@ -103,7 +106,7 @@
     }
     function phoneVisual(model){
       var candidates=imageCandidates(model), src=candidates[0];
-      return '<div class="phone-back-stage"><img class="samsung-model-image" data-candidates="'+encodeURIComponent(JSON.stringify(candidates))+'" src="'+src+'" alt="Image of '+modelName(model)+' from GSMArena" loading="lazy"><div class="phone-back-fallback" aria-hidden="true">'+fallbackVisual()+'</div></div>';
+      return '<div class="phone-back-stage"><img data-image-lock="true" class="samsung-model-image" data-candidates="'+encodeURIComponent(JSON.stringify(candidates))+'" src="'+src+'" alt="Image of '+modelName(model)+' from GSMArena" loading="lazy"><div class="phone-back-fallback" aria-hidden="true">'+fallbackVisual()+'</div></div>';
     }
     function card(seriesName, model){
       var button=document.createElement('button'); button.type='button'; button.className='samsung-model-card'; button.dataset.model=model.toLowerCase(); button.dataset.series=seriesName;
