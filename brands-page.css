@@ -797,3 +797,32 @@ body.free360-brand-directory .free360-brand-inline-search button{
     min-height:30px!important;
   }
 }
+
+
+/* Icon-only brand search control. */
+body.free360-brand-directory .free360-brand-search-icon-button{
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  width:36px!important;
+  min-width:36px!important;
+  height:36px!important;
+  min-height:36px!important;
+  padding:0!important;
+  border:0!important;
+  border-radius:8px!important;
+  background:#ff6245!important;
+  color:#fff!important;
+  font-family:system-ui,sans-serif!important;
+  font-size:1.25rem!important;
+  font-weight:700!important;
+  line-height:1!important;
+}
+body.free360-brand-directory .free360-brand-search-icon-button:hover,
+body.free360-brand-directory .free360-brand-search-icon-button:focus-visible{background:#e9553b!important}
+@media(max-width:700px){
+  body.free360-brand-directory .free360-brand-search-icon-button{width:32px!important;min-width:32px!important;height:32px!important;min-height:32px!important;font-size:1.05rem!important;border-radius:7px!important}
+}
+@media(max-width:380px){
+  body.free360-brand-directory .free360-brand-search-icon-button{width:30px!important;min-width:30px!important;height:30px!important;min-height:30px!important;font-size:1rem!important}
+}
