@@ -99,7 +99,7 @@
       '18 pro max': 'https://fdn2.gsmarena.com/vv/bigpic/apple-iphone18-pro-max.jpg',
     };
     Object.freeze(imageSourceMap);
-    function modelName(model){ return model; }
+    function modelName(model){ return /^iPhone\b/i.test(model) ? model : 'iPhone '+model; }
     function fallbackVisual(){ return '<div class="phone-back"><span class="phone-camera"><i class="phone-camera-dot"></i></span><span class="phone-brand-mark">apple</span></div>'; }
     function imageSlug(model){ return model.toLowerCase().replace(/\+/g,' plus').replace(/\s+5g/g,'-5g').replace(/\s+lte/g,'').replace(/\s+/g,'-'); }
     function imageCandidates(model){
@@ -113,7 +113,7 @@
       return '<div class="phone-back-stage"><img data-image-lock="true" class="apple-model-image" data-candidates="'+encodeURIComponent(JSON.stringify(candidates))+'" src="'+src+'" alt="Image of '+modelName(model)+' from GSMArena" loading="lazy"><div class="phone-back-fallback" aria-hidden="true">'+fallbackVisual()+'</div></div>';
     }
     function card(seriesName, model){
-      var button=document.createElement('button'); button.type='button'; button.className='apple-model-card'; button.dataset.model=model.toLowerCase(); button.dataset.series=seriesName;
+      var button=document.createElement('button'); button.type='button'; button.className='apple-model-card'; button.dataset.model=modelName(model).toLowerCase(); button.dataset.series=seriesName;
       button.innerHTML=phoneVisual(model)+'<strong>'+modelName(model)+'</strong><small>Cases &amp; accessories</small><span class="model-action">View options</span>';
       var image=button.querySelector('.apple-model-image');
       var fallback=button.querySelector('.phone-back-fallback');
