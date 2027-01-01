@@ -493,3 +493,10 @@ body.free360-brand-directory .free360-brand-hero .free360-hero-case-art{
 
 /* Brand seller names */
 .free360-brand-trust .seller-brand-accent { color: #ff6245 !important; font-weight: 700 !important; }
+
+
+/* Final responsive brand directory grid: 2 mobile, 4 tablet, 5 desktop, 6 large desktop. */
+.free360-all-brands-grid{grid-template-columns:repeat(6,minmax(0,1fr))!important}
+@media(max-width:1199px){.free360-all-brands-grid{grid-template-columns:repeat(5,minmax(0,1fr))!important}}
+@media(max-width:980px){.free360-all-brands-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important}}
+@media(max-width:700px){.free360-all-brands-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
