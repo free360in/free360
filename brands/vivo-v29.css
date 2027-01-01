@@ -226,3 +226,13 @@ body.vivo-v29-page{background:#f7f8fb;color:#17233f}
     margin-bottom:3px!important;
   }
 }
+
+
+/* Reusable category-card actions: details first, direct purchase second. */
+.vivo-v29-product-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+.vivo-v29-product-actions a{display:flex;align-items:center;justify-content:center;min-height:40px;padding:9px 10px;border-radius:10px;font-size:.78rem;font-weight:800;line-height:1.1;text-align:center;text-decoration:none}
+.vivo-v29-product-actions .vivo-v29-view-product{width:auto;margin:0;border:1px solid #ff6245;background:#fff;color:#e9553b}
+.vivo-v29-product-actions .vivo-v29-view-product:hover{background:#fff4f1}
+.vivo-v29-buy-now{border:1px solid #ff6245;background:#ff6245;color:#fff}
+.vivo-v29-buy-now:hover{background:#e9553b;border-color:#e9553b}
+@media(max-width:680px){.vivo-v29-product-actions{gap:6px}.vivo-v29-product-actions a{min-height:36px;padding:8px 6px;font-size:.68rem}}
