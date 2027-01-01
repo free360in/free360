@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Oppo Phone Cases & Accessories | FREE360</title>
+  <meta name="description" content="Choose your Oppo phone model and find compatible FREE360 cases, covers, glass and accessories.">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/free360-base.css?v=bold-offer-v2">
+  <link rel="stylesheet" href="/profile-menu.css?v=global-3">
+  <link rel="stylesheet" href="/free360-menu.css?v=bold-offer-v2">
+  <link rel="stylesheet" href="/free360-layout.css?v=footer-wordmark-1">
+  <link rel="stylesheet" href="/free360-bold-offer-theme.css?v=footer-wordmark-1">
+  <link rel="stylesheet" href="/brands/oppo.css?v=2">
+  <script src="/free360-system.js?v=footer-wordmark-1" defer></script>
+  <script src="/free360-menu-fix.js?v=1" defer></script>
+</head>
+<body class="free360-bold-theme oppo-model-page oppo-model-page">
+  <main id="main" class="oppo-model-main">
+    <section class="oppo-intro" aria-labelledby="oppo-title">
+      <div class="oppo-intro-row">
+        <img class="oppo-logo" src="https://cdn.simpleicons.org/oppo/000000" alt="Oppo logo">
+        <span class="oppo-intro-line" aria-hidden="true"></span>
+        <div class="oppo-intro-copy">
+          <h1 id="oppo-title">Oppo Phone Cases, Covers and Accessories</h1>
+        </div>
+      </div>
+      <div class="oppo-search-row">
+        <input id="oppoSearch" type="search" placeholder="Search your Oppo model..." autocomplete="off" aria-label="Search your Oppo model">
+        <button id="oppoSearchButton" type="button">Search</button>
+      </div>
+    </section>
+
+    <nav class="oppo-series-nav" id="seriesNav" aria-label="Oppo series"></nav>
+    <div id="modelSections"></div>
+
+    <section class="oppo-coming-soon" id="comingSoon" aria-live="polite">
+      <div class="phone-back-stage" aria-hidden="true"><div class="phone-back"><span class="phone-camera"><i class="phone-camera-dot"></i></span><span class="phone-brand-mark">oppo</span></div></div>
+      <div><h2 id="comingTitle">Models are coming soon</h2><p>Cases, covers, glass and accessories for this model will be available here soon.</p><button class="oppo-back-link" id="backToModels" type="button">← Back to Oppo models</button></div>
+    </section>
+  </main>
+  <script>
+  (function(){
+    'use strict';
+    var series = {
+  "Oppo A Series": [
+    "Oppo A37",
+    "Oppo A57",
+    "Oppo A59 4G",
+    "Oppo A71",
+    "Oppo A77",
+    "Oppo A83",
+    "Oppo A3s",
+    "Oppo A5",
+    "Oppo A7",
+    "Oppo A1K",
+    "Oppo A5s",
+    "Oppo A9",
+    "Oppo A9 2020 / A5 2020",
+    "Oppo A11",
+    "Oppo A11K",
+    "Oppo A31",
+    "Oppo A12",
+    "Oppo A15",
+    "Oppo A15s",
+    "Oppo A33",
+    "Oppo A53",
+    "Oppo A53s",
+    "Oppo A52",
+    "Oppo A72",
+    "Oppo A73",
+    "Oppo A16",
+    "Oppo A16K",
+    "Oppo A35",
+    "Oppo A36",
+    "Oppo A55",
+    "Oppo A56 5G",
+    "Oppo A74",
+    "Oppo A94",
+    "Oppo A17",
+    "Oppo A17K",
+    "Oppo A18",
+    "Oppo A38",
+    "Oppo A58",
+    "Oppo A78",
+    "Oppo A98",
+    "Oppo A6",
+    "Oppo A6 5G",
+    "Oppo A6 Pro"
+  ],
+  "Oppo F Series": [
+    "Oppo F7",
+    "Oppo F9",
+    "Oppo F11",
+    "Oppo F11 Pro",
+    "Oppo F15",
+    "Oppo F17",
+    "Oppo F17 Pro",
+    "Oppo F19",
+    "Oppo F19 Pro Plus",
+    "Oppo F19 Pro",
+    "Oppo F21 Pro",
+    "Oppo F23",
+    "Oppo F25 Pro",
+    "Oppo F5x",
+    "Oppo F29",
+    "Oppo F29 Pro"
+  ],
+  "Oppo Reno Series": [
+    "Oppo Reno2",
+    "Oppo Reno2F",
+    "Oppo Reno2Z",
+    "Oppo Reno3",
+    "Oppo Reno3 Pro",
+    "Oppo Reno4",
+    "Oppo Reno4 Pro",
+    "Oppo Reno5",
+    "Oppo Reno6",
+    "Oppo Reno6 Pro",
+    "Oppo Reno7",
+    "Oppo Reno7 Pro",
+    "Oppo Reno8",
+    "Oppo Reno8 Pro",
+    "Oppo Reno8T",
+    "Oppo Reno10",
+    "Oppo Reno10 Pro",
+    "Oppo Reno10 Pro Plus",
+    "Oppo Reno13",
+    "Oppo Reno13F",
+    "Oppo Reno13 Pro",
+    "Oppo Reno14",
+    "Oppo Reno14F",
+    "Oppo Reno14 Pro",
+    "Oppo Reno16",
+    "Oppo Reno16C"
+  ],
+  "Oppo K Series": [
+    "Oppo K10"
+  ],
+  "Oppo Find Series": [
+    "Oppo Find X9",
+    "Oppo Find X9 Pro"
+  ]
+};
+        var sections = document.getElementById('modelSections');
+    var nav = document.getElementById('seriesNav');
+    var search = document.getElementById('oppoSearch');
+    var coming = document.getElementById('comingSoon');
+    var comingTitle = document.getElementById('comingTitle');
+    var total = Object.keys(series).reduce(function(n,key){return n+series[key].length},0);
+    /* LOCKED IMAGE SYSTEM: keep model image mappings isolated from layout changes. */
+    /* GSMArena uses model-number-specific filenames for these cards. */
+    /* Oppo model image registry: GSMArena sources, locked for layout-only updates. */
+    /* Oppo model image registry: GSMArena sources, locked for layout-only updates. */
+    var imageSourceMap = {
+      'oppo a37': 'https://fdn2.gsmarena.com/vv/bigpic/oppo-a37.jpg',
+      'oppo a57': 'https://fdn2.gsmarena.com/vv/bigpic/oppo-a57.jpg',
+      'oppo a59 4g': 'https://fdn2.gsmarena.com/vv/bigpic/oppo-a59-4g.jpg',
+      'oppo a71': 'https://fdn2.gsmarena.com/vv/bigpic/oppo-a71.jpg',
+      'oppo a77': 'https://fdn2.gsmarena.com/vv/bigpic/oppo-a77.jpg',
+      'oppo a83': 'https://fdn2.gsmarena.com/vv/bigpic/oppo-a83.jpg',
+      'oppo a3s': 'https://fdn2.gsmarena.com/vv/bigpic/oppo-a3s.jpg',
+      'oppo a5': 'https://fdn2.gsmarena.com/vv/bigpic/oppo-a5.jpg',
+      'oppo a7': 'https://fdn2.gsmarena.com/vv/bigpic/oppo-a7.jpg',
+      'oppo a1k': 'https://fdn2.gsmarena.com/vv/bigpic/oppo-a1k.jpg',
+      'oppo a5s': 'https://fdn2.gsmarena.com/vv/bigpic/oppo-a5s.jpg',
+      'oppo a9': 'https://fdn2.gsmarena.com/vv/bigpic/oppo-a9.jpg',
+      'oppo a9 2020 / a5 2020': 'https://fdn2.gsmarena.com/vv/bigpic/oppo-a9-2020.jpg',
+      'oppo a11': 'https://fdn2.gsmarena.com/vv/bigpic/oppo-a11.jpg',
+      'oppo a11k': 'https://fdn2.gsmarena.com/vv/bigpic/oppo-a11k.jpg',
+      'oppo a31': 'https://fdn2.gsmarena.com/vv/bigpic/oppo-a31.jpg',
+      'oppo a12': 'https://fdn2.gsmarena.com/vv/bigpic/oppo-a12.jpg',
+      'oppo a15': 'https://fdn2.gsmarena.com/vv/bigpic/oppo-a15.jpg',
+      'oppo a15s': 'https://fdn2.gsmarena.com/vv/bigpic/oppo-a15s.jpg',
+      'oppo a33': 'https://fdn2.gsmarena.com/vv/bigpic/oppo-a33.jpg',
+      'oppo a53': 'https://fdn2.gsmarena.com/vv/bigpic/oppo-a53.jpg',
+      'oppo a53s': 'https://fdn2.gsmarena.com/vv/bigpic/oppo-a53s.jpg',
+      'oppo a52': 'https://fdn2.gsmarena.com/vv/bigpic/oppo-a52.jpg',
+      'oppo a72': 'https://fdn2.gsmarena.com/vv/bigpic/oppo-a72.jpg',
+      'oppo a73': 'https://fdn2.gsmarena.com/vv/bigpic/oppo-a73.jpg',
+      'oppo a16': 'https://fdn2.gsmarena.com/vv/bigpic/oppo-a16.jpg',
+      'oppo a16k': 'https://fdn2.gsmarena.com/vv/bigpic/oppo-a16k.jpg',
+      'oppo a35': 'https://fdn2.gsmarena.com/vv/bigpic/oppo-a35.jpg',
+      'oppo a36': 'https://fdn2.gsmarena.com/vv/bigpic/oppo-a36.jpg',
+      'oppo a55': 'https://fdn2.gsmarena.com/vv/bigpic/oppo-a55.jpg',
+      'oppo a56 5g': 'https://fdn2.gsmarena.com/vv/bigpic/oppo-a56-5g.jpg',
+      'oppo a74': 'https://fdn2.gsmarena.com/vv/bigpic/oppo-a74.jpg',
+      'oppo a94': 'https://fdn2.gsmarena.com/vv/bigpic/oppo-a94.jpg',
+      'oppo a17': 'https://fdn2.gsmarena.com/vv/bigpic/oppo-a17.jpg',
+      'oppo a17k': 'https://fdn2.gsmarena.com/vv/bigpic/oppo-a17k.jpg',
+      'oppo a18': 'https://fdn2.gsmarena.com/vv/bigpic/oppo-a18.jpg',
+      'oppo a38': 'https://fdn2.gsmarena.com/vv/bigpic/oppo-a38.jpg',
+      'oppo a58': 'https://fdn2.gsmarena.com/vv/bigpic/oppo-a58.jpg',
+      'oppo a78': 'https://fdn2.gsmarena.com/vv/bigpic/oppo-a78.jpg',
+      'oppo a98': 'https://fdn2.gsmarena.com/vv/bigpic/oppo-a98.jpg',
+      'oppo a6': 'https://fdn2.gsmarena.com/vv/bigpic/oppo-a6.jpg',
+      'oppo a6 5g': 'https://fdn2.gsmarena.com/vv/bigpic/oppo-a6-5g.jpg',
+      'oppo a6 pro': 'https://fdn2.gsmarena.com/vv/bigpic/oppo-a6-pro.jpg',
+      'oppo f7': 'https://fdn2.gsmarena.com/vv/bigpic/oppo-f7.jpg',
+      'oppo f9': 'https://fdn2.gsmarena.com/vv/bigpic/oppo-f9.jpg',
+      'oppo f11': 'https://fdn2.gsmarena.com/vv/bigpic/oppo-f11.jpg',
+      'oppo f11 pro': 'https://fdn2.gsmarena.com/vv/bigpic/oppo-f11-pro.jpg',
+      'oppo f15': 'https://fdn2.gsmarena.com/vv/bigpic/oppo-f15.jpg',
+      'oppo f17': 'https://fdn2.gsmarena.com/vv/bigpic/oppo-f17.jpg',
+      'oppo f17 pro': 'https://fdn2.gsmarena.com/vv/bigpic/oppo-f17-pro.jpg',
+      'oppo f19': 'https://fdn2.gsmarena.com/vv/bigpic/oppo-f19.jpg',
+      'oppo f19 pro plus': 'https://fdn2.gsmarena.com/vv/bigpic/oppo-f19-pro-plus.jpg',
+      'oppo f19 pro': 'https://fdn2.gsmarena.com/vv/bigpic/oppo-f19-pro.jpg',
+      'oppo f21 pro': 'https://fdn2.gsmarena.com/vv/bigpic/oppo-f21-pro.jpg',
+      'oppo f23': 'https://fdn2.gsmarena.com/vv/bigpic/oppo-f23.jpg',
+      'oppo f25 pro': 'https://fdn2.gsmarena.com/vv/bigpic/oppo-f25-pro.jpg',
+      'oppo f5x': 'https://fdn2.gsmarena.com/vv/bigpic/oppo-f5x.jpg',
+      'oppo f29': 'https://fdn2.gsmarena.com/vv/bigpic/oppo-f29.jpg',
+      'oppo f29 pro': 'https://fdn2.gsmarena.com/vv/bigpic/oppo-f29-pro.jpg',
+      'oppo reno2': 'https://fdn2.gsmarena.com/vv/bigpic/oppo-reno2.jpg',
+      'oppo reno2f': 'https://fdn2.gsmarena.com/vv/bigpic/oppo-reno2f.jpg',
+      'oppo reno2z': 'https://fdn2.gsmarena.com/vv/bigpic/oppo-reno2z.jpg',
+      'oppo reno3': 'https://fdn2.gsmarena.com/vv/bigpic/oppo-reno3.jpg',
+      'oppo reno3 pro': 'https://fdn2.gsmarena.com/vv/bigpic/oppo-reno3-pro.jpg',
+      'oppo reno4': 'https://fdn2.gsmarena.com/vv/bigpic/oppo-reno4.jpg',
+      'oppo reno4 pro': 'https://fdn2.gsmarena.com/vv/bigpic/oppo-reno4-pro.jpg',
+      'oppo reno5': 'https://fdn2.gsmarena.com/vv/bigpic/oppo-reno5.jpg',
+      'oppo reno6': 'https://fdn2.gsmarena.com/vv/bigpic/oppo-reno6.jpg',
+      'oppo reno6 pro': 'https://fdn2.gsmarena.com/vv/bigpic/oppo-reno6-pro.jpg',
+      'oppo reno7': 'https://fdn2.gsmarena.com/vv/bigpic/oppo-reno7.jpg',
+      'oppo reno7 pro': 'https://fdn2.gsmarena.com/vv/bigpic/oppo-reno7-pro.jpg',
+      'oppo reno8': 'https://fdn2.gsmarena.com/vv/bigpic/oppo-reno8.jpg',
+      'oppo reno8 pro': 'https://fdn2.gsmarena.com/vv/bigpic/oppo-reno8-pro.jpg',
+      'oppo reno8t': 'https://fdn2.gsmarena.com/vv/bigpic/oppo-reno8t.jpg',
+      'oppo reno10': 'https://fdn2.gsmarena.com/vv/bigpic/oppo-reno10.jpg',
+      'oppo reno10 pro': 'https://fdn2.gsmarena.com/vv/bigpic/oppo-reno10-pro.jpg',
+      'oppo reno10 pro plus': 'https://fdn2.gsmarena.com/vv/bigpic/oppo-reno10-pro-plus.jpg',
+      'oppo reno13': 'https://fdn2.gsmarena.com/vv/bigpic/oppo-reno13.jpg',
+      'oppo reno13f': 'https://fdn2.gsmarena.com/vv/bigpic/oppo-reno13f.jpg',
+      'oppo reno13 pro': 'https://fdn2.gsmarena.com/vv/bigpic/oppo-reno13-pro.jpg',
+      'oppo reno14': 'https://fdn2.gsmarena.com/vv/bigpic/oppo-reno14.jpg',
+      'oppo reno14f': 'https://fdn2.gsmarena.com/vv/bigpic/oppo-reno14f.jpg',
+      'oppo reno14 pro': 'https://fdn2.gsmarena.com/vv/bigpic/oppo-reno14-pro.jpg',
+      'oppo reno16': 'https://fdn2.gsmarena.com/vv/bigpic/oppo-reno16.jpg',
+      'oppo reno16c': 'https://fdn2.gsmarena.com/vv/bigpic/oppo-reno16c.jpg',
+      'oppo k10': 'https://fdn2.gsmarena.com/vv/bigpic/oppo-k10.jpg',
+      'oppo find x9': 'https://fdn2.gsmarena.com/vv/bigpic/oppo-find-x9.jpg',
+      'oppo find x9 pro': 'https://fdn2.gsmarena.com/vv/bigpic/oppo-find-x9-pro.jpg',
+    };
+    Object.freeze(imageSourceMap);
+    function modelName(model){ return /^Phone\b/i.test(model) ? model : 'Phone '+model; }
+    function fallbackVisual(){ return '<div class="phone-back"><span class="phone-camera"><i class="phone-camera-dot"></i></span><span class="phone-brand-mark">oppo</span></div>'; }
+    function imageSlug(model){ return model.toLowerCase().replace(/\+/g,' plus').replace(/\s+5g/g,'-5g').replace(/\s+lte/g,'').replace(/\s+/g,'-'); }
+    function imageCandidates(model){
+      var key=model.toLowerCase(), slug=imageSlug(model), root='https://fdn2.gsmarena.com/vv/bigpic/';
+      var first=imageSourceMap[key];
+      var list=[first,root+'oppo-'+slug+'.jpg',root+'oppo-'+slug+'-5g.jpg',root+'oppo-'+slug+'-5g-r.jpg',root+'oppo-'+slug+'-5g-.jpg',root+'oppo-'+slug+'-4g.jpg',root+'oppo-'+slug+'-new.jpg',root+'oppo-'+slug+'-.jpg',root+'oppo-'+slug+'-r.jpg',root+'oppo-'+slug+'-r1.jpg'];
+      return list.filter(function(url,index){return url&&list.indexOf(url)===index;});
+    }
+    function phoneVisual(model){
+      var candidates=imageCandidates(model), src=candidates[0];
+      return '<div class="phone-back-stage"><img data-image-lock="true" class="oppo-model-image" data-candidates="'+encodeURIComponent(JSON.stringify(candidates))+'" src="'+src+'" alt="Image of '+modelName(model)+' from GSMArena" loading="lazy"><div class="phone-back-fallback" aria-hidden="true">'+fallbackVisual()+'</div></div>';
+    }
+    function card(seriesName, model){
+      var button=document.createElement('button'); button.type='button'; button.className='oppo-model-card'; button.dataset.model=modelName(model).toLowerCase(); button.dataset.series=seriesName;
+      button.innerHTML=phoneVisual(model)+'<strong>'+modelName(model)+'</strong><small>Cases &amp; accessories</small><span class="model-action">View options</span>';
+      var image=button.querySelector('.oppo-model-image');
+      var fallback=button.querySelector('.phone-back-fallback');
+      fallback.hidden=true;
+      image.addEventListener('error',function(){
+        var candidates=JSON.parse(decodeURIComponent(image.dataset.candidates||'[]'));
+        candidates.shift();
+        if(candidates.length){image.dataset.candidates=encodeURIComponent(JSON.stringify(candidates));image.src=candidates[0];}
+        else{image.hidden=true;fallback.hidden=false;}
+      });
+      button.addEventListener('click',function(){
+        var url=new URL(location.href); url.searchParams.set('model',modelName(model)); history.pushState({model:modelName(model)},'',url);
+        comingTitle.textContent=modelName(model)+' — Models are coming soon'; coming.classList.add('is-visible'); coming.scrollIntoView({behavior:'smooth',block:'start'});
+      }); return button;
+    }
+    Object.keys(series).forEach(function(seriesName,index){
+      var navButton=document.createElement('button'); navButton.type='button'; navButton.textContent=seriesName.replace(' Series',''); navButton.dataset.target='oppo-'+index; if(index===0)navButton.classList.add('is-active');
+      navButton.addEventListener('click',function(){document.getElementById(navButton.dataset.target).scrollIntoView({behavior:'smooth',block:'start'}); document.querySelectorAll('.oppo-series-nav button').forEach(function(b){b.classList.remove('is-active')});navButton.classList.add('is-active')}); nav.appendChild(navButton);
+      var section=document.createElement('section'); section.className='oppo-model-section'; section.id='oppo-'+index; section.dataset.series=seriesName.toLowerCase();
+      section.innerHTML='<div class="oppo-section-heading"><h2>Oppo '+seriesName+'</h2></div><div class="oppo-model-grid"></div>';
+      var grid=section.querySelector('.oppo-model-grid'); series[seriesName].forEach(function(model){grid.appendChild(card(seriesName,model))}); sections.appendChild(section);
+    });
+    function filter(){var q=(search.value||'').trim().toLowerCase();document.querySelectorAll('.oppo-model-card').forEach(function(card){card.hidden=!!q&&card.dataset.model.indexOf(q)<0});document.querySelectorAll('.oppo-model-section').forEach(function(section){section.hidden=!section.querySelector('.oppo-model-card:not([hidden])')})}
+    search.addEventListener('input',filter); document.getElementById('oppoSearchButton').addEventListener('click',filter);
+    document.getElementById('backToModels').addEventListener('click',function(){coming.classList.remove('is-visible');var url=new URL(location.href);url.searchParams.delete('model');history.pushState({},'',url);document.getElementById('oppo-title').scrollIntoView({behavior:'smooth',block:'start'})});
+  })();
+  </script>
+</body>
+</html>
+
+
