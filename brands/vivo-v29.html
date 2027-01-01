@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vivo V29 Cases, Glass & Accessories | FREE360</title>
+  <meta name="description" content="Shop Vivo V29 cases, tempered glass and compatible accessories from FREE360.">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/free360-base.css?v=bold-offer-v2">
+  <link rel="stylesheet" href="/profile-menu.css?v=global-3">
+  <link rel="stylesheet" href="/free360-menu.css?v=bold-offer-v2">
+  <link rel="stylesheet" href="/free360-layout.css?v=footer-wordmark-1">
+  <link rel="stylesheet" href="/free360-bold-offer-theme.css?v=footer-wordmark-1">
+  <link rel="stylesheet" href="/brands/vivo-v29.css?v=1">
+  <script src="/free360-system.js?v=footer-wordmark-1" defer></script>
+  <script src="/free360-menu-fix.js?v=1" defer></script>
+</head>
+<body class="free360-bold-theme vivo-v29-page">
+  <main id="main" class="vivo-v29-main">
+    <section class="vivo-v29-intro" aria-labelledby="vivo-v29-title">
+      <div class="vivo-v29-intro-row">
+        <img class="vivo-v29-logo" src="https://cdn.simpleicons.org/vivo/ffffff" alt="vivo logo">
+        <span class="vivo-v29-intro-line" aria-hidden="true"></span>
+        <div class="vivo-v29-intro-copy">
+          <h1 id="vivo-v29-title">Vivo V29 Cases</h1>
+          <p>Cases, tempered glass and accessories for Vivo V29.</p>
+        </div>
+      </div>
+      <div class="vivo-v29-model-strip">
+        <img class="vivo-v29-phone-image" src="https://fdn2.gsmarena.com/vv/pics/vivo/vivo-v29-1.jpg" alt="Vivo V29 from GSMArena">
+        <div>
+          <strong>Selected model: Vivo V29</strong>
+          <span>Choose a case first, then explore more accessories for this model.</span>
+        </div>
+      </div>
+    </section>
+
+    <nav class="vivo-v29-category-nav" aria-label="Vivo V29 product categories">
+      <button type="button" class="is-active" data-category-target="v29-cases">Cases</button>
+      <button type="button" data-category-target="v29-glass">Tempered Glass</button>
+      <button type="button" data-category-target="v29-accessories">More Accessories</button>
+    </nav>
+
+    <section class="vivo-v29-section" id="v29-cases" aria-labelledby="v29-cases-title">
+      <div class="vivo-v29-section-heading">
+        <h2 id="v29-cases-title">Vivo V29 Cases</h2>
+        <p>Main products for this model</p>
+      </div>
+      <div class="vivo-v29-empty">
+        <div><strong>Vivo V29 cases will appear here</strong><span>Your case products have not been added yet.</span></div>
+      </div>
+    </section>
+
+    <section class="vivo-v29-section" id="v29-glass" aria-labelledby="v29-glass-title" hidden>
+      <div class="vivo-v29-section-heading">
+        <h2 id="v29-glass-title">Tempered Glass for Vivo V29</h2>
+        <p>Glass options for this model</p>
+      </div>
+      <div class="vivo-v29-empty">
+        <div><strong>Vivo V29 tempered glass will appear here</strong><span>Add your clear, privacy or full-glue glass products here.</span></div>
+      </div>
+    </section>
+
+    <section class="vivo-v29-section" id="v29-accessories" aria-labelledby="v29-accessories-title" hidden>
+      <div class="vivo-v29-section-heading">
+        <h2 id="v29-accessories-title">More Accessories for Vivo V29</h2>
+        <p>Extra compatible products</p>
+      </div>
+      <div class="vivo-v29-empty">
+        <div><strong>More Vivo V29 accessories will appear here</strong><span>Add camera protectors, cables and other compatible products here.</span></div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (function(){
+      var buttons=[].slice.call(document.querySelectorAll('[data-category-target]'));
+      var sections=[].slice.call(document.querySelectorAll('.vivo-v29-section'));
+      buttons.forEach(function(button){
+        button.addEventListener('click',function(){
+          var target=button.getAttribute('data-category-target');
+          buttons.forEach(function(item){item.classList.toggle('is-active',item===button)});
+          sections.forEach(function(section){section.hidden=section.id!==target});
+          document.getElementById(target).scrollIntoView({behavior:'smooth',block:'start'});
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
