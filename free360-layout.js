@@ -122,7 +122,7 @@
 
   // One cascade for every page: base theme -> core page rules -> shared shell -> menu/footer layers.
   normalizeCanonicalCascade();
-  if (!document.querySelector('link[href*="fonts.googleapis.com/css2"]')) {
+  if (!document.querySelector('link[href*="local-fonts.css"]')) {
     ensureStyle('/assets/fonts/local-fonts.css?v=local-fonts-1');
   }
   setCanonicalStyle(/\/profile-menu\.css(?:[?#]|$)/i,'/profile-menu.css?v=global-3');
