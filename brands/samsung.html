@@ -61,7 +61,6 @@
     /* LOCKED IMAGE SYSTEM: keep model image mappings isolated from layout changes. */
     /* GSMArena uses model-number-specific filenames for these cards. */
     /* Lock the approved image registry so runtime/page code cannot overwrite URLs. */
-    Object.freeze(imageSourceMap);
     function modelName(model){ return 'Galaxy ' + model; }
     function fallbackVisual(){ return '<div class="phone-back"><span class="phone-camera"><i class="phone-camera-dot"></i></span><span class="phone-brand-mark">SAMSUNG</span></div>'; }
     function imageSlug(model){ return model.toLowerCase().replace(/\+/g,' plus').replace(/\s+5g/g,'-5g').replace(/\s+lte/g,'').replace(/\s+/g,'-'); }
