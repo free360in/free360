@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Motorola Phone Cases & Accessories | FREE360</title>
+  <meta name="description" content="Choose your Motorola phone model and find compatible FREE360 cases, covers, glass and accessories.">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/free360-base.css?v=bold-offer-v2">
+  <link rel="stylesheet" href="/profile-menu.css?v=global-3">
+  <link rel="stylesheet" href="/free360-menu.css?v=bold-offer-v2">
+  <link rel="stylesheet" href="/free360-layout.css?v=footer-wordmark-1">
+  <link rel="stylesheet" href="/free360-bold-offer-theme.css?v=footer-wordmark-1">
+  <link rel="stylesheet" href="/brands/motorola.css?v=5">
+  <script src="/free360-system.js?v=footer-wordmark-1" defer></script>
+  <script src="/free360-menu-fix.js?v=1" defer></script>
+</head>
+<body class="free360-bold-theme motorola-model-page motorola-model-page">
+  <main id="main" class="motorola-model-main">
+    <section class="motorola-intro" aria-labelledby="motorola-title">
+      <div class="motorola-intro-row">
+        <img class="motorola-logo" src="https://cdn.simpleicons.org/motorola/ffffff" alt="Motorola logo">
+        <span class="motorola-intro-line" aria-hidden="true"></span>
+        <div class="motorola-intro-copy">
+          <h1 id="motorola-title">Motorola Phone Cases, Covers and Accessories</h1>
+        </div>
+      </div>
+      <div class="motorola-search-row">
+        <input id="motorolaSearch" type="search" placeholder="Search your Motorola model..." autocomplete="off" aria-label="Search your Motorola model">
+        <button id="motorolaSearchButton" type="button">Search</button>
+      </div>
+    </section>
+
+    <nav class="motorola-series-nav" id="seriesNav" aria-label="Motorola series"></nav>
+    <div id="modelSections"></div>
+
+    <section class="motorola-coming-soon" id="comingSoon" aria-live="polite">
+      <div class="phone-back-stage" aria-hidden="true"><div class="phone-back"><span class="phone-camera"><i class="phone-camera-dot"></i></span><span class="phone-brand-mark">motorola</span></div></div>
+      <div><h2 id="comingTitle">Models are coming soon</h2><p>Cases, covers, glass and accessories for this model will be available here soon.</p><button class="motorola-back-link" id="backToModels" type="button">← Back to Motorola models</button></div>
+    </section>
+  </main>
+  <script>
+  (function(){
+    'use strict';
+    var series = {
+  "Motorola Models": [
+  "Motorola Moto E13",
+  "Motorola Moto G13",
+  "Motorola Moto G14",
+  "Motorola Moto G73 5G",
+  "Motorola Moto G54 5G",
+  "Motorola Moto G84 5G",
+  "Motorola Edge 40",
+  "Motorola Edge 40 Neo",
+  "Motorola Edge 40 Pro",
+  "Motorola Moto G06",
+  "Motorola Moto G24",
+  "Motorola Moto G24 Power",
+  "Motorola Moto G34 5G",
+  "Motorola Moto G35 5G",
+  "Motorola Moto G45 5G",
+  "Motorola Moto G64 5G",
+  "Motorola Moto G85 5G",
+  "Motorola Edge 50 Fusion",
+  "Motorola Edge 50 Pro",
+  "Motorola Edge 50 Ultra",
+  "Motorola Edge 50 Neo",
+  "Motorola Moto G05",
+  "Motorola Moto G15",
+  "Motorola Moto G56 5G",
+  "Motorola Moto G86 Power",
+  "Motorola Moto G96 5G",
+  "Motorola Moto G57 Power 5G",
+  "Motorola Moto G67 Power 5G",
+  "Motorola Edge 60",
+  "Motorola Edge 60 Fusion",
+  "Motorola Edge 60 Pro",
+  "Motorola Edge 60 Stylus",
+  "Motorola Edge 70",
+  "Motorola Signature",
+  "Motorola Edge 70 Fusion",
+  "Motorola Edge 70 Pro",
+  "Motorola Edge 70 Neo",
+  "Motorola Moto G37",
+  "Motorola Moto G37 Power",
+  "Motorola Moto G77"
+]
+};
+        var sections = document.getElementById('modelSections');
+    var nav = document.getElementById('seriesNav');
+    var search = document.getElementById('motorolaSearch');
+    var coming = document.getElementById('comingSoon');
+    var comingTitle = document.getElementById('comingTitle');
+    var total = Object.keys(series).reduce(function(n,key){return n+series[key].length},0);
+    /* LOCKED IMAGE SYSTEM: keep model image mappings isolated from layout changes. */
+    /* GSMArena uses model-number-specific filenames for these cards. */
+    /* Motorola model image registry: GSMArena sources, locked for layout-only updates. */
+    /* Motorola model image registry: GSMArena sources, locked for layout-only updates. */
+    var imageSourceMap = {};
+    Object.keys(series).forEach(function(seriesName){series[seriesName].forEach(function(model){imageSourceMap[model.toLowerCase()]='https://fdn2.gsmarena.com/vv/bigpic/motorola-'+imageSlug(model.split('/')[0].trim())+'.jpg';});});
+    Object.freeze(imageSourceMap);
+    function modelName(model){ return model; }
+    function fallbackVisual(){ return '<div class="phone-back"><span class="phone-camera"><i class="phone-camera-dot"></i></span><span class="phone-brand-mark">motorola</span></div>'; }
+    function imageSlug(model){ return model.toLowerCase().replace(/^motorola\s+/,'').replace(/\//g,' ').replace(/\+/g,' plus').replace(/\s+5g/g,'-5g').replace(/\s+lte/g,'').replace(/\s+/g,'-'); }
+    function imageCandidates(model){
+      var key=model.toLowerCase(), slug=imageSlug(model.split('/')[0].trim()), root='https://fdn2.gsmarena.com/vv/bigpic/';
+      var first=imageSourceMap[key];
+      var list=[first,root+'motorola-'+slug+'.jpg',root+'motorola-'+slug+'-5g.jpg',root+'motorola-'+slug+'-5g-r.jpg',root+'motorola-'+slug+'-5g-.jpg',root+'motorola-'+slug+'-4g.jpg',root+'motorola-'+slug+'-new.jpg',root+'motorola-'+slug+'-.jpg',root+'motorola-'+slug+'-r.jpg',root+'motorola-'+slug+'-r1.jpg'];
+      return list.filter(function(url,index){return url&&list.indexOf(url)===index;});
+    }
+    function phoneVisual(model){
+      var candidates=imageCandidates(model), src=candidates[0];
+      return '<div class="phone-back-stage"><img data-image-lock="true" class="motorola-model-image" data-candidates="'+encodeURIComponent(JSON.stringify(candidates))+'" src="'+src+'" alt="Image of '+modelName(model)+' from GSMArena" loading="lazy"><div class="phone-back-fallback" aria-hidden="true">'+fallbackVisual()+'</div></div>';
+    }
+    function card(seriesName, model){
+      var button=document.createElement('button'); button.type='button'; button.className='motorola-model-card'; button.dataset.model=modelName(model).toLowerCase(); button.dataset.series=seriesName;
+      button.innerHTML=phoneVisual(model)+'<strong>'+modelName(model)+'</strong><small>Cases &amp; accessories</small><span class="model-action">View options</span>';
+      var image=button.querySelector('.motorola-model-image');
+      var fallback=button.querySelector('.phone-back-fallback');
+      fallback.hidden=true;
+      image.addEventListener('error',function(){
+        var candidates=JSON.parse(decodeURIComponent(image.dataset.candidates||'[]'));
+        candidates.shift();
+        if(candidates.length){image.dataset.candidates=encodeURIComponent(JSON.stringify(candidates));image.src=candidates[0];}
+        else{image.hidden=true;fallback.hidden=false;image.dataset.candidates='';}
+      });
+      button.addEventListener('click',function(){
+        var url=new URL(location.href); url.searchParams.set('model',modelName(model)); history.pushState({model:modelName(model)},'',url);
+        comingTitle.textContent=modelName(model)+' — Models are coming soon'; coming.classList.add('is-visible'); coming.scrollIntoView({behavior:'smooth',block:'start'});
+      }); return button;
+    }
+    Object.keys(series).forEach(function(seriesName,index){
+      var navButton=document.createElement('button'); navButton.type='button'; navButton.textContent=seriesName.replace(' Series',''); navButton.dataset.target='motorola-'+index; if(index===0)navButton.classList.add('is-active');
+      navButton.addEventListener('click',function(){document.getElementById(navButton.dataset.target).scrollIntoView({behavior:'smooth',block:'start'}); document.querySelectorAll('.motorola-series-nav button').forEach(function(b){b.classList.remove('is-active')});navButton.classList.add('is-active')}); nav.appendChild(navButton);
+      var section=document.createElement('section'); section.className='motorola-model-section'; section.id='motorola-'+index; section.dataset.series=seriesName.toLowerCase();
+      section.innerHTML='<div class="motorola-section-heading"><h2>'+seriesName+'</h2></div><div class="motorola-model-grid"></div>';
+      var grid=section.querySelector('.motorola-model-grid'); series[seriesName].forEach(function(model){grid.appendChild(card(seriesName,model))}); sections.appendChild(section);
+    });
+    /* Motorola uses one continuous model list; category headings/navigation intentionally removed. */
+    (function flattenMotorolaModels(){
+      var modelSections=[].slice.call(document.querySelectorAll('.motorola-model-section'));
+      if(!modelSections.length) return;
+      var masterGrid=modelSections[0].querySelector('.motorola-model-grid');
+      modelSections.slice(1).forEach(function(section){
+        [].slice.call(section.querySelectorAll('.motorola-model-card')).forEach(function(modelCard){masterGrid.appendChild(modelCard)});
+        section.remove();
+      });
+      var heading=modelSections[0].querySelector('.motorola-section-heading');
+      if(heading) heading.remove();
+      if(nav) nav.remove();
+    })();
+    (function flattenMotorolaModels(){var modelSections=[].slice.call(document.querySelectorAll('.motorola-model-section'));if(!modelSections.length)return;var masterGrid=modelSections[0].querySelector('.motorola-model-grid');modelSections.slice(1).forEach(function(section){[].slice.call(section.querySelectorAll('.motorola-model-card')).forEach(function(card){masterGrid.appendChild(card)});section.remove()});var heading=modelSections[0].querySelector('.motorola-section-heading');if(heading)heading.remove();if(nav)nav.remove()})();
+    function filter(){var q=(search.value||'').trim().toLowerCase();document.querySelectorAll('.motorola-model-card').forEach(function(card){card.hidden=!!q&&card.dataset.model.indexOf(q)<0});document.querySelectorAll('.motorola-model-section').forEach(function(section){section.hidden=!section.querySelector('.motorola-model-card:not([hidden])')})}
+    search.addEventListener('input',filter); document.getElementById('motorolaSearchButton').addEventListener('click',filter);
+    document.getElementById('backToModels').addEventListener('click',function(){coming.classList.remove('is-visible');var url=new URL(location.href);url.searchParams.delete('model');history.pushState({},'',url);document.getElementById('motorola-title').scrollIntoView({behavior:'smooth',block:'start'})});
+  })();
+  </script>
+</body>
+</html>
+
+
