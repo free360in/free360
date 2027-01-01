@@ -56,3 +56,6 @@ body.vivo-v29-page{background:#f7f8fb;color:#17233f}
 
 /* Vivo V29 header cleanup: no breadcrumb gap or divider line. */
 .vivo-v29-main{padding-top:0}.vivo-v29-breadcrumbs{display:none!important}.vivo-v29-intro-line{display:none!important}.vivo-v29-intro-row{gap:0}
+
+/* Keep the selected-model helper line hidden on the V29 listing. */
+.vivo-v29-selected{display:none!important}
