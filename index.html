@@ -136,17 +136,20 @@
       .hero-offer-shell::before{width:260px;height:260px;left:-90px;top:-100px;background:rgba(255,98,69,.11)}
       .hero-offer-shell::after{width:210px;height:210px;right:-70px;bottom:-100px;background:rgba(255,183,77,.13)}
       .hero-offer-kicker{position:relative;z-index:1;color:#ff6245;font:800 .78rem/1 system-ui,sans-serif;letter-spacing:.15em;text-transform:uppercase;margin-bottom:15px}
-      .hero-offer-viewport{position:relative;z-index:1;overflow:hidden;width:min(900px,100%);height:clamp(102px,13vw,148px)}
-      .hero-offer-track{height:100%;animation:free360OfferSlide 16s cubic-bezier(.7,0,.3,1) infinite}
-      .hero-offer-slide{height:100%;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:10px;padding:0 12px;box-sizing:border-box}
-      .hero-offer-slide strong{font-family:"Bricolage Grotesque",system-ui,sans-serif;font-size:clamp(2rem,5vw,4.5rem);line-height:.98;letter-spacing:-.055em;color:#17233f}
-      .hero-offer-slide span{font:700 clamp(.95rem,1.7vw,1.35rem)/1.25 system-ui,sans-serif;color:#53617b}
+      .hero-offer-viewport{position:relative;z-index:1;overflow:hidden;width:min(980px,100%);height:clamp(136px,17vw,190px)}
+      .hero-offer-track{height:100%;animation:free360OfferSlide 15s cubic-bezier(.7,0,.3,1) infinite}
+      .hero-offer-slide{height:100%;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:9px;padding:0 12px;box-sizing:border-box}
+      .hero-offer-slide strong{font-family:"Bricolage Grotesque",system-ui,sans-serif;font-size:clamp(1.85rem,4.8vw,4.25rem);line-height:.98;letter-spacing:-.055em;color:#17233f}
+      .hero-offer-slide span{font:700 clamp(.9rem,1.65vw,1.3rem)/1.25 system-ui,sans-serif;color:#53617b}
       .hero-offer-slide em{font-style:normal;color:#ff6245}
+      .hero-trust-strip{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:7px;margin-top:5px}
+      .hero-trust-chip{display:inline-flex;align-items:center;gap:5px;padding:6px 10px;border:1px solid #e9d8d1;border-radius:999px;background:rgba(255,255,255,.82);color:#53617b;font:800 .68rem/1 system-ui,sans-serif;white-space:nowrap;box-shadow:0 3px 10px rgba(23,35,63,.04)}
+      .hero-trust-chip b{color:#17233f;font-size:.72rem}
       .hero-offer-dots{position:relative;z-index:1;display:flex;gap:7px;margin-top:17px}
       .hero-offer-dots i{display:block;width:7px;height:7px;border-radius:50%;background:#ffc3b6}
       .hero-offer-dots i:first-child{background:#ff6245}
-      @keyframes free360OfferSlide{0%,20%{transform:translateY(0)}25%,45%{transform:translateY(-100%)}50%,70%{transform:translateY(-200%)}75%,95%{transform:translateY(-300%)}100%{transform:translateY(0)}}
-      @media(max-width:639px){.hero-offer-shell{min-height:280px;padding:28px 14px}.hero-offer-slide strong{font-size:clamp(1.85rem,10vw,2.8rem)}.hero-offer-slide span{font-size:.95rem;max-width:330px}.hero-offer-kicker{font-size:.68rem}}
+      @keyframes free360OfferSlide{0%,27%{transform:translateY(0)}33%,60%{transform:translateY(-100%)}66%,93%{transform:translateY(-200%)}100%{transform:translateY(0)}}
+      @media(max-width:639px){.hero-offer-shell{min-height:300px;padding:28px 12px}.hero-offer-slide strong{font-size:clamp(1.7rem,9vw,2.7rem)}.hero-offer-slide span{font-size:.9rem;max-width:330px}.hero-offer-kicker{font-size:.66rem}.hero-trust-chip{font-size:.61rem;padding:5px 7px}.hero-trust-chip b{font-size:.65rem}}
       @media(prefers-reduced-motion:reduce){.hero-offer-track{animation:none}}
     </style>
   </head>
@@ -156,22 +159,31 @@
   <!-- announcement -->
   <main id="main">
     <!-- rotating offer hero -->
-    <section class="hero hero-offer-section" aria-label="FREE360 welcome and launch offers">
+    <section class="hero hero-offer-section" aria-label="FREE360 website launch offers">
       <div class="hero-offer-shell">
-        <span class="hero-offer-kicker">FREE360 • Welcome Offer</span>
+        <span class="hero-offer-kicker">FREE360 • Website Launch Offer</span>
         <div class="hero-offer-viewport">
           <div class="hero-offer-track">
-            <div class="hero-offer-slide"><strong>Welcome <em>Offer</em></strong><span>Make every order a little more special.</span></div>
-            <div class="hero-offer-slide"><strong>Website <em>Launch Offer</em></strong><span>With any order, get a free complimentary 360° skin.</span></div>
-            <div class="hero-offer-slide"><strong>Free 360° <em>Skin</em></strong><span>Complimentary skin included with your eligible order.</span></div>
-            <div class="hero-offer-slide"><strong>Cases from <em>₹149</em></strong><span>Premium mobile cases made for your device.</span></div>
+            <div class="hero-offer-slide">
+              <strong>Website <em>Launch Offer</em></strong>
+              <span>Order any eligible product and get a free complimentary 360° skin.</span>
+              <div class="hero-trust-strip"><span class="hero-trust-chip">Secure payment</span><span class="hero-trust-chip"><b>RuPay</b></span><span class="hero-trust-chip"><b>VISA</b></span><span class="hero-trust-chip"><b>Mastercard</b></span><span class="hero-trust-chip"><b>UPI</b></span></div>
+            </div>
+            <div class="hero-offer-slide">
+              <strong>Free <em>Complimentary Skin</em></strong>
+              <span>Included with eligible case orders, packed safely for your phone.</span>
+              <div class="hero-trust-strip"><span class="hero-trust-chip">Quality checked</span><span class="hero-trust-chip">Safe packing</span><span class="hero-trust-chip">Made for your model</span></div>
+            </div>
+            <div class="hero-offer-slide">
+              <strong>Cases from <em>₹149</em></strong>
+              <span>Premium protection with quick delivery and helpful support.</span>
+              <div class="hero-trust-strip"><span class="hero-trust-chip">Fast delivery</span><span class="hero-trust-chip">Easy support</span><span class="hero-trust-chip">Trusted by customers</span></div>
+            </div>
           </div>
         </div>
-        <div class="hero-offer-dots" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+        <div class="hero-offer-dots" aria-hidden="true"><i></i><i></i><i></i></div>
       </div>
-    </section>
-
-    <!-- marquee -->
+    </section>    <!-- marquee -->
     <div class="marquee" aria-hidden="true">
       <div class="marquee-track">
         <span>Premium phone cases</span><span>360° phone skins</span><span>Tempered glass</span><span>Free 360° skin</span><span>Made for your device</span>
