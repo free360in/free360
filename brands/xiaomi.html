@@ -51,12 +51,12 @@
       var parts=s.split('-'), family=parts[0], rest=parts.slice(1).join('-');
       var prefixes=family==='poco'?['xiaomi-poco-','poco-']:family==='redmi'?['xiaomi-redmi-','redmi-']:family==='mi'?['xiaomi-mi-','mi-']:['xiaomi-','xiaomi-mi-'];
       var list=[]; prefixes.forEach(function(prefix){list.push(root+prefix+rest+'.jpg',root+prefix+rest+'-5g.jpg',root+prefix+rest+'-.jpg',root+prefix+rest+'-new.jpg');});
-      return list.filter(function(url,i){return url && list.indexOf(url)===i;});
+      return list.filter(function(url,i){return url && list.indexOf(url)===i;}).slice(0,4);
     }
     function card(model){
       var button=document.createElement('button'); button.type='button'; button.className='xiaomi-model-card'; button.dataset.model=model.toLowerCase();
       var candidates=imageCandidates(model);
-      button.innerHTML='<div class="xiaomi-phone-stage"><img class="xiaomi-model-image" src="'+candidates[0]+'" data-candidates="'+encodeURIComponent(JSON.stringify(candidates))+'" alt="Image of '+model+' from GSMArena" loading="lazy"><span class="xiaomi-image-placeholder" hidden></span></div><strong>'+model+'</strong><small>Cases &amp; accessories</small><span class="model-action">View options</span>';
+      button.innerHTML='<div class="xiaomi-phone-stage"><img class="xiaomi-model-image" src="'+candidates[0]+'" data-candidates="'+encodeURIComponent(JSON.stringify(candidates))+'" alt="Image of '+model+' from GSMArena" loading="lazy" decoding="async" fetchpriority="low"><span class="xiaomi-image-placeholder" hidden></span></div><strong>'+model+'</strong><small>Cases &amp; accessories</small><span class="model-action">View options</span>';
       var image=button.querySelector('img'), placeholder=button.querySelector('.xiaomi-image-placeholder');
       image.addEventListener('error',function(){var list=JSON.parse(decodeURIComponent(image.dataset.candidates||'[]'));list.shift();if(list.length){image.dataset.candidates=encodeURIComponent(JSON.stringify(list));image.src=list[0];}else{image.hidden=true;placeholder.hidden=false;}});
       button.addEventListener('click',function(){var url=new URL('/index.html',location.origin);url.searchParams.set('brand','Xiaomi');url.searchParams.set('model',model);url.hash='collection';location.href=url.toString();});
