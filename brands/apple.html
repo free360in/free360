@@ -95,8 +95,8 @@
       '17 air': 'https://fdn2.gsmarena.com/vv/bigpic/apple-iphone-air.jpg',
       '17 pro': 'https://fdn2.gsmarena.com/vv/bigpic/apple-iphone-17-pro.jpg',
       '17 pro max': 'https://fdn2.gsmarena.com/vv/bigpic/apple-iphone-17-pro-max.jpg',
-      '18 pro': 'https://fdn2.gsmarena.com/vv/bigpic/apple-iphone18-pro.jpg',
-      '18 pro max': 'https://fdn2.gsmarena.com/vv/bigpic/apple-iphone18-pro-max.jpg',
+      '18 pro': 'https://fdn2.gsmarena.com/vv/bigpic/apple-iphone-18-pro.jpg',
+      '18 pro max': 'https://fdn2.gsmarena.com/vv/bigpic/apple-iphone-18-pro-max.jpg',
     };
     Object.freeze(imageSourceMap);
     function modelName(model){ return /^iPhone\b/i.test(model) ? model : 'iPhone '+model; }
@@ -105,7 +105,7 @@
     function imageCandidates(model){
       var key=model.toLowerCase(), slug=imageSlug(model), root='https://fdn2.gsmarena.com/vv/bigpic/';
       var first=imageSourceMap[key];
-      var list=[first,root+'apple-galaxy-'+slug+'.jpg',root+'apple-galaxy-'+slug+'-5g.jpg',root+'apple-galaxy-'+slug+'-5g-r.jpg',root+'apple-galaxy-'+slug+'-5g-.jpg',root+'apple-galaxy-'+slug+'-4g.jpg',root+'apple-galaxy-'+slug+'-new.jpg',root+'apple-galaxy-'+slug+'-.jpg',root+'apple-galaxy-'+slug+'-r.jpg',root+'apple-galaxy-'+slug+'-r1.jpg'];
+      var list=[first,root+'apple-iphone-'+slug+'.jpg',root+'apple-iphone-'+slug+'-new.jpg',root+'apple-iphone-'+slug+'-.jpg'];
       return list.filter(function(url,index){return url&&list.indexOf(url)===index;}).slice(0,4);
     }
     function phoneVisual(model){
@@ -118,6 +118,7 @@
       var image=button.querySelector('.apple-model-image');
       var fallback=button.querySelector('.phone-back-fallback');
       fallback.hidden=true;
+      image.addEventListener('load',function(){image.style.opacity='1';});
       image.addEventListener('error',function(){
         var candidates=JSON.parse(decodeURIComponent(image.dataset.candidates||'[]'));
         candidates.shift();
