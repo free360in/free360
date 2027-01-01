@@ -541,3 +541,20 @@ body.free360-brand-directory .free360-brand-hero .free360-hero-case-art{
     font-size:.9375rem !important;
   }
 }
+
+
+/* Compact All Phone Brands heading: smaller type and tighter lower spacing. */
+.free360-brand-section{padding-top:clamp(16px,2.5vw,26px)!important}
+.free360-brand-section-head{margin-bottom:4px!important;gap:10px!important}
+.free360-brand-section-head h2{
+  margin:0!important;
+  padding-bottom:4px!important;
+  font-size:clamp(1.55rem,3vw,2.35rem)!important;
+  line-height:1.05!important;
+  font-weight:700!important;
+}
+@media(max-width:700px){
+  .free360-brand-section{padding:18px 14px 0!important}
+  .free360-brand-section-head{margin-bottom:3px!important;gap:5px!important}
+  .free360-brand-section-head h2{font-size:1.7rem!important;line-height:1.08!important;padding-bottom:3px!important}
+}
