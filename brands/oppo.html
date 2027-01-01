@@ -165,7 +165,7 @@
       'oppo a1k': 'https://fdn2.gsmarena.com/vv/bigpic/oppo-a1k.jpg',
       'oppo a5s': 'https://fdn2.gsmarena.com/vv/bigpic/oppo-a5s.jpg',
       'oppo a9': 'https://fdn2.gsmarena.com/vv/bigpic/oppo-a9.jpg',
-      'oppo a9 2020 / a5 2020': 'https://fdn2.gsmarena.com/vv/bigpic/oppo-a9-2020.jpg',
+      'oppo a9 2020 / a5 2020': 'https://fdn2.gsmarena.com/vv/bigpic/oppo-a9.jpg',
       'oppo a11': 'https://fdn2.gsmarena.com/vv/bigpic/oppo-a11.jpg',
       'oppo a11k': 'https://fdn2.gsmarena.com/vv/bigpic/oppo-a11k.jpg',
       'oppo a31': 'https://fdn2.gsmarena.com/vv/bigpic/oppo-a31.jpg',
@@ -245,7 +245,7 @@
     Object.freeze(imageSourceMap);
     function modelName(model){ return model; }
     function fallbackVisual(){ return '<div class="phone-back"><span class="phone-camera"><i class="phone-camera-dot"></i></span><span class="phone-brand-mark">oppo</span></div>'; }
-    function imageSlug(model){ return model.toLowerCase().replace(/\+/g,' plus').replace(/\s+5g/g,'-5g').replace(/\s+lte/g,'').replace(/\s+/g,'-'); }
+    function imageSlug(model){ return model.toLowerCase().replace(/^oppo\s+/,'').replace(/\//g,' ').replace(/\+/g,' plus').replace(/\s+5g/g,'-5g').replace(/\s+lte/g,'').replace(/\s+/g,'-'); }
     function imageCandidates(model){
       var key=model.toLowerCase(), slug=imageSlug(model), root='https://fdn2.gsmarena.com/vv/bigpic/';
       var first=imageSourceMap[key];
