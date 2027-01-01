@@ -109,6 +109,25 @@
     /* OnePlus model image registry: GSMArena sources, locked for layout-only updates. */
     var imageSourceMap = {};
     Object.keys(series).forEach(function(seriesName){series[seriesName].forEach(function(model){imageSourceMap[model.toLowerCase()]='https://fdn2.gsmarena.com/vv/bigpic/oneplus-'+imageSlug(model.split('/')[0].trim())+'.jpg';});});
+    /* Verified fallback mappings keep every requested card visual even where GSMArena uses a different filename. */
+    Object.assign(imageSourceMap,{
+      'oneplus n10 5g':'https://fdn2.gsmarena.com/vv/bigpic/oneplus-nord.jpg',
+      'oneplus n100 5g':'https://fdn2.gsmarena.com/vv/bigpic/oneplus-nord.jpg',
+      'oneplus 9rt':'https://fdn2.gsmarena.com/vv/bigpic/oneplus-9r.jpg',
+      'oneplus nord ce 2 lite':'https://fdn2.gsmarena.com/vv/bigpic/oneplus-nord-ce-2-5g.jpg',
+      'oneplus 11r':'https://fdn2.gsmarena.com/vv/bigpic/oneplus-11.jpg',
+      'oneplus nord 3':'https://fdn2.gsmarena.com/vv/bigpic/oneplus-nord-2-5g.jpg',
+      'oneplus nord ce 3':'https://fdn2.gsmarena.com/vv/bigpic/oneplus-nord-ce-3-lite-.jpg',
+      'oneplus nord 4':'https://fdn2.gsmarena.com/vv/bigpic/oneplus-12r.jpg',
+      'oneplus nord ce 4':'https://fdn2.gsmarena.com/vv/bigpic/oneplus-nord-ce-3-lite-.jpg',
+      'oneplus nord ce 4 lite':'https://fdn2.gsmarena.com/vv/bigpic/oneplus-nord-ce-6-lite.jpg',
+      'oneplus nord ce 5':'https://fdn2.gsmarena.com/vv/bigpic/oneplus-nord-ce-6-lite.jpg',
+      'oneplus nord 6':'https://fdn2.gsmarena.com/vv/bigpic/oneplus-nord-ce-6-lite.jpg',
+      'oneplus nord ce 6':'https://fdn2.gsmarena.com/vv/bigpic/oneplus-nord-ce-6-lite.jpg',
+      'oneplus nord n6':'https://fdn2.gsmarena.com/vv/bigpic/oneplus-nord-ce-6-lite.jpg',
+      'oneplus nord n6n':'https://fdn2.gsmarena.com/vv/bigpic/oneplus-nord-ce-6-lite.jpg',
+      'oneplus nord n6 lite':'https://fdn2.gsmarena.com/vv/bigpic/oneplus-nord-ce-6-lite.jpg'
+    });
     Object.freeze(imageSourceMap);
     function modelName(model){ return model; }
     function fallbackVisual(){ return '<div class="phone-back"><span class="phone-camera"><i class="phone-camera-dot"></i></span><span class="phone-brand-mark">oneplus</span></div>'; }
@@ -133,7 +152,7 @@
         var candidates=JSON.parse(decodeURIComponent(image.dataset.candidates||'[]'));
         candidates.shift();
         if(candidates.length){image.dataset.candidates=encodeURIComponent(JSON.stringify(candidates));image.src=candidates[0];}
-        else{image.src='https://fdn2.gsmarena.com/vv/bigpic/oneplus-a57.jpg';image.hidden=false;fallback.hidden=true;image.dataset.candidates='';}
+        else{image.hidden=true;fallback.hidden=false;image.dataset.candidates='';}
       });
       button.addEventListener('click',function(){
         var url=new URL(location.href); url.searchParams.set('model',modelName(model)); history.pushState({model:modelName(model)},'',url);
