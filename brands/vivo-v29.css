@@ -59,3 +59,4 @@ body.vivo-v29-page{background:#f7f8fb;color:#17233f}
 
 /* Keep the selected-model helper line hidden on the V29 listing. */
 .vivo-v29-selected{display:none!important}
+\n/* Vivo V29 compact header and category navigation. */\n.vivo-v29-intro{padding-bottom:10px}.vivo-v29-intro-copy{margin-top:0}.vivo-v29-intro p{margin-top:3px}.vivo-v29-logo{background:transparent!important;border:0!important;padding:0!important;mix-blend-mode:multiply}.vivo-v29-category-nav{top:4px;margin-top:0;padding:8px 0 2px;gap:6px}.vivo-v29-category-nav a{padding:7px 10px;font-size:.72rem;line-height:1.15;white-space:nowrap}.vivo-v29-simple-section{margin-top:12px}.vivo-v29-simple-section .vivo-v29-section-heading{margin-bottom:8px}\n@media(max-width:680px){.vivo-v29-intro{padding-bottom:8px}.vivo-v29-category-nav{top:1px;padding:7px 0 2px;gap:5px}.vivo-v29-category-nav a{padding:6px 9px;font-size:.64rem}.vivo-v29-intro p{margin-top:2px}}\n
