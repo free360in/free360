@@ -51,3 +51,10 @@ body.samsung-model-page{background:#f7f8fb;color:#17233f}
 
 .samsung-section-heading span{display:none!important}
 .samsung-series-nav{display:none!important}
+
+/* Performance-only safeguards: preserve the existing visual design while keeping
+   long model grids responsive and preventing off-screen cards from reflowing the
+   whole page during the first paint. */
+.samsung-model-card{content-visibility:auto;contain-intrinsic-size:260px 250px;overflow:hidden}
+.samsung-model-card strong{overflow-wrap:anywhere}
+body.samsung-model-page{overflow-x:hidden}

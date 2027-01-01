@@ -106,11 +106,11 @@
       var key=model.toLowerCase(), slug=imageSlug(model), root='https://fdn2.gsmarena.com/vv/bigpic/';
       var first=imageSourceMap[key];
       var list=[first,root+'apple-galaxy-'+slug+'.jpg',root+'apple-galaxy-'+slug+'-5g.jpg',root+'apple-galaxy-'+slug+'-5g-r.jpg',root+'apple-galaxy-'+slug+'-5g-.jpg',root+'apple-galaxy-'+slug+'-4g.jpg',root+'apple-galaxy-'+slug+'-new.jpg',root+'apple-galaxy-'+slug+'-.jpg',root+'apple-galaxy-'+slug+'-r.jpg',root+'apple-galaxy-'+slug+'-r1.jpg'];
-      return list.filter(function(url,index){return url&&list.indexOf(url)===index;});
+      return list.filter(function(url,index){return url&&list.indexOf(url)===index;}).slice(0,4);
     }
     function phoneVisual(model){
       var candidates=imageCandidates(model), src=candidates[0];
-      return '<div class="phone-back-stage"><img data-image-lock="true" class="apple-model-image" data-candidates="'+encodeURIComponent(JSON.stringify(candidates))+'" src="'+src+'" alt="Image of '+modelName(model)+' from GSMArena" loading="lazy"><div class="phone-back-fallback" aria-hidden="true">'+fallbackVisual()+'</div></div>';
+      return '<div class="phone-back-stage"><img data-image-lock="true" class="apple-model-image" data-candidates="'+encodeURIComponent(JSON.stringify(candidates))+'" src="'+src+'" alt="Image of '+modelName(model)+' from GSMArena" loading="lazy" decoding="async" fetchpriority="low"><div class="phone-back-fallback" aria-hidden="true">'+fallbackVisual()+'</div></div>';
     }
     function card(seriesName, model){
       var button=document.createElement('button'); button.type='button'; button.className='apple-model-card'; button.dataset.model=modelName(model).toLowerCase(); button.dataset.series=seriesName;

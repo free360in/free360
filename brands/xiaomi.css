@@ -8,3 +8,8 @@ body.xiaomi-model-page{background:#f7f8fb;color:#17233f}
 @media(max-width:980px){.xiaomi-model-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.xiaomi-intro{padding:16px 12px}.xiaomi-intro h1{font-size:20px!important}}
 @media(max-width:680px){.xiaomi-model-main{padding:1px 1px 42px}.xiaomi-intro{padding:8px 6px 14px}.xiaomi-intro-row{gap:8px}.xiaomi-logo-placeholder{width:72px;height:44px;margin-top:5px}.xiaomi-intro-line{height:38px;margin:5px 5px 0}.xiaomi-intro-copy{margin-top:6px}.xiaomi-intro h1{font-size:16px!important;line-height:1.18!important}.xiaomi-search-row{margin-top:16px}.xiaomi-model-grid{grid-template-columns:repeat(3,minmax(0,1fr));column-gap:8px;row-gap:6px}.xiaomi-phone-stage{height:126px}.xiaomi-model-card{padding:6px;border-radius:12px}.xiaomi-model-card strong{font-size:.68rem;line-height:1.15;min-height:22px;margin-top:10px}.xiaomi-model-card small{font-size:.59rem;margin-top:-1px;margin-bottom:6px}.xiaomi-model-card .model-action{font-size:.6rem;min-height:32px;padding:0 12px;border-radius:9px}}
 @media(max-width:390px){.xiaomi-model-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Performance-only safeguards; no visual treatment changes. */
+.xiaomi-model-card{content-visibility:auto;contain-intrinsic-size:260px 250px;overflow:hidden}
+.xiaomi-model-card strong{overflow-wrap:anywhere}
+body.xiaomi-model-page{overflow-x:hidden}

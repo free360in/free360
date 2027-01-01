@@ -51,3 +51,8 @@ body.apple-model-page{background:#f7f8fb;color:#17233f}
 
 .apple-section-heading span{display:none!important}
 .apple-series-nav{display:none!important}
+
+/* Performance-only safeguards; no visual treatment changes. */
+.apple-model-card{content-visibility:auto;contain-intrinsic-size:260px 250px;overflow:hidden}
+.apple-model-card strong{overflow-wrap:anywhere}
+body.apple-model-page{overflow-x:hidden}

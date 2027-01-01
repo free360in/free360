@@ -11,7 +11,7 @@
   <link rel="stylesheet" href="/free360-menu.css?v=bold-offer-v2">
   <link rel="stylesheet" href="/free360-layout.css?v=footer-wordmark-1">
   <link rel="stylesheet" href="/free360-bold-offer-theme.css?v=footer-wordmark-1">
-  <link rel="stylesheet" href="/brands/vivo.css?v=11">
+  <link rel="stylesheet" href="/brands/vivo.css?v=10">
   <script src="/free360-system.js?v=footer-wordmark-1" defer></script>
   <script src="/free360-menu-fix.js?v=1" defer></script>
 </head>
@@ -107,11 +107,11 @@
       var key=model.toLowerCase(), base=model.split('/')[0].trim(), slug=imageSlug(base), root='https://fdn2.gsmarena.com/vv/bigpic/';
       var first=imageSourceMap[key] || root+'vivo-'+slug+'.jpg';
       var list=[first,root+'vivo-'+slug+'-.jpg',root+'vivo-'+slug+'.jpg',root+'vivo-'+slug+'-5g.jpg',root+'vivo-'+slug+'-5g-r.jpg',root+'vivo-'+slug+'-5g-.jpg',root+'vivo-'+slug+'-new.jpg',root+'vivo-'+slug+'-r.jpg'];
-      return list.filter(function(url,index){return url&&list.indexOf(url)===index;});
+      return list.filter(function(url,index){return url&&list.indexOf(url)===index;}).slice(0,4);
     }
     function phoneVisual(model){
       var candidates=imageCandidates(model), src=candidates[0];
-      return '<div class="phone-back-stage"><img data-image-lock="true" class="vivo-model-image" data-candidates="'+encodeURIComponent(JSON.stringify(candidates))+'" src="'+src+'" alt="Image of '+modelName(model)+' from GSMArena" loading="lazy"><div class="phone-back-fallback" aria-hidden="true">'+fallbackVisual()+'</div></div>';
+      return '<div class="phone-back-stage"><img data-image-lock="true" class="vivo-model-image" data-candidates="'+encodeURIComponent(JSON.stringify(candidates))+'" src="'+src+'" alt="Image of '+modelName(model)+' from GSMArena" loading="lazy" decoding="async" fetchpriority="low"><div class="phone-back-fallback" aria-hidden="true">'+fallbackVisual()+'</div></div>';
     }
     function card(seriesName, model){
       var button=document.createElement('button'); button.type='button'; button.className='vivo-model-card'; button.dataset.model=modelName(model).toLowerCase(); button.dataset.series=seriesName;
@@ -143,27 +143,6 @@
         var key=(card.dataset.model||'').trim().toLowerCase();
         if(seen[key]) card.remove(); else seen[key]=true;
       });
-    })();
-    setTimeout(function removeDuplicateVivoImages(){
-      var seenImages={};
-      [].slice.call(document.querySelectorAll('.vivo-model-card')).forEach(function(card){
-        var image=card.querySelector('.vivo-model-image');
-        var src=image&&image.src;
-        if(src && seenImages[src]) card.remove(); else if(src) seenImages[src]=true;
-      });
-    },8000);
-    /* Vivo uses one continuous model list; year/category columns are intentionally removed. */
-    (function flattenVivoModels(){
-      var modelSections=[].slice.call(document.querySelectorAll('.vivo-model-section'));
-      if(!modelSections.length) return;
-      var masterGrid=modelSections[0].querySelector('.vivo-model-grid');
-      modelSections.slice(1).forEach(function(section){
-        [].slice.call(section.querySelectorAll('.vivo-model-card')).forEach(function(modelCard){masterGrid.appendChild(modelCard)});
-        section.remove();
-      });
-      var heading=modelSections[0].querySelector('.vivo-section-heading');
-      if(heading) heading.remove();
-      if(nav) nav.remove();
     })();
     function filter(){var q=(search.value||'').trim().toLowerCase();document.querySelectorAll('.vivo-model-card').forEach(function(card){card.hidden=!!q&&card.dataset.model.indexOf(q)<0});document.querySelectorAll('.vivo-model-section').forEach(function(section){section.hidden=!section.querySelector('.vivo-model-card:not([hidden])')})}
     search.addEventListener('input',filter); document.getElementById('vivoSearchButton').addEventListener('click',filter);
