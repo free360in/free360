@@ -52,4 +52,8 @@ body.oneplus-model-page{background:#f7f8fb;color:#17233f}
 .oneplus-section-heading span{display:none!important}
 .oneplus-series-nav{display:none!important}
 
-.oneplus-logo{background:#F50514;border:0;padding:0;}
+
+.oneplus-logo{background:#F50514;border:0;padding:8px;}
+@media(max-width:980px){.oneplus-logo{padding:7px;}}
+@media(max-width:680px){.oneplus-logo{padding:6px;}}
+
