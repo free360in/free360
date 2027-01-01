@@ -52,5 +52,10 @@ body.vivo-model-page{background:#f7f8fb;color:#17233f}
 .vivo-section-heading span{display:none!important}
 .vivo-series-nav{display:none!important}
 
+/* Performance-only safeguards; no visual treatment changes. */
+.vivo-model-card{content-visibility:auto;contain-intrinsic-size:260px 250px;overflow:hidden}
+.vivo-model-card strong{overflow-wrap:anywhere}
+body.vivo-model-page{overflow-x:hidden}
+
 /* Vivo brand treatment: blue tile with enlarged white wordmark. */
 .vivo-logo{background:#415FFF;border:0;padding:0;}
