@@ -24,7 +24,7 @@ body.apple-model-page{background:#f7f8fb;color:#17233f}
 .apple-model-card:focus-visible{outline:3px solid rgba(255,98,69,.3);outline-offset:2px}
 .phone-back-stage{height:154px;border-radius:11px;background:linear-gradient(145deg,#eef3ff,#f8f9fc);display:grid;place-items:center;overflow:hidden;position:relative}
 .apple-model-image-crop{width:100%;height:100%;overflow:hidden;display:flex;align-items:center;justify-content:center;flex:none}
-.apple-model-image{height:100%;width:auto;max-width:100%;object-fit:contain;display:block;mix-blend-mode:multiply}
+.apple-model-image{height:100%;width:auto;max-width:100%;object-fit:contain;display:block;mix-blend-mode:multiply;opacity:0;transition:opacity .15s ease}
 .apple-model-image-direct{width:100%;height:100%;object-fit:contain;padding:10px;box-sizing:border-box;mix-blend-mode:multiply}
 .phone-back-fallback{display:grid;place-items:center;width:100%;height:100%}
 .phone-back{width:57px;height:124px;border-radius:14px;background:linear-gradient(145deg,#243a71,#102452);box-shadow:10px 11px 20px rgba(13,28,64,.22);position:relative;border:2px solid rgba(255,255,255,.55)}
