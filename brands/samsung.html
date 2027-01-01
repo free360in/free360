@@ -78,12 +78,16 @@
       button.innerHTML=phoneVisual(model)+'<strong>'+modelName(model)+'</strong><small>Cases &amp; accessories</small><span class="model-action">View options</span>';
       var image=button.querySelector('.samsung-model-image');
       var fallback=button.querySelector('.phone-back-fallback');
-      fallback.hidden=true;
-      image.addEventListener('error',function(){
-        image.dataset.candidates='';
-        image.hidden=true;
+      if(image){
+        fallback.hidden=true;
+        image.addEventListener('error',function(){
+          image.dataset.candidates='';
+          image.hidden=true;
+          fallback.hidden=false;
+        });
+      }else{
         fallback.hidden=false;
-      });
+      }
       button.addEventListener('click',function(){
         var url=new URL(location.href); url.searchParams.set('model',modelName(model)); history.pushState({model:modelName(model)},'',url);
         comingTitle.textContent=modelName(model)+' — Models are coming soon'; coming.classList.add('is-visible'); coming.scrollIntoView({behavior:'smooth',block:'start'});
