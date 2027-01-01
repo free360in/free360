@@ -737,3 +737,19 @@ body.free360-brand-directory .free360-brand-inline-search button{
   body.free360-brand-directory .free360-brand-inline-search{flex-basis:160px!important;min-width:160px!important}
   body.free360-brand-directory .free360-brand-inline-search button{padding:8px 6px!important;font-size:.58rem!important}
 }
+
+
+/* Remove the duplicate inner border from the brand search input. */
+body.free360-brand-directory .free360-brand-inline-search{
+  border:1px solid #ead7cf!important;
+  box-shadow:none!important;
+}
+body.free360-brand-directory .free360-brand-inline-search input,
+body.free360-brand-directory .free360-brand-inline-search input:focus,
+body.free360-brand-directory .free360-brand-inline-search input:focus-visible{
+  border:0!important;
+  outline:0!important;
+  box-shadow:none!important;
+  background:transparent!important;
+  border-radius:0!important;
+}
