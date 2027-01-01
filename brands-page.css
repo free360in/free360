@@ -826,3 +826,61 @@ body.free360-brand-directory .free360-brand-search-icon-button:focus-visible{bac
 @media(max-width:380px){
   body.free360-brand-directory .free360-brand-search-icon-button{width:30px!important;min-width:30px!important;height:30px!important;min-height:30px!important;font-size:1rem!important}
 }
+
+
+/* Compact mobile brand search control and input height. */
+body.free360-brand-directory .free360-brand-inline-search{
+  height:38px!important;
+  min-height:38px!important;
+  padding:2px 3px 2px 8px!important;
+  box-sizing:border-box!important;
+}
+body.free360-brand-directory .free360-brand-inline-search input{
+  height:28px!important;
+  min-height:28px!important;
+  padding-top:0!important;
+  padding-bottom:0!important;
+  font-size:.74rem!important;
+  line-height:1!important;
+}
+body.free360-brand-directory .free360-brand-search-icon-button{
+  width:30px!important;
+  min-width:30px!important;
+  height:30px!important;
+  min-height:30px!important;
+  font-size:1rem!important;
+  border-radius:7px!important;
+}
+@media(max-width:700px){
+  body.free360-brand-directory .free360-brand-inline-search{
+    height:32px!important;
+    min-height:32px!important;
+    padding:2px!important;
+  }
+  body.free360-brand-directory .free360-brand-inline-search input{
+    height:24px!important;
+    min-height:24px!important;
+    font-size:.66rem!important;
+  }
+  body.free360-brand-directory .free360-brand-search-icon-button{
+    width:26px!important;
+    min-width:26px!important;
+    height:26px!important;
+    min-height:26px!important;
+    font-size:.86rem!important;
+    border-radius:6px!important;
+  }
+}
+@media(max-width:380px){
+  body.free360-brand-directory .free360-brand-inline-search{
+    height:30px!important;
+    min-height:30px!important;
+  }
+  body.free360-brand-directory .free360-brand-search-icon-button{
+    width:24px!important;
+    min-width:24px!important;
+    height:24px!important;
+    min-height:24px!important;
+    font-size:.78rem!important;
+  }
+}
