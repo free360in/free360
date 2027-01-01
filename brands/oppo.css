@@ -51,3 +51,8 @@ body.oppo-model-page{background:#f7f8fb;color:#17233f}
 
 .oppo-section-heading span{display:none!important}
 .oppo-series-nav{display:none!important}
+
+/* Performance-only safeguards; no visual treatment changes. */
+.oppo-model-card{content-visibility:auto;contain-intrinsic-size:260px 250px;overflow:hidden}
+.oppo-model-card strong{overflow-wrap:anywhere}
+body.oppo-model-page{overflow-x:hidden}
