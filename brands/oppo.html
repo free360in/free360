@@ -243,7 +243,7 @@
       'oppo find x9 pro': 'https://fdn2.gsmarena.com/vv/bigpic/oppo-find-x9-pro.jpg',
     };
     Object.freeze(imageSourceMap);
-    function modelName(model){ return /^Phone\b/i.test(model) ? model : 'Phone '+model; }
+    function modelName(model){ return model; }
     function fallbackVisual(){ return '<div class="phone-back"><span class="phone-camera"><i class="phone-camera-dot"></i></span><span class="phone-brand-mark">oppo</span></div>'; }
     function imageSlug(model){ return model.toLowerCase().replace(/\+/g,' plus').replace(/\s+5g/g,'-5g').replace(/\s+lte/g,'').replace(/\s+/g,'-'); }
     function imageCandidates(model){
