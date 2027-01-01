@@ -123,7 +123,7 @@
   // One cascade for every page: base theme -> core page rules -> shared shell -> menu/footer layers.
   normalizeCanonicalCascade();
   if (!document.querySelector('link[href*="fonts.googleapis.com/css2"]')) {
-    ensureStyle('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=DM+Mono:wght@400;500&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap');
+    ensureStyle('/assets/fonts/local-fonts.css?v=local-fonts-1');
   }
   setCanonicalStyle(/\/profile-menu\.css(?:[?#]|$)/i,'/profile-menu.css?v=global-3');
   setCanonicalStyle(/\/category-search\.css(?:[?#]|$)/i,'/category-search.css?v=global-3');
