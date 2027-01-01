@@ -3,12 +3,12 @@ body.vivo-v29-page{background:#f7f8fb;color:#17233f}
 .vivo-v29-breadcrumbs{display:flex;align-items:center;gap:8px;overflow:auto;margin:4px 0 10px;color:#78859d;font-size:.76rem;font-weight:700;white-space:nowrap}.vivo-v29-breadcrumbs a{color:#465474;text-decoration:none}.vivo-v29-breadcrumbs a:hover{color:#ff6245}
 .vivo-v29-intro{background:#fff;border:1px solid #dce4f0;border-radius:22px;padding:10px 14px 16px;box-shadow:0 12px 30px rgba(23,35,63,.06)}
 .vivo-v29-intro-row{display:flex;align-items:flex-start;gap:14px;min-width:0}
-.vivo-v29-logo{width:78px;height:46px;margin-top:12px;border-radius:10px;object-fit:contain;background:#415fff;padding:0;box-sizing:border-box;flex:none}
+.vivo-v29-logo{width:78px;height:78px;margin-top:0;border-radius:10px;object-fit:contain;background:transparent;padding:0;box-sizing:border-box;flex:none;mix-blend-mode:multiply}
 .vivo-v29-intro-line{width:2px;height:40px;margin:12px 5px 0;background:#ff6245;border-radius:99px;flex:none}
-.vivo-v29-intro-copy{min-width:0;margin-top:14px}
+.vivo-v29-intro-copy{min-width:0;margin-top:8px}.vivo-v29-selected{display:block;margin-bottom:4px;color:#ff6245;font:800 .72rem/1.1 system-ui,sans-serif;letter-spacing:.04em;text-transform:uppercase}
 .vivo-v29-intro h1{margin:0;font-family:"Bricolage Grotesque",system-ui,sans-serif!important;font-size:22px!important;line-height:1.08!important;font-weight:800!important;letter-spacing:-.035em;color:#17233f}
 .vivo-v29-intro p{margin:6px 0 0;color:#657189;font:600 .9rem/1.35 system-ui,sans-serif}
-.vivo-v29-model-strip{display:flex;align-items:center;gap:14px;margin-top:14px;padding:12px 14px;border:1px solid #dce4f0;border-radius:16px;background:linear-gradient(135deg,#fff8f3 0%,#fff 55%,#f7f9ff 100%)}
+.vivo-v29-model-strip{display:none;display:flex;align-items:center;gap:14px;margin-top:14px;padding:12px 14px;border:1px solid #dce4f0;border-radius:16px;background:linear-gradient(135deg,#fff8f3 0%,#fff 55%,#f7f9ff 100%)}
 .vivo-v29-phone-image{width:58px;height:78px;object-fit:contain;mix-blend-mode:multiply;flex:none}
 .vivo-v29-model-strip strong{display:block;font:800 1rem/1.1 "Bricolage Grotesque",system-ui,sans-serif}
 .vivo-v29-model-strip span{display:block;margin-top:4px;color:#657189;font-size:.78rem}
@@ -33,9 +33,9 @@ body.vivo-v29-page{background:#f7f8fb;color:#17233f}
   .vivo-v29-main{padding:1px 1px 42px}
   .vivo-v29-intro{padding:8px 6px 14px}
   .vivo-v29-intro-row{gap:8px}
-  .vivo-v29-logo{width:72px;height:44px;margin-top:5px}
+  .vivo-v29-logo{width:72px;height:72px;margin-top:0}
   .vivo-v29-intro-line{height:38px;margin:5px 5px 0}
-  .vivo-v29-intro-copy{margin-top:6px}
+  .vivo-v29-intro-copy{margin-top:4px}
   .vivo-v29-intro h1{font-size:16px!important;line-height:1.18!important}
   .vivo-v29-intro p{font-size:.72rem}
   .vivo-v29-model-strip{margin-top:10px;padding:10px}
