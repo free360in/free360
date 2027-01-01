@@ -5,7 +5,8 @@
   const BRAND_LABELS = {
     apple: 'Apple', samsung: 'Samsung', oneplus: 'OnePlus', oppo: 'Oppo',
     vivo: 'Vivo', motorola: 'Motorola', realme: 'Realme', google: 'Google',
-    poco: 'Poco', 'redmi-xiaomi-mi': 'Redmi', hmd: 'HMD', infinix: 'Infinix',
+    poco: 'Xiaomi / Redmi / Mi / Poco', redmi: 'Xiaomi / Redmi / Mi / Poco',
+    xiaomi: 'Xiaomi / Redmi / Mi / Poco', hmd: 'HMD', infinix: 'Infinix',
     tecno: 'Tecno', lava: 'Lava', aiplus: 'AI+', nothing: 'Nothing',
     boltt: 'Boltt', mivi: 'Mivi'
   };
