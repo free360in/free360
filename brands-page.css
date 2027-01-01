@@ -664,3 +664,55 @@ body.free360-brand-directory .free360-brand-hero .free360-hero-case-art{
   .free360-brand-section-head{margin-bottom:7px!important;padding:8px 10px!important;border-radius:10px!important}
   .free360-brand-section-head h2{font-size:1.15rem!important;font-weight:600!important;line-height:1.2!important}
 }
+
+
+/* Compact search aligned to the right of All Phone Brands. */
+body.free360-brand-directory .free360-brand-section-head{
+  display:flex!important;
+  align-items:center!important;
+  justify-content:space-between!important;
+  gap:12px!important;
+}
+body.free360-brand-directory .free360-brand-section-head>div{min-width:0}
+body.free360-brand-directory .free360-brand-section-head h2{font-size:1.2rem!important;white-space:nowrap}
+body.free360-brand-directory .free360-brand-inline-search{
+  display:flex!important;
+  flex:0 0 min(300px,42%)!important;
+  width:auto!important;
+  max-width:none!important;
+  min-width:180px!important;
+  margin:0!important;
+  padding:3px 3px 3px 9px!important;
+  gap:4px!important;
+  border:1px solid #ead7cf!important;
+  border-radius:10px!important;
+  box-shadow:none!important;
+  background:#fff!important;
+}
+body.free360-brand-directory .free360-brand-inline-search .free360-brand-search-icon{font-size:1.05rem!important;color:#8a7b74!important}
+body.free360-brand-directory .free360-brand-inline-search input{
+  min-height:30px!important;
+  width:100%!important;
+  padding:0!important;
+  font-family:"DM Sans",system-ui,sans-serif!important;
+  font-size:.76rem!important;
+}
+body.free360-brand-directory .free360-brand-inline-search button{
+  flex:none!important;
+  padding:8px 11px!important;
+  border-radius:8px!important;
+  font-family:"DM Sans",system-ui,sans-serif!important;
+  font-size:.7rem!important;
+  line-height:1!important;
+}
+@media(max-width:700px){
+  body.free360-brand-directory .free360-brand-section-head{gap:8px!important;padding:7px 9px!important}
+  body.free360-brand-directory .free360-brand-section-head h2{font-size:1.02rem!important}
+  body.free360-brand-directory .free360-brand-inline-search{flex:0 0 142px!important;min-width:142px!important;padding-left:7px!important}
+  body.free360-brand-directory .free360-brand-inline-search input{font-size:.68rem!important}
+  body.free360-brand-directory .free360-brand-inline-search button{display:none!important}
+}
+@media(max-width:380px){
+  body.free360-brand-directory .free360-brand-section-head h2{font-size:.94rem!important}
+  body.free360-brand-directory .free360-brand-inline-search{flex-basis:128px!important;min-width:128px!important}
+}
