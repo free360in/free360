@@ -500,3 +500,44 @@ body.free360-brand-directory .free360-brand-hero .free360-hero-case-art{
 @media(max-width:1199px){.free360-all-brands-grid{grid-template-columns:repeat(5,minmax(0,1fr))!important}}
 @media(max-width:980px){.free360-all-brands-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important}}
 @media(max-width:700px){.free360-all-brands-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+
+
+/* Brand name readability and brand-specific colors */
+.free360-brand-list-card strong{
+  font-size:1.0625rem !important;
+  line-height:1.25 !important;
+  font-weight:700 !important;
+  color:#171717;
+}
+.free360-brand-list-card{background:#fff !important;}
+.free360-brand-list-card[data-brand="apple"] strong{color:#111 !important;}
+.free360-brand-list-card[data-brand="samsung"] strong{color:#1428a0 !important;}
+.free360-brand-list-card[data-brand="vivo"] strong{color:#415fff !important;}
+.free360-brand-list-card[data-brand="oppo"] strong{color:#1ba784 !important;}
+.free360-brand-list-card[data-brand="redmi"] strong,
+.free360-brand-list-card[data-brand="xiaomi"] strong,
+.free360-brand-list-card[data-brand="mi"] strong{color:#ff6900 !important;}
+.free360-brand-list-card[data-brand="oneplus"] strong{color:#eb0029 !important;}
+.free360-brand-list-card[data-brand="pixel"] strong,
+.free360-brand-list-card[data-brand="google"] strong{color:#4285f4 !important;}
+.free360-brand-list-card[data-brand="motorola"] strong{color:#5c2d91 !important;}
+.free360-brand-list-card[data-brand="nothing"] strong{color:#111 !important;}
+.free360-brand-list-card[data-brand="realme"] strong{color:#c89500 !important;}
+.free360-brand-list-card[data-brand="iqoo"] strong{color:#ff5a00 !important;}
+.free360-brand-list-card[data-brand="poco"] strong{color:#111 !important;}
+.free360-brand-list-card[data-brand="infinix"] strong{color:#1b9b78 !important;}
+.free360-brand-list-card[data-brand="tecno"] strong{color:#008fd5 !important;}
+.free360-brand-list-card[data-brand="nokia"] strong{color:#124191 !important;}
+.free360-brand-list-card[data-brand="itel"] strong{color:#00a0e3 !important;}
+.free360-brand-list-card[data-brand="huawei"] strong{color:#cf0a2c !important;}
+@media(max-width:700px){
+  .free360-brand-list-card strong{
+    font-size:.9375rem !important;
+    line-height:1.25 !important;
+  }
+}
+@media(max-width:420px){
+  .free360-brand-list-card strong{
+    font-size:.9375rem !important;
+  }
+}
