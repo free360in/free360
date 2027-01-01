@@ -633,3 +633,34 @@ body.free360-brand-directory .free360-brand-hero .free360-hero-case-art{
   .free360-brand-section-head h2{font-size:1.55rem!important;line-height:1.08!important}
   .free360-brand-section-head h2::before{margin-bottom:3px;font-size:.52rem}
 }
+
+
+/* All Phone Brands heading matched to the brand-card typography. */
+.free360-brand-section{padding-top:10px!important}
+.free360-brand-section-head{
+  display:block!important;
+  margin:0 0 8px!important;
+  padding:9px 12px!important;
+  border:1px solid #ead7cf!important;
+  border-radius:12px!important;
+  background:#fff!important;
+  box-shadow:0 3px 10px rgba(23,23,23,.04)!important;
+}
+.free360-brand-section-head::after{display:none!important}
+.free360-brand-section-head h2{
+  margin:0!important;
+  padding:0!important;
+  border:0!important;
+  color:#171717!important;
+  font-family:"DM Sans",system-ui,sans-serif!important;
+  font-size:1.35rem!important;
+  font-weight:600!important;
+  line-height:1.2!important;
+  letter-spacing:-.02em!important;
+}
+.free360-brand-section-head h2::before{display:none!important;content:none!important}
+@media(max-width:700px){
+  .free360-brand-section{padding:7px 14px 0!important}
+  .free360-brand-section-head{margin-bottom:7px!important;padding:8px 10px!important;border-radius:10px!important}
+  .free360-brand-section-head h2{font-size:1.15rem!important;font-weight:600!important;line-height:1.2!important}
+}
