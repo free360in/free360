@@ -107,11 +107,11 @@
       var key=model.toLowerCase(), base=model.split('/')[0].trim(), slug=imageSlug(base), root='https://fdn2.gsmarena.com/vv/bigpic/';
       var first=imageSourceMap[key] || root+'vivo-'+slug+'.jpg';
       var list=[first,root+'vivo-'+slug+'-.jpg',root+'vivo-'+slug+'.jpg',root+'vivo-'+slug+'-5g.jpg',root+'vivo-'+slug+'-5g-r.jpg',root+'vivo-'+slug+'-5g-.jpg',root+'vivo-'+slug+'-new.jpg',root+'vivo-'+slug+'-r.jpg'];
-      return list.filter(function(url,index){return url&&list.indexOf(url)===index;}).slice(0,4);
+      return list.filter(function(url,index){return url&&list.indexOf(url)===index;});
     }
     function phoneVisual(model){
       var candidates=imageCandidates(model), src=candidates[0];
-      return '<div class="phone-back-stage"><img data-image-lock="true" class="vivo-model-image" data-candidates="'+encodeURIComponent(JSON.stringify(candidates))+'" src="'+src+'" alt="Image of '+modelName(model)+' from GSMArena" loading="lazy" decoding="async" fetchpriority="low"><div class="phone-back-fallback" aria-hidden="true">'+fallbackVisual()+'</div></div>';
+      return '<div class="phone-back-stage"><img data-image-lock="true" class="vivo-model-image" data-candidates="'+encodeURIComponent(JSON.stringify(candidates))+'" src="'+src+'" alt="Image of '+modelName(model)+' from GSMArena" loading="lazy"><div class="phone-back-fallback" aria-hidden="true">'+fallbackVisual()+'</div></div>';
     }
     function card(seriesName, model){
       var button=document.createElement('button'); button.type='button'; button.className='vivo-model-card'; button.dataset.model=modelName(model).toLowerCase(); button.dataset.series=seriesName;
@@ -126,6 +126,10 @@
         else{image.hidden=true;fallback.hidden=false;}
       });
       button.addEventListener('click',function(){
+        if(modelName(model).toLowerCase()==='vivo v29'){
+          location.href='/brands/vivo-v29.html';
+          return;
+        }
         var url=new URL(location.href); url.searchParams.set('model',modelName(model)); history.pushState({model:modelName(model)},'',url);
         comingTitle.textContent=modelName(model)+' — Models are coming soon'; coming.classList.add('is-visible'); coming.scrollIntoView({behavior:'smooth',block:'start'});
       }); return button;
@@ -144,6 +148,14 @@
         if(seen[key]) card.remove(); else seen[key]=true;
       });
     })();
+    setTimeout(function removeDuplicateVivoImages(){
+      var seenImages={};
+      [].slice.call(document.querySelectorAll('.vivo-model-card')).forEach(function(card){
+        var image=card.querySelector('.vivo-model-image');
+        var src=image&&image.src;
+        if(src && seenImages[src]) card.remove(); else if(src) seenImages[src]=true;
+      });
+    },8000);
     function filter(){var q=(search.value||'').trim().toLowerCase();document.querySelectorAll('.vivo-model-card').forEach(function(card){card.hidden=!!q&&card.dataset.model.indexOf(q)<0});document.querySelectorAll('.vivo-model-section').forEach(function(section){section.hidden=!section.querySelector('.vivo-model-card:not([hidden])')})}
     search.addEventListener('input',filter); document.getElementById('vivoSearchButton').addEventListener('click',filter);
     document.getElementById('backToModels').addEventListener('click',function(){coming.classList.remove('is-visible');var url=new URL(location.href);url.searchParams.delete('model');history.pushState({},'',url);document.getElementById('vivo-title').scrollIntoView({behavior:'smooth',block:'start'})});
