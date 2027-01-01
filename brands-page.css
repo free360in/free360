@@ -716,3 +716,24 @@ body.free360-brand-directory .free360-brand-inline-search button{
   body.free360-brand-directory .free360-brand-section-head h2{font-size:.94rem!important}
   body.free360-brand-directory .free360-brand-inline-search{flex-basis:128px!important;min-width:128px!important}
 }
+
+
+/* Keep the inline brand search button visible at every breakpoint. */
+body.free360-brand-directory .free360-brand-inline-search button{
+  display:flex!important;
+  visibility:visible!important;
+  align-items:center!important;
+  justify-content:center!important;
+  flex:0 0 auto!important;
+}
+@media(max-width:700px){
+  body.free360-brand-directory .free360-brand-section-head{grid-template-columns:minmax(0,1fr) 174px!important}
+  body.free360-brand-directory .free360-brand-inline-search{flex:0 0 174px!important;min-width:174px!important}
+  body.free360-brand-directory .free360-brand-inline-search input{min-width:0!important;font-size:.68rem!important}
+  body.free360-brand-directory .free360-brand-inline-search button{display:flex!important;padding:8px 8px!important;font-size:.62rem!important;white-space:nowrap!important}
+}
+@media(max-width:380px){
+  body.free360-brand-directory .free360-brand-section-head{grid-template-columns:minmax(0,1fr) 160px!important}
+  body.free360-brand-directory .free360-brand-inline-search{flex-basis:160px!important;min-width:160px!important}
+  body.free360-brand-directory .free360-brand-inline-search button{padding:8px 6px!important;font-size:.58rem!important}
+}
