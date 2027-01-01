@@ -44,17 +44,18 @@
   (function(){
     'use strict';
     var series = {
-      '2017–2018 Models': ['V7','V7+','V9 / V9 Youth','V11 / V11 Pro','Y71','Y81','Y83','Y95'],
-      '2019 Models': ['V15','V15 Pro','V17','V17 Pro','Z1 Pro','U10 / Y12 / Y15 / Y17','U20 / Y19','V19'],
-      '2020 Models': ['V20','V20 SE','V20 Pro','X50','X50 Pro','X50 Pro Plus','Y20 / Y20i / Y12s / Y20T','Y30 / Y50','Y51'],
-      '2021 Models': ['V21','V21e','V23','V23 Pro','X60','X60 Pro','X60 Pro+','X70 Pro+','Y21','Y21T','Y31T','Y33s','Y53','Y73'],
-      '2022 Models': ['V23e','V25','V25 Pro','V25e','X80','X80 Pro','T1','T1 5G','Y16','Y21','Y22','Y33','Y35','Y55','Y75','Y75 5G'],
-      '2023 Models': ['V27 / V27 Pro','V29','V29e','X90','X90 Pro','T2','T2x','Y02 / Y02T','Y27 / Y36','Y56 / Y16','Y100 / Y100e','Y200'],
-      '2024 Models': ['V30','V30 Pro','V30e','V40 / V40 Pro','V40e','X100','X100 Pro','X200','X200 Pro','T3','T3x','T3 Pro','Y18','Y18e','Y28','Y28 5G','Y28e','Y200e','Y200 Pro','Y300','Y58'],
-      '2025 Models': ['V50','V50e','V50 Lite','V50 Lite 5G','V60','V60 Lite','X200 FE','X300','X300 Pro','T4','T4x','T4 Pro','Y19e / Y29','Y31','Y39','Y400'],
-      '2026 Models': ['V70','V70 Lite','V80','X300 Ultra','X300 FE','Y11','Y21']
-    };
-        var sections = document.getElementById('modelSections');
+      'All Vivo Models': [
+        'V70','V70 Lite','V80','X300 Ultra','X300 FE','Y11','Y21',
+        'V50','V50e','V50 Lite','V50 Lite 5G','V60','V60 Lite','X200 FE','X300','X300 Pro','T4','T4x','T4 Pro','Y19e / Y29','Y31','Y39','Y400',
+        'V30','V30 Pro','V30e','V40 / V40 Pro','V40e','X100','X100 Pro','X200','X200 Pro','T3','T3x','T3 Pro','Y18','Y18e','Y28','Y28 5G','Y28e','Y200e','Y200 Pro','Y300','Y58',
+        'V27 / V27 Pro','V29','V29e','X90','X90 Pro','T2','T2x','Y02 / Y02T','Y27 / Y36','Y56 / Y16','Y100 / Y100e','Y200',
+        'V23e','V25','V25 Pro','V25e','X80','X80 Pro','T1','T1 5G','Y16','Y21','Y22','Y33','Y35','Y55','Y75','Y75 5G',
+        'V21','V21e','V23','V23 Pro','X60','X60 Pro','X60 Pro+','X70 Pro+','Y21','Y21T','Y31T','Y33s','Y53','Y73',
+        'V20','V20 SE','V20 Pro','X50','X50 Pro','X50 Pro Plus','Y20 / Y20i / Y12s / Y20T','Y30 / Y50','Y51',
+        'V15','V15 Pro','V17','V17 Pro','Z1 Pro','U10 / Y12 / Y15 / Y17','U20 / Y19','V19',
+        'V7','V7+','V9 / V9 Youth','V11 / V11 Pro','Y71','Y81','Y83','Y95'
+      ]
+    };        var sections = document.getElementById('modelSections');
     var nav = document.getElementById('seriesNav');
     var search = document.getElementById('vivoSearch');
     var coming = document.getElementById('comingSoon');
