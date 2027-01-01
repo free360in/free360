@@ -103,13 +103,16 @@
     function fallbackVisual(){ return '<div class="phone-back"><span class="phone-camera"><i class="phone-camera-dot"></i></span><span class="phone-brand-mark">SAMSUNG</span></div>'; }
     function imageSlug(model){ return model.toLowerCase().replace(/\+/g,' plus').replace(/\s+5g/g,'-5g').replace(/\s+lte/g,'').replace(/\s+/g,'-'); }
     function imageCandidates(model){
-      var key=model.toLowerCase(), slug=imageSlug(model), root='https://fdn2.gsmarena.com/vv/bigpic/';
-      var first=window.FREE360_LOCAL_MODEL_IMAGES[key] || imageSourceMap[key] || root+'samsung-galaxy-'+slug+'.jpg';
-      return [first];
+      var key=model.toLowerCase().trim();
+      var local=window.FREE360_LOCAL_MODEL_IMAGES && window.FREE360_LOCAL_MODEL_IMAGES[key];
+      return local ? [local] : [];
     }
-        function phoneVisual(model){
+    function phoneVisual(model){
       var candidates=imageCandidates(model), src=candidates[0];
-      return '<div class="phone-back-stage"><img data-image-lock="true" class="samsung-model-image" data-candidates="'+encodeURIComponent(JSON.stringify(candidates))+'" src="'+src+'" alt="Image of '+modelName(model)+' from GSMArena" loading="lazy" decoding="async" fetchpriority="low"><div class="phone-back-fallback" aria-hidden="true">'+fallbackVisual()+'</div></div>';
+      if(!src){
+        return '<div class="phone-back-stage"><div class="phone-back-fallback" aria-label="Local image pending for '+modelName(model)+'">'+fallbackVisual()+'</div></div>';
+      }
+      return '<div class="phone-back-stage"><img data-image-lock="true" class="samsung-model-image" data-candidates="'+encodeURIComponent(JSON.stringify(candidates))+'" src="'+src+'" alt="Image of '+modelName(model)+'" loading="lazy" decoding="async" fetchpriority="low"><div class="phone-back-fallback" aria-hidden="true">'+fallbackVisual()+'</div></div>';
     }
     function card(seriesName, model){
       var button=document.createElement('button'); button.type='button'; button.className='samsung-model-card'; button.dataset.model=model.toLowerCase(); button.dataset.series=seriesName;
