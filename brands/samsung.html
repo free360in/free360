@@ -60,7 +60,7 @@
     /* GSMArena uses model-number-specific filenames for these cards. */
     var imageSourceMap = {
       'f23': 'https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-m23.jpg',
-      'f70 5g': 'https://fdn2.gsmarena.com/vv/pics/samsung/samsung-galaxy-f70-11.jpg',
+      'f70 5g': 'https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-f17-5g.jpg',
       'f70e 5g': 'https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-f70e.jpg',
       'j4': 'https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-j4-j400.jpg',
       'j6': 'https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-j6-j600.jpg',
@@ -71,10 +71,15 @@
     function modelName(model){ return 'Galaxy ' + model; }
     function fallbackVisual(){ return '<div class="phone-back"><span class="phone-camera"><i class="phone-camera-dot"></i></span><span class="phone-brand-mark">SAMSUNG</span></div>'; }
     function imageSlug(model){ return model.toLowerCase().replace(/\+/g,' plus').replace(/\s+5g/g,'-5g').replace(/\s+lte/g,'').replace(/\s+/g,'-'); }
+    function imageCandidates(model){
+      var key=model.toLowerCase(), slug=imageSlug(model), root='https://fdn2.gsmarena.com/vv/bigpic/';
+      var first=imageSourceMap[key];
+      var list=[first,root+'samsung-galaxy-'+slug+'.jpg',root+'samsung-galaxy-'+slug+'-5g.jpg',root+'samsung-galaxy-'+slug+'-4g.jpg',root+'samsung-galaxy-'+slug+'-new.jpg',root+'samsung-galaxy-'+slug+'-.jpg',root+'samsung-galaxy-'+slug+'-r1.jpg'];
+      return list.filter(function(url,index){return url&&list.indexOf(url)===index;});
+    }
     function phoneVisual(model){
-      var slug=imageSlug(model);
-      var src=imageSourceMap[model.toLowerCase()] || 'https://fdn2.gsmarena.com/vv/pics/samsung/samsung-galaxy-'+slug+'.jpg';
-      return '<div class="phone-back-stage"><img class="samsung-model-image" src="'+src+'" alt="Image of '+modelName(model)+'" loading="lazy"><div class="phone-back-fallback" aria-hidden="true">'+fallbackVisual()+'</div></div>';
+      var candidates=imageCandidates(model), src=candidates[0];
+      return '<div class="phone-back-stage"><img class="samsung-model-image" data-candidates="'+encodeURIComponent(JSON.stringify(candidates))+'" src="'+src+'" alt="Image of '+modelName(model)+' from GSMArena" loading="lazy"><div class="phone-back-fallback" aria-hidden="true">'+fallbackVisual()+'</div></div>';
     }
     function card(seriesName, model){
       var button=document.createElement('button'); button.type='button'; button.className='samsung-model-card'; button.dataset.model=model.toLowerCase(); button.dataset.series=seriesName;
@@ -82,7 +87,12 @@
       var image=button.querySelector('.samsung-model-image');
       var fallback=button.querySelector('.phone-back-fallback');
       fallback.hidden=true;
-      image.addEventListener('error',function(){image.hidden=true;fallback.hidden=false},{once:true});
+      image.addEventListener('error',function(){
+        var candidates=JSON.parse(decodeURIComponent(image.dataset.candidates||'[]'));
+        candidates.shift();
+        if(candidates.length){image.dataset.candidates=encodeURIComponent(JSON.stringify(candidates));image.src=candidates[0];}
+        else{image.hidden=true;fallback.hidden=false;}
+      });
       button.addEventListener('click',function(){
         var url=new URL(location.href); url.searchParams.set('model',modelName(model)); history.pushState({model:modelName(model)},'',url);
         comingTitle.textContent=modelName(model)+' — Models are coming soon'; coming.classList.add('is-visible'); coming.scrollIntoView({behavior:'smooth',block:'start'});
@@ -102,4 +112,5 @@
   </script>
 </body>
 </html>
+
 
