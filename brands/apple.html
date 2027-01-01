@@ -62,48 +62,11 @@
     /* LOCKED IMAGE SYSTEM: keep model image mappings isolated from layout changes. */
     /* GSMArena uses model-number-specific filenames for these cards. */
     /* Apple model image registry: GSMArena sources, locked for layout-only updates. */
-    var imageSourceMap = {
-      '11': 'https://fdn2.gsmarena.com/vv/bigpic/apple-iphone-11.jpg',
-      '12': 'https://fdn2.gsmarena.com/vv/bigpic/apple-iphone-12.jpg',
-      '13': 'https://fdn2.gsmarena.com/vv/bigpic/apple-iphone-13.jpg',
-      '14': 'https://fdn2.gsmarena.com/vv/bigpic/apple-iphone-14.jpg',
-      '15': 'https://fdn2.gsmarena.com/vv/bigpic/apple-iphone-15.jpg',
-      '16': 'https://fdn2.gsmarena.com/vv/bigpic/apple-iphone-16.jpg',
-      '17': 'https://fdn2.gsmarena.com/vv/bigpic/apple-iphone-17.jpg',
-      '6 / 6s': 'https://fdn2.gsmarena.com/vv/bigpic/apple-iphone-6s.jpg',
-      '6 plus / 6s plus': 'https://fdn2.gsmarena.com/vv/bigpic/apple-iphone-6s-plus.jpg',
-      '7 / 8': 'https://fdn2.gsmarena.com/vv/bigpic/apple-iphone-8.jpg',
-      '7 plus / 8 plus': 'https://fdn2.gsmarena.com/vv/bigpic/apple-iphone-8-plus.jpg',
-      'x / xs': 'https://fdn2.gsmarena.com/vv/bigpic/apple-iphone-xs.jpg',
-      'xr': 'https://fdn2.gsmarena.com/vv/bigpic/apple-iphone-xr.jpg',
-      'xs max': 'https://fdn2.gsmarena.com/vv/bigpic/apple-iphone-xs-max.jpg',
-      '11 pro': 'https://fdn2.gsmarena.com/vv/bigpic/apple-iphone-11-pro.jpg',
-      '11 pro max': 'https://fdn2.gsmarena.com/vv/bigpic/apple-iphone-11-pro-max-.jpg',
-      '12 mini': 'https://fdn2.gsmarena.com/vv/bigpic/apple-iphone-12-mini.jpg',
-      '12 pro': 'https://fdn2.gsmarena.com/vv/bigpic/apple-iphone-12-pro.jpg',
-      '12 pro max': 'https://fdn2.gsmarena.com/vv/bigpic/apple-iphone-12-pro-max-.jpg',
-      '14 plus': 'https://fdn2.gsmarena.com/vv/bigpic/apple-iphone-14-plus.jpg',
-      '14 pro': 'https://fdn2.gsmarena.com/vv/bigpic/apple-iphone-14-pro.jpg',
-      '14 pro max': 'https://fdn2.gsmarena.com/vv/bigpic/apple-iphone-14-pro-max-.jpg',
-      '15 plus': 'https://fdn2.gsmarena.com/vv/bigpic/apple-iphone-15-plus-.jpg',
-      '15 pro': 'https://fdn2.gsmarena.com/vv/bigpic/apple-iphone-15-pro.jpg',
-      '15 pro max': 'https://fdn2.gsmarena.com/vv/bigpic/apple-iphone-15-pro-max.jpg',
-      '16e': 'https://fdn2.gsmarena.com/vv/bigpic/apple-iphone-16e.jpg',
-      '16 plus': 'https://fdn2.gsmarena.com/vv/bigpic/apple-iphone-16-plus.jpg',
-      '16 pro': 'https://fdn2.gsmarena.com/vv/bigpic/apple-iphone-16-pro.jpg',
-      '16 pro max': 'https://fdn2.gsmarena.com/vv/bigpic/apple-iphone-16-pro-max.jpg',
-      '17e': 'https://fdn2.gsmarena.com/vv/bigpic/apple-iphone-17e.jpg',
-      '17 air': 'https://fdn2.gsmarena.com/vv/bigpic/apple-iphone-air.jpg',
-      '17 pro': 'https://fdn2.gsmarena.com/vv/bigpic/apple-iphone-17-pro.jpg',
-      '17 pro max': 'https://fdn2.gsmarena.com/vv/bigpic/apple-iphone-17-pro-max.jpg',
-      '18 pro': 'https://fdn2.gsmarena.com/vv/bigpic/apple-iphone-18-pro.jpg',
-      '18 pro max': 'https://fdn2.gsmarena.com/vv/bigpic/apple-iphone-18-pro-max.jpg',
-    };
     Object.freeze(imageSourceMap);
     function modelName(model){ return /^iPhone\b/i.test(model) ? model : 'iPhone '+model; }
     function fallbackVisual(){ return '<div class="phone-back"><span class="phone-camera"><i class="phone-camera-dot"></i></span><span class="phone-brand-mark">apple</span></div>'; }
     function imageSlug(model){ return model.toLowerCase().replace(/\+/g,' plus').replace(/\s+5g/g,'-5g').replace(/\s+lte/g,'').replace(/\s+/g,'-'); }
-    function imageCandidates(model){var key=model.toLowerCase();var first=window.FREE360_LOCAL_MODEL_IMAGES[key];return first?[first]:[];}
+    function imageCandidates(model){var key=model.toLowerCase().trim();var first=window.FREE360_LOCAL_MODEL_IMAGES && window.FREE360_LOCAL_MODEL_IMAGES[key];return first?[first]:[];}
     function phoneVisual(model){
       var candidates=imageCandidates(model), src=candidates[0];
       return '<div class="phone-back-stage"><img data-image-lock="true" class="apple-model-image" data-candidates="'+encodeURIComponent(JSON.stringify(candidates))+'" src="'+src+'" alt="Image of '+modelName(model)+' from GSMArena" loading="lazy" decoding="async" fetchpriority="low"><div class="phone-back-fallback" aria-hidden="true">'+fallbackVisual()+'</div></div>';
