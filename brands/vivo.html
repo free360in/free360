@@ -14,6 +14,7 @@
   <link rel="stylesheet" href="/brands/vivo.css?v=10">
   <script src="/free360-system.js?v=footer-wordmark-1" defer></script>
   <script src="/free360-menu-fix.js?v=1" defer></script>
+  <script src="/assets/vivo-model-images.js"></script>
 </head>
 <body class="free360-bold-theme vivo-model-page vivo-model-page">
   <main id="main" class="vivo-model-main">
@@ -105,7 +106,7 @@
     function imageSlug(model){ return model.toLowerCase().replace(/\+/g,' plus').replace(/\s+5g/g,'-5g').replace(/\s+lte/g,'').replace(/\s+/g,'-'); }
     function imageCandidates(model){
       var key=model.toLowerCase(), base=model.split('/')[0].trim(), slug=imageSlug(base), root='https://fdn2.gsmarena.com/vv/bigpic/';
-      var first=imageSourceMap[key] || root+'vivo-'+slug+'.jpg';
+      var first=window.FREE360_LOCAL_MODEL_IMAGES[key] || imageSourceMap[key] || root+'vivo-'+slug+'.jpg';
       return [first];
     }
         function phoneVisual(model){
