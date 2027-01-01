@@ -59,3 +59,10 @@ body.vivo-model-page{overflow-x:hidden}
 
 /* Vivo brand treatment: blue tile with enlarged white wordmark. */
 .vivo-logo{background:#415FFF;border:0;padding:0;}
+
+
+/* Final responsive brand grid: 2 mobile, 4 tablet, 5 desktop, 6 large desktop. */
+.vivo-model-grid{grid-template-columns:repeat(6,minmax(0,1fr))!important}
+@media(max-width:1199px){.vivo-model-grid{grid-template-columns:repeat(5,minmax(0,1fr))!important}}
+@media(max-width:980px){.vivo-model-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important}}
+@media(max-width:680px){.vivo-model-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
