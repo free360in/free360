@@ -57,3 +57,10 @@ body.nothing-model-page{background:#f7f8fb;color:#17233f}
 @media(max-width:980px){.nothing-logo{padding:9px;}}
 @media(max-width:680px){.nothing-logo{padding:8px;}}
 
+
+
+/* Final responsive brand grid: 2 mobile, 4 tablet, 5 desktop, 6 large desktop. */
+.nothing-model-grid{grid-template-columns:repeat(6,minmax(0,1fr))!important}
+@media(max-width:1199px){.nothing-model-grid{grid-template-columns:repeat(5,minmax(0,1fr))!important}}
+@media(max-width:980px){.nothing-model-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important}}
+@media(max-width:680px){.nothing-model-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
