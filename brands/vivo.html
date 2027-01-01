@@ -69,6 +69,15 @@
         imageSourceMap[model.toLowerCase()]='https://fdn2.gsmarena.com/vv/bigpic/vivo-'+imageSlug(base)+'.jpg';
       });
     });
+    var imageOverrides = {
+      'v9 / v9 youth': 'https://fdn2.gsmarena.com/vv/bigpic/vivo-v9-.jpg',
+      'v11 / v11 pro': 'https://fdn2.gsmarena.com/vv/bigpic/vivo-v11-pro-2.jpg',
+      'u10 / y12 / y15 / y17': 'https://fdn2.gsmarena.com/vv/bigpic/vivo-u10-.jpg',
+      'x50 pro': 'https://fdn2.gsmarena.com/vv/bigpic/vivo-x50-pro-.jpg',
+      'y21': 'https://fdn2.gsmarena.com/vv/bigpic/vivo-y21-.jpg',
+      'y200': 'https://fdn2.gsmarena.com/vv/bigpic/vivo-y200-.jpg'
+    };
+    Object.keys(imageOverrides).forEach(function(key){imageSourceMap[key]=imageOverrides[key];});
     Object.freeze(imageSourceMap);
     function modelName(model){ return /^Vivo\b/i.test(model) ? model : 'Vivo '+model; }
     function fallbackVisual(){ return '<div class="phone-back"><span class="phone-camera"><i class="phone-camera-dot"></i></span><span class="phone-brand-mark">vivo</span></div>'; }
@@ -76,7 +85,7 @@
     function imageCandidates(model){
       var key=model.toLowerCase(), base=model.split('/')[0].trim(), slug=imageSlug(base), root='https://fdn2.gsmarena.com/vv/bigpic/';
       var first=imageSourceMap[key] || root+'vivo-'+slug+'.jpg';
-      var list=[first,root+'vivo-'+slug+'.jpg',root+'vivo-'+slug+'-5g.jpg',root+'vivo-'+slug+'-5g-r.jpg',root+'vivo-'+slug+'-5g-.jpg',root+'vivo-'+slug+'-new.jpg',root+'vivo-'+slug+'-.jpg',root+'vivo-'+slug+'-r.jpg'];
+      var list=[first,root+'vivo-'+slug+'-.jpg',root+'vivo-'+slug+'.jpg',root+'vivo-'+slug+'-5g.jpg',root+'vivo-'+slug+'-5g-r.jpg',root+'vivo-'+slug+'-5g-.jpg',root+'vivo-'+slug+'-new.jpg',root+'vivo-'+slug+'-r.jpg'];
       return list.filter(function(url,index){return url&&list.indexOf(url)===index;});
     }
     function phoneVisual(model){
