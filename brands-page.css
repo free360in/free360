@@ -558,3 +558,22 @@ body.free360-brand-directory .free360-brand-hero .free360-hero-case-art{
   .free360-brand-section-head{margin-bottom:3px!important;gap:5px!important}
   .free360-brand-section-head h2{font-size:1.7rem!important;line-height:1.08!important;padding-bottom:3px!important}
 }
+
+
+/* Final All Phone Brands typography and vertical alignment. */
+.free360-brand-section{padding-top:8px!important}
+.free360-brand-section-head{margin-top:0!important;margin-bottom:2px!important}
+.free360-brand-section-head h2{
+  font-family:"DM Sans",system-ui,sans-serif!important;
+  font-size:clamp(1.45rem,2.7vw,2.15rem)!important;
+  font-weight:600!important;
+  letter-spacing:-.025em!important;
+  line-height:1.08!important;
+  padding-bottom:2px!important;
+  border-bottom-width:1px!important;
+}
+@media(max-width:700px){
+  .free360-brand-section{padding-top:7px!important}
+  .free360-brand-section-head{margin-bottom:1px!important}
+  .free360-brand-section-head h2{font-size:1.55rem!important;font-weight:600!important;padding-bottom:2px!important}
+}
