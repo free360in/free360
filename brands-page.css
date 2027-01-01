@@ -753,3 +753,26 @@ body.free360-brand-directory .free360-brand-inline-search input:focus-visible{
   background:transparent!important;
   border-radius:0!important;
 }
+
+
+/* Compact Search button width without reducing its height. */
+body.free360-brand-directory .free360-brand-inline-search button{
+  width:78px!important;
+  min-width:78px!important;
+  padding-left:6px!important;
+  padding-right:6px!important;
+}
+@media(max-width:700px){
+  body.free360-brand-directory .free360-brand-inline-search button{
+    width:64px!important;
+    min-width:64px!important;
+    padding-left:4px!important;
+    padding-right:4px!important;
+  }
+}
+@media(max-width:380px){
+  body.free360-brand-directory .free360-brand-inline-search button{
+    width:60px!important;
+    min-width:60px!important;
+  }
+}
