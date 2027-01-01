@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Apple iPhone Cases & Accessories | FREE360</title>
+  <meta name="description" content="Choose your Apple iPhone model and find compatible FREE360 cases, covers, glass and accessories.">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/free360-base.css?v=bold-offer-v2">
+  <link rel="stylesheet" href="/profile-menu.css?v=global-3">
+  <link rel="stylesheet" href="/free360-menu.css?v=bold-offer-v2">
+  <link rel="stylesheet" href="/free360-layout.css?v=footer-wordmark-1">
+  <link rel="stylesheet" href="/free360-bold-offer-theme.css?v=footer-wordmark-1">
+  <link rel="stylesheet" href="/brands/apple.css?v=1">
+  <script src="/free360-system.js?v=footer-wordmark-1" defer></script>
+  <script src="/free360-menu-fix.js?v=1" defer></script>
+</head>
+<body class="free360-bold-theme apple-model-page apple-model-page">
+  <main id="main" class="apple-model-main">
+    <section class="apple-intro" aria-labelledby="apple-title">
+      <div class="apple-intro-row">
+        <img class="apple-logo" src="https://cdn.simpleicons.org/apple/ffffff" alt="Apple logo">
+        <span class="apple-intro-line" aria-hidden="true"></span>
+        <div class="apple-intro-copy">
+          <h1 id="apple-title">Apple iPhone Cases, Covers and Accessories</h1>
+        </div>
+      </div>
+      <div class="apple-search-row">
+        <input id="appleSearch" type="search" placeholder="Search your iPhone model..." autocomplete="off" aria-label="Search your iPhone model">
+        <button id="appleSearchButton" type="button">Search</button>
+      </div>
+    </section>
+
+    <nav class="apple-series-nav" id="seriesNav" aria-label="Apple series"></nav>
+    <div id="modelSections"></div>
+
+    <section class="apple-coming-soon" id="comingSoon" aria-live="polite">
+      <div class="phone-back-stage" aria-hidden="true"><div class="phone-back"><span class="phone-camera"><i class="phone-camera-dot"></i></span><span class="phone-brand-mark">apple</span></div></div>
+      <div><h2 id="comingTitle">Models are coming soon</h2><p>Cases, covers, glass and accessories for this model will be available here soon.</p><button class="apple-back-link" id="backToModels" type="button">← Back to Apple models</button></div>
+    </section>
+  </main>
+  <script>
+  (function(){
+    'use strict';
+    var series = {
+      'iPhone 6–8 Series': ['6 / 6s','6 Plus / 6s Plus','7 / 8','7 Plus / 8 Plus'],
+      'iPhone X Series': ['X / XS','XR','XS Max'],
+      'iPhone 11 Series': ['11','11 Pro','11 Pro Max'],
+      'iPhone 12 Series': ['12 mini','12','12 Pro','12 Pro Max'],
+      'iPhone 13–15 Series': ['13','14','14 Plus','14 Pro','14 Pro Max','15','15 Plus','15 Pro','15 Pro Max'],
+      'iPhone 16 Series': ['16e','16','16 Plus','16 Pro','16 Pro Max'],
+      'iPhone 17 Series': ['17e','17','17 Air','17 Pro','17 Pro Max'],
+      'iPhone 18 Series': ['18 Pro','18 Pro Max']
+    };
+        var sections = document.getElementById('modelSections');
+    var nav = document.getElementById('seriesNav');
+    var search = document.getElementById('appleSearch');
+    var coming = document.getElementById('comingSoon');
+    var comingTitle = document.getElementById('comingTitle');
+    var total = Object.keys(series).reduce(function(n,key){return n+series[key].length},0);
+    /* LOCKED IMAGE SYSTEM: keep model image mappings isolated from layout changes. */
+    /* GSMArena uses model-number-specific filenames for these cards. */
+    /* Apple model image registry: GSMArena sources, locked for layout-only updates. */
+    var imageSourceMap = {
+      '11': 'https://fdn2.gsmarena.com/vv/bigpic/apple-iphone-11.jpg',
+      '12': 'https://fdn2.gsmarena.com/vv/bigpic/apple-iphone-12.jpg',
+      '13': 'https://fdn2.gsmarena.com/vv/bigpic/apple-iphone-13.jpg',
+      '14': 'https://fdn2.gsmarena.com/vv/bigpic/apple-iphone-14.jpg',
+      '15': 'https://fdn2.gsmarena.com/vv/bigpic/apple-iphone-15.jpg',
+      '16': 'https://fdn2.gsmarena.com/vv/bigpic/apple-iphone-16.jpg',
+      '17': 'https://fdn2.gsmarena.com/vv/bigpic/apple-iphone-17.jpg',
+      '6 / 6s': 'https://fdn2.gsmarena.com/vv/bigpic/apple-iphone-6s.jpg',
+      '6 plus / 6s plus': 'https://fdn2.gsmarena.com/vv/bigpic/apple-iphone-6s-plus.jpg',
+      '7 / 8': 'https://fdn2.gsmarena.com/vv/bigpic/apple-iphone-8.jpg',
+      '7 plus / 8 plus': 'https://fdn2.gsmarena.com/vv/bigpic/apple-iphone-8-plus.jpg',
+      'x / xs': 'https://fdn2.gsmarena.com/vv/bigpic/apple-iphone-xs.jpg',
+      'xr': 'https://fdn2.gsmarena.com/vv/bigpic/apple-iphone-xr.jpg',
+      'xs max': 'https://fdn2.gsmarena.com/vv/bigpic/apple-iphone-xs-max.jpg',
+      '11 pro': 'https://fdn2.gsmarena.com/vv/bigpic/apple-iphone-11-pro.jpg',
+      '11 pro max': 'https://fdn2.gsmarena.com/vv/bigpic/apple-iphone-11-pro-max.jpg',
+      '12 mini': 'https://fdn2.gsmarena.com/vv/bigpic/apple-iphone-12-mini.jpg',
+      '12 pro': 'https://fdn2.gsmarena.com/vv/bigpic/apple-iphone-12-pro.jpg',
+      '12 pro max': 'https://fdn2.gsmarena.com/vv/bigpic/apple-iphone-12-pro-max.jpg',
+      '14 plus': 'https://fdn2.gsmarena.com/vv/bigpic/apple-iphone-14-plus.jpg',
+      '14 pro': 'https://fdn2.gsmarena.com/vv/bigpic/apple-iphone-14-pro.jpg',
+      '14 pro max': 'https://fdn2.gsmarena.com/vv/bigpic/apple-iphone-14-pro-max.jpg',
+      '15 plus': 'https://fdn2.gsmarena.com/vv/bigpic/apple-iphone-15-plus.jpg',
+      '15 pro': 'https://fdn2.gsmarena.com/vv/bigpic/apple-iphone-15-pro.jpg',
+      '15 pro max': 'https://fdn2.gsmarena.com/vv/bigpic/apple-iphone-15-pro-max.jpg',
+      '16e': 'https://fdn2.gsmarena.com/vv/bigpic/apple-iphone-16e.jpg',
+      '16 plus': 'https://fdn2.gsmarena.com/vv/bigpic/apple-iphone-16-plus.jpg',
+      '16 pro': 'https://fdn2.gsmarena.com/vv/bigpic/apple-iphone-16-pro.jpg',
+      '16 pro max': 'https://fdn2.gsmarena.com/vv/bigpic/apple-iphone-16-pro-max.jpg',
+      '17e': 'https://fdn2.gsmarena.com/vv/bigpic/apple-iphone-17e.jpg',
+      '17 air': 'https://fdn2.gsmarena.com/vv/bigpic/apple-iphone-air.jpg',
+      '17 pro': 'https://fdn2.gsmarena.com/vv/bigpic/apple-iphone-17-pro.jpg',
+      '17 pro max': 'https://fdn2.gsmarena.com/vv/bigpic/apple-iphone-17-pro-max.jpg',
+      '18 pro': 'https://fdn2.gsmarena.com/vv/bigpic/apple-iphone-18-pro.jpg',
+      '18 pro max': 'https://fdn2.gsmarena.com/vv/bigpic/apple-iphone-18-pro-max.jpg',
+    };
+    Object.freeze(imageSourceMap);
+    function modelName(model){ return model; }
+    function fallbackVisual(){ return '<div class="phone-back"><span class="phone-camera"><i class="phone-camera-dot"></i></span><span class="phone-brand-mark">apple</span></div>'; }
+    function imageSlug(model){ return model.toLowerCase().replace(/\+/g,' plus').replace(/\s+5g/g,'-5g').replace(/\s+lte/g,'').replace(/\s+/g,'-'); }
+    function imageCandidates(model){
+      var key=model.toLowerCase(), slug=imageSlug(model), root='https://fdn2.gsmarena.com/vv/bigpic/';
+      var first=imageSourceMap[key];
+      var list=[first,root+'apple-galaxy-'+slug+'.jpg',root+'apple-galaxy-'+slug+'-5g.jpg',root+'apple-galaxy-'+slug+'-5g-r.jpg',root+'apple-galaxy-'+slug+'-5g-.jpg',root+'apple-galaxy-'+slug+'-4g.jpg',root+'apple-galaxy-'+slug+'-new.jpg',root+'apple-galaxy-'+slug+'-.jpg',root+'apple-galaxy-'+slug+'-r.jpg',root+'apple-galaxy-'+slug+'-r1.jpg'];
+      return list.filter(function(url,index){return url&&list.indexOf(url)===index;});
+    }
+    function phoneVisual(model){
+      var candidates=imageCandidates(model), src=candidates[0];
+      return '<div class="phone-back-stage"><img data-image-lock="true" class="apple-model-image" data-candidates="'+encodeURIComponent(JSON.stringify(candidates))+'" src="'+src+'" alt="Image of '+modelName(model)+' from GSMArena" loading="lazy"><div class="phone-back-fallback" aria-hidden="true">'+fallbackVisual()+'</div></div>';
+    }
+    function card(seriesName, model){
+      var button=document.createElement('button'); button.type='button'; button.className='apple-model-card'; button.dataset.model=model.toLowerCase(); button.dataset.series=seriesName;
+      button.innerHTML=phoneVisual(model)+'<strong>'+modelName(model)+'</strong><small>Cases &amp; accessories</small><span class="model-action">View options</span>';
+      var image=button.querySelector('.apple-model-image');
+      var fallback=button.querySelector('.phone-back-fallback');
+      fallback.hidden=true;
+      image.addEventListener('error',function(){
+        var candidates=JSON.parse(decodeURIComponent(image.dataset.candidates||'[]'));
+        candidates.shift();
+        if(candidates.length){image.dataset.candidates=encodeURIComponent(JSON.stringify(candidates));image.src=candidates[0];}
+        else{image.hidden=true;fallback.hidden=false;}
+      });
+      button.addEventListener('click',function(){
+        var url=new URL(location.href); url.searchParams.set('model',modelName(model)); history.pushState({model:modelName(model)},'',url);
+        comingTitle.textContent=modelName(model)+' — Models are coming soon'; coming.classList.add('is-visible'); coming.scrollIntoView({behavior:'smooth',block:'start'});
+      }); return button;
+    }
+    Object.keys(series).forEach(function(seriesName,index){
+      var navButton=document.createElement('button'); navButton.type='button'; navButton.textContent=seriesName.replace(' Series',''); navButton.dataset.target='apple-'+index; if(index===0)navButton.classList.add('is-active');
+      navButton.addEventListener('click',function(){document.getElementById(navButton.dataset.target).scrollIntoView({behavior:'smooth',block:'start'}); document.querySelectorAll('.apple-series-nav button').forEach(function(b){b.classList.remove('is-active')});navButton.classList.add('is-active')}); nav.appendChild(navButton);
+      var section=document.createElement('section'); section.className='apple-model-section'; section.id='apple-'+index; section.dataset.series=seriesName.toLowerCase();
+      section.innerHTML='<div class="apple-section-heading"><h2>Apple '+seriesName+'</h2></div><div class="apple-model-grid"></div>';
+      var grid=section.querySelector('.apple-model-grid'); series[seriesName].forEach(function(model){grid.appendChild(card(seriesName,model))}); sections.appendChild(section);
+    });
+    function filter(){var q=(search.value||'').trim().toLowerCase();document.querySelectorAll('.apple-model-card').forEach(function(card){card.hidden=!!q&&card.dataset.model.indexOf(q)<0});document.querySelectorAll('.apple-model-section').forEach(function(section){section.hidden=!section.querySelector('.apple-model-card:not([hidden])')})}
+    search.addEventListener('input',filter); document.getElementById('appleSearchButton').addEventListener('click',filter);
+    document.getElementById('backToModels').addEventListener('click',function(){coming.classList.remove('is-visible');var url=new URL(location.href);url.searchParams.delete('model');history.pushState({},'',url);document.getElementById('apple-title').scrollIntoView({behavior:'smooth',block:'start'})});
+  })();
+  </script>
+</body>
+</html>
+
+
