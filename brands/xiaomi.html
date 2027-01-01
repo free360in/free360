@@ -14,6 +14,7 @@
   <link rel="stylesheet" href="/brands/xiaomi.css?v=1">
   <script src="/free360-system.js?v=footer-wordmark-1" defer></script>
   <script src="/free360-menu-fix.js?v=1" defer></script>
+  <script src="/assets/xiaomi-model-images.js?v=local-images-1"></script>
 </head>
 <body class="free360-bold-theme xiaomi-model-page">
   <main id="main" class="xiaomi-model-main">
@@ -46,13 +47,7 @@
     ];
     var grid=document.getElementById('modelGrid'), search=document.getElementById('xiaomiSearch');
     function slug(value){ return value.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,''); }
-    function imageCandidates(model){
-      var first=model.split(' / ')[0].trim(), s=slug(first), root='https://fdn2.gsmarena.com/vv/bigpic/';
-      var parts=s.split('-'), family=parts[0], rest=parts.slice(1).join('-');
-      var prefixes=family==='poco'?['xiaomi-poco-','poco-']:family==='redmi'?['xiaomi-redmi-','redmi-']:family==='mi'?['xiaomi-mi-','mi-']:['xiaomi-','xiaomi-mi-'];
-      var list=[]; prefixes.forEach(function(prefix){list.push(root+prefix+rest+'.jpg',root+prefix+rest+'-5g.jpg',root+prefix+rest+'-.jpg',root+prefix+rest+'-new.jpg');});
-      return list.filter(function(url,i){return url && list.indexOf(url)===i;}).slice(0,4);
-    }
+    function imageCandidates(model){var key=model.toLowerCase();var first=window.FREE360_LOCAL_MODEL_IMAGES[key];return first?[first]:[];}
     function card(model){
       var button=document.createElement('button'); button.type='button'; button.className='xiaomi-model-card'; button.dataset.model=model.toLowerCase();
       var candidates=imageCandidates(model);
