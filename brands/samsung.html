@@ -14,6 +14,7 @@
   <link rel="stylesheet" href="/brands/samsung.css?v=32">
   <script src="/free360-system.js?v=footer-wordmark-1" defer></script>
   <script src="/free360-menu-fix.js?v=1" defer></script>
+  <script src="/assets/samsung-model-images.js"></script>
 </head>
 <body class="free360-bold-theme samsung-model-page">
   <main id="main" class="samsung-model-main">
@@ -103,7 +104,7 @@
     function imageSlug(model){ return model.toLowerCase().replace(/\+/g,' plus').replace(/\s+5g/g,'-5g').replace(/\s+lte/g,'').replace(/\s+/g,'-'); }
     function imageCandidates(model){
       var key=model.toLowerCase(), slug=imageSlug(model), root='https://fdn2.gsmarena.com/vv/bigpic/';
-      var first=imageSourceMap[key] || root+'samsung-galaxy-'+slug+'.jpg';
+      var first=window.FREE360_LOCAL_MODEL_IMAGES[key] || imageSourceMap[key] || root+'samsung-galaxy-'+slug+'.jpg';
       return [first];
     }
         function phoneVisual(model){
