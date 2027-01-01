@@ -53,33 +53,9 @@ var series={
   'Pixel 11 Series':['Pixel 11','Pixel 11 Pro']
 };
 var sections=document.getElementById('modelSections'),nav=document.getElementById('seriesNav'),search=document.getElementById('samsungSearch'),coming=document.getElementById('comingSoon'),comingTitle=document.getElementById('comingTitle');
-var imageSourceMap={
- 'pixel 4a':'https://fdn2.gsmarena.com/vv/bigpic/google-pixel-4a.jpg',
- 'pixel 4a 5g':'https://fdn2.gsmarena.com/vv/bigpic/google-pixel-4a-5g.jpg',
- 'pixel 6':'https://fdn2.gsmarena.com/vv/bigpic/google-pixel-6.jpg',
- 'pixel 6 pro':'https://fdn2.gsmarena.com/vv/bigpic/google-pixel-6-pro.jpg',
- 'pixel 6a':'https://fdn2.gsmarena.com/vv/bigpic/google-pixel-6a.jpg',
- 'pixel 7':'https://fdn2.gsmarena.com/vv/bigpic/google-pixel-7.jpg',
- 'pixel 7 pro':'https://fdn2.gsmarena.com/vv/bigpic/google-pixel-7-pro.jpg',
- 'pixel 7a':'https://fdn2.gsmarena.com/vv/bigpic/google-pixel-7a.jpg',
- 'pixel 8':'https://fdn2.gsmarena.com/vv/bigpic/google-pixel-8.jpg',
- 'pixel 8 pro':'https://fdn2.gsmarena.com/vv/bigpic/google-pixel-8-pro.jpg',
- 'pixel 8a':'https://fdn2.gsmarena.com/vv/bigpic/google-pixel-8a.jpg',
- 'pixel 9':'https://fdn2.gsmarena.com/vv/bigpic/google-pixel-9.jpg',
- 'pixel 9 pro':'https://fdn2.gsmarena.com/vv/bigpic/google-pixel-9-pro.jpg',
- 'pixel 9 pro xl':'https://fdn2.gsmarena.com/vv/bigpic/google-pixel-9-pro-xl.jpg',
- 'pixel 9a':'https://fdn2.gsmarena.com/vv/bigpic/google-pixel-9a.jpg',
- 'pixel 10':'https://fdn2.gsmarena.com/vv/bigpic/google-pixel-10.jpg',
- 'pixel 10 pro':'https://fdn2.gsmarena.com/vv/bigpic/google-pixel-10-pro.jpg',
- 'pixel 10 pro xl':'https://fdn2.gsmarena.com/vv/bigpic/google-pixel-10-pro-xl.jpg',
- 'pixel 10a':'https://fdn2.gsmarena.com/vv/bigpic/google-pixel-10a.jpg',
- 'pixel 11':'https://fdn2.gsmarena.com/vv/bigpic/google-pixel-11.jpg',
- 'pixel 11 pro':'https://fdn2.gsmarena.com/vv/bigpic/google-pixel-11-pro.jpg'
-};
 function imageSlug(model){return model.toLowerCase().replace(/^pixel\s+/,'pixel-').replace(/\s+/g,'-');}
-function imageCandidates(model){var key=model.toLowerCase();var first=window.FREE360_LOCAL_MODEL_IMAGES[key];return first?[first]:[];}
-    function fallbackVisual(){return '<div class="phone-back pixel-fallback"><span class="phone-camera"><i class="phone-camera-dot"></i></span><span class="phone-brand-mark">PIXEL</span></div>';}
-function phoneVisual(model){var candidates=imageCandidates(model),src=candidates[0];return '<div class="phone-back-stage"><img data-image-lock="true" class="samsung-model-image" data-candidates="'+encodeURIComponent(JSON.stringify(candidates))+'" src="'+src+'" alt="Image of Google '+model+' from GSMArena" loading="lazy" decoding="async" fetchpriority="low"><div class="phone-back-fallback" aria-hidden="true">'+fallbackVisual()+'</div></div>';}
+function imageCandidates(model){var key=model.toLowerCase().trim();var first=window.FREE360_LOCAL_MODEL_IMAGES && window.FREE360_LOCAL_MODEL_IMAGES[key];return first?[first]:[];}
+    function phoneVisual(model){var candidates=imageCandidates(model),src=candidates[0];return '<div class="phone-back-stage"><img data-image-lock="true" class="samsung-model-image" data-candidates="'+encodeURIComponent(JSON.stringify(candidates))+'" src="'+src+'" alt="Image of Google '+model+' from GSMArena" loading="lazy" decoding="async" fetchpriority="low"><div class="phone-back-fallback" aria-hidden="true">'+fallbackVisual()+'</div></div>';}
 function card(seriesName,model){var b=document.createElement('button');b.type='button';b.className='samsung-model-card';b.dataset.model=model.toLowerCase();b.dataset.series=seriesName;b.innerHTML=phoneVisual(model)+'<strong>'+model+'</strong><small>Cases &amp; accessories</small><span class="model-action">View options</span>';var image=b.querySelector('.samsung-model-image'),fallback=b.querySelector('.phone-back-fallback');fallback.hidden=true;image.addEventListener('error',function(){var list=JSON.parse(decodeURIComponent(image.dataset.candidates||'[]'));list.shift();if(list.length){image.dataset.candidates=encodeURIComponent(JSON.stringify(list));image.src=list[0];}else{image.hidden=true;fallback.hidden=false;}});b.addEventListener('click',function(){var u=new URL(location.href);u.searchParams.set('model',model);history.pushState({model:model},'',u);comingTitle.textContent=model+' — Models are coming soon';coming.classList.add('is-visible');coming.scrollIntoView({behavior:'smooth',block:'start'});});return b;}
 Object.keys(series).forEach(function(name,index){var nb=document.createElement('button');nb.type='button';nb.textContent=name.replace('Pixel ','');nb.dataset.target='samsung-'+index;if(index===0)nb.classList.add('is-active');nb.addEventListener('click',function(){document.getElementById(nb.dataset.target).scrollIntoView({behavior:'smooth',block:'start'});document.querySelectorAll('.samsung-series-nav button').forEach(function(x){x.classList.remove('is-active')});nb.classList.add('is-active');});nav.appendChild(nb);var sec=document.createElement('section');sec.className='samsung-model-section';sec.id='samsung-'+index;sec.dataset.series=name.toLowerCase();sec.innerHTML='<div class="samsung-section-heading"><h2>Google '+name+'</h2></div><div class="samsung-model-grid"></div>';var grid=sec.querySelector('.samsung-model-grid');series[name].forEach(function(m){grid.appendChild(card(name,m));});sections.appendChild(sec);});
 function filter(){var q=(search.value||'').trim().toLowerCase();document.querySelectorAll('.samsung-model-card').forEach(function(c){c.hidden=!!q&&c.dataset.model.indexOf(q)<0;});document.querySelectorAll('.samsung-model-section').forEach(function(s){s.hidden=!s.querySelector('.samsung-model-card:not([hidden])');});}
