@@ -1,0 +1,28 @@
+FREE360 MODEL PAGE URL GUIDE
+
+Standard URL pattern:
+  /brands/{brand}-{model}-cases-covers.html
+
+Canonical URL pattern:
+  https://free360.in/brands/{brand}-{model}-cases-covers
+
+Example:
+  File: brands/vivo-v29-cases-covers.html
+  URL:  https://free360.in/brands/vivo-v29-cases-covers
+
+When creating a new model page:
+1. Duplicate the closest brand/model page template.
+2. Rename the file using lowercase words and hyphens.
+3. Update the page title, meta description, H1, schema URL and product/category text.
+4. Add the new model link in the relevant brand page.
+5. Add the canonical URL to sitemap.xml.
+6. If an old URL already exists, add a 301 redirect in _redirects.
+
+Current Vivo V29 page:
+  Old: /brands/vivo-v29
+  New: /brands/vivo-v29-cases-covers
+
+Cases remain the primary SEO intent in the URL. Screen protectors and accessories stay on the same model page and do not need separate URLs unless they become separate landing pages.
+
+Note:
+This site is a static Cloudflare Pages project, so new model HTML files are not generated automatically yet. The URL pattern and guide are standardized; future model pages can be created by duplicating the template and following the six steps above.
