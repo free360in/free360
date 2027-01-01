@@ -102,7 +102,7 @@
     function modelName(model){ return model; }
     function fallbackVisual(){ return '<div class="phone-back"><span class="phone-camera"><i class="phone-camera-dot"></i></span><span class="phone-brand-mark">iqoo</span></div>'; }
     function imageSlug(model){ return model.toLowerCase().replace(/^iqoo\s+/,'').replace(/\//g,' ').replace(/\+/g,' plus').replace(/\s+5g/g,'-5g').replace(/\s+lte/g,'').replace(/\s+/g,'-'); }
-    function imageCandidates(model){var key=model.toLowerCase();var first=window.FREE360_LOCAL_MODEL_IMAGES[key];return first?[first]:[];}
+    function imageCandidates(model){var key=model.toLowerCase().trim(),map=window.FREE360_LOCAL_MODEL_IMAGES||{},first=map[key]||'';return first?[first]:[];}
     function phoneVisual(model){
       var candidates=imageCandidates(model), src=candidates[0];
       return '<div class="phone-back-stage"><img data-image-lock="true" class="iqoo-model-image" data-candidates="'+encodeURIComponent(JSON.stringify(candidates))+'" src="'+src+'" alt="Image of '+modelName(model)+' from GSMArena" loading="lazy"><div class="phone-back-fallback" aria-hidden="true">'+fallbackVisual()+'</div></div>';
