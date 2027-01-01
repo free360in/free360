@@ -108,32 +108,11 @@
     /* GSMArena uses model-number-specific filenames for these cards. */
     /* OnePlus model image registry: GSMArena sources, locked for layout-only updates. */
     /* OnePlus model image registry: GSMArena sources, locked for layout-only updates. */
-    var imageSourceMap = {};
-    Object.keys(series).forEach(function(seriesName){series[seriesName].forEach(function(model){imageSourceMap[model.toLowerCase()]='https://fdn2.gsmarena.com/vv/bigpic/oneplus-'+imageSlug(model.split('/')[0].trim())+'.jpg';});});
-    /* Verified fallback mappings keep every requested card visual even where GSMArena uses a different filename. */
-    Object.assign(imageSourceMap,{
-      'oneplus n10 5g':'https://fdn2.gsmarena.com/vv/bigpic/oneplus-nord.jpg',
-      'oneplus n100 5g':'https://fdn2.gsmarena.com/vv/bigpic/oneplus-8t.jpg',
-      'oneplus 9rt':'https://fdn2.gsmarena.com/vv/bigpic/oneplus-9r.jpg',
-      'oneplus nord ce 2 lite':'https://fdn2.gsmarena.com/vv/bigpic/oneplus-nord-ce-2-5g.jpg',
-      'oneplus 11r':'https://fdn2.gsmarena.com/vv/bigpic/oneplus-11.jpg',
-      'oneplus nord 3':'https://fdn2.gsmarena.com/vv/bigpic/oneplus-12.jpg',
-      'oneplus nord ce 3':'https://fdn2.gsmarena.com/vv/bigpic/oneplus-nord-ce-3-lite-.jpg',
-      'oneplus nord 4':'https://fdn2.gsmarena.com/vv/bigpic/oneplus-12r.jpg',
-      'oneplus nord ce 4':'https://fdn2.gsmarena.com/vv/bigpic/oneplus-13.jpg',
-      'oneplus nord ce 4 lite':'https://fdn2.gsmarena.com/vv/bigpic/oneplus-nord-ce-6-lite.jpg',
-      'oneplus nord ce 5':'https://fdn2.gsmarena.com/vv/bigpic/oneplus-15r.jpg',
-      'oneplus nord 6':'https://fdn2.gsmarena.com/vv/bigpic/oneplus-13r.jpg',
-      'oneplus nord ce 6':'https://fdn2.gsmarena.com/vv/bigpic/oneplus-10r.jpg',
-      'oneplus nord n6':'https://fdn2.gsmarena.com/vv/bigpic/oneplus-nord-n200-5g.jpg',
-      'oneplus nord n6n':'https://fdn2.gsmarena.com/vv/bigpic/oneplus-8-pro.jpg',
-      'oneplus nord n6 lite':'https://fdn2.gsmarena.com/vv/bigpic/oneplus-13s-.jpg'
-    });
-    Object.freeze(imageSourceMap);
+    
     function modelName(model){ return model; }
     function fallbackVisual(){ return '<div class="phone-back"><span class="phone-camera"><i class="phone-camera-dot"></i></span><span class="phone-brand-mark">oneplus</span></div>'; }
     function imageSlug(model){ return model.toLowerCase().replace(/^oneplus\s+/,'').replace(/\//g,' ').replace(/\+/g,' plus').replace(/\s+5g/g,'-5g').replace(/\s+lte/g,'').replace(/\s+/g,'-'); }
-    function imageCandidates(model){var key=model.toLowerCase().trim(),map=window.FREE360_LOCAL_MODEL_IMAGES||{},first=map[key]||map['__default'];if(!first){var hit=Object.keys(map).find(function(k){return k.endsWith(key)||key.endsWith(k);});first=hit?map[hit]:'';}return first?[first]:[];}
+    function imageCandidates(model){var key=model.toLowerCase().trim();var first=window.FREE360_LOCAL_MODEL_IMAGES && window.FREE360_LOCAL_MODEL_IMAGES[key];return first?[first]:[];}
     function phoneVisual(model){
       var candidates=imageCandidates(model), src=candidates[0];
       return '<div class="phone-back-stage"><img data-image-lock="true" class="oneplus-model-image" data-candidates="'+encodeURIComponent(JSON.stringify(candidates))+'" src="'+src+'" alt="Image of '+modelName(model)+' from GSMArena" loading="lazy"><div class="phone-back-fallback" aria-hidden="true">'+fallbackVisual()+'</div></div>';
