@@ -14,6 +14,7 @@
   <link rel="stylesheet" href="/brands/motorola.css?v=5">
   <script src="/free360-system.js?v=footer-wordmark-1" defer></script>
   <script src="/free360-menu-fix.js?v=1" defer></script>
+  <script src="/assets/motorola-model-images.js?v=local-images-1"></script>
 </head>
 <body class="free360-bold-theme motorola-model-page motorola-model-page">
   <main id="main" class="motorola-model-main">
@@ -119,12 +120,7 @@
     function modelName(model){ return model; }
     function fallbackVisual(){ return '<div class="phone-back"><span class="phone-camera"><i class="phone-camera-dot"></i></span><span class="phone-brand-mark">motorola</span></div>'; }
     function imageSlug(model){ return model.toLowerCase().replace(/^motorola\s+/,'').replace(/\//g,' ').replace(/\+/g,' plus').replace(/\s+5g/g,'-5g').replace(/\s+lte/g,'').replace(/\s+/g,'-'); }
-    function imageCandidates(model){
-      var key=model.toLowerCase(), slug=imageSlug(model.split('/')[0].trim()), root='https://fdn2.gsmarena.com/vv/bigpic/';
-      var first=imageSourceMap[key];
-      var list=[first,root+'motorola-'+slug+'.jpg',root+'motorola-'+slug+'-5g.jpg',root+'motorola-'+slug+'-5g-r.jpg',root+'motorola-'+slug+'-5g-.jpg',root+'motorola-'+slug+'-4g.jpg',root+'motorola-'+slug+'-new.jpg',root+'motorola-'+slug+'-.jpg',root+'motorola-'+slug+'-r.jpg',root+'motorola-'+slug+'-r1.jpg'];
-      return list.filter(function(url,index){return url&&list.indexOf(url)===index;});
-    }
+    function imageCandidates(model){var key=model.toLowerCase();var first=window.FREE360_LOCAL_MODEL_IMAGES[key];return first?[first]:[];}
     function phoneVisual(model){
       var candidates=imageCandidates(model), src=candidates[0];
       return '<div class="phone-back-stage"><img data-image-lock="true" class="motorola-model-image" data-candidates="'+encodeURIComponent(JSON.stringify(candidates))+'" src="'+src+'" alt="Image of '+modelName(model)+' from GSMArena" loading="lazy"><div class="phone-back-fallback" aria-hidden="true">'+fallbackVisual()+'</div></div>';
