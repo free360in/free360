@@ -103,11 +103,10 @@
     function imageSlug(model){ return model.toLowerCase().replace(/\+/g,' plus').replace(/\s+5g/g,'-5g').replace(/\s+lte/g,'').replace(/\s+/g,'-'); }
     function imageCandidates(model){
       var key=model.toLowerCase(), slug=imageSlug(model), root='https://fdn2.gsmarena.com/vv/bigpic/';
-      var first=imageSourceMap[key];
-      var list=[first,root+'samsung-galaxy-'+slug+'.jpg',root+'samsung-galaxy-'+slug+'-5g.jpg',root+'samsung-galaxy-'+slug+'-5g-r.jpg',root+'samsung-galaxy-'+slug+'-5g-.jpg',root+'samsung-galaxy-'+slug+'-4g.jpg',root+'samsung-galaxy-'+slug+'-new.jpg',root+'samsung-galaxy-'+slug+'-.jpg',root+'samsung-galaxy-'+slug+'-r.jpg',root+'samsung-galaxy-'+slug+'-r1.jpg'];
-      return list.filter(function(url,index){return url&&list.indexOf(url)===index;}).slice(0,4);
+      var first=imageSourceMap[key] || root+'samsung-galaxy-'+slug+'.jpg';
+      return [first];
     }
-    function phoneVisual(model){
+        function phoneVisual(model){
       var candidates=imageCandidates(model), src=candidates[0];
       return '<div class="phone-back-stage"><img data-image-lock="true" class="samsung-model-image" data-candidates="'+encodeURIComponent(JSON.stringify(candidates))+'" src="'+src+'" alt="Image of '+modelName(model)+' from GSMArena" loading="lazy" decoding="async" fetchpriority="low"><div class="phone-back-fallback" aria-hidden="true">'+fallbackVisual()+'</div></div>';
     }
@@ -118,10 +117,9 @@
       var fallback=button.querySelector('.phone-back-fallback');
       fallback.hidden=true;
       image.addEventListener('error',function(){
-        var candidates=JSON.parse(decodeURIComponent(image.dataset.candidates||'[]'));
-        candidates.shift();
-        if(candidates.length){image.dataset.candidates=encodeURIComponent(JSON.stringify(candidates));image.src=candidates[0];}
-        else{image.hidden=true;fallback.hidden=false;}
+        image.dataset.candidates='';
+        image.hidden=true;
+        fallback.hidden=false;
       });
       button.addEventListener('click',function(){
         var url=new URL(location.href); url.searchParams.set('model',modelName(model)); history.pushState({model:modelName(model)},'',url);
