@@ -106,7 +106,7 @@
       var navButton=document.createElement('button'); navButton.type='button'; navButton.textContent=seriesName.replace(' Series',''); navButton.dataset.target='samsung-'+index; if(index===0)navButton.classList.add('is-active');
       navButton.addEventListener('click',function(){document.getElementById(navButton.dataset.target).scrollIntoView({behavior:'smooth',block:'start'}); document.querySelectorAll('.samsung-series-nav button').forEach(function(b){b.classList.remove('is-active')});navButton.classList.add('is-active')}); nav.appendChild(navButton);
       var section=document.createElement('section'); section.className='samsung-model-section'; section.id='samsung-'+index; section.dataset.series=seriesName.toLowerCase();
-      section.innerHTML='<div class="samsung-section-heading"><h2>Samsung '+seriesName+'</h2><span>'+series[seriesName].length+' models</span></div><div class="samsung-model-grid"></div>';
+      section.innerHTML='<div class="samsung-section-heading"><h2>Samsung '+seriesName+'</h2></div><div class="samsung-model-grid"></div>';
       var grid=section.querySelector('.samsung-model-grid'); series[seriesName].forEach(function(model){grid.appendChild(card(seriesName,model))}); sections.appendChild(section);
     });
     function filter(){var q=(search.value||'').trim().toLowerCase();document.querySelectorAll('.samsung-model-card').forEach(function(card){card.hidden=!!q&&card.dataset.model.indexOf(q)<0});document.querySelectorAll('.samsung-model-section').forEach(function(section){section.hidden=!section.querySelector('.samsung-model-card:not([hidden])')})}
