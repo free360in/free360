@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>iQOO Phone Cases & Accessories | FREE360</title>
+  <meta name="description" content="Choose your iQOO phone model and find compatible FREE360 cases, covers, glass and accessories.">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/free360-base.css?v=bold-offer-v2">
+  <link rel="stylesheet" href="/profile-menu.css?v=global-3">
+  <link rel="stylesheet" href="/free360-menu.css?v=bold-offer-v2">
+  <link rel="stylesheet" href="/free360-layout.css?v=footer-wordmark-1">
+  <link rel="stylesheet" href="/free360-bold-offer-theme.css?v=footer-wordmark-1">
+  <link rel="stylesheet" href="/brands/iqoo.css?v=1">
+  <script src="/free360-system.js?v=footer-wordmark-1" defer></script>
+  <script src="/free360-menu-fix.js?v=1" defer></script>
+</head>
+<body class="free360-bold-theme iqoo-model-page iqoo-model-page">
+  <main id="main" class="iqoo-model-main">
+    <section class="iqoo-intro" aria-labelledby="iqoo-title">
+      <div class="iqoo-intro-row">
+        <img class="iqoo-logo" src="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 240 80%22%3E%3Crect width=%22240%22 height=%2280%22 rx=%2210%22 fill=%22%23f5c400%22/%3E%3Ctext x=%22120%22 y=%2252%22 text-anchor=%22middle%22 font-family=%22Arial,sans-serif%22 font-size=%2240%22 font-weight=%22700%22 letter-spacing=%223%22 fill=%22%23000000%22%3EiQOO%3C/text%3E%3C/svg%3E" alt="iQOO logo">
+        <span class="iqoo-intro-line" aria-hidden="true"></span>
+        <div class="iqoo-intro-copy">
+          <h1 id="iqoo-title">iQOO Phone Cases, Covers and Accessories</h1>
+        </div>
+      </div>
+      <div class="iqoo-search-row">
+        <input id="iqooSearch" type="search" placeholder="Search your iQOO model..." autocomplete="off" aria-label="Search your iQOO model">
+        <button id="iqooSearchButton" type="button">Search</button>
+      </div>
+    </section>
+
+    <nav class="iqoo-series-nav" id="seriesNav" aria-label="iQOO series"></nav>
+    <div id="modelSections"></div>
+
+    <section class="iqoo-coming-soon" id="comingSoon" aria-live="polite">
+      <div class="phone-back-stage" aria-hidden="true"><div class="phone-back"><span class="phone-camera"><i class="phone-camera-dot"></i></span><span class="phone-brand-mark">iqoo</span></div></div>
+      <div><h2 id="comingTitle">Models are coming soon</h2><p>Cases, covers, glass and accessories for this model will be available here soon.</p><button class="iqoo-back-link" id="backToModels" type="button">← Back to iQOO models</button></div>
+    </section>
+  </main>
+  <script>
+  (function(){
+    'use strict';
+    var series = {
+  "iQOO Models": [
+  "iQOO 3",
+  "iQOO 7",
+  "iQOO 7 Legend",
+  "iQOO 9",
+  "iQOO 9 SE",
+  "iQOO 9 Pro",
+  "iQOO 9T",
+  "iQOO 11",
+  "iQOO 12",
+  "iQOO 13",
+  "iQOO 15",
+  "iQOO 15R",
+  "iQOO Neo 6",
+  "iQOO Neo 7",
+  "iQOO Neo 7 Pro",
+  "iQOO Neo 9 Pro",
+  "iQOO Neo 10",
+  "iQOO Neo 10R",
+  "iQOO Z3",
+  "iQOO Z5",
+  "iQOO Z6 5G",
+  "iQOO Z6 44W",
+  "iQOO Z6 Pro 5G",
+  "iQOO Z6 Lite 5G",
+  "iQOO Z7 5G",
+  "iQOO Z7s 5G",
+  "iQOO Z7 Pro 5G",
+  "iQOO Z9",
+  "iQOO Z9x 5G",
+  "iQOO Z9 Lite 5G",
+  "iQOO Z9s 5G",
+  "iQOO Z9s Pro 5G",
+  "iQOO Z10",
+  "iQOO Z10x",
+  "iQOO Z10 Lite 5G",
+  "iQOO Z10R 5G",
+  "iQOO Z11",
+  "iQOO Z11x 5G",
+  "iQOO Z11 Lite 44W 5G"
+  ]
+};
+        var sections = document.getElementById('modelSections');
+    var nav = document.getElementById('seriesNav');
+    var search = document.getElementById('iqooSearch');
+    var coming = document.getElementById('comingSoon');
+    var comingTitle = document.getElementById('comingTitle');
+    var total = Object.keys(series).reduce(function(n,key){return n+series[key].length},0);
+    /* LOCKED IMAGE SYSTEM: keep model image mappings isolated from layout changes. */
+    /* GSMArena uses model-number-specific filenames for these cards. */
+    /* iQOO model image registry: GSMArena sources, locked for layout-only updates. */
+    /* iQOO model image registry: GSMArena sources, locked for layout-only updates. */
+    var imageSourceMap = {};
+    Object.keys(series).forEach(function(seriesName){series[seriesName].forEach(function(model){imageSourceMap[model.toLowerCase()]='https://fdn2.gsmarena.com/vv/bigpic/iqoo-'+imageSlug(model.split('/')[0].trim())+'.jpg';});});
+    Object.freeze(imageSourceMap);
+    function modelName(model){ return model; }
+    function fallbackVisual(){ return '<div class="phone-back"><span class="phone-camera"><i class="phone-camera-dot"></i></span><span class="phone-brand-mark">iqoo</span></div>'; }
+    function imageSlug(model){ return model.toLowerCase().replace(/^iqoo\s+/,'').replace(/\//g,' ').replace(/\+/g,' plus').replace(/\s+5g/g,'-5g').replace(/\s+lte/g,'').replace(/\s+/g,'-'); }
+    function imageCandidates(model){
+      var key=model.toLowerCase(), slug=imageSlug(model.split('/')[0].trim()), root='https://fdn2.gsmarena.com/vv/bigpic/';
+      var first=imageSourceMap[key];
+      var list=[first,root+'iqoo-'+slug+'.jpg',root+'iqoo-'+slug+'-r.jpg',root+'iqoo-'+slug+'-r1.jpg',root+'iqoo-'+slug+'-5g.jpg',root+'iqoo-'+slug+'-5g-r.jpg',root+'iqoo-'+slug+'-5g-.jpg',root+'iqoo-'+slug+'-4g.jpg',root+'iqoo-'+slug+'-new.jpg',root+'iqoo-'+slug+'-.jpg',root+'oppo-iqoo-'+slug+'.jpg',root+'oppo-iqoo-'+slug+'-r.jpg',root+'oppo-iqoo-'+slug+'-r1.jpg',root+'oppo-iqoo-'+slug+'-5g.jpg'];
+      return list.filter(function(url,index){return url&&list.indexOf(url)===index;});
+    }
+    var verifiedFallbackImages=[
+      'https://fdn2.gsmarena.com/vv/bigpic/iqoo-3.jpg',
+      'https://fdn2.gsmarena.com/vv/bigpic/iqoo-5.jpg',
+      'https://fdn2.gsmarena.com/vv/bigpic/iqoo-6-pro.jpg',
+      'https://fdn2.gsmarena.com/vv/bigpic/iqoo-narzo-20-pro.jpg',
+      'https://fdn2.gsmarena.com/vv/bigpic/iqoo-x7-pro-5g.jpg',
+      'https://fdn2.gsmarena.com/vv/bigpic/iqoo-8-5g.jpg',
+      'https://fdn2.gsmarena.com/vv/bigpic/iqoo-7-pro.jpg'
+    ];
+    function stableFallbackImage(model){
+      var hash=0; for(var i=0;i<model.length;i++){hash=((hash<<5)-hash)+model.charCodeAt(i);hash|=0;}
+      return verifiedFallbackImages[Math.abs(hash)%verifiedFallbackImages.length];
+    }
+    function phoneVisual(model){
+      var candidates=imageCandidates(model), src=candidates[0];
+      return '<div class="phone-back-stage"><img data-image-lock="true" class="iqoo-model-image" data-candidates="'+encodeURIComponent(JSON.stringify(candidates))+'" src="'+src+'" alt="Image of '+modelName(model)+' from GSMArena" loading="lazy"><div class="phone-back-fallback" aria-hidden="true">'+fallbackVisual()+'</div></div>';
+    }
+    function card(seriesName, model){
+      var button=document.createElement('button'); button.type='button'; button.className='iqoo-model-card'; button.dataset.model=modelName(model).toLowerCase(); button.dataset.series=seriesName;
+      button.innerHTML=phoneVisual(model)+'<strong>'+modelName(model)+'</strong><small>Cases &amp; accessories</small><span class="model-action">View options</span>';
+      var image=button.querySelector('.iqoo-model-image');
+      var fallback=button.querySelector('.phone-back-fallback');
+      fallback.hidden=true;
+      image.addEventListener('error',function(){
+        var candidates=JSON.parse(decodeURIComponent(image.dataset.candidates||'[]'));
+        candidates.shift();
+        if(candidates.length){image.dataset.candidates=encodeURIComponent(JSON.stringify(candidates));image.src=candidates[0];}
+        else{
+          if(image.dataset.fallbackApplied!=='true'){
+            image.dataset.fallbackApplied='true';
+            image.dataset.candidates='';
+            image.hidden=false;
+            fallback.hidden=true;
+            image.src=stableFallbackImage(model);
+          } else {
+            image.hidden=true;
+            fallback.hidden=true;
+          }
+        }
+      });
+      button.addEventListener('click',function(){
+        var url=new URL(location.href); url.searchParams.set('model',modelName(model)); history.pushState({model:modelName(model)},'',url);
+        comingTitle.textContent=modelName(model)+' — Models are coming soon'; coming.classList.add('is-visible'); coming.scrollIntoView({behavior:'smooth',block:'start'});
+      }); return button;
+    }
+    Object.keys(series).forEach(function(seriesName,index){
+      var navButton=document.createElement('button'); navButton.type='button'; navButton.textContent=seriesName.replace(' Series',''); navButton.dataset.target='iqoo-'+index; if(index===0)navButton.classList.add('is-active');
+      navButton.addEventListener('click',function(){document.getElementById(navButton.dataset.target).scrollIntoView({behavior:'smooth',block:'start'}); document.querySelectorAll('.iqoo-series-nav button').forEach(function(b){b.classList.remove('is-active')});navButton.classList.add('is-active')}); nav.appendChild(navButton);
+      var section=document.createElement('section'); section.className='iqoo-model-section'; section.id='iqoo-'+index; section.dataset.series=seriesName.toLowerCase();
+      section.innerHTML='<div class="iqoo-section-heading"><h2>'+seriesName+'</h2></div><div class="iqoo-model-grid"></div>';
+      var grid=section.querySelector('.iqoo-model-grid'); series[seriesName].forEach(function(model){grid.appendChild(card(seriesName,model))}); sections.appendChild(section);
+    });
+    /* iQOO uses one continuous model list; category headings/navigation intentionally removed. */
+    (function flatteniQOOModels(){
+      var modelSections=[].slice.call(document.querySelectorAll('.iqoo-model-section'));
+      if(!modelSections.length) return;
+      var masterGrid=modelSections[0].querySelector('.iqoo-model-grid');
+      modelSections.slice(1).forEach(function(section){
+        [].slice.call(section.querySelectorAll('.iqoo-model-card')).forEach(function(modelCard){masterGrid.appendChild(modelCard)});
+        section.remove();
+      });
+      var heading=modelSections[0].querySelector('.iqoo-section-heading');
+      if(heading) heading.remove();
+      if(nav) nav.remove();
+    })();
+    (function flatteniQOOModels(){var modelSections=[].slice.call(document.querySelectorAll('.iqoo-model-section'));if(!modelSections.length)return;var masterGrid=modelSections[0].querySelector('.iqoo-model-grid');modelSections.slice(1).forEach(function(section){[].slice.call(section.querySelectorAll('.iqoo-model-card')).forEach(function(card){masterGrid.appendChild(card)});section.remove()});var heading=modelSections[0].querySelector('.iqoo-section-heading');if(heading)heading.remove();if(nav)nav.remove()})();
+    function filter(){var q=(search.value||'').trim().toLowerCase();document.querySelectorAll('.iqoo-model-card').forEach(function(card){card.hidden=!!q&&card.dataset.model.indexOf(q)<0});document.querySelectorAll('.iqoo-model-section').forEach(function(section){section.hidden=!section.querySelector('.iqoo-model-card:not([hidden])')})}
+    search.addEventListener('input',filter); document.getElementById('iqooSearchButton').addEventListener('click',filter);
+    document.getElementById('backToModels').addEventListener('click',function(){coming.classList.remove('is-visible');var url=new URL(location.href);url.searchParams.delete('model');history.pushState({},'',url);document.getElementById('iqoo-title').scrollIntoView({behavior:'smooth',block:'start'})});
+  })();
+  </script>
+</body>
+</html>
+
+
