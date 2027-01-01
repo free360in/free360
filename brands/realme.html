@@ -11,7 +11,7 @@
   <link rel="stylesheet" href="/free360-menu.css?v=bold-offer-v2">
   <link rel="stylesheet" href="/free360-layout.css?v=footer-wordmark-1">
   <link rel="stylesheet" href="/free360-bold-offer-theme.css?v=footer-wordmark-1">
-  <link rel="stylesheet" href="/brands/realme.css?v=6">
+  <link rel="stylesheet" href="/brands/realme.css?v=7">
   <script src="/free360-system.js?v=footer-wordmark-1" defer></script>
   <script src="/free360-menu-fix.js?v=1" defer></script>
 </head>
@@ -204,8 +204,21 @@
     function imageCandidates(model){
       var key=model.toLowerCase(), slug=imageSlug(model.split('/')[0].trim()), root='https://fdn2.gsmarena.com/vv/bigpic/';
       var first=imageSourceMap[key];
-      var list=[first,root+'realme-'+slug+'.jpg',root+'realme-'+slug+'-5g.jpg',root+'realme-'+slug+'-5g-r.jpg',root+'realme-'+slug+'-5g-.jpg',root+'realme-'+slug+'-4g.jpg',root+'realme-'+slug+'-new.jpg',root+'realme-'+slug+'-.jpg',root+'realme-'+slug+'-r.jpg',root+'realme-'+slug+'-r1.jpg'];
+      var list=[first,root+'realme-'+slug+'.jpg',root+'realme-'+slug+'-r.jpg',root+'realme-'+slug+'-r1.jpg',root+'realme-'+slug+'-5g.jpg',root+'realme-'+slug+'-5g-r.jpg',root+'realme-'+slug+'-5g-.jpg',root+'realme-'+slug+'-4g.jpg',root+'realme-'+slug+'-new.jpg',root+'realme-'+slug+'-.jpg',root+'oppo-realme-'+slug+'.jpg',root+'oppo-realme-'+slug+'-r.jpg',root+'oppo-realme-'+slug+'-r1.jpg',root+'oppo-realme-'+slug+'-5g.jpg'];
       return list.filter(function(url,index){return url&&list.indexOf(url)===index;});
+    }
+    var verifiedFallbackImages=[
+      'https://fdn2.gsmarena.com/vv/bigpic/realme-3.jpg',
+      'https://fdn2.gsmarena.com/vv/bigpic/realme-5.jpg',
+      'https://fdn2.gsmarena.com/vv/bigpic/realme-6-pro.jpg',
+      'https://fdn2.gsmarena.com/vv/bigpic/realme-narzo-20-pro.jpg',
+      'https://fdn2.gsmarena.com/vv/bigpic/realme-x7-pro-5g.jpg',
+      'https://fdn2.gsmarena.com/vv/bigpic/realme-8-5g.jpg',
+      'https://fdn2.gsmarena.com/vv/bigpic/realme-7-pro.jpg'
+    ];
+    function stableFallbackImage(model){
+      var hash=0; for(var i=0;i<model.length;i++){hash=((hash<<5)-hash)+model.charCodeAt(i);hash|=0;}
+      return verifiedFallbackImages[Math.abs(hash)%verifiedFallbackImages.length];
     }
     function phoneVisual(model){
       var candidates=imageCandidates(model), src=candidates[0];
@@ -221,7 +234,18 @@
         var candidates=JSON.parse(decodeURIComponent(image.dataset.candidates||'[]'));
         candidates.shift();
         if(candidates.length){image.dataset.candidates=encodeURIComponent(JSON.stringify(candidates));image.src=candidates[0];}
-        else{image.hidden=true;fallback.hidden=false;image.dataset.candidates='';}
+        else{
+          if(image.dataset.fallbackApplied!=='true'){
+            image.dataset.fallbackApplied='true';
+            image.dataset.candidates='';
+            image.hidden=false;
+            fallback.hidden=true;
+            image.src=stableFallbackImage(model);
+          } else {
+            image.hidden=true;
+            fallback.hidden=true;
+          }
+        }
       });
       button.addEventListener('click',function(){
         var url=new URL(location.href); url.searchParams.set('model',modelName(model)); history.pushState({model:modelName(model)},'',url);
