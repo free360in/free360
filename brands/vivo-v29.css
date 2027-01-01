@@ -92,3 +92,12 @@ body.vivo-v29-page{background:#f7f8fb;color:#17233f}
   .vivo-v29-section-heading p{font-size:.7rem!important}
   .vivo-v29-view-product{min-height:36px!important;padding:8px 10px!important;font-size:.74rem!important;border-radius:9px!important}
 }
+
+
+/* Keep Vivo V29 divider aligned with the phone image and categories inside the intro card. */
+.vivo-v29-intro-line{height:92px!important}
+.vivo-v29-intro .vivo-v29-category-nav{position:static!important;top:auto!important;margin:8px 0 0!important;padding:0!important;background:transparent!important}
+@media(max-width:680px){
+  .vivo-v29-intro-line{height:68px!important}
+  .vivo-v29-intro .vivo-v29-category-nav{margin-top:7px!important}
+}
