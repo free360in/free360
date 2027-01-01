@@ -776,3 +776,24 @@ body.free360-brand-directory .free360-brand-inline-search button{
     min-width:60px!important;
   }
 }
+
+
+/* Slightly shorter Search button while preserving readable text. */
+body.free360-brand-directory .free360-brand-inline-search button{
+  height:36px!important;
+  min-height:36px!important;
+  padding-top:0!important;
+  padding-bottom:0!important;
+}
+@media(max-width:700px){
+  body.free360-brand-directory .free360-brand-inline-search button{
+    height:32px!important;
+    min-height:32px!important;
+  }
+}
+@media(max-width:380px){
+  body.free360-brand-directory .free360-brand-inline-search button{
+    height:30px!important;
+    min-height:30px!important;
+  }
+}
