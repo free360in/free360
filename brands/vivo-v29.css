@@ -119,3 +119,8 @@ body.vivo-v29-page{background:#f7f8fb;color:#17233f}
   .vivo-v29-active-category h2{font-size:clamp(1rem,5vw,1.28rem)}
   .vivo-v29-category-content{margin-top:6px!important}
 }
+
+
+/* Final Vivo V29 cleanup: remove category underline and stray accessory strip. */
+.vivo-v29-category-nav{border-bottom:0!important}
+.vivo-v29-category-content[data-vivo-content="accessories"][hidden]{display:none!important}
