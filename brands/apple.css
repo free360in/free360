@@ -2,7 +2,7 @@ body.apple-model-page{background:#f7f8fb;color:#17233f}
 .apple-model-main{max-width:1180px;margin:0 auto;padding:8px 8px 64px}
 .apple-intro{display:block;background:#fff;border:1px solid #dce4f0;border-radius:22px;padding:10px 14px 16px;box-shadow:0 12px 30px rgba(23,35,63,.06)}
 .apple-intro-row{display:flex;align-items:flex-start;gap:14px;min-width:0}
-.apple-logo{width:78px;height:46px;margin-top:12px;border-radius:10px;object-fit:contain;background:#1428a0;padding:6px 5px;box-sizing:border-box;flex:none}
+.apple-logo{width:78px;height:46px;margin-top:12px;border-radius:10px;object-fit:contain;background:#fff;border:1px solid #dce4f0;padding:6px 5px;box-sizing:border-box;flex:none}
 .apple-intro-line{width:2px;height:40px;margin:12px 5px 0;background:#ff6245;border-radius:99px;flex:none}
 .apple-intro-copy{min-width:0;margin-top:14px}.apple-intro h1{margin:0;font-family:"Bricolage Grotesque",system-ui,sans-serif!important;font-size:22px!important;line-height:1.08!important;font-weight:800!important;letter-spacing:-.035em;color:#17233f}
 .apple-search-row{display:flex;gap:8px;margin-top:8px;min-width:0;width:100%;box-sizing:border-box}
