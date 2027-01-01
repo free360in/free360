@@ -106,10 +106,9 @@
     function imageCandidates(model){
       var key=model.toLowerCase(), base=model.split('/')[0].trim(), slug=imageSlug(base), root='https://fdn2.gsmarena.com/vv/bigpic/';
       var first=imageSourceMap[key] || root+'vivo-'+slug+'.jpg';
-      var list=[first,root+'vivo-'+slug+'-.jpg',root+'vivo-'+slug+'.jpg',root+'vivo-'+slug+'-5g.jpg',root+'vivo-'+slug+'-5g-r.jpg',root+'vivo-'+slug+'-5g-.jpg',root+'vivo-'+slug+'-new.jpg',root+'vivo-'+slug+'-r.jpg'];
-      return list.filter(function(url,index){return url&&list.indexOf(url)===index;});
+      return [first];
     }
-    function phoneVisual(model){
+        function phoneVisual(model){
       var candidates=imageCandidates(model), src=candidates[0];
       return '<div class="phone-back-stage"><img data-image-lock="true" class="vivo-model-image" data-candidates="'+encodeURIComponent(JSON.stringify(candidates))+'" src="'+src+'" alt="Image of '+modelName(model)+' from GSMArena" loading="lazy"><div class="phone-back-fallback" aria-hidden="true">'+fallbackVisual()+'</div></div>';
     }
@@ -120,10 +119,9 @@
       var fallback=button.querySelector('.phone-back-fallback');
       fallback.hidden=true;
       image.addEventListener('error',function(){
-        var candidates=JSON.parse(decodeURIComponent(image.dataset.candidates||'[]'));
-        candidates.shift();
-        if(candidates.length){image.dataset.candidates=encodeURIComponent(JSON.stringify(candidates));image.src=candidates[0];}
-        else{image.hidden=true;fallback.hidden=false;}
+        image.dataset.candidates='';
+        image.hidden=true;
+        fallback.hidden=false;
       });
       button.addEventListener('click',function(){
         if(modelName(model).toLowerCase()==='vivo v29'){
