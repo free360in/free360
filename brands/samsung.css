@@ -58,3 +58,10 @@ body.samsung-model-page{background:#f7f8fb;color:#17233f}
 .samsung-model-card{content-visibility:auto;contain-intrinsic-size:260px 250px;overflow:hidden}
 .samsung-model-card strong{overflow-wrap:anywhere}
 body.samsung-model-page{overflow-x:hidden}
+
+
+/* Final responsive brand grid: 2 mobile, 4 tablet, 5 desktop, 6 large desktop. */
+.samsung-model-grid{grid-template-columns:repeat(6,minmax(0,1fr))!important}
+@media(max-width:1199px){.samsung-model-grid{grid-template-columns:repeat(5,minmax(0,1fr))!important}}
+@media(max-width:980px){.samsung-model-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important}}
+@media(max-width:680px){.samsung-model-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
