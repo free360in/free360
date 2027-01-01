@@ -135,7 +135,7 @@ body.vivo-v29-page{background:#f7f8fb;color:#17233f}
 
 /* Compact active category heading with orange theme accent. */
 .vivo-v29-active-category{margin:4px 0 0!important;padding:4px 14px 7px!important;border-bottom:2px solid #ff6245!important}
-.vivo-v29-active-category h2{font-size:clamp(calc(1.35rem - 2px),calc(2.2vw - 2px),calc(1.8rem - 2px))!important;line-height:1.08!important;margin:0!important}
+.vivo-v29-active-category h2{font-size:20px!important;font-weight:600!important;line-height:1.15!important;margin:0!important}
 @media(max-width:680px){
   .vivo-v29-active-category{margin-top:3px!important;padding:3px 10px 6px!important}
   .vivo-v29-active-category h2{font-size:clamp(calc(1rem - 2px),calc(4.5vw - 2px),calc(1.25rem - 2px))!important;line-height:1.18!important}
@@ -143,8 +143,8 @@ body.vivo-v29-page{background:#f7f8fb;color:#17233f}
 
 
 /* Compact Vivo V29 active category spacing without the orange divider. */
-.vivo-v29-active-category{border-bottom:0!important;padding-bottom:2px!important}
-@media(max-width:680px){.vivo-v29-active-category{padding-bottom:1px!important}}
+.vivo-v29-active-category{margin:5px 0!important;padding:5px 14px!important;border-bottom:1px solid #dfe3ea!important}
+@media(max-width:680px){.vivo-v29-active-category{margin:5px 0!important;padding:5px 10px!important}.vivo-v29-active-category h2{font-size:16px!important;font-weight:600!important;line-height:1.2!important}}
 
 
 /* Final Vivo V29 responsive grid: 2 mobile, 4 tablet, 5 medium desktop, 6 large desktop. */
