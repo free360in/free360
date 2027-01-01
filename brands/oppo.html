@@ -143,8 +143,8 @@
   ]
 };
     /* Priority order: Reno first, then explicit 5G models, then older families. */
-    var oppo5GModels = series["Oppo A Series"].filter(function(model){ return /\\b5g\\b/i.test(model); });
-    var oppoOlderAModels = series["Oppo A Series"].filter(function(model){ return !/\\b5g\\b/i.test(model); });
+    var oppo5GModels = series["Oppo A Series"].filter(function(model){ return /\b5g\b/i.test(model); });
+    var oppoOlderAModels = series["Oppo A Series"].filter(function(model){ return !/\b5g\b/i.test(model); });
     series = {
       "Oppo Reno Series": series["Oppo Reno Series"],
       "Oppo 5G Phones": oppo5GModels,
