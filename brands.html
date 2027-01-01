@@ -50,9 +50,11 @@
     </section>
 
     <section class="free360-brand-section" aria-labelledby="all-brands-title">
-      <div class="free360-brand-section-head">
-        <div><h2 id="all-brands-title">All Phone Brands</h2></div>
-        <form class="free360-brand-search free360-brand-inline-search" id="brandSearchForm" role="search">
+      <div class="free360-brand-section-head" style="display:grid!important;grid-template-columns:minmax(0,1fr) clamp(160px,30vw,300px)!important;align-items:center!important;gap:10px!important;margin:0 0 8px!important;padding:9px 12px!important;">
+        <div style="display:block!important;min-width:0!important;">
+          <h2 id="all-brands-title" style="display:block!important;margin:0!important;padding:0!important;color:#171717!important;font-family:'DM Sans',system-ui,sans-serif!important;font-size:clamp(1rem,2.2vw,1.2rem)!important;font-weight:600!important;line-height:1.2!important;white-space:nowrap!important;">All Phone Brands</h2>
+        </div>
+        <form class="free360-brand-search free360-brand-inline-search" id="brandSearchForm" role="search" style="display:flex!important;width:auto!important;min-width:0!important;max-width:none!important;flex:none!important;margin:0!important;padding:3px 3px 3px 9px!important;">
           <label class="sr-only" for="brandSearchInput">Search your phone brand</label>
           <span class="free360-brand-search-icon" aria-hidden="true">⌕</span>
           <input id="brandSearchInput" type="search" placeholder="Search brand..." autocomplete="off">
