@@ -15,7 +15,7 @@
   <link rel="stylesheet" href="/free360-base.css?v=bold-offer-v2">
   <link rel="stylesheet" href="/free360-layout.css?v=footer-wordmark-1">
   <link rel="stylesheet" href="/free360-bold-offer-theme.css?v=footer-wordmark-1">
-  <link rel="stylesheet" href="/brands-page.css?v=brand-text-v19">
+  <link rel="stylesheet" href="/brands-page.css?v=brand-text-v20">
   <style id="brand-directory-heading-search-fix">
     body.free360-brand-directory .free360-brand-section-head{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:12px!important}
     body.free360-brand-directory .free360-brand-section-head>div:first-child{display:block!important;flex:1 1 auto!important;min-width:0!important}
@@ -107,7 +107,7 @@ body.free360-brand-directory .free360-brand-inline-search .free360-brand-search-
         <form class="free360-brand-inline-search" id="brandSearchForm" role="search" style="display:flex!important;width:auto!important;min-width:0!important;max-width:none!important;flex:none!important;margin:0!important;padding:3px 3px 3px 9px!important;">
           <label class="sr-only" for="brandSearchInput">Search your phone brand</label>
           <input id="brandSearchInput" type="search" placeholder="Search brand..." autocomplete="off" style="border:0!important;outline:0!important;box-shadow:none!important;background:transparent!important;border-radius:0!important;">
-          <button class="free360-brand-search-icon-button" type="submit" aria-label="Search phone brands">⌕</button>
+          <button class="free360-brand-search-icon-button" type="submit" aria-label="Search phone brands"><svg class="free360-brand-search-icon-svg" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"></circle><path d="m16 16 4 4"></path></svg></button>
         </form>
       </div>
       <div class="free360-all-brands-grid" id="allBrands">
@@ -189,7 +189,7 @@ body.free360-brand-directory .free360-brand-inline-search .free360-brand-search-
   function lockBrandSearchIcon(){
     var b=document.querySelector('.free360-brand-search-icon-button');
     if(!b) return;
-    var w=window.innerWidth<=700?18:(window.innerWidth<=980?20:22);
+    var w=window.innerWidth<=700?22:(window.innerWidth<=980?24:26);
     b.style.setProperty('display','flex','important');
     b.style.setProperty('width',w+'px','important');
     b.style.setProperty('min-width',w+'px','important');
@@ -203,9 +203,21 @@ body.free360-brand-directory .free360-brand-inline-search .free360-brand-search-
     b.style.setProperty('border-radius','50%','important');
     b.style.setProperty('background','transparent','important');
     b.style.setProperty('color','#d23e28','important');
-    b.style.setProperty('font-size',(w<=18?11:(w<=20?12:13))+'px','important');
+    b.style.setProperty('font-size',(w<=22?13:(w<=24?14:15))+'px','important');
     b.style.setProperty('line-height',w+'px','important');
     b.style.setProperty('box-shadow','none','important');
+    var svg=b.querySelector('.free360-brand-search-icon-svg');
+    if(svg){
+      var sw=w<=22?16:(w<=24?18:20);
+      svg.style.setProperty('width',sw+'px','important');
+      svg.style.setProperty('height',sw+'px','important');
+      svg.style.setProperty('display','block','important');
+      svg.style.setProperty('fill','none','important');
+      svg.style.setProperty('stroke','currentColor','important');
+      svg.style.setProperty('stroke-width','2.2','important');
+      svg.style.setProperty('stroke-linecap','round','important');
+      svg.style.setProperty('stroke-linejoin','round','important');
+    }
   }
   document.addEventListener('DOMContentLoaded',lockBrandSearchIcon);
   window.addEventListener('resize',lockBrandSearchIcon);
