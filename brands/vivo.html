@@ -75,6 +75,7 @@
       'u10 / y12 / y15 / y17': 'https://fdn2.gsmarena.com/vv/bigpic/vivo-u10-.jpg',
       'x50 pro': 'https://fdn2.gsmarena.com/vv/bigpic/vivo-x50-pro-.jpg',
       'y21': 'https://fdn2.gsmarena.com/vv/bigpic/vivo-y21s.jpg',
+      'vivo y33': 'https://fdn2.gsmarena.com/vv/bigpic/vivo-y33.jpg',
       'y200': 'https://fdn2.gsmarena.com/vv/bigpic/vivo-y200-.jpg',
       'y71': 'https://fdn2.gsmarena.com/vv/bigpic/vivo-y71-.jpg',
       'y11': 'https://fdn2.gsmarena.com/vv/pics/vivo/vivo-y11.jpg',
@@ -136,6 +137,13 @@
       section.innerHTML='<div class="vivo-section-heading"><h2>vivo '+seriesName+'</h2></div><div class="vivo-model-grid"></div>';
       var grid=section.querySelector('.vivo-model-grid'); series[seriesName].forEach(function(model){grid.appendChild(card(seriesName,model))}); sections.appendChild(section);
     });
+    (function removeDuplicateVivoCards(){
+      var seen={};
+      [].slice.call(document.querySelectorAll('.vivo-model-card')).forEach(function(card){
+        var key=(card.dataset.model||'').trim().toLowerCase();
+        if(seen[key]) card.remove(); else seen[key]=true;
+      });
+    })();
     function filter(){var q=(search.value||'').trim().toLowerCase();document.querySelectorAll('.vivo-model-card').forEach(function(card){card.hidden=!!q&&card.dataset.model.indexOf(q)<0});document.querySelectorAll('.vivo-model-section').forEach(function(section){section.hidden=!section.querySelector('.vivo-model-card:not([hidden])')})}
     search.addEventListener('input',filter); document.getElementById('vivoSearchButton').addEventListener('click',filter);
     document.getElementById('backToModels').addEventListener('click',function(){coming.classList.remove('is-visible');var url=new URL(location.href);url.searchParams.delete('model');history.pushState({},'',url);document.getElementById('vivo-title').scrollIntoView({behavior:'smooth',block:'start'})});
