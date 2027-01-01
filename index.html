@@ -139,7 +139,7 @@
       .hero-offer-viewport{position:relative;z-index:1;overflow:hidden;width:min(980px,100%);height:clamp(300px,27vw,390px)}
       .hero-offer-track{height:100%;width:300%;display:flex;animation:free360OfferSlide 15s cubic-bezier(.7,0,.3,1) infinite}
       .hero-offer-slide{height:100%;min-height:100%;width:33.333333%;flex:0 0 33.333333%;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:9px;padding:0 12px;box-sizing:border-box;overflow:hidden}
-      .hero-offer-slide strong{font-family:"Bricolage Grotesque",system-ui,sans-serif;font-size:clamp(3rem,7.2vw,6.8rem);line-height:.98;letter-spacing:-.055em;color:#17233f}
+      .hero-offer-slide strong{display:block;max-width:100%;font-family:"Bricolage Grotesque",system-ui,sans-serif;font-size:clamp(2.4rem,6.2vw,5.2rem);line-height:.94;letter-spacing:-.045em;color:#17233f;text-align:center;overflow-wrap:anywhere}
       .hero-offer-slide span{font:700 clamp(1.05rem,2vw,1.65rem)/1.25 system-ui,sans-serif;color:#53617b}
       .hero-offer-slide em{font-style:normal;color:#ff6245}
       .hero-trust-strip{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:7px;margin-top:5px}
@@ -149,7 +149,7 @@
       .hero-offer-dots i{display:block;width:7px;height:7px;border-radius:50%;background:#ffc3b6}
       .hero-offer-dots i:first-child{background:#ff6245}
       @keyframes free360OfferSlide{0%,27%{transform:translateX(0)}33%,60%{transform:translateX(-33.333333%)}66%,93%{transform:translateX(-66.666667%)}100%{transform:translateX(0)}}
-      @media(max-width:639px){.hero-offer-shell{min-height:420px;padding:32px 10px}.hero-offer-viewport{height:350px}.hero-offer-slide{gap:14px;padding:0 12px}.hero-offer-slide strong{font-size:clamp(2.3rem,12vw,4.4rem);max-width:100%}.hero-offer-slide span{font-size:1.05rem;max-width:360px}.hero-offer-kicker{font-size:.66rem}.hero-trust-strip{max-width:360px;gap:6px}.hero-trust-chip{font-size:.61rem;padding:5px 7px}.hero-trust-chip b{font-size:.65rem}}
+      @media(max-width:639px){.hero-offer-shell{min-height:420px;padding:32px 10px}.hero-offer-viewport{height:350px}.hero-offer-slide{gap:14px;padding:0 12px}.hero-offer-slide strong{font-size:clamp(2.2rem,10vw,3.6rem);max-width:100%;line-height:.96;overflow-wrap:anywhere}.hero-offer-slide span{font-size:1.05rem;max-width:360px}.hero-offer-kicker{font-size:.66rem}.hero-trust-strip{max-width:360px;gap:6px}.hero-trust-chip{font-size:.61rem;padding:5px 7px}.hero-trust-chip b{font-size:.65rem}}
       @media(prefers-reduced-motion:reduce){.hero-offer-track{animation:none}}
     </style>
   </head>
