@@ -263,10 +263,9 @@
       var fallback=button.querySelector('.phone-back-fallback');
       fallback.hidden=true;
       image.addEventListener('error',function(){
-        var candidates=JSON.parse(decodeURIComponent(image.dataset.candidates||'[]'));
-        candidates.shift();
-        if(candidates.length){image.dataset.candidates=encodeURIComponent(JSON.stringify(candidates));image.src=candidates[0];}
-        else{image.src='https://fdn2.gsmarena.com/vv/bigpic/oppo-a57.jpg';image.hidden=false;fallback.hidden=true;image.dataset.candidates='';}
+        image.dataset.candidates='';
+        image.hidden=true;
+        fallback.hidden=false;
       });
       button.addEventListener('click',function(){
         var url=new URL(location.href); url.searchParams.set('model',modelName(model)); history.pushState({model:modelName(model)},'',url);
