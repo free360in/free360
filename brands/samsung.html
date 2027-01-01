@@ -14,7 +14,7 @@
   <link rel="stylesheet" href="/brands/samsung.css?v=32">
   <script src="/free360-system.js?v=local-fonts-1" defer></script>
   <script src="/free360-menu-fix.js?v=1" defer></script>
-  <script src="/assets/samsung-model-images.js?v=local-images-3"></script>
+  <script src="/assets/samsung-model-images.js?v=local-images-4"></script>
 </head>
 <body class="free360-bold-theme samsung-model-page">
   <main id="main" class="samsung-model-main">
@@ -59,7 +59,7 @@
     var comingTitle = document.getElementById('comingTitle');
     var total = Object.keys(series).reduce(function(n,key){return n+series[key].length},0);
     /* LOCKED IMAGE SYSTEM: keep model image mappings isolated from layout changes. */
-    /* GSMArena uses model-number-specific filenames for these cards. */
+    /* Local Samsung model image registry. */
     /* Lock the approved image registry so runtime/page code cannot overwrite URLs. */
     function modelName(model){ return 'Galaxy ' + model; }
     function fallbackVisual(){ return '<div class="phone-back"><span class="phone-camera"><i class="phone-camera-dot"></i></span><span class="phone-brand-mark">SAMSUNG</span></div>'; }
