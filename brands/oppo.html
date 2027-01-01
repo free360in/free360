@@ -280,15 +280,32 @@
       section.innerHTML='<div class="oppo-section-heading"><h2>'+seriesName+'</h2></div><div class="oppo-model-grid"></div>';
       var grid=section.querySelector('.oppo-model-grid'); series[seriesName].forEach(function(model){grid.appendChild(card(seriesName,model))}); sections.appendChild(section);
     });
-    /* Oppo uses one continuous model list; category headings/navigation intentionally removed. */
+    /* Oppo uses one continuous model list; newest Reno and 5G models take priority. */
     (function flattenOppoModels(){
       var modelSections=[].slice.call(document.querySelectorAll('.oppo-model-section'));
       if(!modelSections.length) return;
       var masterGrid=modelSections[0].querySelector('.oppo-model-grid');
-      modelSections.slice(1).forEach(function(section){
-        [].slice.call(section.querySelectorAll('.oppo-model-card')).forEach(function(modelCard){masterGrid.appendChild(modelCard)});
+      var cards=[];
+      modelSections.forEach(function(section){
+        cards=cards.concat([].slice.call(section.querySelectorAll('.oppo-model-card')));
         section.remove();
       });
+      function modelNumber(model){
+        var match=model.match(/(?:reno|find|a|f|k)(\d+)/i);
+        return match ? Number(match[1]) : -1;
+      }
+      function priority(card){
+        var model=card.dataset.model||'';
+        var isReno=/^oppo\s+reno/i.test(model);
+        var is5G=/\b5g\b/i.test(model);
+        return isReno ? (is5G ? 0 : 1) : (is5G ? 2 : 3);
+      }
+      cards.sort(function(a,b){
+        var byPriority=priority(a)-priority(b);
+        if(byPriority) return byPriority;
+        return modelNumber(b.dataset.model||'')-modelNumber(a.dataset.model||'');
+      });
+      cards.forEach(function(modelCard){masterGrid.appendChild(modelCard)});
       var heading=modelSections[0].querySelector('.oppo-section-heading');
       if(heading) heading.remove();
       if(nav) nav.remove();
