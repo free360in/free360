@@ -753,97 +753,23 @@ const phoneModelsByBrand = {
     'Pixel 4a'
   ],
 
-  Poco: [
-    'Poco F8 Ultra',
-    'Poco F8 Pro',
-    'Poco F7 Ultra',
-    'Poco F7 Pro',
-    'Poco F7',
-    'Poco F6 Pro',
-    'Poco F6',
-    'Poco F5 Pro',
-    'Poco F5',
-    'Poco F4',
-    'Poco F3 GT',
-    'Poco F1',
-    'Poco X8 Pro Max',
-    'Poco X8 Pro',
-    'Poco X7 Pro',
-    'Poco X7',
-    'Poco X6 Pro',
-    'Poco X6',
-    'Poco X5 Pro',
-    'Poco X5',
-    'Poco X4 Pro',
-    'Poco X3 Pro',
-    'Poco M8',
-    'Poco M7 Pro',
-    'Poco M6 Pro',
-    'Poco M6',
-    'Poco M5',
-    'Poco C85',
-    'Poco C75',
-    'Poco C65'
-  ],
-
-  Redmi: [
-    'Redmi Note 15 Pro+',
-    'Redmi Note 15 Pro',
-    'Redmi Note 15',
-    'Redmi Note 14 Pro+',
-    'Redmi Note 14 Pro',
-    'Redmi Note 14',
-    'Redmi Note 13 Pro+',
-    'Redmi Note 13 Pro',
-    'Redmi Note 13',
-    'Redmi Note 12 Pro+',
-    'Redmi Note 12 Pro',
-    'Redmi Note 12',
-    'Redmi Note 11 Pro+',
-    'Redmi Note 11 Pro',
-    'Redmi Note 11',
-    'Redmi Note 10 Pro Max',
-    'Redmi Note 10 Pro',
-    'Redmi Note 10',
-    'Redmi 15',
-    'Redmi 14C',
-    'Redmi 13C',
-    'Redmi 13',
-    'Redmi 12 5G',
-    'Redmi 12',
-    'Redmi 10 Prime',
-    'Redmi 10',
-    'Redmi A5',
-    'Redmi A4',
-    'Redmi A3'
-  ],
-
   Xiaomi: [
-    'Xiaomi 17 Ultra',
-    'Xiaomi 17 Pro Max',
-    'Xiaomi 17 Pro',
-    'Xiaomi 17',
-    'Xiaomi 15 Ultra',
-    'Xiaomi 15',
-    'Xiaomi 14 Ultra',
-    'Xiaomi 14',
-    'Xiaomi 13 Pro',
-    'Xiaomi 13',
-    'Xiaomi 12 Pro',
-    'Xiaomi 12',
-    'Xiaomi 11T Pro',
-    'Xiaomi 11 Lite NE 5G',
-    'Xiaomi 11i HyperCharge',
-    'Mi 11 Ultra',
-    'Mi 11X Pro',
-    'Mi 11X',
-    'Mi 10T Pro',
-    'Mi 10T',
-    'Mi 10',
-    'Mi 10i',
-    'Mi A3',
-    'Mi A2',
-    'Mi A1'
+    'Poco F8 Ultra', 'Poco F8 Pro', 'Poco F7 Ultra', 'Poco F7 Pro', 'Poco F7',
+    'Poco F6 Pro', 'Poco F6', 'Poco F5 Pro', 'Poco F5', 'Poco F4', 'Poco F3 GT', 'Poco F1',
+    'Poco X8 Pro Max', 'Poco X8 Pro', 'Poco X7 Pro', 'Poco X7', 'Poco X6 Pro', 'Poco X6',
+    'Poco X5 Pro', 'Poco X5', 'Poco X4 Pro', 'Poco X3 Pro', 'Poco M8', 'Poco M7 Pro',
+    'Poco M6 Pro', 'Poco M6', 'Poco M5', 'Poco C85', 'Poco C75', 'Poco C65',
+    'Redmi Note 15 Pro+', 'Redmi Note 15 Pro', 'Redmi Note 15', 'Redmi Note 14 Pro+',
+    'Redmi Note 14 Pro', 'Redmi Note 14', 'Redmi Note 13 Pro+', 'Redmi Note 13 Pro',
+    'Redmi Note 13', 'Redmi Note 12 Pro+', 'Redmi Note 12 Pro', 'Redmi Note 12',
+    'Redmi Note 11 Pro+', 'Redmi Note 11 Pro', 'Redmi Note 11', 'Redmi Note 10 Pro Max',
+    'Redmi Note 10 Pro', 'Redmi Note 10', 'Redmi 15', 'Redmi 14C', 'Redmi 13C', 'Redmi 13',
+    'Redmi 12 5G', 'Redmi 12', 'Redmi 10 Prime', 'Redmi 10', 'Redmi A5', 'Redmi A4', 'Redmi A3',
+    'Xiaomi 17 Ultra', 'Xiaomi 17 Pro Max', 'Xiaomi 17 Pro', 'Xiaomi 17', 'Xiaomi 15 Ultra',
+    'Xiaomi 15', 'Xiaomi 14 Ultra', 'Xiaomi 14', 'Xiaomi 13 Pro', 'Xiaomi 13', 'Xiaomi 12 Pro',
+    'Xiaomi 12', 'Xiaomi 11T Pro', 'Xiaomi 11 Lite NE 5G', 'Xiaomi 11i HyperCharge',
+    'Mi 11 Ultra', 'Mi 11X Pro', 'Mi 11X', 'Mi 10T Pro', 'Mi 10T', 'Mi 10', 'Mi 10i',
+    'Mi A3', 'Mi A2', 'Mi A1'
   ],
 
   HMD: [
@@ -940,6 +866,20 @@ const phoneModelsByBrand = {
   Mivi: []
 
 };
+
+// POCO, Redmi, Xiaomi and Mi are presented as one combined brand.
+const BRAND_ALIASES = {
+  Poco: 'Xiaomi',
+  Redmi: 'Xiaomi',
+  Mi: 'Xiaomi',
+  MI: 'Xiaomi'
+};
+
+const COMBINED_XIAOMI_PREFIXES = ['poco', 'redmi', 'xiaomi', 'mi'];
+
+function canonicalBrand(brand) {
+  return BRAND_ALIASES[brand] || brand;
+}
 
 // =========================================
 // UNIVERSAL SEARCH DATABASE
@@ -1103,9 +1043,17 @@ function renderRecentDevices() {
 
 function chooseDevice(brand, model) {
 
+  brand = canonicalBrand(brand);
+
+  const normalizedModel = normalize(model);
+  const isCombinedXiaomiModel =
+    brand === 'Xiaomi' &&
+    COMBINED_XIAOMI_PREFIXES.some(prefix => normalizedModel.startsWith(prefix));
+
   selectedDevice =
     brand &&
-    !normalize(model).startsWith(normalize(brand))
+    !normalizedModel.startsWith(normalize(brand)) &&
+    !isCombinedXiaomiModel
       ? `${brand} ${model}`
       : model;
   try { sessionStorage.setItem('free360_selected_device', selectedDevice); } catch {}
@@ -1153,6 +1101,8 @@ function chooseDevice(brand, model) {
 // =========================================
 
 function showBrand(brand) {
+
+  brand = canonicalBrand(brand);
 
   hideSearch();
 
