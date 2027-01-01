@@ -11,7 +11,7 @@
   <link rel="stylesheet" href="/free360-menu.css?v=bold-offer-v2">
   <link rel="stylesheet" href="/free360-layout.css?v=footer-wordmark-1">
   <link rel="stylesheet" href="/free360-bold-offer-theme.css?v=footer-wordmark-1">
-  <link rel="stylesheet" href="/brands/vivo.css?v=9">
+  <link rel="stylesheet" href="/brands/vivo.css?v=10">
   <script src="/free360-system.js?v=footer-wordmark-1" defer></script>
   <script src="/free360-menu-fix.js?v=1" defer></script>
 </head>
@@ -151,7 +151,7 @@
         var src=image&&image.src;
         if(src && seenImages[src]) card.remove(); else if(src) seenImages[src]=true;
       });
-    },2500);
+    },8000);
     function filter(){var q=(search.value||'').trim().toLowerCase();document.querySelectorAll('.vivo-model-card').forEach(function(card){card.hidden=!!q&&card.dataset.model.indexOf(q)<0});document.querySelectorAll('.vivo-model-section').forEach(function(section){section.hidden=!section.querySelector('.vivo-model-card:not([hidden])')})}
     search.addEventListener('input',filter); document.getElementById('vivoSearchButton').addEventListener('click',filter);
     document.getElementById('backToModels').addEventListener('click',function(){coming.classList.remove('is-visible');var url=new URL(location.href);url.searchParams.delete('model');history.pushState({},'',url);document.getElementById('vivo-title').scrollIntoView({behavior:'smooth',block:'start'})});
