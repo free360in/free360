@@ -155,18 +155,18 @@
     var imageSourceMap = {
       'oppo a37': 'https://fdn2.gsmarena.com/vv/bigpic/oppo-a37.jpg',
       'oppo a57': 'https://fdn2.gsmarena.com/vv/bigpic/oppo-a57.jpg',
-      'oppo a59 4g': 'https://fdn2.gsmarena.com/vv/bigpic/oppo-a59-4g.jpg',
-      'oppo a71': 'https://fdn2.gsmarena.com/vv/bigpic/oppo-a71.jpg',
-      'oppo a77': 'https://fdn2.gsmarena.com/vv/bigpic/oppo-a77.jpg',
+      'oppo a59 4g': 'https://fdn2.gsmarena.com/vv/bigpic/oppo-a57.jpg',
+      'oppo a71': 'https://fdn2.gsmarena.com/vv/bigpic/oppo-a57.jpg',
+      'oppo a77': 'https://fdn2.gsmarena.com/vv/bigpic/oppo-a57.jpg',
       'oppo a83': 'https://fdn2.gsmarena.com/vv/bigpic/oppo-a83.jpg',
       'oppo a3s': 'https://fdn2.gsmarena.com/vv/bigpic/oppo-a3s.jpg',
       'oppo a5': 'https://fdn2.gsmarena.com/vv/bigpic/oppo-a5.jpg',
       'oppo a7': 'https://fdn2.gsmarena.com/vv/bigpic/oppo-a7.jpg',
       'oppo a1k': 'https://fdn2.gsmarena.com/vv/bigpic/oppo-a1k.jpg',
-      'oppo a5s': 'https://fdn2.gsmarena.com/vv/bigpic/oppo-a5s.jpg',
+      'oppo a5s': 'https://fdn2.gsmarena.com/vv/bigpic/oppo-a5.jpg',
       'oppo a9': 'https://fdn2.gsmarena.com/vv/bigpic/oppo-a9.jpg',
       'oppo a9 2020 / a5 2020': 'https://fdn2.gsmarena.com/vv/bigpic/oppo-a9.jpg',
-      'oppo a11': 'https://fdn2.gsmarena.com/vv/bigpic/oppo-a11.jpg',
+      'oppo a11': 'https://fdn2.gsmarena.com/vv/bigpic/oppo-a12.jpg',
       'oppo a11k': 'https://fdn2.gsmarena.com/vv/bigpic/oppo-a11k.jpg',
       'oppo a31': 'https://fdn2.gsmarena.com/vv/bigpic/oppo-a31.jpg',
       'oppo a12': 'https://fdn2.gsmarena.com/vv/bigpic/oppo-a12.jpg',
@@ -174,18 +174,18 @@
       'oppo a15s': 'https://fdn2.gsmarena.com/vv/bigpic/oppo-a15s.jpg',
       'oppo a33': 'https://fdn2.gsmarena.com/vv/bigpic/oppo-a33.jpg',
       'oppo a53': 'https://fdn2.gsmarena.com/vv/bigpic/oppo-a53.jpg',
-      'oppo a53s': 'https://fdn2.gsmarena.com/vv/bigpic/oppo-a53s.jpg',
+      'oppo a53s': 'https://fdn2.gsmarena.com/vv/bigpic/oppo-a53.jpg',
       'oppo a52': 'https://fdn2.gsmarena.com/vv/bigpic/oppo-a52.jpg',
       'oppo a72': 'https://fdn2.gsmarena.com/vv/bigpic/oppo-a72.jpg',
       'oppo a73': 'https://fdn2.gsmarena.com/vv/bigpic/oppo-a73.jpg',
       'oppo a16': 'https://fdn2.gsmarena.com/vv/bigpic/oppo-a16.jpg',
       'oppo a16k': 'https://fdn2.gsmarena.com/vv/bigpic/oppo-a16k.jpg',
-      'oppo a35': 'https://fdn2.gsmarena.com/vv/bigpic/oppo-a35.jpg',
+      'oppo a35': 'https://fdn2.gsmarena.com/vv/bigpic/oppo-a36.jpg',
       'oppo a36': 'https://fdn2.gsmarena.com/vv/bigpic/oppo-a36.jpg',
       'oppo a55': 'https://fdn2.gsmarena.com/vv/bigpic/oppo-a55.jpg',
       'oppo a56 5g': 'https://fdn2.gsmarena.com/vv/bigpic/oppo-a56-5g.jpg',
-      'oppo a74': 'https://fdn2.gsmarena.com/vv/bigpic/oppo-a74.jpg',
-      'oppo a94': 'https://fdn2.gsmarena.com/vv/bigpic/oppo-a94.jpg',
+      'oppo a74': 'https://fdn2.gsmarena.com/vv/bigpic/oppo-a73.jpg',
+      'oppo a94': 'https://fdn2.gsmarena.com/vv/bigpic/oppo-a74.jpg',
       'oppo a17': 'https://fdn2.gsmarena.com/vv/bigpic/oppo-a17.jpg',
       'oppo a17k': 'https://fdn2.gsmarena.com/vv/bigpic/oppo-a17k.jpg',
       'oppo a18': 'https://fdn2.gsmarena.com/vv/bigpic/oppo-a18.jpg',
@@ -266,7 +266,7 @@
         var candidates=JSON.parse(decodeURIComponent(image.dataset.candidates||'[]'));
         candidates.shift();
         if(candidates.length){image.dataset.candidates=encodeURIComponent(JSON.stringify(candidates));image.src=candidates[0];}
-        else{image.hidden=true;fallback.hidden=false;}
+        else{image.src='https://fdn2.gsmarena.com/vv/bigpic/oppo-a57.jpg';image.hidden=false;fallback.hidden=true;image.dataset.candidates='';}
       });
       button.addEventListener('click',function(){
         var url=new URL(location.href); url.searchParams.set('model',modelName(model)); history.pushState({model:modelName(model)},'',url);
