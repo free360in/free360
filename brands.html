@@ -15,7 +15,7 @@
   <link rel="stylesheet" href="/free360-base.css?v=bold-offer-v2">
   <link rel="stylesheet" href="/free360-layout.css?v=footer-wordmark-1">
   <link rel="stylesheet" href="/free360-bold-offer-theme.css?v=footer-wordmark-1">
-  <link rel="stylesheet" href="/brands-page.css?v=brand-text-v18">
+  <link rel="stylesheet" href="/brands-page.css?v=brand-text-v19">
   <style id="brand-directory-heading-search-fix">
     body.free360-brand-directory .free360-brand-section-head{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:12px!important}
     body.free360-brand-directory .free360-brand-section-head>div:first-child{display:block!important;flex:1 1 auto!important;min-width:0!important}
@@ -189,7 +189,7 @@ body.free360-brand-directory .free360-brand-inline-search .free360-brand-search-
   function lockBrandSearchIcon(){
     var b=document.querySelector('.free360-brand-search-icon-button');
     if(!b) return;
-    var w=window.innerWidth<=700?14:(window.innerWidth<=980?16:18);
+    var w=window.innerWidth<=700?18:(window.innerWidth<=980?20:22);
     b.style.setProperty('display','flex','important');
     b.style.setProperty('width',w+'px','important');
     b.style.setProperty('min-width',w+'px','important');
@@ -203,7 +203,7 @@ body.free360-brand-directory .free360-brand-inline-search .free360-brand-search-
     b.style.setProperty('border-radius','50%','important');
     b.style.setProperty('background','transparent','important');
     b.style.setProperty('color','#d23e28','important');
-    b.style.setProperty('font-size',(w<=14?9:(w<=16?10:11))+'px','important');
+    b.style.setProperty('font-size',(w<=18?11:(w<=20?12:13))+'px','important');
     b.style.setProperty('line-height',w+'px','important');
     b.style.setProperty('box-shadow','none','important');
   }
