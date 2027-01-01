@@ -142,10 +142,13 @@
     "Oppo Find X9 Pro"
   ]
 };
-    /* Priority order: Reno models first, followed by the other Oppo families. */
+    /* Priority order: Reno first, then explicit 5G models, then older families. */
+    var oppo5GModels = series["Oppo A Series"].filter(function(model){ return /\\b5g\\b/i.test(model); });
+    var oppoOlderAModels = series["Oppo A Series"].filter(function(model){ return !/\\b5g\\b/i.test(model); });
     series = {
       "Oppo Reno Series": series["Oppo Reno Series"],
-      "Oppo A Series": series["Oppo A Series"],
+      "Oppo 5G Phones": oppo5GModels,
+      "Oppo A Series": oppoOlderAModels,
       "Oppo F Series": series["Oppo F Series"],
       "Oppo K Series": series["Oppo K Series"],
       "Oppo Find Series": series["Oppo Find Series"]
