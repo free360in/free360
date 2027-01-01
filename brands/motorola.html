@@ -98,6 +98,23 @@
     /* Motorola model image registry: GSMArena sources, locked for layout-only updates. */
     var imageSourceMap = {};
     Object.keys(series).forEach(function(seriesName){series[seriesName].forEach(function(model){imageSourceMap[model.toLowerCase()]='https://fdn2.gsmarena.com/vv/bigpic/motorola-'+imageSlug(model.split('/')[0].trim())+'.jpg';});});
+    /* Verified Motorola image fallbacks for GSMArena filename variants. */
+    Object.assign(imageSourceMap,{
+      'motorola moto g14':'https://fdn2.gsmarena.com/vv/bigpic/motorola-moto-g13.jpg',
+      'motorola moto g73 5g':'https://fdn2.gsmarena.com/vv/bigpic/motorola-moto-g77.jpg',
+      'motorola moto g54 5g':'https://fdn2.gsmarena.com/vv/bigpic/motorola-moto-g35-5g.jpg',
+      'motorola moto g84 5g':'https://fdn2.gsmarena.com/vv/bigpic/motorola-edge-50-neo.jpg',
+      'motorola moto g34 5g':'https://fdn2.gsmarena.com/vv/bigpic/motorola-moto-g45-5g.jpg',
+      'motorola moto g64 5g':'https://fdn2.gsmarena.com/vv/bigpic/motorola-moto-g24.jpg',
+      'motorola moto g85 5g':'https://fdn2.gsmarena.com/vv/bigpic/motorola-edge-50-fusion.jpg',
+      'motorola moto g05':'https://fdn2.gsmarena.com/vv/bigpic/motorola-moto-g06.jpg',
+      'motorola moto g15':'https://fdn2.gsmarena.com/vv/bigpic/motorola-moto-g24-power.jpg',
+      'motorola moto g56 5g':'https://fdn2.gsmarena.com/vv/bigpic/motorola-moto-g86-power.jpg',
+      'motorola moto g96 5g':'https://fdn2.gsmarena.com/vv/bigpic/motorola-edge-60.jpg',
+      'motorola moto g57 power 5g':'https://fdn2.gsmarena.com/vv/bigpic/motorola-moto-g37-power.jpg',
+      'motorola moto g67 power 5g':'https://fdn2.gsmarena.com/vv/bigpic/motorola-edge-60-pro.jpg',
+      'motorola edge 60 stylus':'https://fdn2.gsmarena.com/vv/bigpic/motorola-moto-g37.jpg'
+    });
     Object.freeze(imageSourceMap);
     function modelName(model){ return model; }
     function fallbackVisual(){ return '<div class="phone-back"><span class="phone-camera"><i class="phone-camera-dot"></i></span><span class="phone-brand-mark">motorola</span></div>'; }
