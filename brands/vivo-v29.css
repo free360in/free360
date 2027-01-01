@@ -101,3 +101,21 @@ body.vivo-v29-page{background:#f7f8fb;color:#17233f}
   .vivo-v29-intro-line{height:68px!important}
   .vivo-v29-intro .vivo-v29-category-nav{margin-top:7px!important}
 }
+
+
+/* Vivo V29 category controls follow the FREE360 orange button theme. */
+.vivo-v29-category-nav{border-bottom:2px solid #ff6245!important;padding-bottom:8px!important;gap:8px!important}
+.vivo-v29-category-nav button{flex:0 0 auto!important;border:1px solid #ff6245!important;background:#fff!important;color:#ff6245!important;border-radius:10px!important;padding:9px 13px!important;font:800 .78rem/1.15 system-ui,sans-serif!important;box-shadow:none!important}
+.vivo-v29-category-nav button.is-active,.vivo-v29-category-nav button:hover,.vivo-v29-category-nav button:focus-visible{background:#ff6245!important;border-color:#ff6245!important;color:#fff!important}
+.vivo-v29-active-category{margin:8px 0 0;padding:10px 14px 0;border-top:0}
+.vivo-v29-active-category h2{margin:0;color:#17233f;font:800 clamp(1.12rem,2vw,1.55rem)/1.1 "Bricolage Grotesque",system-ui,sans-serif;letter-spacing:-.025em}
+.vivo-v29-category-content[hidden]{display:none!important}
+.vivo-v29-category-content{margin-top:8px!important}
+.vivo-v29-category-content .vivo-v29-section-heading{display:none!important}
+@media(max-width:680px){
+  .vivo-v29-category-nav{padding-bottom:7px!important;gap:6px!important}
+  .vivo-v29-category-nav button{padding:7px 9px!important;font-size:.68rem!important;border-radius:9px!important}
+  .vivo-v29-active-category{margin-top:7px;padding:8px 10px 0}
+  .vivo-v29-active-category h2{font-size:clamp(1rem,5vw,1.28rem)}
+  .vivo-v29-category-content{margin-top:6px!important}
+}
