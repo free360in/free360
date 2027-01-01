@@ -14,6 +14,7 @@
   <link rel="stylesheet" href="/brands/oppo.css?v=4">
   <script src="/free360-system.js?v=footer-wordmark-1" defer></script>
   <script src="/free360-menu-fix.js?v=1" defer></script>
+  <script src="/assets/oppo-model-images.js"></script>
 </head>
 <body class="free360-bold-theme oppo-model-page oppo-model-page">
   <main id="main" class="oppo-model-main">
@@ -248,9 +249,8 @@
     function imageSlug(model){ return model.toLowerCase().replace(/^oppo\s+/,'').replace(/\//g,' ').replace(/\+/g,' plus').replace(/\s+5g/g,'-5g').replace(/\s+lte/g,'').replace(/\s+/g,'-'); }
     function imageCandidates(model){
       var key=model.toLowerCase(), slug=imageSlug(model), root='https://fdn2.gsmarena.com/vv/bigpic/';
-      var first=imageSourceMap[key];
-      var list=[first,root+'oppo-'+slug+'.jpg',root+'oppo-'+slug+'-5g.jpg',root+'oppo-'+slug+'-5g-r.jpg',root+'oppo-'+slug+'-5g-.jpg',root+'oppo-'+slug+'-4g.jpg',root+'oppo-'+slug+'-new.jpg',root+'oppo-'+slug+'-.jpg',root+'oppo-'+slug+'-r.jpg',root+'oppo-'+slug+'-r1.jpg'];
-      return list.filter(function(url,index){return url&&list.indexOf(url)===index;}).slice(0,4);
+      var first=window.FREE360_LOCAL_MODEL_IMAGES[key] || imageSourceMap[key] || root+'oppo-'+slug+'.jpg';
+      return [first];
     }
     function phoneVisual(model){
       var candidates=imageCandidates(model), src=candidates[0];
