@@ -596,3 +596,18 @@ html body:is(.home-page,.free360-shared-page,.free360-menu-page) #drawer.drawer 
 html body:is(.home-page,.free360-shared-page,.free360-menu-page) .profile-panel{position:fixed!important;right:8px!important;left:auto!important;box-sizing:border-box!important;min-width:0!important;width:min(240px,calc(100vw - 16px))!important;max-height:70dvh!important;overflow-y:auto!important}
 html body:is(.home-page,.free360-shared-page,.free360-menu-page) .profile-panel a{white-space:normal!important}
 }
+
+/* Compact shared navigation drawer — consistent typography and spacing. */
+html body:is(.home-page,.free360-shared-page,.free360-menu-page) #drawer.drawer{padding:12px 14px 20px!important;box-sizing:border-box!important}
+html body:is(.home-page,.free360-shared-page,.free360-menu-page) #drawer.drawer .drawer-head{position:relative!important;inset:auto!important;display:flex!important;justify-content:flex-end!important;margin:0 0 6px!important}
+html body:is(.home-page,.free360-shared-page,.free360-menu-page) #drawer.drawer .drawer-offer{width:100%!important;margin:0 0 12px!important;padding:12px!important;border-radius:12px!important;box-shadow:none!important}
+html body:is(.home-page,.free360-shared-page,.free360-menu-page) #drawer.drawer .drawer-offer-head{gap:10px!important}
+html body:is(.home-page,.free360-shared-page,.free360-menu-page) #drawer.drawer .drawer-offer-gift{font-size:30px!important;transform:none!important}
+html body:is(.home-page,.free360-shared-page,.free360-menu-page) #drawer.drawer .drawer-offer h2{font-size:18px!important;line-height:1.2!important}
+html body:is(.home-page,.free360-shared-page,.free360-menu-page) #drawer.drawer .drawer-offer p{font-size:12px!important;line-height:1.4!important;margin:4px 0!important}
+html body:is(.home-page,.free360-shared-page,.free360-menu-page) #drawer.drawer nav{display:flex!important;flex-direction:column!important;gap:2px!important;margin:0!important;padding:0!important}
+html body:is(.home-page,.free360-shared-page,.free360-menu-page) #drawer.drawer nav :is(a,summary){box-sizing:border-box!important;min-height:44px!important;height:auto!important;padding:11px 10px!important;margin:0!important;font:600 15px/1.4 system-ui,sans-serif!important;letter-spacing:0!important;text-transform:none!important;border-radius:8px!important;white-space:normal!important}
+html body:is(.home-page,.free360-shared-page,.free360-menu-page) #drawer.drawer nav :is(a,summary):hover{background:#fff0e8!important;color:#d23e28!important}
+html body:is(.home-page,.free360-shared-page,.free360-menu-page) #drawer.drawer nav .free360-mobile-policy-links{padding:3px 8px!important}
+html body:is(.home-page,.free360-shared-page,.free360-menu-page) #drawer.drawer nav .free360-mobile-policy-links a{font-size:14px!important}
+html body:is(.home-page,.free360-shared-page,.free360-menu-page) #drawer.drawer nav .free360-mobile-policy-menu{margin:0!important;padding:0!important}
