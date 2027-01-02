@@ -335,7 +335,7 @@
   /* Always rebuild the shared shell from the canonical Home components. */
   var hasCanonicalHeader=false;
   var hasCanonicalFooter=false;
-  Promise.all([fetchText('/components/shared-header.html?v=launch-offer-1'),fetchText('/components/shared-footer.html?v=footer-wordmark-3')])
+  Promise.all([fetchText('/components/shared-header.html?v=launch-polish-1'),fetchText('/components/shared-footer.html?v=footer-wordmark-3')])
     .then(function(parts){
       if(!hasCanonicalHeader){
         var main=document.querySelector('main') || document.querySelector('body > .container');
@@ -356,6 +356,9 @@
           var headerAnchor=skipLink && skipLink.nextSibling ? skipLink.nextSibling : document.body.firstChild;
           if(headerAnchor!==canonicalHeader)document.body.insertBefore(canonicalHeader,headerAnchor);
         }
+        // Keep the one common launch banner immediately after the navigation header.
+        var launchBanner=document.querySelector('.f360-launch-announcement');
+        if(canonicalHeader&&launchBanner)canonicalHeader.insertAdjacentElement('afterend',launchBanner);
         initSharedMobileMenuFallback();
         hasCanonicalHeader=true;
       }

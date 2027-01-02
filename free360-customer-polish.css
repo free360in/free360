@@ -1,0 +1,53 @@
+/* FREE360 customer pages — consistent responsive Bold Offer styling.
+   Layout only. No policy text, authentication or cart logic is modified. */
+body.f360-contact-inspired,body.free360-contact-page{--f360-panel:#fff;--f360-paper:#fff8f2;--f360-border:#e9dcd3;--f360-ink:#172033;--f360-muted:#625c57;--f360-accent:#e94f38;--f360-r:14px}
+html body:is(.auth-page,.cart-page,.policy-page,.privacy-page,.about-page,.free360-contact-page){background:var(--f360-paper,#fff8f2)!important;color:var(--f360-ink,#172033)!important}
+html body:is(.auth-page,.cart-page,.policy-page,.privacy-page,.about-page,.free360-contact-page) :is(main,.page-content,.policy-main,.auth-main){background:var(--f360-paper,#fff8f2)!important}
+html body:is(.auth-page,.cart-page,.policy-page,.privacy-page,.about-page,.free360-contact-page) main :is(h1,h2,h3){font-family:"Bricolage Grotesque","DM Sans",system-ui,sans-serif!important;color:var(--f360-ink,#172033)!important;letter-spacing:-.025em!important}
+html body:is(.auth-page,.cart-page,.policy-page,.privacy-page,.about-page,.free360-contact-page) main :is(p,li,label){font-family:"DM Sans",system-ui,sans-serif}
+html body:is(.auth-page,.cart-page,.policy-page,.privacy-page,.about-page,.free360-contact-page) main :is(input,textarea,select,button,a){max-width:100%}
+html body:is(.auth-page,.cart-page,.policy-page,.privacy-page,.about-page,.free360-contact-page) main :is(a,button,input,textarea,select):focus-visible{outline:2px solid #d94c36;outline-offset:2px}
+html body:is(.cart-page,.policy-page,.privacy-page,.about-page,.free360-contact-page) main .shell{width:100%!important;max-width:1180px!important;margin-inline:auto!important;padding-inline:clamp(12px,3vw,30px)!important;box-sizing:border-box!important}
+html body:is(.about-page,.privacy-page) main>.section{padding-block:clamp(15px,2.5vw,30px)!important}
+html body:is(.cart-page,.about-page,.privacy-page) main .section-head h1,html body.policy-page .policy-intro-card h1,html body.privacy-page #main>.section>.shell>h1,html body.free360-contact-page .contact-hero h1{font-size:clamp(25px,3.5vw,42px)!important;line-height:1.12!important;font-weight:650!important;margin:0 0 10px!important}
+html body:is(.about-page,.privacy-page) main .section-head p,html body.policy-page .policy-intro-card p,html body.privacy-page .policy-intro,html body.free360-contact-page .contact-hero p{font-size:clamp(14px,1.4vw,17px)!important;line-height:1.65!important;color:var(--f360-muted)!important}
+html body.f360-contact-inspired.about-page #main .section-head,html body.f360-contact-inspired.policy-page .policy-main .policy-intro-card{background:linear-gradient(120deg,#fff,#fff1e5)!important;border:1px solid var(--f360-border)!important;border-left:4px solid #ff6245!important;border-radius:var(--f360-r)!important;padding:clamp(16px,3vw,30px)!important;margin:0 0 14px!important;box-shadow:none!important;min-width:0}
+/* Policies: readable sections, consistent headings, no policy wording changes. */
+html body.f360-contact-inspired.policy-page .policy-main{padding-block:18px 34px!important}
+html body.f360-contact-inspired.policy-page .policy-main .policy-card,html body.f360-contact-inspired.privacy-page #main>.section>.shell{display:grid!important;grid-template-columns:minmax(0,1fr);gap:12px;align-items:stretch}
+html body.f360-contact-inspired.policy-page .policy-main .policy-card{background:transparent!important;border:0!important;padding:0!important;box-shadow:none!important}
+html body.f360-contact-inspired.policy-page .policy-main .policy-card>.policy-section-card,html body.f360-contact-inspired.privacy-page #main section.policy-card{min-width:0;background:#fff!important;border:1px solid var(--f360-border)!important;border-radius:var(--f360-r)!important;padding:clamp(15px,2vw,23px)!important;margin:0!important;box-shadow:0 3px 10px #17203308!important;overflow-wrap:anywhere}
+html body.f360-contact-inspired.policy-page .policy-main .policy-section-card h2,html body.f360-contact-inspired.privacy-page #main section.policy-card h2{font-weight:650!important;font-size:clamp(17px,2vw,22px)!important;line-height:1.25!important;margin:0 0 10px!important}
+html body.f360-contact-inspired.policy-page .policy-section-card :is(p,li),html body.f360-contact-inspired.privacy-page #main .policy-card :is(p,li){font-size:14px!important;line-height:1.7!important;color:#403d38!important}
+html body.f360-contact-inspired.privacy-page #main>.section>.shell>:not(.policy-card){grid-column:1/-1}
+@media(min-width:900px){html body.f360-contact-inspired.policy-page .policy-main .policy-card,html body.f360-contact-inspired.privacy-page #main>.section>.shell{grid-template-columns:repeat(2,minmax(0,1fr))!important}html body.f360-contact-inspired.policy-page .policy-intro-card{grid-column:1/-1}}
+/* Account access: restrained central cards, existing visibility rules preserved. */
+html body.f360-contact-inspired.f360-account-flow.auth-page .auth-main{padding:clamp(14px,3vw,35px) 0 38px!important}
+html body.f360-contact-inspired.f360-account-flow.auth-page .auth-main>.auth-card{max-width:640px!important;width:100%!important;padding:0 clamp(10px,2vw,20px)!important;margin-inline:auto!important;box-sizing:border-box}
+html body.f360-contact-inspired.f360-account-flow.auth-page #authContent>.af-intro{grid-template-columns:minmax(0,1fr)!important;gap:10px!important;background:#fff!important;border:1px solid var(--f360-border)!important;border-radius:var(--f360-r)!important;padding:clamp(16px,3vw,28px)!important;margin:0 0 14px!important;box-shadow:0 4px 15px #17203308!important}
+html body.f360-contact-inspired.f360-account-flow.auth-page #authContent>.af-intro #authTitle{font-size:clamp(21px,3vw,30px)!important;font-weight:650!important;line-height:1.18!important;padding:0!important;margin:0 0 8px!important}
+html body.f360-contact-inspired.f360-account-flow.auth-page #authContent>.af-intro #authTitle::after{width:48px!important;height:3px!important;margin-top:10px!important}
+html body.f360-contact-inspired.f360-account-flow.auth-page #authContent>.af-intro #checkoutEntry{grid-column:1!important;min-width:0;width:100%!important}
+html body.f360-contact-inspired.f360-account-flow.auth-page #authContent>.af-card{max-width:100%!important;border-radius:var(--f360-r)!important;padding:clamp(14px,3vw,26px)!important}
+html body.auth-page main .auth-input{min-height:46px;border-radius:10px!important;font-size:16px!important}
+html body.auth-page main :is(.entry-action,.auth-social,.auth-btn,.auth-tab,.auth-method){min-height:44px!important;border-radius:10px!important;white-space:normal!important;line-height:1.25!important}
+html body.auth-page main .entry-socials{grid-template-columns:minmax(0,1fr)!important;gap:7px!important}
+html body.auth-page main .entry-otp-options{gap:8px!important}
+/* Cart: offer and items on left, price summary and checkout on right. */
+html body.cart-page.free360-core-page main.page-content>.section{padding:18px 0 34px!important}
+html body.cart-page.free360-core-page .account-page-heading{padding:0!important;margin:0 0 12px!important}
+html body.cart-page.free360-core-page .account-page-panel{display:grid!important;grid-template-columns:minmax(0,1fr);gap:12px;padding:clamp(12px,2vw,20px)!important;border-radius:var(--f360-r)!important}
+html body.cart-page .account-page-panel>:is(.f360-cart-deal,.f360-cart-summary,.free360-business-note,.cart-action-buttons){margin:0!important;min-width:0}
+html body.cart-page .cart-page-items{min-width:0}
+html body.cart-page .cart-action-buttons .btn-e{flex:1 1 160px;text-align:center}
+@media(min-width:900px){html body.cart-page.free360-core-page .account-page-panel{grid-template-columns:minmax(0,1.45fr) minmax(0,1fr)!important;align-items:start;grid-template-areas:"deal deal" "items summary" "items buttons" "seller seller"}html body.cart-page .f360-cart-deal{grid-area:deal}html body.cart-page #cartPageItems{grid-area:items}html body.cart-page .f360-cart-summary{grid-area:summary}html body.cart-page .cart-action-buttons{grid-area:buttons}html body.cart-page .free360-business-note{grid-area:seller}}
+/* About and contact: clear business information and support cards. */
+html body.f360-contact-inspired.about-page #main :is(.shopfront-split-card,.benefit),html body.free360-contact-page #main :is(.contact-detail-card,.contact-form-card,.contact-store-note){background:#fff!important;border:1px solid var(--f360-border)!important;border-radius:var(--f360-r)!important;box-shadow:0 3px 10px #17203308!important;min-width:0;overflow-wrap:anywhere}
+html body.f360-contact-inspired.about-page #main :is(.shopfront-split-card,.benefit){padding:clamp(15px,2.5vw,24px)!important}
+html body.free360-contact-page #main .contact-hero{background:transparent!important;padding:16px 0!important}
+html body.free360-contact-page #main .contact-hero-grid{background:linear-gradient(120deg,#fff,#fff1e5)!important;border:1px solid var(--f360-border)!important;border-radius:var(--f360-r)!important;padding:clamp(16px,3vw,32px)!important;min-height:0!important}
+html body.free360-contact-page #main .contact-main-section{padding:12px 0 32px!important}
+html body.free360-contact-page #main .contact-layout{gap:clamp(12px,2.5vw,25px)!important}
+html body.free360-contact-page #main .contact-form-card{padding:clamp(16px,3vw,28px)!important}
+html body.free360-contact-page #main .contact-form-fields :is(input,textarea){font-size:16px!important;border-radius:10px!important}
+@media(max-width:680px){html body.free360-contact-page #main .contact-hero-grid{grid-template-columns:minmax(0,1fr)!important}html body.free360-contact-page #main .contact-hero-art{display:none!important}html body.free360-contact-page #main .contact-layout,html body.free360-contact-page #main .contact-form-fields{grid-template-columns:minmax(0,1fr)!important}html body.f360-contact-inspired.about-page #main :is(.shopfront-split-grid,.benefit-grid){grid-template-columns:minmax(0,1fr)!important}}
