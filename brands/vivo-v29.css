@@ -445,3 +445,12 @@ body.vivo-v29-page{background:#f7f8fb;color:#17233f}
   .vivo-v29-material-box p{font-size:.61rem!important}
   .vivo-v29-product-meta>span{font-size:.52rem!important;letter-spacing:-.035em!important}
 }
+
+
+/* Product rating rows */
+.vivo-v29-rating{display:flex!important;align-items:center!important;gap:6px!important;min-height:22px!important;margin:0 0 7px!important}
+.vivo-v29-rating .vivo-v29-stars{padding:0!important;background:transparent!important;color:#f5b400!important;font-size:.86rem!important;letter-spacing:-1px!important;line-height:1!important;white-space:nowrap!important}
+.vivo-v29-rating .vivo-v29-stars i{font-style:normal;color:#d9dee8!important;position:relative!important}
+.vivo-v29-rating .vivo-v29-stars i:after{content:"";position:absolute;left:0;top:0;width:45%;height:100%;overflow:hidden;color:#f5b400}
+.vivo-v29-rating>b{padding:3px 7px;border-radius:999px;background:#2dbb62;color:#fff;font-size:.65rem;line-height:1;font-weight:850}
+@media(max-width:680px){.vivo-v29-rating .vivo-v29-stars{font-size:.72rem!important}.vivo-v29-rating>b{font-size:.58rem!important;padding:3px 6px}}
