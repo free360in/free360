@@ -102,7 +102,7 @@
   var sharedStyle = document.querySelector('link[rel="stylesheet"][href*="/free360-layout.css"]');
   setCanonicalStyle(/\/(?:free360-base|shopfront-assets\/css\/style)\.css(?:[?#]|$)/i,'/free360-base.css?v=bold-offer-v2',sharedStyle);
   setCanonicalStyle(/\/(?:free360-layout|shared-layout)\.css(?:[?#]|$)/i,'/free360-layout.css?v=bold-offer-v2');
-  setCanonicalStyle(/\/(?:free360-menu|main-menu)\.css(?:[?#]|$)/i,'/free360-menu.css?v=bold-offer-v3');
+  setCanonicalStyle(/\/(?:free360-menu|main-menu)\.css(?:[?#]|$)/i,'/free360-menu.css?v=compact-nav-20270102');
 
   function findCanonicalStyle(pattern){
     var found=null;
