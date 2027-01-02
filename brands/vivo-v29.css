@@ -295,3 +295,9 @@ body.vivo-v29-page{background:#f7f8fb;color:#17233f}
 .vivo-v29-category-content[data-vivo-content="cases"] .vivo-v29-product-meta{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;min-height:42px;margin-top:auto}
 .vivo-v29-category-content[data-vivo-content="cases"] .vivo-v29-product-meta>strong{align-self:start;white-space:nowrap}
 @media(max-width:680px){.vivo-v29-category-content[data-vivo-content="cases"] .vivo-v29-product-body h3{min-height:3.6em}.vivo-v29-category-content[data-vivo-content="cases"] .vivo-v29-product-body p{min-height:4.8em}.vivo-v29-category-content[data-vivo-content="cases"] .vivo-v29-product-meta{min-height:44px}}
+
+
+/* Flex-stretch category cards so model and price rows align at the same baseline. */
+.vivo-v29-category-content[data-vivo-content="cases"] .vivo-v29-product-card{display:flex;flex-direction:column;align-items:stretch}
+.vivo-v29-category-content[data-vivo-content="cases"] .vivo-v29-product-card .vivo-v29-product-body{flex:1 1 auto;display:flex;flex-direction:column}
+.vivo-v29-category-content[data-vivo-content="cases"] .vivo-v29-product-meta{margin-top:auto}
