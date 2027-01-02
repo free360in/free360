@@ -173,7 +173,7 @@ body.free360-brand-directory #main .free360-brand-seo-copy p:last-child{font-siz
 </main>
   <script>
     (function(){
-      document.querySelectorAll('.free360-brand-logo img,.free360-brand-list-logo img').forEach(function(img){
+      document.querySelectorAll('.free360-brand-list-logo img').forEach(function(img){
         function fallback(){
           if(!img.parentNode)return;
           var label=(img.alt||'Brand').replace(/\\s+logo$/i,'').trim();
@@ -189,7 +189,6 @@ body.free360-brand-directory #main .free360-brand-seo-copy p:last-child{font-siz
       var input=document.getElementById('brandSearchInput');
       var form=document.getElementById('brandSearchForm');
       var cards=[].slice.call(document.querySelectorAll('.free360-brand-list-card'));
-      var popular=[].slice.call(document.querySelectorAll('.free360-brand-popular-card'));
       var empty=document.getElementById('brandEmpty');
       function filter(value){
         var query=(value||'').trim().toLowerCase();
@@ -199,7 +198,6 @@ body.free360-brand-directory #main .free360-brand-seo-copy p:last-child{font-siz
           card.hidden=!match;
           if(match)shown++;
         });
-        popular.forEach(function(card){card.hidden=!!query && card.textContent.toLowerCase().indexOf(query)===-1;});
         empty.hidden=shown!==0;
       }
       input.addEventListener('input',function(){filter(input.value);});

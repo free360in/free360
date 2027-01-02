@@ -14,7 +14,7 @@
   <link rel="stylesheet" href="/brands/samsung.css?v=32">
   <script src="/free360-system.js?v=category-direct-3" defer></script>
   <script src="/free360-menu-fix.js?v=1" defer></script>
-  <script src="/assets/infinix-model-images.js?v=local-images-1"></script>
+  <script src="/assets/infinix-model-images.js?v=dedup-1"></script>
 <script id="direct-category-navigation">document.addEventListener('click',function(e){const card=e.target.closest('button[data-model],a[data-model-card],button[data-model-card],button[class*="-model-card"]');if(!card)return;const model=(card.querySelector('strong,h3')?.textContent||card.dataset.modelCard||card.dataset.model||'').trim();if(!model)return;e.preventDefault();e.stopImmediatePropagation();const q=new URLSearchParams({source:"infinix",brand:"Infinix",model});const img=card.querySelector('img:not([hidden])');if(img){try{const u=new URL(img.currentSrc||img.getAttribute('src')||'',location.href);if(u.origin===location.origin&&u.pathname.startsWith('/assets/'))q.set('image',u.pathname+u.search);}catch(e){}}location.href='/brands/model-category.html?'+q.toString();},true);</script>
 </head>
 <body class="free360-bold-theme samsung-model-page">
@@ -45,7 +45,6 @@
 (function(){'use strict';
 var brand="Infinix",brandKey="infinix",series={"Hot Series":["Hot 10S","Hot 11","Hot 11S","Hot 11 Play","Hot 12 Play","Hot 12 Pro","Hot 20 5G","Hot 20 Play","Hot 30 5G","Hot 30i","Hot 40i","Hot 50 5G","Hot 50i","Hot 50 Pro+","Hot 60i"],"Note Series":["Note 10","Note 10 Pro","Note 11","Note 12","Note 12 Pro 5G","Note 30 5G","Note 40 Pro 5G","Note 40 Pro+ 5G","Note 40X 5G","Note 50X 5G","Note 50s 5G+"],"Smart Series":["Smart 5A","Smart 6","Smart 6 HD","Smart 6 Plus","Smart 7","Smart 7 HD","Smart 8","Smart 8 HD","Smart 8 Plus","Smart 9 HD"],"Zero / GT Series":["Zero 5G","Zero 5G 2023","GT 10 Pro","GT 20 Pro","GT 30 Pro"]};
 var sections=document.getElementById('modelSections'),nav=document.getElementById('seriesNav'),search=document.getElementById('samsungSearch'),coming=document.getElementById('comingSoon'),comingTitle=document.getElementById('comingTitle');
-function slug(model){return model.toLowerCase().replace(/[+]/g,'-plus').replace(/[()]/g,'').replace(/[\\/]/g,'-').replace(/\s+/g,'-');}
 function candidates(model){var key=model.toLowerCase();var first=window.FREE360_LOCAL_MODEL_IMAGES[key];return first?[first]:[];}
     function fallback(){return '<div class="phone-back pixel-fallback"><span class="phone-camera"><i class="phone-camera-dot"></i></span><span class="phone-brand-mark">'+brand.toUpperCase()+'</span></div>';}
 function visual(model){var list=candidates(model),src=list[0];return '<div class="phone-back-stage"><img class="samsung-model-image" data-candidates="'+encodeURIComponent(JSON.stringify(list))+'" src="'+src+'" alt="Image of '+brand+' '+model+' from GSMArena" loading="lazy" decoding="async"><div class="phone-back-fallback" aria-hidden="true">'+fallback()+'</div></div>';}

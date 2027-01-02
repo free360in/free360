@@ -14,7 +14,7 @@
   <link rel="stylesheet" href="/brands/vivo.css?v=10">
   <script src="/free360-system.js?v=category-direct-3" defer></script>
   <script src="/free360-menu-fix.js?v=1" defer></script>
-  <script src="/assets/vivo-model-images.js?v=local-images-7"></script>
+  <script src="/assets/vivo-model-images.js?v=dedup-1"></script>
 <script id="direct-category-navigation">
 (function(){
 const source="vivo",brand="Vivo";
@@ -84,7 +84,6 @@ location.href='/brands/model-category.html?'+q.toString();
     /* vivo model image registry: GSMArena sources, locked for layout-only updates. */
     function modelName(model){ return /^Vivo\b/i.test(model) ? model : 'Vivo '+model; }
     function fallbackVisual(){ return '<div class="phone-back"><span class="phone-camera"><i class="phone-camera-dot"></i></span><span class="phone-brand-mark">vivo</span></div>'; }
-    function imageSlug(model){ return model.toLowerCase().replace(/\+/g,' plus').replace(/\s+5g/g,'-5g').replace(/\s+lte/g,'').replace(/\s+/g,'-'); }
     function imageCandidates(model){var key=model.toLowerCase().trim();var first=window.FREE360_LOCAL_MODEL_IMAGES && window.FREE360_LOCAL_MODEL_IMAGES[key];return first?[first]:[];}
     function phoneVisual(model){
       var candidates=imageCandidates(model), src=candidates[0];
@@ -122,14 +121,6 @@ location.href='/brands/model-category.html?'+q.toString();
         if(seen[key]) card.remove(); else seen[key]=true;
       });
     })();
-    setTimeout(function removeDuplicateVivoImages(){
-      var seenImages={};
-      [].slice.call(document.querySelectorAll('.vivo-model-card')).forEach(function(card){
-        var image=card.querySelector('.vivo-model-image');
-        var src=image&&image.src;
-        if(src && seenImages[src]) card.remove(); else if(src) seenImages[src]=true;
-      });
-    },8000);
     function filter(){var q=(search.value||'').trim().toLowerCase();document.querySelectorAll('.vivo-model-card').forEach(function(card){card.hidden=!!q&&card.dataset.model.indexOf(q)<0});document.querySelectorAll('.vivo-model-section').forEach(function(section){section.hidden=!section.querySelector('.vivo-model-card:not([hidden])')})}
     search.addEventListener('input',filter); document.getElementById('vivoSearchButton').addEventListener('click',filter);
     document.getElementById('backToModels').addEventListener('click',function(){coming.classList.remove('is-visible');var url=new URL(location.href);url.searchParams.delete('model');history.pushState({},'',url);document.getElementById('vivo-title').scrollIntoView({behavior:'smooth',block:'start'})});

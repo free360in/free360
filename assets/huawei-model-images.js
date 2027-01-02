@@ -1,1 +1,1 @@
-window.FREE360_LOCAL_MODEL_IMAGES={"nova 8i":"/assets/model-files/huawei/nova-8i.svg","-":"/assets/model-files/huawei/model.svg",".jpg":"/assets/model-files/huawei/jpg.svg","-.jpg":"/assets/model-files/huawei/jpg.svg","-5g.jpg":"/assets/model-files/huawei/5g-jpg.svg","-new.jpg":"/assets/model-files/huawei/new-jpg.svg","-r.jpg":"/assets/model-files/huawei/r-jpg.svg","-5g-r.jpg":"/assets/model-files/huawei/5g-r-jpg.svg"};
+window.FREE360_LOCAL_MODEL_IMAGES={"nova 8i":"/assets/model-files/huawei/nova-8i.svg"};

@@ -14,7 +14,7 @@
   <link rel="stylesheet" href="/brands/oppo.css?v=4">
   <script src="/free360-system.js?v=category-direct-3" defer></script>
   <script src="/free360-menu-fix.js?v=1" defer></script>
-  <script src="/assets/oppo-model-images.js?v=local-images-13"></script>
+  <script src="/assets/oppo-model-images.js?v=dedup-1"></script>
 <script id="direct-category-navigation">document.addEventListener('click',function(e){const card=e.target.closest('button[data-model],a[data-model-card],button[data-model-card],button[class*="-model-card"]');if(!card)return;const model=(card.querySelector('strong,h3')?.textContent||card.dataset.modelCard||card.dataset.model||'').trim();if(!model)return;e.preventDefault();e.stopImmediatePropagation();const q=new URLSearchParams({source:"oppo",brand:"Oppo",model});const img=card.querySelector('img:not([hidden])');if(img){try{const u=new URL(img.currentSrc||img.getAttribute('src')||'',location.href);if(u.origin===location.origin&&u.pathname.startsWith('/assets/'))q.set('image',u.pathname+u.search);}catch(e){}}location.href='/brands/model-category.html?'+q.toString();},true);</script>
 </head>
 <body class="free360-bold-theme oppo-model-page oppo-model-page">
@@ -155,7 +155,6 @@
     /* Oppo model image registry: GSMArena sources, locked for layout-only updates. */
     function modelName(model){ return model; }
     function fallbackVisual(){ return '<div class="phone-back"><span class="phone-camera"><i class="phone-camera-dot"></i></span><span class="phone-brand-mark">oppo</span></div>'; }
-    function imageSlug(model){ return model.toLowerCase().replace(/^oppo\s+/,'').replace(/\//g,' ').replace(/\+/g,' plus').replace(/\s+5g/g,'-5g').replace(/\s+lte/g,'').replace(/\s+/g,'-'); }
     function imageCandidates(model){var key=model.toLowerCase().trim();var first=window.FREE360_LOCAL_MODEL_IMAGES && window.FREE360_LOCAL_MODEL_IMAGES[key];return first?[first]:[];}
     function phoneVisual(model){
       var candidates=imageCandidates(model), src=candidates[0];

@@ -14,7 +14,7 @@
   <link rel="stylesheet" href="/brands/xiaomi.css?v=1">
   <script src="/free360-system.js?v=category-direct-3" defer></script>
   <script src="/free360-menu-fix.js?v=1" defer></script>
-  <script src="/assets/xiaomi-model-images.js?v=local-images-3"></script>
+  <script src="/assets/xiaomi-model-images.js?v=dedup-1"></script>
 <script id="direct-category-navigation">document.addEventListener('click',function(e){const card=e.target.closest('button[data-model],a[data-model-card],button[data-model-card],button[class*="-model-card"]');if(!card)return;const model=(card.querySelector('strong,h3')?.textContent||card.dataset.modelCard||card.dataset.model||'').trim();if(!model)return;e.preventDefault();e.stopImmediatePropagation();const q=new URLSearchParams({source:"xiaomi",brand:"Xiaomi",model});const img=card.querySelector('img:not([hidden])');if(img){try{const u=new URL(img.currentSrc||img.getAttribute('src')||'',location.href);if(u.origin===location.origin&&u.pathname.startsWith('/assets/'))q.set('image',u.pathname+u.search);}catch(e){}}location.href='/brands/model-category.html?'+q.toString();},true);</script>
 </head>
 <body class="free360-bold-theme xiaomi-model-page">
@@ -47,7 +47,6 @@
       'Mi 10','Mi 10 Pro','Mi 10 Ultra','Mi 10T','Mi 10T Pro','Mi 10i 5G','Mi 11i','Mi 11 Lite','Mi 11 Lite 5G','Mi 11 Pro','Mi 11 Ultra','Mi 11X / Mi 11X Pro','Xiaomi 12','Xiaomi 12 Pro'
     ];
     var grid=document.getElementById('modelGrid'), search=document.getElementById('xiaomiSearch');
-    function slug(value){ return value.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,''); }
     function imageCandidates(model){var key=model.toLowerCase().trim(),map=window.FREE360_LOCAL_MODEL_IMAGES||{},first=map[key]||map['__default'];if(!first){var hit=Object.keys(map).find(function(k){return k.endsWith(key)||key.endsWith(k);});first=hit?map[hit]:'';}return first?[first]:[];}
     function card(model){
       var button=document.createElement('button'); button.type='button'; button.className='xiaomi-model-card'; button.dataset.model=model.toLowerCase();

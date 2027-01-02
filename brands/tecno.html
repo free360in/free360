@@ -14,7 +14,7 @@
   <link rel="stylesheet" href="/brands/samsung.css?v=32">
   <script src="/free360-system.js?v=category-direct-3" defer></script>
   <script src="/free360-menu-fix.js?v=1" defer></script>
-  <script src="/assets/tecno-model-images.js?v=local-images-1"></script>
+  <script src="/assets/tecno-model-images.js?v=dedup-1"></script>
 <script id="direct-category-navigation">document.addEventListener('click',function(e){const card=e.target.closest('button[data-model],a[data-model-card],button[data-model-card],button[class*="-model-card"]');if(!card)return;const model=(card.querySelector('strong,h3')?.textContent||card.dataset.modelCard||card.dataset.model||'').trim();if(!model)return;e.preventDefault();e.stopImmediatePropagation();const q=new URLSearchParams({source:"tecno",brand:"Tecno",model});const img=card.querySelector('img:not([hidden])');if(img){try{const u=new URL(img.currentSrc||img.getAttribute('src')||'',location.href);if(u.origin===location.origin&&u.pathname.startsWith('/assets/'))q.set('image',u.pathname+u.search);}catch(e){}}location.href='/brands/model-category.html?'+q.toString();},true);</script>
 </head>
 <body class="free360-bold-theme samsung-model-page">
@@ -45,7 +45,6 @@
 (function(){'use strict';
 var brand="Tecno",brandKey="tecno",series={"Camon Series":["Camon 17","Camon 17 Pro","Camon 19","Camon 19 Pro 5G","Camon 20","Camon 20 Pro 5G","Camon 20 Premier 5G","Camon 30 5G","Camon 30 Premier 5G","Camon 40","Camon 40 Pro 5G"],"Spark Series":["Spark 7","Spark 7T","Spark 8","Spark 8T","Spark 8C","Spark 9","Spark 9T","Spark 10","Spark 10C","Spark 10 Pro","Spark 10 5G","Spark Go 2023","Spark 20","Spark 20C","Spark 20 Pro","Spark 20 Pro 5G","Spark Go 1","Spark 30","Spark 30C","Spark 30 Pro","Spark 30 5G","Spark Go 2"],"Pova Series":["Pova 2","Pova Neo","Pova 3","Pova 4","Pova 4 Pro","Pova Neo 3","Pova 5","Pova 5 Pro 5G","Pova 6 Pro 5G","Pova 6 Neo","Pova 7","Pova 7 Pro 5G"],"Phantom Series":["Phantom X","Phantom V Fold","Phantom V Flip"]};
 var sections=document.getElementById('modelSections'),nav=document.getElementById('seriesNav'),search=document.getElementById('samsungSearch'),coming=document.getElementById('comingSoon'),comingTitle=document.getElementById('comingTitle');
-function slug(model){return model.toLowerCase().replace(/[+]/g,'-plus').replace(/[()]/g,'').replace(/[\\/]/g,'-').replace(/\s+/g,'-');}
 function candidates(model){var key=model.toLowerCase();var first=window.FREE360_LOCAL_MODEL_IMAGES[key];return first?[first]:[];}
     function fallback(){return '<div class="phone-back pixel-fallback"><span class="phone-camera"><i class="phone-camera-dot"></i></span><span class="phone-brand-mark">'+brand.toUpperCase()+'</span></div>';}
 function visual(model){var list=candidates(model),src=list[0];return '<div class="phone-back-stage"><img class="samsung-model-image" data-candidates="'+encodeURIComponent(JSON.stringify(list))+'" src="'+src+'" alt="Image of '+brand+' '+model+' from GSMArena" loading="lazy" decoding="async"><div class="phone-back-fallback" aria-hidden="true">'+fallback()+'</div></div>';}

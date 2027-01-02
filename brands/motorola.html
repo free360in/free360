@@ -97,14 +97,13 @@
     /* LOCKED IMAGE SYSTEM: keep model image mappings isolated from layout changes. */
     /* GSMArena uses model-number-specific filenames for these cards. */
     /* Motorola model image registry: GSMArena sources, locked for layout-only updates. */
-    /* Motorola model image registry: GSMArena sources, locked for layout-only updates. */
     
     function modelName(model){ return model; }
     function fallbackVisual(){ return '<div class="phone-back"><span class="phone-camera"><i class="phone-camera-dot"></i></span><span class="phone-brand-mark">motorola</span></div>'; }
-    function imageSlug(model){ return model.toLowerCase().replace(/^motorola\s+/,'').replace(/\//g,' ').replace(/\+/g,' plus').replace(/\s+5g/g,'-5g').replace(/\s+lte/g,'').replace(/\s+/g,'-'); }
     function imageCandidates(model){var key=model.toLowerCase().trim();var first=window.FREE360_LOCAL_MODEL_IMAGES && window.FREE360_LOCAL_MODEL_IMAGES[key];return first?[first]:[];}
     function phoneVisual(model){
       var candidates=imageCandidates(model), src=candidates[0];
+      if(!src) return '<div class="phone-back-stage"><div class="phone-back-fallback" aria-hidden="true">'+fallbackVisual()+'</div></div>';
       return '<div class="phone-back-stage"><img data-image-lock="true" class="motorola-model-image" data-candidates="'+encodeURIComponent(JSON.stringify(candidates))+'" src="'+src+'" alt="Image of '+modelName(model)+' from GSMArena" loading="lazy"><div class="phone-back-fallback" aria-hidden="true">'+fallbackVisual()+'</div></div>';
     }
     function card(seriesName, model){
@@ -112,8 +111,8 @@
       button.innerHTML=phoneVisual(model)+'<strong>'+modelName(model)+'</strong><small>Cases &amp; accessories</small><span class="model-action">View options</span>';
       var image=button.querySelector('.motorola-model-image');
       var fallback=button.querySelector('.phone-back-fallback');
-      fallback.hidden=true;
-      image.addEventListener('error',function(){
+      fallback.hidden=!!image;
+      if(image) image.addEventListener('error',function(){
         var candidates=JSON.parse(decodeURIComponent(image.dataset.candidates||'[]'));
         candidates.shift();
         if(candidates.length){image.dataset.candidates=encodeURIComponent(JSON.stringify(candidates));image.src=candidates[0];}
