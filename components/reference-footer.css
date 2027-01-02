@@ -1415,3 +1415,33 @@
   .f360r .f360r-market-heading{width:100%;justify-content:center;text-align:center}
   .f360r .f360r-market-tile,.f360r .f360r-business-address-text{overflow-wrap:break-word}
 }
+
+/* Compact shared footer, all devices */
+body footer.f360r[data-free360-shared-footer] .f360r-shell{max-width:1200px!important;padding:16px 12px!important;gap:10px!important}
+body footer.f360r[data-free360-shared-footer] .f360r-offer,body footer.f360r[data-free360-shared-footer] .f360r-market{margin:0!important;padding:12px!important;min-height:0!important;border:1px solid #3c4554!important;border-radius:10px!important;box-shadow:none!important}
+body footer.f360r[data-free360-shared-footer] .f360r-offer{display:grid!important;grid-template-columns:44px 1fr!important;gap:10px!important;order:1!important}
+body footer.f360r[data-free360-shared-footer] .f360r-gift{font-size:34px!important}
+body footer.f360r[data-free360-shared-footer] .f360r-vrule{display:none!important}
+body footer.f360r[data-free360-shared-footer] .f360r-offer-copy h2,body footer.f360r[data-free360-shared-footer] .f360r-market-heading{font-size:18px!important;line-height:1.3!important;white-space:normal!important}
+body footer.f360r[data-free360-shared-footer] .f360r-offer-copy p,body footer.f360r[data-free360-shared-footer] .f360r-market-info p{font-size:12px!important;line-height:1.4!important;margin:4px 0 0!important;white-space:normal!important}
+body footer.f360r[data-free360-shared-footer] .f360r-market{order:2!important}
+body footer.f360r[data-free360-shared-footer] .f360r-market-main{display:flex!important;flex-direction:column!important;gap:10px!important}
+body footer.f360r[data-free360-shared-footer] .f360r-market-main>.f360r-store-icon{display:none!important}
+body footer.f360r[data-free360-shared-footer] .f360r-market-heading{border:0!important;padding:0!important;gap:5px!important}
+body footer.f360r[data-free360-shared-footer] .f360r-market-tiles{width:100%!important;gap:6px!important;grid-template-columns:repeat(3,minmax(0,1fr))!important}
+body footer.f360r[data-free360-shared-footer] .f360r-market-tile{min-height:78px!important;padding:8px 4px!important;border-radius:8px!important;gap:4px!important;box-shadow:none!important;overflow-wrap:anywhere!important}
+body footer.f360r[data-free360-shared-footer] .f360r-market-logo,body footer.f360r[data-free360-shared-footer] .f360r-business-logo,body footer.f360r[data-free360-shared-footer] .f360r-trademark-symbol{width:30px!important;height:30px!important;min-width:0!important;flex:0 0 auto!important}
+body footer.f360r[data-free360-shared-footer] .f360r-store-caption,body footer.f360r[data-free360-shared-footer] .f360r-business-title,body footer.f360r[data-free360-shared-footer] .f360r-business-address-text{font-size:11px!important;line-height:1.3!important}
+body footer.f360r[data-free360-shared-footer] .f360r-business-subtitle,body footer.f360r[data-free360-shared-footer] .f360r-trademark-subtitle{font-size:10px!important;line-height:1.3!important}
+body footer.f360r[data-free360-shared-footer] .f360r-columns{order:3!important;padding:0!important;gap:10px!important}
+body footer.f360r[data-free360-shared-footer] .f360r-group summary,body footer.f360r[data-free360-shared-footer] .f360r-connect>h3{font-size:15px!important;line-height:1.4!important;margin:0!important;padding:10px 0!important}
+body footer.f360r[data-free360-shared-footer] .f360r-links a{font-size:13px!important}
+body footer.f360r[data-free360-shared-footer] .f360r-connect{padding:6px 0!important;flex-wrap:wrap!important}
+body footer.f360r[data-free360-shared-footer] .f360r-social-icon{width:32px!important;height:32px!important;border-radius:7px!important}
+body footer.f360r[data-free360-shared-footer] .f360r-trust{order:7!important;padding:10px 4px!important;margin:0!important;grid-template-columns:repeat(4,minmax(0,1fr))!important}
+body footer.f360r[data-free360-shared-footer] .f360r-trust-item{padding:4px!important;gap:5px!important;flex-direction:column!important;text-align:center!important}
+body footer.f360r[data-free360-shared-footer] .f360r-trust-item svg{width:24px!important;height:24px!important;flex:0 0 24px!important}
+body footer.f360r[data-free360-shared-footer] .f360r-trust-item strong{font-size:11px!important;line-height:1.3!important}
+body footer.f360r[data-free360-shared-footer] .f360r-trust-item span{font-size:10px!important;line-height:1.3!important}
+body footer.f360r[data-free360-shared-footer] .f360r-legal{order:8!important;padding:8px 0!important;font-size:11px!important;flex-wrap:wrap!important}
+@media(max-width:699px){body footer.f360r[data-free360-shared-footer] .f360r-columns{display:contents!important}body footer.f360r[data-free360-shared-footer] .f360r-group{order:4!important}body footer.f360r[data-free360-shared-footer] .f360r-connect{order:6!important}}
