@@ -61,6 +61,22 @@ body.free360-bold-theme .f360-showcase-card .f360-showcase-title{display:-webkit
 .f360-showcase-terms a{color:inherit;text-decoration:underline}
 @media(max-width:680px){.f360-showcase-grid{gap:8px}.f360-showcase-card{border-radius:16px!important}.f360-showcase-media{aspect-ratio:.78}.f360-showcase-body{gap:7px}.f360-showcase-terms{font-size:9px}}
 @media(max-width:350px){.f360-showcase-model{font-size:7px}.f360-showcase-body{gap:5px}.f360-showcase-trust{gap:3px}}
+/* Shared category trust strip: single row, existing heading height. */
+.vivo-v29-active-category.f360-category-heading{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,52%);align-items:center;gap:6px;box-sizing:border-box;height:46px;padding:3px 12px!important}
+.vivo-v29-active-category.f360-category-heading h2{min-width:0;font-family:inherit!important;font-size:clamp(12px,1.65vw,18px)!important;font-weight:600!important;line-height:1.12!important;color:#17233f!important;letter-spacing:-.025em!important}
+.f360-category-name,.f360-category-type{display:block}
+.f360-category-trust{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-items:center;gap:3px;min-width:0}
+.f360-category-trust a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-width:0;text-align:center;text-decoration:none!important;color:#17233f!important;font-family:inherit;font-size:10px;font-weight:600;line-height:1.05}
+.f360-category-trust svg{display:block;width:19px;height:19px;flex:none;fill:none;stroke:var(--trust-color);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.f360-category-trust a:focus-visible{outline:2px solid #ff6245;outline-offset:1px;border-radius:3px}
+.f360-showcase-card .f360-showcase-trust{display:none!important}
+@media(max-width:680px){
+ .vivo-v29-active-category.f360-category-heading{height:37.2px;padding:2px 7px!important;grid-template-columns:minmax(0,1fr) minmax(0,63%);gap:3px}
+ .vivo-v29-active-category.f360-category-heading h2{font-size:clamp(10px,3.5vw,14px)!important;line-height:1.12!important}
+ .f360-category-trust{gap:2px}
+ .f360-category-trust a{font-size:clamp(7px,2.15vw,9px);line-height:1.03}
+ .f360-category-trust svg{width:14px;height:14px}
+}
 </style>
 </head>
 <body class="free360-bold-theme vivo-v29-page">
@@ -76,7 +92,15 @@ body.free360-bold-theme .f360-showcase-card .f360-showcase-title{display:-webkit
           <p>Shop compatible cases, tempered glass and accessories for Vivo V29.</p>
         </div>
       </div><nav class="vivo-v29-category-nav" aria-label="Vivo V29 product categories"><button type="button" class="is-active" data-vivo-category="cases">Cases &amp; Covers</button><button type="button" data-vivo-category="glass">Screen Protectors</button><button type="button" data-vivo-category="accessories">More Accessories for Vivo V29</button></nav></section>
-    <div class="vivo-v29-active-category" aria-live="polite"><h2 id="vivo-v29-active-title">Cases &amp; Covers for Vivo V29</h2></div>
+    <div class="vivo-v29-active-category f360-category-heading">
+      <h2 id="vivo-v29-active-title" aria-live="polite"><span class="f360-category-name">Vivo V29</span><span class="f360-category-type">Cases &amp; Covers</span></h2>
+      <div class="f360-category-trust" aria-label="Shopping benefits">
+        <a href="/shipping-policy.html" style="--trust-color:#168a36" aria-label="Free shipping — delivery terms"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h11v13H5M16 9h4l3 4v5h-7M1 8h7M1 12h5M1 16h3"/><circle cx="8" cy="19" r="2" fill="#fff"/><circle cx="19" cy="19" r="2" fill="#fff"/></svg><span>Free<br>Shipping</span></a>
+        <a href="/shipping-policy.html" style="--trust-color:#e21c37" aria-label="COD available — ₹29 confirmation fee, see terms"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><circle cx="12" cy="12" r="3"/><path d="M5 9h1M18 15h1"/></svg><span>COD<br>Available</span></a>
+        <a href="/refund-policy.html" style="--trust-color:#0868df" aria-label="Easy returns — eligible requests within 3 days"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 3-6 6 6 6M3 9h11a6 6 0 1 1 0 12h-4"/></svg><span>Easy<br>Returns*</span></a>
+        <a href="/shipping-policy.html" style="--trust-color:#e96a18" aria-label="Secure payment — payment terms"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 3 6v6c0 5 5 9 9 10 4-1 9-5 9-10V6z"/><rect x="9" y="11" width="6" height="5" rx="1"/><path d="M10 11V9a2 2 0 0 1 4 0v2"/></svg><span>Secure<br>Payment</span></a>
+      </div>
+    </div>
     <section class="vivo-v29-section vivo-v29-category-content" data-vivo-content="cases" id="v29-cases" aria-labelledby="vivo-v29-active-title">
       <div class="f360-showcase-grid">
         <a class="f360-showcase-card" href="/products/vivo-v29-mobile-case.html" aria-label="Open Vivo V29 Mobile Case, Anti-Yellow Transparent Protective Case">
@@ -91,7 +115,6 @@ body.free360-bold-theme .f360-showcase-card .f360-showcase-title{display:-webkit
               <div class="f360-showcase-prices"><span class="f360-showcase-price">₹169</span><s class="f360-showcase-mrp">₹499</s></div>
             </div>
             <div class="f360-showcase-payments" aria-label="Visa, Mastercard, UPI, RuPay"><span class="f360-pay-visa">VISA</span><span class="f360-pay-mc" role="img" aria-label="Mastercard"></span><span class="f360-pay-upi">UPI</span><span class="f360-pay-rupay">RuPay</span></div>
-            <div class="f360-showcase-trust"><span class="f360-showcase-pill f360-showcase-cod"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h11v12H3zM14 9h4l3 4v4h-7"/><circle cx="7" cy="18" r="2" fill="#fff0ed"/><circle cx="18" cy="18" r="2" fill="#fff0ed"/></svg><span>COD<br>Available</span></span><span class="f360-showcase-pill f360-showcase-returns"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5-6 5 6 5M3 10h12a6 6 0 0 1 0 12h-5" transform="translate(0 -2)"/></svg><span>Easy<br>Returns</span></span></div>
           </div>
         </a>
         <a class="f360-showcase-card" href="/products/vivo-v29-elegant-case.html" aria-label="Open Vivo V29 Mobile Case, Elegant Look Protective Cover">
@@ -106,15 +129,14 @@ body.free360-bold-theme .f360-showcase-card .f360-showcase-title{display:-webkit
               <div class="f360-showcase-prices"><span class="f360-showcase-price">₹149</span><s class="f360-showcase-mrp">₹499</s></div>
             </div>
             <div class="f360-showcase-payments" aria-label="Visa, Mastercard, UPI, RuPay"><span class="f360-pay-visa">VISA</span><span class="f360-pay-mc" role="img" aria-label="Mastercard"></span><span class="f360-pay-upi">UPI</span><span class="f360-pay-rupay">RuPay</span></div>
-            <div class="f360-showcase-trust"><span class="f360-showcase-pill f360-showcase-cod"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h11v12H3zM14 9h4l3 4v4h-7"/><circle cx="7" cy="18" r="2" fill="#fff0ed"/><circle cx="18" cy="18" r="2" fill="#fff0ed"/></svg><span>COD<br>Available</span></span><span class="f360-showcase-pill f360-showcase-returns"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5-6 5 6 5M3 10h12a6 6 0 0 1 0 12h-5" transform="translate(0 -2)"/></svg><span>Easy<br>Returns</span></span></div>
           </div>
         </a>
       </div>
-      <p class="f360-showcase-terms">COD: ₹29 confirmation fee. <a href="/refund-policy.html">Eligible return/replacement requests within 3 days</a>. <a href="/shipping-policy.html">Payment &amp; delivery terms</a>.</p>
     </section>
     <section class="vivo-v29-section vivo-v29-simple-section vivo-v29-category-content vivo-v29-product-grid" data-vivo-content="glass" id="v29-glass" aria-labelledby="v29-glass-title"><div class="vivo-v29-accessory-placeholder">Screen protectors for Vivo V29 will appear here.</div></section>    <section class="vivo-v29-accessory-cta vivo-v29-category-content" data-vivo-content="accessories" id="v29-accessories" aria-labelledby="v29-accessories-title"><div><span class="vivo-v29-product-type">MORE FOR YOUR MODEL</span><h2 id="v29-accessories-title">More Accessories for Vivo V29</h2><p>Tempered glass and other compatible accessories can be listed here later.</p></div><a href="#v29-accessories-list">Explore accessories</a></section>
     <div id="v29-accessories-list" class="vivo-v29-product-grid vivo-v29-category-content" data-vivo-content="accessories" hidden><div class="vivo-v29-accessory-placeholder">Tempered glass and other Vivo V29 accessories will appear here.</div></div>
+      <p class="f360-showcase-terms">COD: ₹29 confirmation fee. <a href="/refund-policy.html">Eligible return/replacement requests within 3 days</a>. <a href="/shipping-policy.html">Payment &amp; delivery terms</a>.</p>
   </main>
-  <script>(function(){var labels={cases:'Vivo V29 Cases & Covers',glass:'Screen Protectors for Vivo V29',accessories:'More Accessories for Vivo V29'};var title=document.getElementById('vivo-v29-active-title');var buttons=document.querySelectorAll('[data-vivo-category]');var sections=document.querySelectorAll('[data-vivo-content]');function selectCategory(key){buttons.forEach(function(button){button.classList.toggle('is-active',button.getAttribute('data-vivo-category')===key);});sections.forEach(function(section){section.hidden=section.getAttribute('data-vivo-content')!==key;});if(title)title.textContent=labels[key]||labels.cases;}buttons.forEach(function(button){button.addEventListener('click',function(){selectCategory(button.getAttribute('data-vivo-category'));});});selectCategory('cases');document.querySelectorAll('[data-product-preview]').forEach(function(button){button.addEventListener('click',function(){var card=button.closest('.vivo-v29-product-card');if(card)card.classList.add('is-previewing');button.textContent='Product detail template ready';});});})();</script>
+  <script>(function(){var labels={cases:'Cases & Covers',glass:'Screen Protectors',accessories:'More Accessories'};var title=document.querySelector('#vivo-v29-active-title .f360-category-type');var buttons=document.querySelectorAll('[data-vivo-category]');var sections=document.querySelectorAll('[data-vivo-content]');function selectCategory(key){buttons.forEach(function(button){button.classList.toggle('is-active',button.getAttribute('data-vivo-category')===key);});sections.forEach(function(section){section.hidden=section.getAttribute('data-vivo-content')!==key;});if(title)title.textContent=labels[key]||labels.cases;}buttons.forEach(function(button){button.addEventListener('click',function(){selectCategory(button.getAttribute('data-vivo-category'));});});selectCategory('cases');document.querySelectorAll('[data-product-preview]').forEach(function(button){button.addEventListener('click',function(){var card=button.closest('.vivo-v29-product-card');if(card)card.classList.add('is-previewing');button.textContent='Product detail template ready';});});})();</script>
 </body>
 </html>
