@@ -325,3 +325,40 @@ body.vivo-v29-page{background:#f7f8fb;color:#17233f}
     transform:scale(1.18)!important;
   }
 }
+
+
+/* Approved default category card commerce details */
+.vivo-v29-product-card{position:relative}
+.vivo-v29-discount-badge{position:absolute;z-index:2;top:12px;left:12px;width:58px;height:58px;display:grid;place-items:center;border-radius:50%;background:#e92335;color:#fff;text-align:center;font:800 .72rem/1.05 system-ui,sans-serif;box-shadow:0 4px 10px rgba(233,35,53,.22)}
+.vivo-v29-product-card .vivo-v29-product-body{gap:0}
+.vivo-v29-product-card .vivo-v29-product-body h3{max-height:3.45em;overflow:hidden;font-weight:650!important}
+.vivo-v29-material-box{margin:5px 0 8px;padding:9px 10px;border:1px solid #ffd2b6;border-left:3px solid #ff6245;border-radius:12px;background:linear-gradient(135deg,#fff8f1,#fffdfb)}
+.vivo-v29-material-box p{margin:0!important;min-height:0!important;max-height:3.1em;overflow:hidden;color:#4e5664!important;font-size:.77rem!important;line-height:1.45!important}
+.vivo-v29-material-box b{color:#d94e3b}
+.vivo-v29-category-content[data-vivo-content="cases"] .vivo-v29-product-meta{margin-top:2px!important;min-height:38px!important;align-items:center!important}
+.vivo-v29-product-meta>span{color:#344d7b!important;font-weight:650!important;white-space:nowrap!important}
+.vivo-v29-product-meta>strong{display:flex;align-items:center;gap:6px!important;font-size:.82rem!important}
+.vivo-v29-product-meta>strong em{font-style:normal;color:#168b46!important;font-size:1.12rem!important;font-weight:900!important}
+.vivo-v29-product-meta>strong s{color:#dc2535!important;font-size:.76rem!important;text-decoration-thickness:2px!important}
+.vivo-v29-rating{min-height:20px;margin:0 0 7px;display:flex;align-items:center;color:#758197;font-size:.66rem;font-weight:700}
+.vivo-v29-rating span{padding:3px 7px;border-radius:999px;background:#fff7dc;color:#ad7a00}
+.vivo-v29-payment-row{display:flex;align-items:center;justify-content:center;gap:7px;min-height:28px;margin:0 0 8px;padding:5px 7px;border-radius:10px;background:#eaf9e9;color:#176d39;font-size:.59rem;font-weight:900;letter-spacing:.01em;white-space:nowrap}
+.vivo-v29-payment-row span:first-child{color:#174cc2;font-size:.64rem}.vivo-v29-payment-row i{font-style:normal;color:#ef3a2f;letter-spacing:-4px;font-size:.7rem}.vivo-v29-payment-row span:nth-last-child(1){color:#1b56a6}
+.vivo-v29-card-trust{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:0}
+.vivo-v29-card-trust span{display:flex;align-items:center;justify-content:center;min-height:34px;padding:6px 4px;border-radius:9px;text-align:center;font-size:.63rem;font-weight:850;line-height:1.1}
+.vivo-v29-cod{border:1px solid #ff3950;background:#fff1f2;color:#d9283d}.vivo-v29-returns{border:1px solid #2785ff;background:#eff6ff;color:#1268d2}
+@media(max-width:680px){
+  .vivo-v29-discount-badge{top:9px;left:9px;width:46px;height:46px;font-size:.58rem}
+  .vivo-v29-product-card .vivo-v29-product-body h3{max-height:3.6em;font-size:.78rem!important;font-weight:650!important}
+  .vivo-v29-material-box{margin:4px 0 6px;padding:7px 8px;border-radius:10px}
+  .vivo-v29-material-box p{font-size:.63rem!important;line-height:1.4!important}
+  .vivo-v29-product-meta{min-height:36px!important}
+  .vivo-v29-product-meta>span{font-size:.58rem!important}
+  .vivo-v29-product-meta>strong{font-size:.68rem!important;gap:4px!important}
+  .vivo-v29-product-meta>strong em{font-size:.98rem!important}
+  .vivo-v29-product-meta>strong s{font-size:.62rem!important}
+  .vivo-v29-rating{font-size:.56rem;min-height:18px;margin-bottom:5px}
+  .vivo-v29-payment-row{gap:4px;min-height:24px;margin-bottom:6px;padding:4px;font-size:.47rem}
+  .vivo-v29-payment-row span:first-child{font-size:.52rem}.vivo-v29-payment-row i{font-size:.55rem}
+  .vivo-v29-card-trust{gap:4px}.vivo-v29-card-trust span{min-height:30px;padding:5px 2px;font-size:.52rem;border-radius:8px}
+}
