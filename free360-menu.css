@@ -611,3 +611,19 @@ html body:is(.home-page,.free360-shared-page,.free360-menu-page) #drawer.drawer 
 html body:is(.home-page,.free360-shared-page,.free360-menu-page) #drawer.drawer nav .free360-mobile-policy-links{padding:3px 8px!important}
 html body:is(.home-page,.free360-shared-page,.free360-menu-page) #drawer.drawer nav .free360-mobile-policy-links a{font-size:14px!important}
 html body:is(.home-page,.free360-shared-page,.free360-menu-page) #drawer.drawer nav .free360-mobile-policy-menu{margin:0!important;padding:0!important}
+
+/* Compact white shared header, retaining existing navigation behavior. */
+html body:is(.home-page,.free360-shared-page,.free360-menu-page) .site-header{background:#fff!important;border-bottom:1px solid #eee8e2!important;box-shadow:none!important}
+html body:is(.home-page,.free360-shared-page,.free360-menu-page) .site-header .nav-wrap{min-height:64px!important;padding-block:6px!important;align-items:center!important}
+html body:is(.home-page,.free360-shared-page,.free360-menu-page) .site-header .brand-wordmark{font-size:clamp(20px,4.8vw,28px)!important;line-height:1.05!important;color:#d9432a!important}
+html body:is(.home-page,.free360-shared-page,.free360-menu-page) .site-header .brand-tagline{font-size:clamp(9px,2.3vw,12px)!important;line-height:1.2!important;white-space:normal!important;color:#b64a36!important}
+html body:is(.home-page,.free360-shared-page,.free360-menu-page) .site-header .nav-actions .icon-btn{border:0!important;background:transparent!important;box-shadow:none!important;display:grid!important;place-items:center!important}
+html body:is(.home-page,.free360-shared-page,.free360-menu-page) .site-header .nav-actions .icon-btn svg{width:21px!important;height:21px!important}
+@media(max-width:900px){
+html body:is(.home-page,.free360-shared-page,.free360-menu-page) .site-header .shell{box-sizing:border-box!important;width:100%!important;max-width:100%!important;padding-inline:10px!important}
+html body:is(.home-page,.free360-shared-page,.free360-menu-page) .site-header .nav-wrap{min-height:58px!important;gap:6px!important}
+html body:is(.home-page,.free360-shared-page,.free360-menu-page) .site-header .nav-actions{gap:2px!important}
+}
+html body:is(.home-page,.free360-shared-page,.free360-menu-page) #drawer.drawer{background:#fff!important}
+html body:is(.home-page,.free360-shared-page,.free360-menu-page) #drawer.drawer nav>a{border-bottom:1px solid #f1ede8!important}
+html body:is(.home-page,.free360-shared-page,.free360-menu-page) #drawer.drawer nav .free360-mobile-policy-menu>summary{border-bottom:1px solid #f1ede8!important}
