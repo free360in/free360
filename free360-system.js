@@ -418,7 +418,7 @@ var scripts=[];
         });
       }
       scripts.push(loadScriptOnce('/profile-menu.js?v=global-5').catch(function(error){ console.warn('[FREE360 profile]', error); }));
-      scripts.push(loadScriptOnce('/category-search.js?v=global-2').catch(function(error){ console.warn('[FREE360 search]', error); }));
+      scripts.push(loadScriptOnce('/category-search.js?v=brand-scope-4').catch(function(error){ console.warn('[FREE360 search]', error); }));
       scripts.push(loadScriptOnce('/brand-case-flow.js?v=cases-flow-3').catch(function(error){ console.warn('[FREE360 brands]', error); }));
       scripts.push(loadScriptOnce('/website-chat.js?v=chat-1').catch(function(error){ console.warn('[FREE360 chat]', error); }));
       return Promise.all(scripts).then(function(result){
