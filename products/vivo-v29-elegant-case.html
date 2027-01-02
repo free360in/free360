@@ -15,6 +15,7 @@
 </head>
 <body>
   <header class="top"><div><div class="logo">FREE360</div><span class="tag">A complimentary skin on every order</span></div><nav class="nav"><span>Shop by Brand</span><span>Track Order</span><span>🛒 Cart</span></nav></header>
+<style>.f360-launch-announcement{box-sizing:border-box;display:flex!important;justify-content:center;align-items:center;gap:6px;min-height:40px;padding:3px 8px;background:#141b2b;color:#fff!important;font:600 13px/1.2 system-ui,sans-serif;text-align:center;flex-wrap:wrap}.f360-launch-announcement strong{color:#ffdb68!important;font-size:1.05em;white-space:nowrap}.f360-launch-announcement span{white-space:nowrap}.f360-launch-announcement a{color:#fff!important;text-decoration:none!important}.f360-launch-announcement a:focus-visible{outline:2px solid #ffdb68;outline-offset:2px}@media(max-width:1000px){.f360-launch-announcement{min-height:36px;font-size:12px}}@media(max-width:680px){.f360-launch-announcement{min-height:32px;font-size:clamp(9px,2.9vw,12px);gap:4px}}</style><div class="f360-launch-announcement" aria-label="Website launch offer"><strong>SHOP BINDASS!</strong><span>EXTRA <strong>20% OFF</strong> on ₹1,000+</span><a href="/cart.html" aria-label="View offer in your cart">›</a></div>
   <main class="wrap">
     <div class="crumb">Home / Vivo / Vivo V29 / Mobile Cases</div>
     <section class="layout">
@@ -24,5 +25,21 @@
     <section class="panel section"><h2>Product highlights</h2><div class="highlights"><div class="highlight"><b>Elegant Look Design</b><span>Premium finish designed for an elegant everyday look.</span></div><div class="highlight"><b>Unbreakable TPU Material</b><span>Flexible, durable TPU protection for everyday use.</span></div><div class="highlight"><b>Raised Camera Protection</b><span>Raised camera edges help protect the lenses.</span></div><div class="highlight"><b>Shock-Resistant Protection</b><span>Designed to help absorb everyday bumps and drops.</span></div></div></section>
     <section class="panel section"><h2>Product details</h2><div class="specs"><div class="spec"><b>Product name</b><span>Vivo V29 Mobile Case, Elegant Look Protective Cover</span></div><div class="spec"><b>Compatible models</b><span>Vivo V29 / Vivo V29 Pro</span></div><div class="spec"><b>Back material</b><span>Unbreakable TPU</span></div><div class="spec"><b>Side material</b><span>TPU</span></div><div class="spec"><b>Colour</b><span>Black with gold trim</span></div><div class="spec"><b>In the box</b><span>1 mobile case</span></div></div></section>
   </main>
-</body>
+<script>
+(function(){
+  const name="Vivo V29 Mobile Case, Elegant Look Protective Cover", price=149, key="free360_cart";
+  function add(buy) {
+    try {
+      const stored=JSON.parse(localStorage.getItem(key)||"[]");
+      const items=Array.isArray(stored)?stored:[];
+      const item=items.find(x=>x && x.name===name);
+      if(item){item.qty=Math.min(5,Math.max(1,Number(item.qty)||1)+1);item.price=price;}else items.push({name,price,qty:1});
+      localStorage.setItem(key,JSON.stringify(items));
+      location.href=buy?"/cart.html?checkout=1":"/cart.html";
+    }catch(e){alert("Could not add the product to cart. Please try again.");}
+  }
+  document.querySelector(".actions .cart")?.addEventListener("click",()=>add(false));
+  document.querySelector(".actions .buy")?.addEventListener("click",()=>add(true));
+})();
+</script></body>
 </html>

@@ -22,10 +22,13 @@ export function priceForDelivery(subtotalPaise, customer, deliveryMode = "standa
   if (!bengaluru && deliveryMode !== "standard") {
     throw new Error("Pickup and instant delivery require eligible Bengaluru address");
   }
-  const discountPercent = !bengaluru ? 0 : deliveryMode === "pickup" ? 20 : 7;
+  const localDiscountPercent = !bengaluru ? 0 : deliveryMode === "pickup" ? 20 : 7;
+  const launchDiscountPercent = subtotalPaise >= 100000 ? 20 : 0;
+  // Use the better offer; never stack launch and local discounts.
+  const discountPercent = Math.max(localDiscountPercent, launchDiscountPercent);
   const discountPaise = Math.round(subtotalPaise * discountPercent / 100);
   const shippingPaise = bengaluru && deliveryMode === "instant" ? 10000 : 0;
   const totalPaise = subtotalPaise - discountPaise + shippingPaise;
-  return { bengaluru, deliveryMode, discountPercent, discountPaise,
+  return { bengaluru, deliveryMode, discountPercent, discountPaise, launchDiscountPercent, localDiscountPercent,
     shippingPaise, subtotalPaise, totalPaise };
 }

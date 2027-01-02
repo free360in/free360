@@ -1816,6 +1816,20 @@ document.querySelectorAll('[data-address-field]').forEach(input => {
   });
 });
 
+function renderLaunchCheckoutEstimate() {
+  if (!checkoutForm || !checkoutButton) return;
+  let line = document.getElementById('launchCheckoutEstimate');
+  if (!line) {
+    line = document.createElement('p');
+    line.id = 'launchCheckoutEstimate';
+    line.style.cssText = 'padding:10px;border-radius:10px;background:#e9f7ee;color:#176439;font-weight:700;font-size:13px';
+    checkoutButton.before(line);
+  }
+  const subtotal = Math.round(cartSubtotal() * 100);
+  const discount = subtotal >= 100000 ? Math.round(subtotal * 20 / 100) : 0;
+  line.hidden = !discount;
+  line.textContent = 'Launch offer: −' + money(discount / 100) + ' · Estimated total ' + money((subtotal - discount) / 100) + ' (before applicable delivery charges)';
+}
 let paymentBusy = false;
 let verificationPending = false;
 
@@ -2242,6 +2256,7 @@ document.addEventListener('click', event => {
 });
 
 async function openCheckout() {
+  cart = readCart();
   let session = {};
 
   if (!cart.length || cartSubtotal() <= 0) {
@@ -2288,6 +2303,7 @@ async function openCheckout() {
   const user = session.user;
   checkoutModal.hidden = false;
   checkoutModal.setAttribute('aria-hidden', 'false');
+  renderLaunchCheckoutEstimate();
   setCheckoutFieldValue('name', user.fullName || user.name || '');
   setCheckoutFieldValue('email', user.email || '');
   setCheckoutFieldValue(

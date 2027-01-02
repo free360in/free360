@@ -31,7 +31,9 @@ const CATALOG = Object.freeze({
   "Lavender Flow Case": 49900,
   "Midnight Matte Case": 54900,
   "Ocean Wave Case": 49900,
-  "Signature 360° Skin": 0
+  "Signature 360° Skin": 0,
+  "Vivo V29 Mobile Case, Anti-Yellow Transparent Protective Case": 16900,
+  "Vivo V29 Mobile Case, Elegant Look Protective Cover": 14900
 });
 
 function json(data, status = 200, headers = {}) {

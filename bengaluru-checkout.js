@@ -41,7 +41,7 @@
     select.value = choices.some(c => c.value === prior) ? prior : 'standard';
 
     hint.textContent = eligible
-      ? 'Bengaluru offer unlocked! Pickup saves 20%; standard or instant delivery saves 7%. Instant delivery is a flat ₹100 extra per order. Store pickup address will be confirmed after ordering.'
+      ? 'Bengaluru offer unlocked! Pickup saves 20%; standard or instant delivery saves 7%. Instant delivery is a flat ₹100 extra per order. Store pickup address will be confirmed after ordering. Launch offer and local savings do not stack.'
       : 'Enter your Bengaluru city, Karnataka state and eligible PIN to unlock local discounts and store pickup. All-India standard delivery remains available.';
 
     // The original cart is the only source for displayed basket values.
@@ -55,7 +55,8 @@
 
     const subtotalPaise = Math.round(subtotalRupees * 100);
     const mode = select.value;
-    const pct = eligible ? (mode === 'pickup' ? 20 : 7) : 0;
+    const localPct = eligible ? (mode === 'pickup' ? 20 : 7) : 0;
+    const pct = Math.max(localPct, subtotalPaise >= 100000 ? 20 : 0);
     const discountPaise = Math.round(subtotalPaise * pct / 100);
     const shippingPaise = eligible && mode === 'instant' ? 10000 : 0;
     const totalPaise = subtotalPaise - discountPaise + shippingPaise;
@@ -63,7 +64,7 @@
       minimumFractionDigits: 2, maximumFractionDigits: 2
     });
     summary.textContent = 'Items: ' + rupees(subtotalPaise) +
-      ' · Local saving: −' + rupees(discountPaise) +
+      ' · Offer saving: −' + rupees(discountPaise) +
       ' · Instant fee: ' + rupees(shippingPaise) +
       ' · Estimated total: ' + rupees(totalPaise);
   }

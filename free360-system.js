@@ -335,7 +335,7 @@
   /* Always rebuild the shared shell from the canonical Home components. */
   var hasCanonicalHeader=false;
   var hasCanonicalFooter=false;
-  Promise.all([fetchText('/components/shared-header.html?v=footer-wordmark-3'),fetchText('/components/shared-footer.html?v=footer-wordmark-3')])
+  Promise.all([fetchText('/components/shared-header.html?v=launch-offer-1'),fetchText('/components/shared-footer.html?v=footer-wordmark-3')])
     .then(function(parts){
       if(!hasCanonicalHeader){
         var main=document.querySelector('main') || document.querySelector('body > .container');
@@ -394,7 +394,7 @@
 var scripts=[];
       scripts.push(loadScriptOnce('/free360-store-ui.js?v=cart-open-3').catch(function(error){ console.warn('[FREE360 store UI]', error); }));
       var checkoutMode=/[?&]checkout=1(?:&|$)/.test(location.search);
-      var checkoutStorePromise=Promise.resolve();
+      var checkoutStorePromise=checkoutMode ? loadScriptOnce('/checkout-runtime.js?v=launch-offer-1') : Promise.resolve();
       if(checkoutMode){
         checkoutStorePromise.then(function(){
           window.setTimeout(function(){

@@ -157,6 +157,27 @@ html body.cart-page .cart-action-buttons .btn-ghost {
   html body.cart-page .cart-action-buttons .btn-e { flex:1 1 100%!important; }
 }
 </style>
+<style>
+body.cart-page .f360-cart-deal{background:linear-gradient(130deg,#141b2b,#27364c);color:#fff;border-radius:13px;padding:14px;margin:0 0 15px}
+.f360-cart-deal strong{color:#ffdb68;font-size:17px;display:block}.f360-cart-deal p{font-size:13px;line-height:1.4;margin:6px 0;color:#fff}
+.f360-cart-deal progress{width:100%;height:9px;accent-color:#ffc94b;display:block;border:0;border-radius:99px;overflow:hidden}
+.f360-cart-deal progress::-webkit-progress-bar{background:#435067;border-radius:99px}.f360-cart-deal progress::-webkit-progress-value{background:#ffce52;border-radius:99px}
+.f360-cart-deal.is-unlocked{background:linear-gradient(130deg,#135b34,#23794d)}
+.f360-cart-deal small{display:block;font-size:10px;color:#fff;margin-top:7px}
+body.cart-page .f360-cart-summary{border:1px solid #e6ded6;background:#fffaf5;border-radius:12px;padding:12px 14px;margin:10px 0 14px;display:grid;gap:9px}
+.f360-cart-summary p{display:flex;justify-content:space-between;gap:10px;margin:0!important;font-size:14px}
+.f360-cart-summary .cart-page-total{border:0!important;padding:0!important}
+.f360-cart-summary .f360-cart-saving{color:#137a3b;font-weight:700}
+.f360-cart-summary .f360-cart-payable{border-top:1px solid #e6ded6;padding-top:9px;font-size:19px;font-weight:800}
+.f360-cart-payable strong{color:#137a3b}.f360-cart-summary small{font-size:10px;color:#625b54;line-height:1.4}
+body.cart-page .f360-cart-item-controls{display:flex;gap:5px;align-items:center;flex-wrap:wrap;margin-top:6px}
+body.cart-page .f360-cart-item-controls button{min-height:30px!important;min-width:30px;padding:4px 7px!important;font-size:12px}
+body.cart-page .f360-cart-item-controls button:disabled{opacity:.45}
+body.cart-page .cart-page-item{display:flex;justify-content:space-between;align-items:center;gap:10px}
+body.cart-page .cart-page-item>div:first-child{min-width:0;overflow-wrap:anywhere}
+body.cart-page .cart-page-item>div:last-child{text-align:right;white-space:nowrap}
+@media(max-width:680px){html body.cart-page.free360-core-page main.page-content>section.section{padding:12px 0 28px!important}html body.cart-page.free360-core-page main.page-content>section.section>.shell{padding:0 9px!important}html body.cart-page .account-page-panel{padding:10px!important}.f360-cart-deal{padding:11px!important}.f360-cart-summary{padding:10px!important}}
+</style>
 </head>
 <body class="f360-contact-inspired account-design-page free360-bold-theme cart-page">
   <header class="site-header">
@@ -184,8 +205,9 @@ html body.cart-page .cart-action-buttons .btn-ghost {
       <div class="shell">
         <div class="section-head account-page-heading"><span class="eyebrow">Your shopping bag</span><h1>Your cart</h1><p>Review your selected items.</p></div>
         <div class="account-page-panel">
+        <section class="f360-cart-deal" id="launchDeal" aria-label="Website launch offer"><strong>SHOP BINDASS! EXTRA 20% OFF</strong><p id="launchDealMessage" aria-live="polite">Add ₹1,000 to unlock your launch offer.</p><progress id="launchDealProgress" value="0" max="100000" aria-label="Progress toward ₹1,000"></progress><small>Automatic discount on eligible merchandise subtotal. Cannot combine with local offers.</small></section>
         <div id="cartPageItems" class="cart-page-items cart-items"></div>
-        <p class="cart-page-total">Subtotal <strong id="cartPageTotal">₹0</strong></p>
+        <div class="f360-cart-summary"><p class="cart-page-total">Subtotal <strong id="cartPageTotal">₹0</strong></p><p class="f360-cart-saving">Launch discount <strong id="cartLaunchDiscount">₹0</strong></p><p class="f360-cart-payable">Estimated total <strong id="cartLaunchTotal">₹0</strong></p><small>Final total and any delivery charges confirmed at checkout.</small></div>
         <div class="free360-business-note" role="note" aria-label="Cart seller information">
           <strong>Seller: Mobile Access</strong>
           <span class="free360-divider" aria-hidden="true">|</span>
@@ -237,8 +259,20 @@ html body.cart-page .cart-action-buttons .btn-ghost {
       return "₹" + Number(value || 0).toLocaleString("en-IN");
     }
 
+    function updateLaunchOffer(cart) {
+      const subtotal = Math.round(cart.reduce((sum, item) => sum + item.price * item.qty, 0) * 100);
+      const discount = subtotal >= 100000 ? Math.round(subtotal * 20 / 100) : 0;
+      totalNode.textContent = money(subtotal / 100);
+      document.getElementById("cartLaunchDiscount").textContent = discount ? "−" + money(discount / 100) : "₹0";
+      document.getElementById("cartLaunchTotal").textContent = money((subtotal - discount) / 100);
+      document.getElementById("launchDealProgress").value = Math.min(100000, subtotal);
+      document.getElementById("launchDeal").classList.toggle("is-unlocked", discount > 0);
+      document.getElementById("launchDealMessage").textContent = discount ? "Offer unlocked! You save " + money(discount / 100) + "." : "Add " + money((100000 - subtotal) / 100) + " more to unlock EXTRA 20% OFF.";
+    }
+
     function renderCartPage() {
       const cart = readCart();
+      updateLaunchOffer(cart);
 
       if (!cart.length) {
         itemsNode.innerHTML = '<div class="cart-page-empty">Your cart is empty.</div>';
@@ -249,15 +283,21 @@ html body.cart-page .cart-action-buttons .btn-ghost {
       itemsNode.innerHTML = cart.map((item, index) =>
         '<article class="cart-page-item">' +
           '<div><strong>' + escapeHTML(item.name) + '</strong>' +
-          '<p>' + money(item.price) + ' × ' + item.qty + '</p></div>' +
-          '<div><strong>' + money(item.price * item.qty) + '</strong><br><br>' +
+          '<p>' + money(item.price) + ' × ' + item.qty + '</p><div class="f360-cart-item-controls"><button type="button" data-qty="-1" data-index="' + index + '" aria-label="Reduce quantity"' + (item.qty <= 1 ? ' disabled' : '') + '>−</button><span>' + item.qty + '</span><button type="button" data-qty="1" data-index="' + index + '" aria-label="Increase quantity"' + (item.qty >= MAX_QTY ? ' disabled' : '') + '>+</button></div></div>' +
+          '<div><strong>' + money(item.price * item.qty) + '</strong><br>' +
           '<button type="button" data-remove="' + index + '">Remove</button></div>' +
         '</article>'
       ).join("");
 
-      totalNode.textContent = money(
-        cart.reduce((sum, item) => sum + item.price * item.qty, 0)
-      );
+      itemsNode.querySelectorAll("[data-qty]").forEach(button => {
+        button.addEventListener("click", () => {
+          const next = readCart(), item = next[Number(button.dataset.index)];
+          if (!item) return;
+          item.qty = Math.max(1, Math.min(MAX_QTY, item.qty + Number(button.dataset.qty)));
+          localStorage.setItem(CART_KEY, JSON.stringify(next));
+          window.dispatchEvent(new Event("free360-cart-updated"));
+        });
+      });
 
       itemsNode.querySelectorAll("[data-remove]").forEach(button => {
         button.addEventListener("click", () => {
@@ -277,6 +317,6 @@ html body.cart-page .cart-action-buttons .btn-ghost {
     window.addEventListener("free360-cart-updated", renderCartPage);
   })();
   </script>
-  <script type="module" src="/checkout-runtime.js?v=checkout-address-menu-6"></script>
+  <script type="module">if (!new URLSearchParams(location.search).has("checkout")) import("/checkout-runtime.js?v=launch-offer-1");</script>
 </body>
 </html>
