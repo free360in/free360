@@ -11,10 +11,10 @@
   <link rel="stylesheet" href="/free360-menu.css?v=bold-offer-v2">
   <link rel="stylesheet" href="/free360-layout.css?v=footer-wordmark-1">
   <link rel="stylesheet" href="/free360-bold-offer-theme.css?v=footer-wordmark-1">
-  <link rel="stylesheet" href="/brands/motorola.css?v=5">
+  <link rel="stylesheet" href="/brands/motorola.css?v=photo-2">
   <script src="/free360-system.js?v=category-direct-3" defer></script>
   <script src="/free360-menu-fix.js?v=1" defer></script>
-  <script src="/assets/motorola-model-images.js?v=local-images-3"></script>
+  <script src="/assets/motorola-model-images.js?v=verified-15a97b480"></script>
 <script id="direct-category-navigation">document.addEventListener('click',function(e){const card=e.target.closest('button[data-model],a[data-model-card],button[data-model-card],button[class*="-model-card"]');if(!card)return;const model=(card.querySelector('strong,h3')?.textContent||card.dataset.modelCard||card.dataset.model||'').trim();if(!model)return;e.preventDefault();e.stopImmediatePropagation();const q=new URLSearchParams({source:"motorola",brand:"Motorola",model});const img=card.querySelector('img:not([hidden])');if(img){try{const u=new URL(img.currentSrc||img.getAttribute('src')||'',location.href);if(u.origin===location.origin&&u.pathname.startsWith('/assets/'))q.set('image',u.pathname+u.search);}catch(e){}}location.href='/brands/model-category.html?'+q.toString();},true);</script>
 </head>
 <body class="free360-bold-theme motorola-model-page motorola-model-page">
@@ -95,8 +95,6 @@
     var comingTitle = document.getElementById('comingTitle');
     var total = Object.keys(series).reduce(function(n,key){return n+series[key].length},0);
     /* LOCKED IMAGE SYSTEM: keep model image mappings isolated from layout changes. */
-    /* GSMArena uses model-number-specific filenames for these cards. */
-    /* Motorola model image registry: GSMArena sources, locked for layout-only updates. */
     
     function modelName(model){ return model; }
     function fallbackVisual(){ return '<div class="phone-back"><span class="phone-camera"><i class="phone-camera-dot"></i></span><span class="phone-brand-mark">motorola</span></div>'; }
@@ -104,7 +102,7 @@
     function phoneVisual(model){
       var candidates=imageCandidates(model), src=candidates[0];
       if(!src) return '<div class="phone-back-stage"><div class="phone-back-fallback" aria-hidden="true">'+fallbackVisual()+'</div></div>';
-      return '<div class="phone-back-stage"><img data-image-lock="true" class="motorola-model-image" data-candidates="'+encodeURIComponent(JSON.stringify(candidates))+'" src="'+src+'" alt="Image of '+modelName(model)+' from GSMArena" loading="lazy"><div class="phone-back-fallback" aria-hidden="true">'+fallbackVisual()+'</div></div>';
+      return '<div class="phone-back-stage"><img data-image-lock="true" class="motorola-model-image" data-candidates="'+encodeURIComponent(JSON.stringify(candidates))+'" src="'+src+'" alt="Image of '+modelName(model)+'" loading="lazy"><div class="phone-back-fallback" aria-hidden="true">'+fallbackVisual()+'</div></div>';
     }
     function card(seriesName, model){
       var button=document.createElement('button'); button.type='button'; button.className='motorola-model-card'; button.dataset.model=modelName(model).toLowerCase(); button.dataset.series=seriesName;
