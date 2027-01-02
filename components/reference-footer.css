@@ -1511,3 +1511,7 @@ html body footer.f360r.f360r[data-free360-shared-footer] .f360r-trust{background
 html body footer.f360r.f360r[data-free360-shared-footer] .f360r-trust-item strong{color:#fff!important}
 html body footer.f360r.f360r[data-free360-shared-footer] .f360r-trust-item span,html body footer.f360r.f360r[data-free360-shared-footer] .f360r-legal,html body footer.f360r.f360r[data-free360-shared-footer] .f360r-legal p{color:#d5dbe5!important}
 html body footer.f360r.f360r[data-free360-shared-footer] .f360r-trust-item{border-color:#465063!important}
+
+/* Remove separator below Help & Support */
+html body footer.f360r.f360r[data-free360-shared-footer] .f360r-columns > details:nth-of-type(2){border-bottom:0!important}
+html body footer.f360r.f360r[data-free360-shared-footer] .f360r-connect{border-top:0!important}
