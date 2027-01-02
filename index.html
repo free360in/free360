@@ -228,7 +228,7 @@ body.home-page #main #reviews .review-slider-control{width:32px!important;height
       <div class="f360-offer-viewport">
         <div class="f360-offer-track">
           <a class="f360-offer-slide" href="/brands.html" aria-label="Shop by brand — extra 20% off on orders of ₹1,000 or more" aria-hidden="false"><img src="/assets/hero/file_0000000016d49211b5e2767687bd7035.png" alt="Website launch offer — extra 20% off on orders of ₹1,000 or more. Shop by Brand." width="1774" height="887" fetchpriority="high" decoding="async"></a>
-          <a class="f360-offer-slide" href="/brands.html" aria-label="Shop by brand — on orders of ₹500 or more, get one free tempered glass of your choice, excluding UV curved glass" aria-hidden="true" tabindex="-1"><img src="/assets/hero/free-tempered-glass-500.webp" alt="Shop for ₹500 or more and get one free tempered glass of your choice: Matte Glass, Gorilla Glass or Privacy Glass. UV curved glass excluded." width="1774" height="887" fetchpriority="low" decoding="async"></a>
+          <a class="f360-offer-slide" href="/brands.html" aria-label="Shop by brand — on orders of ₹500 or more, get one free tempered glass of your choice, excluding UV curved glass" aria-hidden="true" tabindex="-1"><img src="/assets/hero/free-tempered-glass-500-20270102.webp" alt="Shop for ₹500 or more and get one free tempered glass of your choice: Matte Glass, Gorilla Glass or Privacy Glass. UV curved glass excluded." width="1536" height="768" fetchpriority="low" decoding="async"></a>
         </div>
       </div>
       <div class="f360-offer-nav" role="group" aria-label="Offer slider controls">
@@ -474,7 +474,7 @@ body.home-page #main #reviews .review-slider-control{width:32px!important;height
   const reduce=window.matchMedia('(prefers-reduced-motion: reduce)');
   let current=0, timer=0, paused=reduce.matches, hovering=false, focused=false, touchStart=null, suppressClick=false;
   const setPause=()=>{pause.setAttribute('aria-pressed',String(paused));pause.setAttribute('aria-label',paused?'Play offer slideshow':'Pause offer slideshow');pause.firstElementChild.textContent=paused?'▶':'Ⅱ'};
-  const schedule=()=>{window.clearTimeout(timer);if(!paused&&!hovering&&!focused&&!document.hidden)timer=window.setTimeout(()=>show(current+1),4000)};
+  const schedule=()=>{window.clearTimeout(timer);if(!paused&&!hovering&&!focused&&!document.hidden)timer=window.setTimeout(()=>show(current+1),3000)};
   function show(index){current=(index+slides.length)%slides.length;track.style.transform='translateX(-'+(100*current)+'%)';
     slides.forEach((slide,i)=>{slide.setAttribute('aria-hidden',String(i!==current));slide.tabIndex=i===current?0:-1});
     dots.forEach((dot,i)=>{dot.classList.toggle('is-active',i===current);dot.setAttribute('aria-current',String(i===current))});schedule();
