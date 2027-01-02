@@ -407,3 +407,41 @@ body.vivo-v29-page{background:#f7f8fb;color:#17233f}
     font-size:.54rem!important;
   }
 }
+
+
+/* Final category no-overlap and compact text lock */
+.vivo-v29-category-content[data-vivo-content="cases"] .vivo-v29-product-card:first-child>img{
+  transform:none!important;
+  padding:0!important;
+}
+.vivo-v29-material-box p{
+  max-height:none!important;
+  overflow:visible!important;
+  white-space:nowrap!important;
+}
+.vivo-v29-category-content[data-vivo-content="cases"] .vivo-v29-product-meta{
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr) auto!important;
+  align-items:center!important;
+  gap:4px!important;
+  width:100%!important;
+}
+.vivo-v29-product-meta>span{
+  min-width:0!important;
+  max-width:100%!important;
+  white-space:nowrap!important;
+  overflow:hidden!important;
+  text-overflow:clip!important;
+  font-size:.58rem!important;
+  letter-spacing:-.025em!important;
+}
+.vivo-v29-product-meta>strong{
+  min-width:max-content!important;
+  justify-self:end!important;
+  white-space:nowrap!important;
+  text-align:right!important;
+}
+@media(max-width:680px){
+  .vivo-v29-material-box p{font-size:.61rem!important}
+  .vivo-v29-product-meta>span{font-size:.52rem!important;letter-spacing:-.035em!important}
+}
