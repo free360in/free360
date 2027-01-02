@@ -12,9 +12,10 @@
   <link rel="stylesheet" href="/free360-layout.css?v=footer-wordmark-1">
   <link rel="stylesheet" href="/free360-bold-offer-theme.css?v=footer-wordmark-1">
   <link rel="stylesheet" href="/brands/samsung.css?v=32">
-  <script src="/free360-system.js?v=local-fonts-1" defer></script>
+  <script src="/free360-system.js?v=category-direct-3" defer></script>
   <script src="/free360-menu-fix.js?v=1" defer></script>
   <script src="/assets/tecno-model-images.js?v=local-images-1"></script>
+<script id="direct-category-navigation">document.addEventListener('click',function(e){const card=e.target.closest('button[data-model],a[data-model-card],button[data-model-card],button[class*="-model-card"]');if(!card)return;const model=(card.querySelector('strong,h3')?.textContent||card.dataset.modelCard||card.dataset.model||'').trim();if(!model)return;e.preventDefault();e.stopImmediatePropagation();const q=new URLSearchParams({source:"tecno",brand:"Tecno",model});const img=card.querySelector('img:not([hidden])');if(img){try{const u=new URL(img.currentSrc||img.getAttribute('src')||'',location.href);if(u.origin===location.origin&&u.pathname.startsWith('/assets/'))q.set('image',u.pathname+u.search);}catch(e){}}location.href='/brands/model-category.html?'+q.toString();},true);</script>
 </head>
 <body class="free360-bold-theme samsung-model-page">
   <main id="main" class="samsung-model-main">
