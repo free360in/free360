@@ -181,12 +181,62 @@ body.home-page #main section.benefits .benefit p{font-size:14px!important;line-h
 @media(max-width:900px){body.home-page #main section.benefits .benefit-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
 @media(max-width:600px){body.home-page #main section.benefits{padding:10px 0 12px!important}body.home-page #main section.benefits>.shell{padding-inline:8px!important}body.home-page #main section.benefits .benefit-grid{gap:7px!important}body.home-page #main section.benefits .benefit{padding:10px!important;gap:5px!important;border-radius:10px!important}body.home-page #main section.benefits .benefit h3{font-size:15px!important}body.home-page #main section.benefits .benefit p{font-size:13px!important;line-height:1.4!important}body.home-page #main section.benefits .benefit .ic{width:32px!important;height:32px!important;min-width:32px!important;min-height:32px!important}body.home-page #main section.benefits .benefit .ic svg{width:19px!important;height:19px!important}}
 </style>
+<style id="f360-offer-slider-css">
+#main .f360-approved-banner.f360-offer-slider{position:relative!important;display:block!important;overflow:hidden!important;padding:0!important;margin:0!important;gap:0!important;aspect-ratio:2/1;background:#faf0e5}
+#main .f360-offer-viewport{width:100%;height:100%;overflow:hidden;touch-action:pan-y}
+#main .f360-offer-track{display:flex;width:100%;height:100%;transition:transform .48s ease-in-out;will-change:transform}
+#main .f360-offer-slide{display:block;flex:0 0 100%;min-width:0;width:100%;height:100%;line-height:0}
+#main .f360-offer-slide img{display:block;width:100%;height:100%;aspect-ratio:2/1;object-fit:contain;max-width:100%}
+#main .f360-offer-nav{position:absolute;z-index:2;left:50%;bottom:4px;transform:translateX(-50%);display:flex;align-items:center;gap:0;background:rgba(255,255,255,.88);padding:0 3px;border:1px solid rgba(15,24,47,.16);border-radius:999px;box-shadow:0 1px 3px #0002}
+#main .f360-offer-nav button{display:grid;place-items:center;border:0;background:transparent;color:#17223d;padding:0;margin:0;cursor:pointer;width:24px;height:24px;line-height:1;flex:none}
+#main .f360-offer-dot::before{content:"";width:7px;height:7px;border-radius:50%;background:#8c8c8c}
+#main .f360-offer-dot.is-active::before{background:#e52c22;width:8px;height:8px}
+#main .f360-offer-pause{font-size:12px!important;border-left:1px solid #ddd!important}
+#main .f360-offer-nav button:focus-visible{outline:2px solid #14244c;outline-offset:-2px;border-radius:50%}
+@media(max-width:639px){#main .f360-offer-nav{bottom:2px}#main .f360-offer-nav button{width:23px;height:22px}}
+@media(prefers-reduced-motion:reduce){#main .f360-offer-track{transition:none}}
+</style>
+<style id="f360-home-reviews-compact">
+body.home-page #main #reviews{padding:12px 0 14px!important;margin:0!important;background:#fff!important}
+body.home-page #main #reviews>.shell{width:100%!important;max-width:1200px!important;margin:0 auto!important;padding:0 12px!important;box-sizing:border-box!important}
+body.home-page #main #reviews .section-head{display:flex!important;align-items:center!important;justify-content:flex-start!important;flex-direction:row!important;flex-wrap:nowrap!important;gap:clamp(6px,1.5vw,14px)!important;width:100%!important;max-width:none!important;box-sizing:border-box!important;margin:0 0 10px!important;padding:8px clamp(6px,1.5vw,14px)!important;text-align:left!important;background:#fff1e7!important;border:1px solid #f0d3c0!important;border-radius:8px!important}
+body.home-page #main #reviews .section-head .eyebrow{flex:0 0 auto!important;white-space:nowrap!important;font-size:clamp(10px,2.7vw,16px)!important;line-height:1.2!important;letter-spacing:.025em!important;margin:0!important;padding:0 clamp(5px,1.25vw,12px) 0 0!important;color:#d74723!important;background:transparent!important;border-radius:0!important;border-right:1px solid #edc5b1!important;font-weight:850!important}
+body.home-page #main #reviews #rev-title{flex:1 1 auto!important;min-width:0!important;white-space:normal!important;font-size:clamp(12px,3.25vw,23px)!important;line-height:1.2!important;letter-spacing:-.025em!important;margin:0!important;padding:0!important;font-weight:700!important;text-align:left!important;overflow-wrap:normal!important}
+body.home-page #main #reviews .review-slider-wrap{display:grid!important;grid-template-columns:32px minmax(0,1fr) 32px!important;gap:6px!important;align-items:center!important;width:100%!important;box-sizing:border-box!important}
+body.home-page #main #reviews .review-grid{display:flex!important;align-items:stretch!important;gap:8px!important;min-width:0!important;width:100%!important;margin:0!important;padding:0!important;box-sizing:border-box!important;overflow-x:auto!important;scroll-snap-type:x mandatory!important}
+body.home-page #main #reviews .review-grid .review{display:flex!important;flex:0 0 100%!important;min-width:0!important;max-width:100%!important;width:auto!important;box-sizing:border-box!important;min-height:0!important;height:auto!important;margin:0!important;padding:14px!important;border-radius:12px!important;border:1px solid #eed9cc!important;background:#fffaf6!important;scroll-snap-align:start!important;transform:none!important}
+body.home-page #main #reviews .review .stars{margin:0 0 7px!important;line-height:1!important}
+body.home-page #main #reviews .review .stars svg{width:15px!important;height:15px!important}
+body.home-page #main #reviews .review blockquote{font-size:15px!important;line-height:1.45!important;font-weight:500!important;letter-spacing:normal!important;margin:0 0 12px!important;padding:0!important;overflow-wrap:break-word!important;min-width:0!important}
+body.home-page #main #reviews .review-by{display:flex!important;align-items:center!important;flex-wrap:wrap!important;gap:6px!important;margin:auto 0 0!important;min-width:0!important}
+body.home-page #main #reviews .review-by .avatar{width:32px!important;height:32px!important;font-size:12px!important;flex:0 0 32px!important}
+body.home-page #main #reviews .review-by>span:nth-child(2){flex:1 1 80px!important;min-width:0!important;line-height:1.25!important}
+body.home-page #main #reviews .review-by b{font-size:13px!important;line-height:1.25!important;overflow-wrap:break-word!important}
+body.home-page #main #reviews .review-by span{font-size:12px!important;line-height:1.25!important}
+body.home-page #main #reviews .review-by .verified{font-size:10px!important;letter-spacing:.01em!important;gap:3px!important;white-space:nowrap!important;flex:0 0 auto!important;margin-left:0!important}
+body.home-page #main #reviews .review-slider-control{width:32px!important;height:32px!important;min-width:0!important;box-shadow:none!important;font-size:18px!important;margin:0!important;padding:0!important}
+@media(min-width:640px) and (max-width:999px){body.home-page #main #reviews .review-grid .review{flex-basis:calc((100% - 8px)/2)!important}}
+@media(min-width:1000px){body.home-page #main #reviews .review-slider-wrap{display:block!important}body.home-page #main #reviews .review-slider-control{display:none!important}body.home-page #main #reviews .review-grid .review{flex-basis:calc((100% - 16px)/3)!important}}
+@media(max-width:639px){body.home-page #main #reviews{padding:9px 0 12px!important}body.home-page #main #reviews>.shell{padding-inline:8px!important}body.home-page #main #reviews .review-slider-wrap{grid-template-columns:28px minmax(0,1fr) 28px!important;gap:4px!important}body.home-page #main #reviews .review-slider-control{width:28px!important;height:28px!important}body.home-page #main #reviews .review-grid .review{padding:10px!important;border-radius:10px!important}body.home-page #main #reviews .review blockquote{font-size:14px!important;margin-bottom:10px!important}}
+</style>
 </head>
 <body class="home-page free360-bold-theme">
   <a class="skip-link" href="#main">Skip to content</a>
 
   <!-- announcement -->
-  <main id="main"><section class="f360-launch-hero f360-approved-banner" aria-label="Website launch offer"><a href="/brands.html" aria-label="Shop by brand — extra 20% off on orders of ₹1,000 or more"><img src="/assets/hero/file_0000000016d49211b5e2767687bd7035.png" alt="Website launch offer — extra 20% off on orders of ₹1,000 or more. Shop by Brand." fetchpriority="high" decoding="async"></a></section><section class="f360-launch-brands"><div class="home-heading"><h2>Shop by Brand</h2><span class="home-brand-payments" aria-label="Payment methods"><svg role="img" aria-label="RuPay" viewBox="0 0 80 36"><text x="1" y="25" font-family="Arial" font-size="21" font-weight="900" font-style="italic" fill="#163b83">RuPay</text><path fill="#168447" d="M69 8l10 10-10 10 4-10z"/><path fill="#f79320" d="M64 8l10 10-10 10 4-10z"/></svg><svg role="img" aria-label="Mastercard" viewBox="0 0 80 36"><circle cx="30" cy="16" r="13" fill="#eb001b"/><circle cx="48" cy="16" r="13" fill="#f79e1b" opacity=".95"/><text x="40" y="35" text-anchor="middle" font-family="Arial" font-size="9" font-weight="700">mastercard</text></svg><svg role="img" aria-label="Visa" viewBox="0 0 80 36"><text x="3" y="27" font-family="Arial" font-size="27" font-weight="900" font-style="italic" fill="#1434cb">VISA</text></svg><svg role="img" aria-label="UPI" viewBox="0 0 80 36"><text x="3" y="25" font-family="Arial" font-size="24" font-weight="900" font-style="italic" fill="#555">UPI</text><path fill="#168447" d="M64 6l13 12-13 12 5-12z"/><path fill="#f79320" d="M58 6l13 12-13 12 5-12z"/></svg></span></div><div class="f360-brand-scroll"><a href="/brands/apple.html"><span>Apple</span></a><a href="/brands/samsung.html"><span>Samsung</span></a><a href="/brands/vivo.html"><span>Vivo</span></a><a href="/brands/oppo.html"><span>Oppo</span></a><a href="/brands/oneplus"><span>OnePlus</span></a><a href="/brands/xiaomi.html"><span>Redmi / Poco</span></a><a href="/brands/realme"><span>Realme</span></a><a href="/brands/motorola"><span>Motorola</span></a><a href="/brands/nothing.html"><span>Nothing</span></a><a href="/brands/iqoo.html"><span>iQOO</span></a><a href="/brands/pixel"><span>Pixel</span></a><a href="/brands/infinix"><span>Infinix</span></a><a href="/brands/tecno"><span>Tecno</span></a><a href="/brands/nokia"><span>Nokia</span></a><a href="/brands/honor"><span>Honor</span></a><a href="/brands/huawei"><span>Huawei</span></a><a href="/brands/itel"><span>Itel</span></a></div></section>
+  <main id="main"><section class="f360-launch-hero f360-approved-banner f360-offer-slider" id="f360-hero-offer-slider" aria-label="Website launch offers" aria-roledescription="carousel">
+      <div class="f360-offer-viewport">
+        <div class="f360-offer-track">
+          <a class="f360-offer-slide" href="/brands.html" aria-label="Shop by brand — extra 20% off on orders of ₹1,000 or more" aria-hidden="false"><img src="/assets/hero/file_0000000016d49211b5e2767687bd7035.png" alt="Website launch offer — extra 20% off on orders of ₹1,000 or more. Shop by Brand." width="1774" height="887" fetchpriority="high" decoding="async"></a>
+          <a class="f360-offer-slide" href="/brands.html" aria-label="Shop by brand — on orders of ₹500 or more, get one free tempered glass of your choice, excluding UV curved glass" aria-hidden="true" tabindex="-1"><img src="/assets/hero/free-tempered-glass-500.webp" alt="Shop for ₹500 or more and get one free tempered glass of your choice: Matte Glass, Gorilla Glass or Privacy Glass. UV curved glass excluded." width="1774" height="887" fetchpriority="low" decoding="async"></a>
+        </div>
+      </div>
+      <div class="f360-offer-nav" role="group" aria-label="Offer slider controls">
+        <button type="button" class="f360-offer-dot is-active" data-offer-slide="0" aria-label="Show 20% off offer" aria-current="true"></button>
+        <button type="button" class="f360-offer-dot" data-offer-slide="1" aria-label="Show free tempered glass offer" aria-current="false"></button>
+        <button type="button" class="f360-offer-pause" aria-label="Pause offer slideshow" aria-pressed="false"><span aria-hidden="true">Ⅱ</span></button>
+      </div>
+    </section><section class="f360-launch-brands"><div class="home-heading"><h2>Shop by Brand</h2><span class="home-brand-payments" aria-label="Payment methods"><svg role="img" aria-label="RuPay" viewBox="0 0 80 36"><text x="1" y="25" font-family="Arial" font-size="21" font-weight="900" font-style="italic" fill="#163b83">RuPay</text><path fill="#168447" d="M69 8l10 10-10 10 4-10z"/><path fill="#f79320" d="M64 8l10 10-10 10 4-10z"/></svg><svg role="img" aria-label="Mastercard" viewBox="0 0 80 36"><circle cx="30" cy="16" r="13" fill="#eb001b"/><circle cx="48" cy="16" r="13" fill="#f79e1b" opacity=".95"/><text x="40" y="35" text-anchor="middle" font-family="Arial" font-size="9" font-weight="700">mastercard</text></svg><svg role="img" aria-label="Visa" viewBox="0 0 80 36"><text x="3" y="27" font-family="Arial" font-size="27" font-weight="900" font-style="italic" fill="#1434cb">VISA</text></svg><svg role="img" aria-label="UPI" viewBox="0 0 80 36"><text x="3" y="25" font-family="Arial" font-size="24" font-weight="900" font-style="italic" fill="#555">UPI</text><path fill="#168447" d="M64 6l13 12-13 12 5-12z"/><path fill="#f79320" d="M58 6l13 12-13 12 5-12z"/></svg></span></div><div class="f360-brand-scroll"><a href="/brands/apple.html"><span>Apple</span></a><a href="/brands/samsung.html"><span>Samsung</span></a><a href="/brands/vivo.html"><span>Vivo</span></a><a href="/brands/oppo.html"><span>Oppo</span></a><a href="/brands/oneplus"><span>OnePlus</span></a><a href="/brands/xiaomi.html"><span>Redmi / Poco</span></a><a href="/brands/realme"><span>Realme</span></a><a href="/brands/motorola"><span>Motorola</span></a><a href="/brands/nothing.html"><span>Nothing</span></a><a href="/brands/iqoo.html"><span>iQOO</span></a><a href="/brands/pixel"><span>Pixel</span></a><a href="/brands/infinix"><span>Infinix</span></a><a href="/brands/tecno"><span>Tecno</span></a><a href="/brands/nokia"><span>Nokia</span></a><a href="/brands/honor"><span>Honor</span></a><a href="/brands/huawei"><span>Huawei</span></a><a href="/brands/itel"><span>Itel</span></a></div></section>
 <!-- categories: approved layout locked; preserve category cards, icons, dimensions and responsive behavior unless explicitly requested -->
     <section class="section" id="categories" aria-labelledby="cat-title"><div class="shell"><div class="section-head home-heading"><h2 id="cat-title">Shop by Category</h2></div><div class="cat-grid"><a class="cat-card" href="/brands.html?category=cases" data-home-category="cases"><svg class="home-category-icon" viewBox="0 0 40 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="3" width="24" height="42" rx="6"/><rect x="12" y="7" width="9" height="11" rx="2"/></svg><div class="cat-body"><h3>Cases &amp; Covers</h3></div></a><a class="cat-card" href="/brands.html?category=glass" data-home-category="glass"><svg class="home-category-icon" viewBox="0 0 40 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="3" width="24" height="42" rx="5"/><path d="M13 30L27 16M17 35L27 25"/></svg><div class="cat-body"><h3>Screen Protectors</h3></div></a><a class="cat-card" href="/brands.html?category=accessories" data-home-category="accessories"><svg class="home-category-icon" viewBox="0 0 40 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 7v13a11 11 0 0 0 22 0V7M5 7h8M27 7h8M20 31v12"/></svg><div class="cat-body"><h3>More Accessories</h3></div></a></div></div></section><script>document.querySelectorAll('[data-home-category]').forEach(a=>a.addEventListener('click',()=>{try{sessionStorage.setItem('free360SelectedCategory',a.dataset.homeCategory)}catch(e){}}));</script><style>#main #categories .cat-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}#main #categories .cat-card{min-width:0}#main #categories .cat-body h3{font-size:clamp(11px,2.8vw,16px)!important}</style>
 
@@ -392,28 +442,55 @@ body.home-page #main section.benefits .benefit p{font-size:14px!important;line-h
 
 
   <script id="home-review-slider-script">
-    (function(){
-      const slider=document.getElementById('reviewSlider');
-      if(!slider) return;
-      const cards=[...slider.querySelectorAll('.review')];
-      const controls=[...document.querySelectorAll('[data-review-scroll]')];
-      if(!cards.length) return;
-      let index=0;
-      const step=()=>Math.max(1, cards[0].getBoundingClientRect().width+16);
-      const go=(direction)=>{
-        index=(index+direction+cards.length)%cards.length;
-        slider.scrollTo({left:index*step(),behavior:'smooth'});
-      };
-      controls.forEach(button=>button.addEventListener('click',()=>go(Number(button.dataset.reviewScroll))));
-      let timer=window.setInterval(()=>go(1),5000);
-      const pause=()=>{window.clearInterval(timer);timer=window.setInterval(()=>go(1),8000)};
-      slider.addEventListener('pointerdown',pause,{passive:true});
-      slider.addEventListener('mouseenter',pause);
-      slider.addEventListener('focusin',pause);
-      slider.addEventListener('mouseleave',()=>{window.clearInterval(timer);timer=window.setInterval(()=>go(1),5000)});
-      if(window.matchMedia('(prefers-reduced-motion: reduce)').matches) window.clearInterval(timer);
-    })();
-  </script>
+(function(){
+  const slider=document.getElementById('reviewSlider');if(!slider)return;
+  const cards=[...slider.querySelectorAll('.review')], controls=[...document.querySelectorAll('#reviews [data-review-scroll]')];
+  if(cards.length<2)return;
+  const reduce=window.matchMedia('(prefers-reduced-motion: reduce)');
+  let timer=0,hovering=false,focused=false;
+  const step=()=>Math.max(1,cards[1].getBoundingClientRect().left-cards[0].getBoundingClientRect().left);
+  const go=(direction)=>{const max=Math.max(0,slider.scrollWidth-slider.clientWidth);if(max<2)return;
+    const maxIndex=Math.max(1,Math.round(max/step())), index=Math.round(slider.scrollLeft/step()), next=(index+direction+maxIndex+1)%(maxIndex+1);
+    slider.scrollTo({left:Math.min(max,next*step()),behavior:reduce.matches?'auto':'smooth'});
+  };
+  const schedule=()=>{window.clearTimeout(timer);if(!reduce.matches&&!hovering&&!focused&&!document.hidden&&slider.scrollWidth-slider.clientWidth>2)timer=window.setTimeout(()=>{go(1);schedule()},5000)};
+  controls.forEach(button=>button.addEventListener('click',()=>{go(Number(button.dataset.reviewScroll));schedule()}));
+  const wrap=slider.closest('.review-slider-wrap');
+  wrap.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'){hovering=true;schedule()}});
+  wrap.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse'){hovering=false;schedule()}});
+  wrap.addEventListener('focusin',()=>{focused=true;schedule()});
+  wrap.addEventListener('focusout',e=>{if(!wrap.contains(e.relatedTarget)){focused=false;schedule()}});
+  slider.addEventListener('touchstart',()=>window.clearTimeout(timer),{passive:true});
+  slider.addEventListener('touchend',schedule,{passive:true});
+  window.addEventListener('resize',schedule);document.addEventListener('visibilitychange',schedule);schedule();
+})();
+</script>
 
-<script id="home-catalog-sync">(async function(){try{const response=await fetch('/brands/model-category.html',{cache:'no-cache'});if(!response.ok)return;const doc=new DOMParser().parseFromString(await response.text(),'text/html');const grid=document.querySelector('#categories .cat-grid');if(!grid)return;const tabs=[...doc.querySelectorAll('[data-vivo-category]')];if(tabs.length){const existing=new Map([...grid.querySelectorAll('[data-home-category]')].map(a=>[a.dataset.homeCategory,a]));const fragment=document.createDocumentFragment();for(const tab of tabs){const key=tab.dataset.vivoCategory;if(!/^[a-z0-9-]+$/.test(key))continue;let card=existing.get(key);if(!card){card=document.createElement('a');card.className='cat-card';card.dataset.homeCategory=key;card.href='/brands.html?category='+encodeURIComponent(key);card.innerHTML='<svg class="home-category-icon" viewBox="0 0 40 48" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="8" y="3" width="24" height="42" rx="5"/></svg><div class="cat-body"><h3></h3></div>';card.addEventListener('click',()=>{try{sessionStorage.setItem('free360SelectedCategory',key)}catch(e){}})}card.querySelector('h3').textContent=tab.textContent.trim();fragment.append(card)}grid.replaceChildren(fragment)}const page=await fetch('/brands/vivo-v29-cases-covers.html',{cache:'no-cache'});if(!page.ok)return;const products=new DOMParser().parseFromString(await page.text(),'text/html');const cards=[...products.querySelectorAll('.f360-showcase-card')];const target=document.querySelector('#collection .f360-showcase-grid');if(target&&cards.length)target.replaceChildren(...cards.map(card=>document.importNode(card,true)));}catch(e){console.warn('Homepage catalog sync fallback',e)}})();</script></body>
+<script id="home-catalog-sync">(async function(){try{const response=await fetch('/brands/model-category.html',{cache:'no-cache'});if(!response.ok)return;const doc=new DOMParser().parseFromString(await response.text(),'text/html');const grid=document.querySelector('#categories .cat-grid');if(!grid)return;const tabs=[...doc.querySelectorAll('[data-vivo-category]')];if(tabs.length){const existing=new Map([...grid.querySelectorAll('[data-home-category]')].map(a=>[a.dataset.homeCategory,a]));const fragment=document.createDocumentFragment();for(const tab of tabs){const key=tab.dataset.vivoCategory;if(!/^[a-z0-9-]+$/.test(key))continue;let card=existing.get(key);if(!card){card=document.createElement('a');card.className='cat-card';card.dataset.homeCategory=key;card.href='/brands.html?category='+encodeURIComponent(key);card.innerHTML='<svg class="home-category-icon" viewBox="0 0 40 48" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="8" y="3" width="24" height="42" rx="5"/></svg><div class="cat-body"><h3></h3></div>';card.addEventListener('click',()=>{try{sessionStorage.setItem('free360SelectedCategory',key)}catch(e){}})}card.querySelector('h3').textContent=tab.textContent.trim();fragment.append(card)}grid.replaceChildren(fragment)}const page=await fetch('/brands/vivo-v29-cases-covers.html',{cache:'no-cache'});if(!page.ok)return;const products=new DOMParser().parseFromString(await page.text(),'text/html');const cards=[...products.querySelectorAll('.f360-showcase-card')];const target=document.querySelector('#collection .f360-showcase-grid');if(target&&cards.length)target.replaceChildren(...cards.map(card=>document.importNode(card,true)));}catch(e){console.warn('Homepage catalog sync fallback',e)}})();</script><script id="f360-offer-slider-script">
+(function(){
+  const hero=document.getElementById('f360-hero-offer-slider'); if(!hero) return;
+  const track=hero.querySelector('.f360-offer-track'), viewport=hero.querySelector('.f360-offer-viewport');
+  const slides=[...hero.querySelectorAll('.f360-offer-slide')], dots=[...hero.querySelectorAll('[data-offer-slide]')], pause=hero.querySelector('.f360-offer-pause');
+  const reduce=window.matchMedia('(prefers-reduced-motion: reduce)');
+  let current=0, timer=0, paused=reduce.matches, hovering=false, focused=false, touchStart=null, suppressClick=false;
+  const setPause=()=>{pause.setAttribute('aria-pressed',String(paused));pause.setAttribute('aria-label',paused?'Play offer slideshow':'Pause offer slideshow');pause.firstElementChild.textContent=paused?'▶':'Ⅱ'};
+  const schedule=()=>{window.clearTimeout(timer);if(!paused&&!hovering&&!focused&&!document.hidden)timer=window.setTimeout(()=>show(current+1),4000)};
+  function show(index){current=(index+slides.length)%slides.length;track.style.transform='translateX(-'+(100*current)+'%)';
+    slides.forEach((slide,i)=>{slide.setAttribute('aria-hidden',String(i!==current));slide.tabIndex=i===current?0:-1});
+    dots.forEach((dot,i)=>{dot.classList.toggle('is-active',i===current);dot.setAttribute('aria-current',String(i===current))});schedule();
+  }
+  dots.forEach(dot=>dot.addEventListener('click',()=>show(Number(dot.dataset.offerSlide))));
+  pause.addEventListener('click',()=>{paused=!paused;setPause();schedule()});
+  hero.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'){hovering=true;schedule()}});
+  hero.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse'){hovering=false;schedule()}});
+  hero.addEventListener('focusin',()=>{focused=true;schedule()});
+  hero.addEventListener('focusout',e=>{if(!hero.contains(e.relatedTarget)){focused=false;schedule()}});
+  document.addEventListener('visibilitychange',schedule);
+  viewport.addEventListener('touchstart',e=>{touchStart=e.changedTouches[0].clientX;suppressClick=false},{passive:true});
+  viewport.addEventListener('touchend',e=>{if(touchStart===null)return;const dx=e.changedTouches[0].clientX-touchStart;touchStart=null;if(Math.abs(dx)>45){suppressClick=true;show(current+(dx<0?1:-1));window.setTimeout(()=>{suppressClick=false},400)}},{passive:true});
+  viewport.addEventListener('click',e=>{if(suppressClick){e.preventDefault();suppressClick=false}},true);
+  setPause();show(0);
+})();
+</script>
+</body>
 </html>
