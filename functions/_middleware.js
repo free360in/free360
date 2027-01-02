@@ -3,12 +3,25 @@
 // File: functions/_middleware.js
 // ============================================
 
+// Do not serve cached copies of these removed files or fall back to the homepage.
+const retiredAssets = new Set([
+  "/assets/embedded/brands-image-01.webp",
+  "/assets/embedded/brands-image-02.webp",
+  "/assets/hero/free360-home-hero.mp4",
+  "/assets/phone-cases-hero-right-1920x640.png",
+  "/shopfront-store.js",
+]);
+
 export async function onRequest(context) {
 
   const { request, env, next } = context;
 
   const path = new URL(request.url)
     .pathname.replace(/\/+$/, "");
+
+  if (retiredAssets.has(path) && (request.method === "GET" || request.method === "HEAD")) {
+    return new Response(null, { status: 410 });
+  }
 
   // ==========================================
   // PROTECTED TESTING PAGES AND APIs
