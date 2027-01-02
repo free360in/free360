@@ -66,6 +66,24 @@ html body.free360-bold-theme.auth-page .entry-otp-options{gap:10px!important;mar
   html body.free360-bold-theme.auth-page .entry-socials{grid-template-columns:1fr!important;}
 }
 </style><link rel="stylesheet" href="/free360-customer-polish.css?v=launch-polish-1">
+<style id="f360-login-clean-v1">
+html body.auth-page.free360-bold-theme .auth-main{padding:24px 12px 40px!important;background:#faf6f0!important}
+html body.auth-page.free360-bold-theme .auth-main>.auth-card{width:100%!important;max-width:480px!important;box-sizing:border-box!important;margin:0 auto!important;padding:0!important;background:transparent!important;border:0!important;box-shadow:none!important}
+html body.auth-page.free360-bold-theme #authContent:not(.account-panel-open)>.af-intro{display:block!important;box-sizing:border-box!important;width:100%!important;max-width:480px!important;padding:22px 18px!important;margin:0 auto!important;background:#fff!important;border:1px solid #e5e0da!important;border-radius:16px!important;box-shadow:0 6px 24px #1717170a!important}
+html body.auth-page.free360-bold-theme #authContent:not(.account-panel-open) #authTitle{font:750 clamp(22px,5vw,28px)/1.2 system-ui,sans-serif!important;text-align:center!important;letter-spacing:-.035em!important;margin:0 0 6px!important}
+html body.auth-page.free360-bold-theme #authContent:not(.account-panel-open) #authTitle:after{display:none!important}
+html body.auth-page.free360-bold-theme #authContent:not(.account-panel-open) .checkout-entry{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important;padding:0!important;margin:18px 0 0!important;border:0!important;box-shadow:none!important;background:transparent!important}
+html body.auth-page.free360-bold-theme #checkoutEntry button{box-sizing:border-box!important;min-width:0!important;min-height:46px!important;height:auto!important;padding:10px 8px!important;border-radius:9px!important;font:600 14px/1.25 system-ui,sans-serif!important;letter-spacing:0!important;text-transform:none!important;white-space:normal!important;box-shadow:none!important}
+html body.auth-page.free360-bold-theme #checkoutEntry #entrySignIn{background:#df432d!important;color:#fff!important;border:1px solid #df432d!important}
+html body.auth-page.free360-bold-theme #checkoutEntry :is(#entryCreateAccount,#entryMobileOtp,#entryEmailOtp,.auth-social){background:#fff!important;color:#171717!important;border:1px solid #dedede!important}
+html body.auth-page.free360-bold-theme #checkoutEntry .entry-socials{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:9px!important}
+html body.auth-page.free360-bold-theme #checkoutEntry .auth-social{display:flex!important;align-items:center!important;justify-content:center!important;gap:10px!important;width:100%!important}
+html body.auth-page.free360-bold-theme #checkoutEntry .auth-social svg{width:20px!important;height:20px!important;flex:none!important}
+html body.auth-page.free360-bold-theme #checkoutEntry .entry-divider{grid-column:1/-1;margin:3px 0!important;font-size:12px!important}
+.f360-login-brand{text-align:center;color:#df432d;font:800 23px/1.2 system-ui,sans-serif;margin-bottom:12px}
+.f360-login-caption{text-align:center;color:#666;font:400 13px/1.4 system-ui,sans-serif}
+#authContent.account-panel-open .f360-login-brand,#authContent.account-panel-open .f360-login-caption{display:none}
+</style>
 </head>
 <body class="f360-contact-inspired f360-account-flow auth-page free360-core-page free360-bold-theme">
   <!-- Reusable icons matching the requested envelope and secure phone design. -->
@@ -114,7 +132,7 @@ html body.free360-bold-theme.auth-page .entry-otp-options{gap:10px!important;mar
       <div id="loading" role="status">Checking your account...</div>
       <div id="authContent" hidden>
         <div class="af-intro">
-        <h1 class="auth-title" id="authTitle">Sign in or create an account to continue your order.</h1>
+        <div class="f360-login-brand">FREE360</div><h1 class="auth-title" id="authTitle">Welcome to FREE360</h1><div class="f360-login-caption">Sign in or create your account</div>
         <p class="auth-subtitle" id="authSubtitle" hidden></p>
         <div id="checkoutEntry" class="checkout-entry" aria-label="Choose how to continue">
           <button class="entry-action btn-e btn-cobalt" id="entrySignIn" type="button">Sign in</button>
@@ -124,9 +142,9 @@ html body.free360-bold-theme.auth-page .entry-otp-options{gap:10px!important;mar
             <button class="auth-social chip" type="button" data-provider="facebook"><svg class="auth-icon" width="20" height="20" aria-hidden="true"><use href="#icon-facebook"/></svg>Continue with Facebook</button>
             <button class="auth-social chip" type="button" data-provider="instagram"><svg class="auth-icon" width="20" height="20" aria-hidden="true"><use href="#icon-instagram"/></svg>Continue with Instagram</button>
           </div>
-          <div class="entry-otp-options" aria-label="OTP options">
-            <button class="entry-action btn-e btn-ghost" id="entryMobileOtp" type="button">Continue with mobile OTP</button>
-            <button class="entry-action btn-e btn-ghost" id="entryEmailOtp" type="button">Continue with email OTP</button>
+          <div class="entry-divider">OR</div><div class="entry-otp-options" aria-label="OTP options">
+            <button class="entry-action btn-e btn-ghost" id="entryMobileOtp" type="button">Mobile OTP</button>
+            <button class="entry-action btn-e btn-ghost" id="entryEmailOtp" type="button">Email OTP</button>
           </div>
         </div>
         </div>
@@ -734,7 +752,7 @@ html body.free360-bold-theme.auth-page .entry-otp-options{gap:10px!important;mar
         authBack.href = '/cart.html';
         authBack.textContent = '← Back to Cart';
       }
-      $('loading').hidden = true; $('authContent').hidden = false; $('authContent').classList.remove('account-panel-open'); render(); $('accountPanel').hidden = true; $('accountPanel').style.display = 'none'; $('checkoutEntry').hidden = false; $('authTitle').textContent = 'Sign in or create an account to continue your order.'; $('authSubtitle').hidden = true;
+      $('loading').hidden = true; $('authContent').hidden = false; $('authContent').classList.remove('account-panel-open'); render(); $('accountPanel').hidden = true; $('accountPanel').style.display = 'none'; $('checkoutEntry').hidden = false; $('authTitle').textContent = 'Welcome to FREE360'; $('authSubtitle').hidden = true;
       const socialError = new URLSearchParams(location.search).get('social_error');
       const socialMessages = {
         cancelled: 'Social login cancel kar diya gaya.',
