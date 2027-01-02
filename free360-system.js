@@ -490,8 +490,8 @@ var scripts=[];
  if(!model)return false;
  if(source==='vivo'&&/^(vivo\s+)?v29$/i.test(model)){location.href='/brands/vivo-v29-cases-covers.html';return true;}
  const q=new URLSearchParams({source,brand:labels[source],model});
- const img=card.querySelector('img:not([hidden])');const src=img?.getAttribute('src')||'';
- if(src.startsWith('/assets/'))q.set('image',src);
+ const img=card.querySelector('img:not([hidden])');
+ if(img){try{const u=new URL(img.currentSrc||img.getAttribute('src')||'',location.href);if(u.origin===location.origin&&u.pathname.startsWith('/assets/'))q.set('image',u.pathname+u.search);}catch(e){}}
  location.href='/brands/model-category.html?'+q.toString();return true;
  }
  document.addEventListener('click',function(e){
