@@ -1480,3 +1480,16 @@ body footer.f360r[data-free360-shared-footer] .f360r-trust-item svg{stroke:#f451
 body footer.f360r[data-free360-shared-footer] .f360r-trust-item strong{color:#101828!important;font-weight:500!important}
 body footer.f360r[data-free360-shared-footer] .f360r-trust-item span{color:#535e70!important}
 body footer.f360r[data-free360-shared-footer] .f360r-legal,body footer.f360r[data-free360-shared-footer] .f360r-legal p{color:#535e70!important;border-color:#d8dde5!important}
+/* Footer navigation final alignment */
+body footer.f360r[data-free360-shared-footer] .f360r-columns{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important;width:100%!important}
+body footer.f360r[data-free360-shared-footer] .f360r-group{min-width:0!important;margin:0!important;padding:0 12px!important;align-self:start!important}
+body footer.f360r[data-free360-shared-footer] .f360r-group summary{display:flex!important;align-items:center!important;justify-content:space-between!important;min-height:44px!important;box-sizing:border-box;cursor:pointer;list-style:none!important;font-weight:500!important;text-decoration:none!important}
+body footer.f360r[data-free360-shared-footer] .f360r-group summary::-webkit-details-marker{display:none}
+body footer.f360r[data-free360-shared-footer] .f360r-chevron{display:block!important;width:8px!important;height:8px!important;border:solid #344054!important;border-width:0 1.5px 1.5px 0!important;transform:rotate(45deg)!important;margin-right:3px!important}
+body footer.f360r[data-free360-shared-footer] .f360r-group[open] .f360r-chevron{transform:rotate(225deg)!important}
+body footer.f360r[data-free360-shared-footer] .f360r-group:not([open]) .f360r-links{display:none!important}
+body footer.f360r[data-free360-shared-footer] .f360r-group[open] .f360r-links{display:grid!important;gap:0!important;padding:0 0 8px!important}
+body footer.f360r[data-free360-shared-footer] .f360r-links a{display:block!important;padding:8px 0!important;font-weight:400!important;text-decoration:none!important}
+body footer.f360r[data-free360-shared-footer] .f360r-connect{grid-column:1/-1;display:flex!important;align-items:center!important;justify-content:space-between!important;gap:8px!important}
+body footer.f360r[data-free360-shared-footer] .f360r-social{display:flex!important;gap:7px!important;flex-wrap:nowrap!important}
+@media(max-width:699px){body footer.f360r[data-free360-shared-footer] .f360r-columns{grid-template-columns:1fr!important}}
