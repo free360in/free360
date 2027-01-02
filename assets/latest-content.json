@@ -1,0 +1,144 @@
+{
+  "pages": [
+    {
+      "path": "/brands/xiaomi.html",
+      "title": "Xiaomi / Redmi / Mi / Poco Phone Cases, Covers and Accessories",
+      "type": "Brand",
+      "image": "/assets/brand-logos/xiaomi.png",
+      "published": "2027-01-01T00:00:00Z"
+    },
+    {
+      "path": "/brands/vivo-v29-cases-covers.html",
+      "title": "Vivo V29 Cases, Covers and Accessories",
+      "type": "Brand",
+      "image": "/assets/products/vivo-v29-mobile-case/6429(1).webp",
+      "published": "2027-01-01T00:00:00Z"
+    },
+    {
+      "path": "/brands/samsung.html",
+      "title": "Samsung Phone Cases, Covers and Accessories",
+      "type": "Brand",
+      "image": "/assets/brand-logos/samsung.svg",
+      "published": "2026-12-31T00:00:00Z"
+    },
+    {
+      "path": "/products/vivo-v29-mobile-case.html",
+      "title": "Vivo V29 Mobile Case, Anti-Yellow Transparent Protective Case",
+      "type": "Product",
+      "image": "/assets/products/vivo-v29-mobile-case/6429(1).webp",
+      "published": ""
+    },
+    {
+      "path": "/products/vivo-v29-elegant-case.html",
+      "title": "Vivo V29 Mobile Case, Elegant Look Protective Cover, Elegant Look Protective Cover",
+      "type": "Product",
+      "image": "/assets/products/vivo-v29-elegant-case/1000415104.webp",
+      "published": ""
+    },
+    {
+      "path": "/brands/vivo.html",
+      "title": "Vivo Cases, Covers and Accessories",
+      "type": "Brand",
+      "image": "/assets/brand-logos/vivo-header.svg",
+      "published": ""
+    },
+    {
+      "path": "/brands/tecno.html",
+      "title": "Tecno Phone Cases, Covers and Accessories",
+      "type": "Brand",
+      "image": "/assets/brand-logos/tecno.png",
+      "published": ""
+    },
+    {
+      "path": "/brands/realme.html",
+      "title": "Realme Phone Cases, Covers and Accessories",
+      "type": "Brand",
+      "image": "/assets/brand-logos/realme.png",
+      "published": ""
+    },
+    {
+      "path": "/brands/pixel.html",
+      "title": "Google Pixel Phone Cases, Covers and Accessories",
+      "type": "Brand",
+      "image": "/assets/brand-logos/google.svg",
+      "published": ""
+    },
+    {
+      "path": "/brands/oppo.html",
+      "title": "Oppo Phone Cases, Covers and Accessories",
+      "type": "Brand",
+      "image": "/assets/brand-logos/oppo-header.svg",
+      "published": ""
+    },
+    {
+      "path": "/brands/oneplus.html",
+      "title": "OnePlus Phone Cases, Covers and Accessories",
+      "type": "Brand",
+      "image": "/assets/brand-logos/oneplus-header.svg",
+      "published": ""
+    },
+    {
+      "path": "/brands/nothing.html",
+      "title": "Nothing Phone Cases, Covers and Accessories",
+      "type": "Brand",
+      "image": "/assets/brand-logos/nothing.png",
+      "published": ""
+    },
+    {
+      "path": "/brands/nokia.html",
+      "title": "Nokia Phone Cases, Covers and Accessories",
+      "type": "Brand",
+      "image": "/assets/brand-logos/nokia.svg",
+      "published": ""
+    },
+    {
+      "path": "/brands/motorola.html",
+      "title": "Motorola Phone Cases, Covers and Accessories",
+      "type": "Brand",
+      "image": "/assets/brand-logos/motorola-header.svg",
+      "published": ""
+    },
+    {
+      "path": "/brands/itel.html",
+      "title": "iTel Phone Cases, Covers and Accessories",
+      "type": "Brand",
+      "image": "/assets/brand-logos/itel.png",
+      "published": ""
+    },
+    {
+      "path": "/brands/iqoo.html",
+      "title": "iQOO Phone Cases, Covers and Accessories",
+      "type": "Brand",
+      "image": "/assets/brand-logos/iqoo.png",
+      "published": ""
+    },
+    {
+      "path": "/brands/infinix.html",
+      "title": "Infinix Phone Cases, Covers and Accessories",
+      "type": "Brand",
+      "image": "/assets/brand-logos/infinix.png",
+      "published": ""
+    },
+    {
+      "path": "/brands/huawei.html",
+      "title": "Huawei Phone Cases, Covers and Accessories",
+      "type": "Brand",
+      "image": "/assets/brand-logos/huawei.svg",
+      "published": ""
+    },
+    {
+      "path": "/brands/honor.html",
+      "title": "Honor Phone Cases, Covers and Accessories",
+      "type": "Brand",
+      "image": "/assets/brand-logos/honor.svg",
+      "published": ""
+    },
+    {
+      "path": "/brands/apple.html",
+      "title": "Apple iPhone Cases, Covers and Accessories",
+      "type": "Brand",
+      "image": "/assets/brand-logos/apple-header.svg",
+      "published": ""
+    }
+  ]
+}

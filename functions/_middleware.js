@@ -6,6 +6,7 @@
 // Do not serve cached copies of these removed files or fall back to the homepage.
 const retiredAssets = new Set([
   "/assets/embedded/brands-image-01.webp",
+  "/assets/embedded/index-image-12.jpg",
   "/assets/embedded/brands-image-02.webp",
   "/assets/hero/free360-home-hero.mp4",
   "/assets/phone-cases-hero-right-1920x640.png",
