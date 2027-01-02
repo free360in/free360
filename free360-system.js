@@ -477,3 +477,25 @@ var scripts=[];
   var check=function(){if(/[?&]checkout=1(?:&|$)/.test(location.search)&&!hasItems())setTimeout(function(){if(!hasItems()&&typeof window.alert==='function')window.alert('Please add a mobile case before checkout.');},900);};
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',check);else check();
 })();
+
+/* Universal category navigation; preserve the dedicated populated Vivo V29 listing. */
+(function(){
+ const match=location.pathname.match(/^\/brands\/([a-z0-9-]+)(?:\.html)?\/?$/i);
+ if(!match||/^(model-category|vivo-v29|vivo-v29-cases-covers)$/.test(match[1]))return;
+ const source=match[1], labels={apple:'Apple',samsung:'Samsung',vivo:'Vivo',oppo:'Oppo',oneplus:'OnePlus',xiaomi:'Xiaomi',iqoo:'iQOO',pixel:'Google Pixel',motorola:'Motorola',realme:'Realme',nothing:'Nothing',infinix:'Infinix',tecno:'Tecno',nokia:'Nokia',honor:'Honor',huawei:'Huawei',itel:'itel'};
+ if(!labels[source])return;
+ function navigate(card){
+ const title=card.querySelector('strong')||card.querySelector('h3');
+ const model=(title?.textContent||card.dataset.modelCard||card.dataset.model||'').trim();
+ if(!model)return false;
+ if(source==='vivo'&&/^(vivo\s+)?v29$/i.test(model)){location.href='/brands/vivo-v29-cases-covers.html';return true;}
+ const q=new URLSearchParams({source,brand:labels[source],model});
+ const img=card.querySelector('img:not([hidden])');const src=img?.getAttribute('src')||'';
+ if(src.startsWith('/assets/'))q.set('image',src);
+ location.href='/brands/model-category.html?'+q.toString();return true;
+ }
+ document.addEventListener('click',function(e){
+ const card=e.target.closest('button[data-model],a[data-model-card],button[data-model-card]');
+ if(card&&navigate(card)){e.preventDefault();e.stopImmediatePropagation();}
+ },true);
+})();
