@@ -148,5 +148,5 @@ const img=document.querySelector('.vivo-v29-logo'), src=q.get('image')||'';
 try{const u=new URL(src,location.origin);if(src&&u.origin===location.origin&&u.pathname.startsWith('/assets/')){img.src=u.href;img.alt=name;img.hidden=false;img.onerror=()=>{img.hidden=true;};}}catch(e){}
 const back=document.createElement('a');back.textContent='← Back to phone models';back.href=/^[a-z0-9-]+$/.test(q.get('source')||'')?'/brands/'+q.get('source')+'.html':'/brands.html';back.style.cssText='display:inline-block;margin:8px 0;color:#17233f;font-size:13px';document.querySelector('main').prepend(back);
 })();
-</script></body>
+</script><script id="home-category-selection">(function(){function apply(){try{const k=sessionStorage.getItem('free360SelectedCategory');if(!['cases','glass','accessories'].includes(k))return;const b=document.querySelector('[data-vivo-category="'+k+'"]');if(b){sessionStorage.removeItem('free360SelectedCategory');b.click();}}catch(e){}}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',apply);else apply();})();</script></body>
 </html>
