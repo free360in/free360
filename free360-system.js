@@ -335,7 +335,7 @@
   /* Always rebuild the shared shell from the canonical Home components. */
   var hasCanonicalHeader=false;
   var hasCanonicalFooter=false;
-  Promise.all([fetchText('/components/shared-header.html?v=trust-drawer-3'),fetchText('/components/shared-footer.html?v=footer-wordmark-3')])
+  Promise.all([fetchText('/components/shared-header.html?v=neat-icons-4'),fetchText('/components/shared-footer.html?v=footer-wordmark-3')])
     .then(function(parts){
       if(!hasCanonicalHeader){
         var main=document.querySelector('main') || document.querySelector('body > .container');
